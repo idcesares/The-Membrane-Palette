@@ -443,7 +443,8 @@
       object-position: top;
     }
 
-    .composition-thumbnail .composition-thumbnail__dark { display: none; }
+    .composition-thumbnail .composition-thumbnail__dark,
+    .social-sheet .composition-thumbnail__dark { display: none; }
     :root[data-theme="dark"] .composition-thumbnail__light { display: none; }
     :root[data-theme="dark"] .composition-thumbnail__dark { display: block; }
 
@@ -1017,7 +1018,7 @@
     .social-portrait > :not(img) { margin-inline: 5%; }
     .social-portrait strong { font-size: clamp(1.4rem, 9cqi, 2.8rem); }
     .social-study .mp-tabs__panel { padding: 0; }
-    .social-study .mp-tabs__list { margin-top: .4rem; }
+    .social-study .mp-tabs__list { margin-bottom: .4rem; }
     .social-study h4 { margin-top: 1rem; }
     .social-study .mp-card__body { margin-top: .35rem; }
     .social-diagram { max-height: 37cqi; object-fit: contain; }
@@ -3903,7 +3904,7 @@
           </div>
           <p>Choose a reference by what someone needs to understand or do. These references connect the same components into visual compositions and complete tasks, including bilingual exploration and a form journey.</p>
         </div>
-        <div class="mp-grid">
+        <div class="mp-grid composition-references">
           <article class="mp-card">
             <div class="composition-thumbnail">
               <img class="composition-thumbnail__light" src="../docs/composition/previews/workshop-light.png" alt="Workshop opening with a teaching question, preparation panel and learning journey." width="1440" height="1000" loading="lazy">
@@ -3997,25 +3998,28 @@
           </article>
           <article class="social-study">
             <div class="mp-tabs">
-              <div class="mp-tabs__panel" role="tabpanel" id="social-panel-0" aria-labelledby="social-tab-0" tabindex="0">
-                <div class="social-sheet"><small>Drawing with instructions · 01/03</small><strong>Draw a line that hesitates.</strong>
-                  <img class="social-diagram" src="../brand/visuals/field-notes-light.svg" alt="">
-                  <p>Use one continuous stroke. Where does your hand slow down?</p></div>
-              </div>
-              <div class="mp-tabs__panel" role="tabpanel" id="social-panel-1" aria-labelledby="social-tab-1" tabindex="0" hidden>
-                <div class="social-sheet"><small>Drawing with instructions · 02/03</small><strong>Give your line instructions.</strong>
-                  <img class="social-diagram" src="../brand/visuals/passage-light.svg" alt="">
-                  <p>Describe each turn to a partner. Keep your drawing out of sight.</p></div>
-              </div>
-              <div class="mp-tabs__panel" role="tabpanel" id="social-panel-2" aria-labelledby="social-tab-2" tabindex="0" hidden>
-                <div class="social-sheet"><small>Drawing with instructions · 03/03</small><strong>Where did the lines diverge?</strong>
-                  <img class="social-diagram" src="../brand/visuals/learning-loop-light.svg" alt="">
-                  <p>Place the drawings together. Rewrite one instruction and try it again.</p></div>
-              </div>
               <div class="mp-tabs__list" role="tablist" aria-label="Drawing with instructions">
                 <button class="mp-tabs__tab" type="button" role="tab" id="social-tab-0" aria-controls="social-panel-0" aria-selected="true">Draw</button>
                 <button class="mp-tabs__tab" type="button" role="tab" id="social-tab-1" aria-controls="social-panel-1" aria-selected="false" tabindex="-1">Translate</button>
                 <button class="mp-tabs__tab" type="button" role="tab" id="social-tab-2" aria-controls="social-panel-2" aria-selected="false" tabindex="-1">Compare</button>
+              </div>
+              <div class="mp-tabs__panel" role="tabpanel" id="social-panel-0" aria-labelledby="social-tab-0" tabindex="0">
+                <div class="social-sheet"><small>Drawing with instructions · 01/03</small><strong>Draw a line that hesitates.</strong>
+                  <img class="social-diagram composition-thumbnail__light" src="../brand/visuals/field-notes-light.svg" alt="">
+                  <img class="social-diagram composition-thumbnail__dark" src="../brand/visuals/field-notes-dark.svg" alt="">
+                  <p>Use one continuous stroke. Where does your hand slow down?</p></div>
+              </div>
+              <div class="mp-tabs__panel" role="tabpanel" id="social-panel-1" aria-labelledby="social-tab-1" tabindex="0" hidden>
+                <div class="social-sheet"><small>Drawing with instructions · 02/03</small><strong>Give your line instructions.</strong>
+                  <img class="social-diagram composition-thumbnail__light" src="../brand/visuals/passage-light.svg" alt="">
+                  <img class="social-diagram composition-thumbnail__dark" src="../brand/visuals/passage-dark.svg" alt="">
+                  <p>Describe each turn to a partner. Keep your drawing out of sight.</p></div>
+              </div>
+              <div class="mp-tabs__panel" role="tabpanel" id="social-panel-2" aria-labelledby="social-tab-2" tabindex="0" hidden>
+                <div class="social-sheet"><small>Drawing with instructions · 03/03</small><strong>Where did the lines diverge?</strong>
+                  <img class="social-diagram composition-thumbnail__light" src="../brand/visuals/learning-loop-light.svg" alt="">
+                  <img class="social-diagram composition-thumbnail__dark" src="../brand/visuals/learning-loop-dark.svg" alt="">
+                  <p>Place the drawings together. Rewrite one instruction and try it again.</p></div>
               </div>
             </div>
             <h4 class="mp-card__title">Learning carousel</h4>
@@ -4024,7 +4028,8 @@
           <article class="social-study">
             <div class="social-sheet social-sheet--story" lang="pt-BR">
               <small>Oficina ilustrativa</small><strong>Desenhar um algoritmo</strong>
-              <img src="../brand/visuals/confluence-light.svg" alt="">
+              <img class="composition-thumbnail__light" src="../brand/visuals/confluence-light.svg" alt="">
+              <img class="composition-thumbnail__dark" src="../brand/visuals/confluence-dark.svg" alt="">
               <p>Traga um gesto. Em dupla, transforme-o em uma regra de desenho.</p>
               <footer>Sábado · 10h<br>Ateliê de criação</footer>
             </div>
