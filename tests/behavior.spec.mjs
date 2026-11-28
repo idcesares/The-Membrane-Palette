@@ -85,6 +85,29 @@ test("toast: declarative trigger announces politely; errors persist", async ({ p
   await expect(error).toHaveCount(0);
 });
 
+test("toast stays open until both hover and focus leave", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.clock.install();
+  await page.evaluate(() => window.MembranePalette.toast({ title: "Focus and hover", timeout: 6000 }));
+  await page.clock.runFor(150);
+  const toast = page.locator(".mp-toast").filter({ hasText: "Focus and hover" });
+  const close = toast.getByRole("button", { name: "Dismiss" });
+  await close.focus();
+  await toast.hover();
+  await page.mouse.move(0, 0);
+  await page.clock.runFor(6000);
+  await expect(close).toBeFocused();
+  await expect(toast).toBeVisible();
+
+  await toast.hover();
+  await close.blur();
+  await page.clock.runFor(6000);
+  await expect(toast).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.clock.runFor(4000);
+  await expect(toast).toHaveCount(0);
+});
+
 test("toast API renders text, never HTML", async ({ page }) => {
   await page.evaluate(() => window.MembranePalette.toast({ title: "<img src=x onerror=alert(1)>" }));
   const toast = page.locator(".mp-toast-region:not([data-placement]) .mp-toast").last();
@@ -209,4 +232,24 @@ test("combobox: no matches shows the message; disabled options are skipped; data
   await page.locator("#combo-cohort-2").click();
   await expect(input).toHaveValue("São Paulo");
   await expect(input).toBeFocused();
+});
+
+test("combobox: Escape clears the no-match state and cancels its pending announcement", async ({ page }) => {
+  await page.clock.install();
+  const input = page.locator("#combo-topic");
+  const root = page.locator(".mp-combobox").filter({ has: input });
+  const empty = root.locator(".mp-combobox__empty");
+  const status = root.locator(".mp-combobox__status");
+  await input.fill("xyz");
+  await expect(empty).toBeVisible();
+  await input.evaluate((element) => {
+    element.addEventListener("input", () => { element.dataset.inputValue = element.value; }, { once: true });
+  });
+  await input.press("Escape");
+  await expect(input).toHaveValue("");
+  await expect(input).toHaveAttribute("data-input-value", "");
+  await expect(input).toHaveAttribute("aria-expanded", "false");
+  await expect(empty).toBeHidden();
+  await page.clock.runFor(500);
+  await expect(status).toHaveText("");
 });

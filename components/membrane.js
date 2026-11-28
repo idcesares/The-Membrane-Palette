@@ -180,7 +180,7 @@
     }
   }
 
-  let statusTimer;
+  const comboStatusTimers = new WeakMap();
   function filterCombo(input) {
     const { options, status } = comboParts(input);
     const query = fold(input.value);
@@ -190,10 +190,13 @@
       if (!o.hidden) shown += 1;
     }
     // Announce after typing settles, not on every keystroke.
-    clearTimeout(statusTimer);
-    statusTimer = setTimeout(() => {
-      if (status) status.textContent = shown === 0 ? "No results" : shown === 1 ? "1 result" : `${shown} results`;
-    }, 400);
+    clearTimeout(comboStatusTimers.get(input));
+    if (status) {
+      comboStatusTimers.set(input, setTimeout(() => {
+        comboStatusTimers.delete(input);
+        status.textContent = shown === 0 ? "No results" : shown === 1 ? "1 result" : `${shown} results`;
+      }, 400));
+    }
     return shown;
   }
 
@@ -207,7 +210,10 @@
   }
 
   function closeCombo(input) {
-    const { list, empty } = comboParts(input);
+    const { list, empty, status } = comboParts(input);
+    clearTimeout(comboStatusTimers.get(input));
+    comboStatusTimers.delete(input);
+    if (status) status.textContent = "";
     if (list) list.hidden = true;
     if (empty) empty.hidden = true;
     input.setAttribute("aria-expanded", "false");
@@ -240,8 +246,11 @@
       event.preventDefault(); // pick the option; don't submit the form
       chooseOption(input, active);
     } else if (event.key === "Escape") {
-      if (open) closeCombo(input);
-      else input.value = "";
+      closeCombo(input);
+      if (!open && input.value) {
+        input.value = "";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      }
     } else if (event.key === "Tab") {
       closeCombo(input);
     }
@@ -305,12 +314,28 @@
     const ms = timeout ?? (tone === "error" ? 0 : 6000);
     if (ms > 0) {
       let timer = setTimeout(dismiss, ms);
-      const pause = () => clearTimeout(timer);
-      const resume = () => { clearTimeout(timer); timer = setTimeout(dismiss, ms / 2); };
-      el.addEventListener("pointerenter", pause);
-      el.addEventListener("focusin", pause);
-      el.addEventListener("pointerleave", resume);
-      el.addEventListener("focusout", resume);
+      let hovered = false;
+      let focused = false;
+      const updateTimer = () => {
+        clearTimeout(timer);
+        if (!hovered && !focused) timer = setTimeout(dismiss, ms / 2);
+      };
+      el.addEventListener("pointerenter", () => {
+        hovered = true;
+        updateTimer();
+      });
+      el.addEventListener("pointerleave", () => {
+        hovered = false;
+        updateTimer();
+      });
+      el.addEventListener("focusin", () => {
+        focused = true;
+        updateTimer();
+      });
+      el.addEventListener("focusout", (event) => {
+        focused = el.contains(event.relatedTarget);
+        updateTimer();
+      });
     }
     return { element: el, dismiss };
   }

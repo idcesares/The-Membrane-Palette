@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("composition gallery explains and opens each reference", async ({ page }) => {
   await page.goto("/");
-  const gallery = page.getByRole("region", { name: "Complete compositions" });
+  const gallery = page.locator(".composition-references");
   await expect(gallery.getByRole("article")).toHaveCount(6);
   for (const name of ["Workshop", "Research explainer", "Presentation", "Resource explorer", "Form journey", "Visual language"]) {
     const card = gallery.getByRole("article").filter({ has: page.getByRole("heading", { name, exact: true }) });
@@ -19,7 +19,7 @@ for (const scheme of ["light", "dark"]) {
   test(`gallery thumbnails follow the ${scheme} theme and manual override`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
     await page.goto("/");
-    const gallery = page.getByRole("region", { name: "Complete compositions" });
+    const gallery = page.locator(".composition-references");
     await gallery.scrollIntoViewIfNeeded();
     const images = gallery.getByRole("img");
     await expect(images).toHaveCount(6);
@@ -30,6 +30,40 @@ for (const scheme of ["light", "dark"]) {
     for (const img of await images.all()) await expect(img).toHaveAttribute("src", new RegExp(`-${opposite}\\.png$`));
   });
 }
+
+test("social studies show themed artwork and support tab navigation", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await page.goto("/");
+  const studies = page.locator(".social-gallery");
+  await expect(studies.getByRole("article")).toHaveCount(3);
+  const portrait = studies.getByRole("img", { name: /Isaac smiling/ });
+  await expect(portrait).toBeVisible();
+  await expect.poll(() => portrait.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+
+  const tabList = studies.getByRole("tablist", { name: "Drawing with instructions" });
+  const draw = tabList.getByRole("tab", { name: "Draw" });
+  const translate = tabList.getByRole("tab", { name: "Translate" });
+  const compare = tabList.getByRole("tab", { name: "Compare" });
+  await expect(draw).toHaveAttribute("aria-selected", "true");
+  await draw.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(translate).toBeFocused();
+  await expect(translate).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("Tab");
+  await expect(studies.getByRole("tabpanel", { name: "Translate" })).toBeFocused();
+  await compare.click();
+  await expect(studies.getByRole("tabpanel", { name: "Compare" })).toBeVisible();
+
+  const motifs = studies.locator('img[src$=".svg"]:visible');
+  for (const theme of ["dark", "light"]) {
+    await expect(motifs).toHaveCount(2);
+    for (const motif of await motifs.all()) {
+      await expect(motif).toHaveAttribute("src", new RegExp(`-${theme}\\.svg$`));
+      await expect.poll(() => motif.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+    }
+    if (theme === "dark") await page.getByRole("button", { name: "Dark mode", exact: true }).click();
+  }
+});
 
 for (const name of ["workshop", "research-explainer"]) {
   test(`${name} respects the reader's A4 portrait print settings`, async ({ page, browserName }) => {
