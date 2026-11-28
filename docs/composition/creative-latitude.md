@@ -36,3 +36,15 @@ Depth, gradients and motion need a referent. Use the system's shadows and gradie
 ## Review the idea and the result
 
 State the idea in one line before drawing. After rendering, check whether that idea is actually the first thing someone sees. Use the [rubric](rubric.md) for every piece, then ask: could this structure belong to any subject, or does it explain this one? Change the structure when the content calls for it.
+
+## Personal photography and social graphics
+
+Ask **“What does this piece need Membrane to do?”** Let the answer determine how visible the system becomes. The same author can publish a quiet photograph and an expressive teaching sequence. Use these examples as starting points.
+
+| Brief | One possible composition | Why it works |
+|---|---|---|
+| Share a personal photograph in the feed | Preserve the original framing. If the feed canvas would crop the subject, set the whole image on Warm Cream and let the margins absorb the difference. If the photograph already fits, let it fill the canvas. | The photograph carries the story. A frame has a practical purpose and the piece can stand without a monogram. |
+| Explain creative learning in a carousel | Open with a question in Fraunces, devote the next card to a single legible relationship diagram, then close with a prompt to try the idea. Repeat a type role or margin while changing scale across cards. | The sequence gives the reader time to notice, understand and apply the idea. |
+| Invite people to an event in a Story | Start with the event name, date and place. Choose a photograph for a people-led invitation or a typographic composition when the title carries the energy. Preview the vertical artwork on a phone with the interface visible. | The viewer can grasp the invitation at a glance and find the practical details before the Story advances. |
+
+Choose a different layout whenever the subject calls for it. Check the actual export at viewing size. For a carousel, swipe through in order and check that each card's first read is clear.
