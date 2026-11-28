@@ -1005,6 +1005,24 @@
       .color-rail { grid-template-columns: repeat(5, 1fr); }
       .color-step { min-height: 72px; }
     }
+  
+    .social-frame {
+      aspect-ratio: 4 / 5;
+      width: min(100%, 18rem);
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--color-human-bg);
+      color: var(--color-human-text);
+    }
+    .social-frame img { width: 100%; height: 100%; object-fit: contain; }
+    .social-frame p { margin: 0; }
+    .social-frame strong { font: 600 clamp(1.5rem, 3vw, 2.5rem)/1.1 var(--font-serif); }
+    .social-frame small { font-family: var(--font-mono); }
+    .social-frame--photo { background: var(--color-bg-primary); }
+    .social-frame--story { aspect-ratio: 9 / 16; width: min(100%, 14rem); background: var(--color-digital-bg); color: var(--color-digital-text); }
   </style>
 </head>
 <body>
@@ -3964,7 +3982,42 @@
             </div>
           </article>
         </div>
-        <p class="mp-text type-small" data-tone="muted">All six contain illustrative content. See the <a class="mp-link" href="../docs/composition/README.md">composition guide</a> for adaptation notes, creative freedom and the visual review rubric, and the <a class="mp-link" href="../docs/visual-language/README.md">visual language guide</a> for motifs, arrangements and editable assets.</p>
+
+        <h3>Social art direction</h3>
+        <div class="mp-grid">
+          <article class="mp-card">
+            <div class="social-frame social-frame--photo"><img src="assets/grace-hopper.jpg" alt="Grace Hopper in naval uniform in front of a US flag." loading="lazy"></div>
+            <h4 class="mp-card__title">Portrait in the feed</h4>
+            <p class="mp-card__body">A quiet margin keeps the entire portrait in view. The photograph carries the piece.</p>
+            <small>Grace Hopper · US Navy photograph, via Matplotlib</small>
+          </article>
+          <article class="mp-card">
+            <div class="mp-tabs">
+              <div class="mp-tabs__list" role="tablist" aria-label="Creative learning carousel">
+                <button class="mp-tabs__tab" type="button" role="tab" id="social-tab-0" aria-controls="social-panel-0" aria-selected="true">Ask</button>
+                <button class="mp-tabs__tab" type="button" role="tab" id="social-tab-1" aria-controls="social-panel-1" aria-selected="false" tabindex="-1">Try</button>
+                <button class="mp-tabs__tab" type="button" role="tab" id="social-tab-2" aria-controls="social-panel-2" aria-selected="false" tabindex="-1">Reflect</button>
+              </div>
+              <div class="mp-tabs__panel" role="tabpanel" id="social-panel-0" aria-labelledby="social-tab-0" tabindex="0">
+                <div class="social-frame"><small>Paper study · 1/3</small><strong>What could you make from a sheet of paper?</strong><p>Start with a possibility.</p></div>
+              </div>
+              <div class="mp-tabs__panel" role="tabpanel" id="social-panel-1" aria-labelledby="social-tab-1" tabindex="0" hidden>
+                <div class="social-frame"><small>Paper study · 2/3</small><strong>Fold it. Test it. Unfold it.</strong><p>Watch what happens when you change one crease.</p></div>
+              </div>
+              <div class="mp-tabs__panel" role="tabpanel" id="social-panel-2" aria-labelledby="social-tab-2" tabindex="0" hidden>
+                <div class="social-frame"><small>Paper study · 3/3</small><strong>What would you change next?</strong><p>Trade ideas with someone and try one again.</p></div>
+              </div>
+            </div>
+            <h4 class="mp-card__title">Learning carousel</h4>
+            <p class="mp-card__body">Move through a question, a hands-on experiment and a reflection. Each card gives the reader one thing to do.</p>
+          </article>
+          <article class="mp-card">
+            <div class="social-frame social-frame--story"><small>Illustrative event</small><strong>Open paper studio</strong><p>Saturday · 10 am<br>Studio B</p></div>
+            <h4 class="mp-card__title">Event Story</h4>
+            <p class="mp-card__body">Large type gives the invitation presence. The time and place share a single reading point.</p>
+          </article>
+        </div>
+        <p class="mp-text type-small" data-tone="muted">These compositions are illustrative. See the <a class="mp-link" href="../docs/composition/README.md">composition guide</a> for adaptation notes, creative freedom and the visual review rubric, and the <a class="mp-link" href="../docs/visual-language/README.md">visual language guide</a> for motifs, arrangements and editable assets.</p>
         <p class="mp-text type-small"><a class="mp-link" href="../docs/patterns/README.md">Complete task patterns</a> · <a class="mp-link" href="../docs/accessibility/README.md">Accessibility evidence and remaining checks</a></p>
       </div>
     </section>

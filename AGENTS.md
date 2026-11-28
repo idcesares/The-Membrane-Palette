@@ -2,6 +2,8 @@
 
 This file provides guidance to AI coding agents (OpenAI Codex and others that read `AGENTS.md`) when working with code in this repository.
 
+For social graphics and personal photography, start with the [social art direction examples](docs/composition/creative-latitude.md#personal-photography-and-social-graphics). Carry the reasoning into the new brief and choose the degree of visual intervention it needs.
+
 ## Verbal System
 
 The repo separates personal facts, writing behavior, brand expression and visual/UI rules. Treat them as distinct authorities:
