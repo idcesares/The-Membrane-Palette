@@ -1006,24 +1006,25 @@
       .color-step { min-height: 72px; }
     }
   
-    .social-frame {
-      aspect-ratio: 4 / 5;
-      width: min(100%, 18rem);
-      margin: 0 auto;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: var(--color-human-bg);
-      color: var(--color-human-text);
-    }
-    .social-frame img { width: 100%; height: 100%; object-fit: contain; }
-    .social-frame p { margin: 0; }
-    .social-frame strong { font: 600 clamp(1.5rem, 3vw, 2.5rem)/1.1 var(--font-serif); }
-    .social-frame small { font-family: var(--font-mono); }
-    .social-frame--photo { background: var(--color-bg-primary); }
-    .social-frame--story { aspect-ratio: 9 / 16; width: min(100%, 14rem); background: var(--color-digital-bg); color: var(--color-digital-text); }
-  </style>
+    .social-gallery { display: grid; gap: var(--space-6, 1.5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); align-items: start; }
+    .social-study { min-width: 0; container-type: inline-size; }
+    .social-sheet { box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: .7rem; aspect-ratio: 4 / 5; padding: 6%; background: var(--color-bg-secondary); color: var(--color-text-primary); }
+    .social-sheet p, .social-study h4 { margin: 0; }
+    .social-sheet strong { font: 550 clamp(1.45rem, 11cqi, 3.4rem)/1.02 var(--font-serif); letter-spacing: -.035em; }
+    .social-sheet small { font: 500 .77rem/1.35 var(--font-mono); }
+    .social-sheet img { width: 100%; height: auto; display: block; }
+    .social-portrait { padding-inline: 0; background: var(--color-bg-primary); border-block: 1px solid var(--color-border-emphasis); }
+    .social-portrait > :not(img) { margin-inline: 5%; }
+    .social-portrait strong { font-size: clamp(1.4rem, 9cqi, 2.8rem); }
+    .social-study .mp-tabs__panel { padding: 0; }
+    .social-study .mp-tabs__list { margin-top: .4rem; }
+    .social-study h4 { margin-top: 1rem; }
+    .social-study .mp-card__body { margin-top: .35rem; }
+    .social-diagram { max-height: 37cqi; object-fit: contain; }
+    .social-sheet--story { aspect-ratio: 9 / 16; background: var(--color-digital-bg); color: var(--color-digital-text); }
+    .social-sheet--story strong { font-size: clamp(2rem, 14cqi, 4rem); }
+    .social-sheet--story footer { border-top: 1px solid currentColor; padding-top: .7rem; }
+    </style>
 </head>
 <body>
   <a class="mp-skip-link" href="#main">Skip to content</a>
@@ -3984,37 +3985,51 @@
         </div>
 
         <h3>Social art direction</h3>
-        <div class="mp-grid">
-          <article class="mp-card">
-            <div class="social-frame social-frame--photo"><img src="assets/grace-hopper.jpg" alt="Grace Hopper in naval uniform in front of a US flag." loading="lazy"></div>
-            <h4 class="mp-card__title">Portrait in the feed</h4>
-            <p class="mp-card__body">A quiet margin keeps the entire portrait in view. The photograph carries the piece.</p>
-            <small>Grace Hopper · US Navy photograph, via Matplotlib</small>
+        <div class="social-gallery">
+          <article class="social-study">
+            <div class="social-sheet social-portrait">
+              <small>Retrato pessoal</small>
+              <img src="assets/isaac-portrait.webp" width="2047" height="1582" alt="Isaac smiling outdoors, arms folded, in front of a sunlit court.">
+              <strong>Isaac D’Césares</strong>
+            </div>
+            <h4 class="mp-card__title">Portfolio portrait</h4>
+            <p class="mp-card__body">The court and afternoon light stay in the frame. A small editorial signature leaves the photograph room to speak.</p>
           </article>
-          <article class="mp-card">
+          <article class="social-study">
             <div class="mp-tabs">
-              <div class="mp-tabs__list" role="tablist" aria-label="Creative learning carousel">
-                <button class="mp-tabs__tab" type="button" role="tab" id="social-tab-0" aria-controls="social-panel-0" aria-selected="true">Ask</button>
-                <button class="mp-tabs__tab" type="button" role="tab" id="social-tab-1" aria-controls="social-panel-1" aria-selected="false" tabindex="-1">Try</button>
-                <button class="mp-tabs__tab" type="button" role="tab" id="social-tab-2" aria-controls="social-panel-2" aria-selected="false" tabindex="-1">Reflect</button>
-              </div>
               <div class="mp-tabs__panel" role="tabpanel" id="social-panel-0" aria-labelledby="social-tab-0" tabindex="0">
-                <div class="social-frame"><small>Paper study · 1/3</small><strong>What could you make from a sheet of paper?</strong><p>Start with a possibility.</p></div>
+                <div class="social-sheet"><small>Drawing with instructions · 01/03</small><strong>Draw a line that hesitates.</strong>
+                  <img class="social-diagram" src="../brand/visuals/field-notes-light.svg" alt="">
+                  <p>Use one continuous stroke. Where does your hand slow down?</p></div>
               </div>
               <div class="mp-tabs__panel" role="tabpanel" id="social-panel-1" aria-labelledby="social-tab-1" tabindex="0" hidden>
-                <div class="social-frame"><small>Paper study · 2/3</small><strong>Fold it. Test it. Unfold it.</strong><p>Watch what happens when you change one crease.</p></div>
+                <div class="social-sheet"><small>Drawing with instructions · 02/03</small><strong>Give your line instructions.</strong>
+                  <img class="social-diagram" src="../brand/visuals/passage-light.svg" alt="">
+                  <p>Describe each turn to a partner. Keep your drawing out of sight.</p></div>
               </div>
               <div class="mp-tabs__panel" role="tabpanel" id="social-panel-2" aria-labelledby="social-tab-2" tabindex="0" hidden>
-                <div class="social-frame"><small>Paper study · 3/3</small><strong>What would you change next?</strong><p>Trade ideas with someone and try one again.</p></div>
+                <div class="social-sheet"><small>Drawing with instructions · 03/03</small><strong>Where did the lines diverge?</strong>
+                  <img class="social-diagram" src="../brand/visuals/learning-loop-light.svg" alt="">
+                  <p>Place the drawings together. Rewrite one instruction and try it again.</p></div>
+              </div>
+              <div class="mp-tabs__list" role="tablist" aria-label="Drawing with instructions">
+                <button class="mp-tabs__tab" type="button" role="tab" id="social-tab-0" aria-controls="social-panel-0" aria-selected="true">Draw</button>
+                <button class="mp-tabs__tab" type="button" role="tab" id="social-tab-1" aria-controls="social-panel-1" aria-selected="false" tabindex="-1">Translate</button>
+                <button class="mp-tabs__tab" type="button" role="tab" id="social-tab-2" aria-controls="social-panel-2" aria-selected="false" tabindex="-1">Compare</button>
               </div>
             </div>
             <h4 class="mp-card__title">Learning carousel</h4>
-            <p class="mp-card__body">Move through a question, a hands-on experiment and a reflection. Each card gives the reader one thing to do.</p>
+            <p class="mp-card__body">A freehand gesture becomes a set of instructions. Compare two drawings to discover what the translation changed.</p>
           </article>
-          <article class="mp-card">
-            <div class="social-frame social-frame--story"><small>Illustrative event</small><strong>Open paper studio</strong><p>Saturday · 10 am<br>Studio B</p></div>
-            <h4 class="mp-card__title">Event Story</h4>
-            <p class="mp-card__body">Large type gives the invitation presence. The time and place share a single reading point.</p>
+          <article class="social-study">
+            <div class="social-sheet social-sheet--story" lang="pt-BR">
+              <small>Oficina ilustrativa</small><strong>Desenhar um algoritmo</strong>
+              <img src="../brand/visuals/confluence-light.svg" alt="">
+              <p>Traga um gesto. Em dupla, transforme-o em uma regra de desenho.</p>
+              <footer>Sábado · 10h<br>Ateliê de criação</footer>
+            </div>
+            <h4 class="mp-card__title">Workshop Story</h4>
+            <p class="mp-card__body">Confluence brings two paths together. The invitation turns that meeting into a drawing exercise for two people.</p>
           </article>
         </div>
         <p class="mp-text type-small" data-tone="muted">These compositions are illustrative. See the <a class="mp-link" href="../docs/composition/README.md">composition guide</a> for adaptation notes, creative freedom and the visual review rubric, and the <a class="mp-link" href="../docs/visual-language/README.md">visual language guide</a> for motifs, arrangements and editable assets.</p>
