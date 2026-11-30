@@ -15,7 +15,8 @@ Validate when someone tries to continue, then help them correct the affected fie
 1. Show a concise error beside each affected control. Say how to fix the problem; distinguish missing input from an unavailable service.
 2. Set `aria-invalid="true"` and associate the error with `aria-describedby`, retaining any useful hint association. Clear obsolete errors when corrected.
 3. On an unsuccessful continue action, focus a summary with a heading and links to the affected controls. A focusable summary can use `tabindex="-1"`; its links must reach the actual fields. Do not rely on red borders or a disappearing toast.
-4. Keep subsequent focus predictable. An inline correction must not move focus while someone is typing.
+4. Prefix the page title with the localized error indicator (`Error: ` or `Erro: `) while validation errors remain. As each answer becomes valid, clear its inline error and summary link. Restore the original title when the last error clears. [GOV.UK error summary](https://design-system.service.gov.uk/components/error-summary/)
+5. Keep subsequent focus predictable. An inline correction must not move focus while someone is typing.
 
 The local demo uses `novalidate` to suppress browser validation popovers so one authored summary and its inline messages can demonstrate the same recovery in both languages. It retains native controls and constraints; `novalidate` is not a replacement for validation. Choose native browser validation for simpler forms when it serves the task. A real service must validate separately on the server, enforce its own rules and return errors without discarding entered data. Client-side checks can be bypassed.
 

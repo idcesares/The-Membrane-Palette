@@ -2,11 +2,11 @@
 
 This inventory records where automated coverage exists and where human evidence is still missing. It is not a formal WCAG conformance statement, a certification or a claim that an entire product is accessible. A component's `stable` or `beta` API status does not describe its usability or assistive-technology validation.
 
-The machine-readable inventory is [evidence.json](evidence.json). **Manual screen-reader and usability testing have not been performed for this inventory.** Every area therefore records `status: "not-tested"` and `lastTested: null` for those activities. No tester, browser version, screen-reader version or successful result has been inferred from automated checks.
+The machine-readable inventory is [evidence.json](evidence.json). **Human-led screen-reader and participant usability sessions are still outstanding.** Every area therefore records `status: "not-tested"` and `lastTested: null` for those activities. No tester, browser version, screen-reader version or successful result has been inferred from automated checks.
 
 ## Automated coverage and dated results
 
-`covered` means test code addresses the named scope. It does not mean the tests pass on every future revision. The [2026-11-06 local execution record](automated-run-2026-11-06.json) contains exact commands, engine versions, source hashes, outcomes and conditional skips. The initial full suite found one WebKit overflow failure; all 63 explorer checks passed across the three engines after its scoped correction. Latest outcomes across the full suite and that rerun are **346 passed, 11 skipped, zero unresolved failures**. The inventory's `lastVerified`, `result` and `runEvidence` refer to this dated record, not to unrecorded manual testing or a future source revision.
+`covered` means test code addresses the named scope. It does not mean the tests pass on every future revision. The [2026-11-06 local execution record](automated-run-2026-11-06.json) contains exact commands, engine versions, source hashes, outcomes and conditional skips. The initial full suite found one WebKit overflow failure; all 63 explorer checks passed across the three engines after its scoped correction. Outcomes across that November 6 suite and rerun were **346 passed, 11 skipped, zero unresolved failures**. On November 30, all 11 bilingual form tests passed in each of Chromium, Firefox and WebKit. Across all three functional projects, 934 tests passed and 11 were skipped. The [November 30 record](form-recovery-2026-11-30.json) lists engine versions, per-project counts and individual skips.
 
 | Area | Coverage sources | What the coverage addresses | Manual evidence |
 |---|---|---|---|
@@ -21,6 +21,10 @@ The machine-readable inventory is [evidence.json](evidence.json). **Manual scree
 The a11y suite discovers all shipped HTML examples through `tests/pages.mjs`, scans page states on initial load with axe in light and dark themes, checks runtime page errors and checks overflow at 360px. It does not automatically exercise every dynamic state or language. Dedicated task tests supplement that starting-state scan; inspect their assertions for precise coverage. ARIA attributes checked in the DOM do not establish what a screen reader actually announces.
 
 The current automation baseline uses **`@playwright/test` 1.56.1** with configured Chromium, Firefox and WebKit projects. The canonical visual environment uses the Playwright `v1.56.1-noble` image. These identify test infrastructure; they are not supported-browser-version promises or records of manual testing in Chrome, Safari or Firefox. Record actual software versions when a manual session occurs.
+
+## Bilingual form recovery with Orca
+
+On 2026-11-30, an agent used the keyboard with Orca 48.1 and Chromium 154 on Debian 13. Orca generated both English error links. Once the goal was corrected, it reported one item. After the switch to pt-BR, that link read “Escolha um formato para o recurso.” Following it and choosing a format reached the Portuguese review heading. The record includes the tested source hashes, key actions and selected reader output. Audio playback, pronunciation and unaided task completion remain open for a participant session. [Orca walkthrough](form-recovery-2026-11-30.json)
 
 ## Manual protocol
 

@@ -73,6 +73,27 @@ for (const language of ["en", "pt-BR"]) {
   });
 }
 
+test("validation title follows language and only outstanding errors remain", async ({ page }) => {
+  await page.goto(example);
+  const goalField = page.locator("#learning-goal");
+  const summary = page.locator("#error-summary");
+  await page.locator("#review-plan").click();
+  await expect(page).toHaveTitle(/^Error: /);
+  await page.locator("#journey-language").selectOption("pt-BR");
+  await expect(page).toHaveTitle(/^Erro: Planeje/);
+  await goalField.fill("   ");
+  await expect(summary.getByRole("link")).toHaveCount(2);
+  await goalField.fill(goal);
+  await expect(goalField).toBeFocused();
+  await expect(goalField).toHaveAttribute("aria-describedby", "goal-hint");
+  await expect(summary.getByRole("link")).toHaveCount(1);
+  await expect(page).toHaveTitle(/^Erro: /);
+  await page.locator("#resource-format").selectOption("activity");
+  await expect(summary).toBeHidden();
+  await expect(page).toHaveTitle(/^Planeje/);
+  await expect(page.locator("#entry-stage")).toBeVisible();
+});
+
 test("language changes retain validation, values, stage, focus and other query parameters", async ({ page }) => {
   await page.goto(`${example}?context=example`);
   await page.locator("#learning-goal").fill(goal);

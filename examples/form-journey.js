@@ -6,6 +6,7 @@
   const copy = {
     en: {
       title: "Plan a learning resource · The Membrane Palette",
+      errorPrefix: "Error: ",
       progress: "Form progress",
       labels: {
         "skip-link": "Skip to content",
@@ -62,6 +63,7 @@
     },
     "pt-BR": {
       title: "Planeje um recurso de aprendizagem · The Membrane Palette",
+      errorPrefix: "Erro: ",
       progress: "Etapas do formulário",
       labels: {
         "skip-link": "Pular para o conteúdo",
@@ -123,22 +125,15 @@
   const formatControl = byId("resource-format");
   const confirmButton = byId("confirm-plan");
   const errorFields = {
-    goal: { control: goalControl, hint: "goal-hint" },
-    format: { control: formatControl, hint: "format-hint" },
+    goal: { control: goalControl, hint: "goal-hint", valid: () => Boolean(goalControl.value.trim()) },
+    format: { control: formatControl, hint: "format-hint", valid: () => Object.hasOwn(copy.en.formats, formatControl.value) },
   };
   let language = new URL(location.href).searchParams.get("lang") === "pt-BR" ? "pt-BR" : "en";
   let stage = "entry";
   let errors = [];
 
-  function render() {
-    const words = copy[language];
-    document.documentElement.lang = language;
-    document.title = words.title;
-    languageControl.value = language;
-    for (const [id, label] of Object.entries(words.labels)) byId(id).textContent = label;
-    byId("journey-steps").setAttribute("aria-label", words.progress);
-    for (const [value, label] of Object.entries(words.formats)) byId(`format-${value}`).textContent = label;
-
+  function renderErrors(words) {
+    document.title = (errors.length ? words.errorPrefix : "") + words.title;
     for (const [key, field] of Object.entries(errorFields)) {
       const invalid = errors.includes(key);
       byId(`${key}-error`).textContent = words.errors[key];
@@ -150,6 +145,17 @@
       else field.control.removeAttribute("aria-invalid");
     }
     byId("error-summary").hidden = errors.length === 0;
+  }
+
+  function render() {
+    const words = copy[language];
+    document.documentElement.lang = language;
+    languageControl.value = language;
+    for (const [id, label] of Object.entries(words.labels)) byId(id).textContent = label;
+    byId("journey-steps").setAttribute("aria-label", words.progress);
+    for (const [value, label] of Object.entries(words.formats)) byId(`format-${value}`).textContent = label;
+
+    renderErrors(words);
     byId("entry-stage").hidden = stage !== "entry";
     byId("review-stage").hidden = !["review", "submitting", "failure"].includes(stage);
     byId("confirmation-stage").hidden = stage !== "complete";
@@ -178,9 +184,7 @@
   byId("plan-form").addEventListener("submit", (event) => {
     event.preventDefault();
     if (stage !== "entry") return;
-    errors = [];
-    if (!goalControl.value.trim()) errors.push("goal");
-    if (!Object.hasOwn(copy.en.formats, formatControl.value)) errors.push("format");
+    errors = Object.keys(errorFields).filter((key) => !errorFields[key].valid());
     if (errors.length) {
       render();
       byId("error-summary").focus();
@@ -192,6 +196,11 @@
   });
 
   for (const [key, field] of Object.entries(errorFields)) {
+    field.control.addEventListener("input", () => {
+      if (!errors.includes(key) || !field.valid()) return;
+      errors = errors.filter((error) => error !== key);
+      renderErrors(copy[language]);
+    });
     byId(`${key}-summary-link`).addEventListener("click", (event) => {
       event.preventDefault();
       field.control.focus();

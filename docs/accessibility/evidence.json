@@ -214,11 +214,12 @@
           "tests/form-journey.spec.mjs",
           "tests/a11y.spec.mjs"
         ],
-        "scope": "English/pt-BR required-field summaries and linked inline errors, retained answers/language/step/focus, review/edit, local failure/retry and duplicate prevention, no transmission or storage; keyboard completion at 360px and 200% text in both themes; axe scans of entry/validation/review/failure/confirmation in both languages and both themes.",
-        "lastVerified": "2026-11-06",
+        "scope": "English/pt-BR required-field summaries and linked inline errors, retained answers/language/step/focus, review/edit, local failure/retry and duplicate prevention, no transmission or storage; keyboard completion at 360px and 200% text in both themes; axe scans of entry/validation/review/failure/confirmation in both languages and both themes. Localized error titles and clearing corrected fields while preserving focus.",
+        "lastVerified": "2026-11-30",
         "result": "passed",
         "runEvidence": [
-          "automated-run-2026-11-06.json"
+          "automated-run-2026-11-06.json",
+          "form-recovery-2026-11-30.json"
         ],
         "limitations": "Recorded execution applies only to its stated source snapshot and scope; inspect run evidence and conditional skips. Initial-load axe scans do not exercise every dynamic state or language and do not replace manual testing."
       },
@@ -233,6 +234,11 @@
           "lastTested": null,
           "results": []
         }
+      },
+      "readerWalkthrough": {
+        "method": "Agent-operated Orca speech-output inspection",
+        "date": "2026-11-30",
+        "evidence": "form-recovery-2026-11-30.json"
       }
     }
   ]

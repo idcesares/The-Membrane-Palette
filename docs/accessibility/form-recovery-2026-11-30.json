@@ -1,0 +1,127 @@
+{
+  "date": "2026-11-30",
+  "area": "form-journey",
+  "method": "Agent-operated keyboard walkthrough with Orca speech-generation debug output",
+  "baseCommit": "667715479881b2ce677193868b6eae61b9eb5390",
+  "workingTreeFilesSha256": {
+    "examples/form-journey.html": "525b66db95f1fe30f32f9c65e74e4bf3ab703849b97f13f5ea8d57dd8104477d",
+    "examples/form-journey.js": "3f2cab7a360aa4cabd9c7e3fb600a6178b7e26974649532dece02aecc32fe812",
+    "tests/form-journey.spec.mjs": "9d15351d3354cc5ae6a953bf1759f6e9d6f9a3f17df343130f57b8b65c91e7b1"
+  },
+  "environment": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "browser": "System Chromium 154.0.8037.57",
+    "screenReader": "Orca 48.1 (Debian 48.1-1+deb13u2)",
+    "input": "X11 keyboard events via xdotool",
+    "display": "Xvfb, 1280 × 900",
+    "applicationLanguages": [
+      "en",
+      "pt-BR"
+    ],
+    "readerInterfaceLanguage": "en"
+  },
+  "setup": "Serve the built form journey, start Orca with a debug file, open Chromium with renderer accessibility enabled, and navigate with the keyboard. Inspect Orca SPEECH OUTPUT entries.",
+  "observations": [
+    {
+      "action": "In English, leave both required fields empty and activate Review plan. Tab through the error links.",
+      "speech": [
+        "Check the highlighted fields.",
+        "List with 2 items",
+        "Enter a learning goal. link.",
+        "Choose a resource format. link."
+      ]
+    },
+    {
+      "action": "Return to the first error link and press Enter.",
+      "speech": [
+        "Learning goal entry required.",
+        "invalid entry.",
+        "For example: compare two explanations of the water cycle. Enter a learning goal."
+      ]
+    },
+    {
+      "action": "Type “Compare two explanations.” and press Shift+Tab to revisit the summary.",
+      "speech": [
+        "List with 1 item",
+        "Choose a resource format. link."
+      ]
+    },
+    {
+      "action": "Move back to Language, select Português (Brasil), then Tab forward to the remaining link.",
+      "speech": [
+        "Idioma combo box Português (Brasil)",
+        "Revise os campos destacados.",
+        "List with 1 item",
+        "Escolha um formato para o recurso. link."
+      ]
+    },
+    {
+      "action": "Activate the link, choose Guia, and activate Revisar plano.",
+      "speech": [
+        "Formato do recurso combo box Escolha um formato.",
+        "Guia.",
+        "Revise seu plano de exemplo heading 2",
+        "Seu plano de exemplo está pronto para revisão. Nada foi enviado."
+      ]
+    }
+  ],
+  "interpretation": "Both errors were available by keyboard. After correcting the goal, the reader exposed one remaining link in each page language. Following the Portuguese link and correcting the format allowed progression to review.",
+  "limitations": "Excerpts are selected from the reader’s generated utterances. Audio synthesis was unavailable. Pronunciation, timing at the listener, comprehension and unaided participant completion remain unverified.",
+  "humanFollowUp": "With audio enabled, ask a screen-reader user to correct both fields and switch languages after the first correction. Record whether they locate the remaining error unaided and can understand the Portuguese prompt. Record reader, voice, browser and OS versions.",
+  "browserVerification": {
+    "playwrightVersion": "1.56.1",
+    "engineVersions": {
+      "chromium": "141.0.7390.37",
+      "firefox": "142.0.1",
+      "webkit": "26.0"
+    },
+    "commands": [
+      "npm run build",
+      "npm run lint:html",
+      "npm run lint:types",
+      "npm run test:build",
+      "npm run check:verbal",
+      "playwright test --project=chromium --project=firefox --project=webkit --workers=4",
+      "playwright test --project=webkit --workers=3"
+    ],
+    "execution": "Chromium and Firefox results come from the first browser invocation. WebKit results come from a separate full project run with workspace-local Debian libraries available to its MiniBrowser launcher. PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 bypassed the system linker-cache check for these libraries. WebKit was launched and exercised.",
+    "results": {
+      "chromium": {
+        "passed": 315,
+        "skipped": 0,
+        "failed": 0,
+        "formJourneyPassed": 11
+      },
+      "firefox": {
+        "passed": 307,
+        "skipped": 8,
+        "failed": 0,
+        "formJourneyPassed": 11
+      },
+      "webkit": {
+        "passed": 312,
+        "skipped": 3,
+        "failed": 0,
+        "formJourneyPassed": 11
+      }
+    },
+    "skippedTests": {
+      "chromium": [],
+      "firefox": [
+        "tests/behavior.spec.mjs:184:1 › primary hover fill is darker than rest (light) and label contrast rises",
+        "tests/composition.spec.mjs:60:3 › workshop respects the reader's A4 portrait print settings",
+        "tests/composition.spec.mjs:60:3 › research-explainer respects the reader's A4 portrait print settings",
+        "tests/composition.spec.mjs:135:1 › presentation prints six complete landscape pages",
+        "tests/motion.spec.mjs:50:3 › full motion › clickable card lifts on hover",
+        "tests/motion.spec.mjs:115:3 › touch screens › a tap doesn't leave a hover fill stuck on the button",
+        "tests/motion.spec.mjs:124:3 › touch screens › compact inputs and pill tabs grow to the 44px touch target",
+        "tests/motion.spec.mjs:134:3 › touch screens › compact buttons grow to the 44px touch target"
+      ],
+      "webkit": [
+        "tests/composition.spec.mjs:60:3 › workshop respects the reader's A4 portrait print settings",
+        "tests/composition.spec.mjs:60:3 › research-explainer respects the reader's A4 portrait print settings",
+        "tests/composition.spec.mjs:135:1 › presentation prints six complete landscape pages"
+      ]
+    }
+  }
+}
