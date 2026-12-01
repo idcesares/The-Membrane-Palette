@@ -160,3 +160,42 @@ for (const colorScheme of ["light", "dark"]) {
     await expect(page.getByRole("link", { name: "Explore the visual vocabulary" })).toBeVisible();
   });
 }
+
+test("the showcase hosts the artwork controls, motion study, and breathing preview", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto("/");
+  await page.getByRole("link", { name: "Explore artwork and motion", exact: true }).click();
+  await expect(page).toHaveURL(/#artwork$/);
+
+  const studio = page.locator("#artwork");
+  const passage = studio.locator("#passage-preview");
+  await passage.getByLabel("Format", { exact: true }).selectOption("portrait");
+  await passage.getByLabel("Title clear space").selectOption("right");
+  await passage.getByLabel("Title language").selectOption("pt-BR");
+  await expect(passage.locator(".composition-passage-title")).toHaveText("Um gesto vira um percurso.");
+  const artwork = passage.locator("picture img");
+  await artwork.scrollIntoViewIfNeeded();
+  await expect.poll(() => artwork.evaluate(img => img.complete && img.naturalWidth > 0 && img.currentSrc)).toMatch(/passage-portrait-right-light\.svg$/);
+  await page.getByRole("button", { name: "Dark mode", exact: true }).click();
+  await expect.poll(() => artwork.evaluate(img => img.complete && img.naturalWidth > 0 && img.currentSrc)).toMatch(/passage-portrait-right-dark\.svg$/);
+  const download = passage.getByRole("link", { name: "Download dark SVG" });
+  await expect(download).toHaveAttribute("download", "");
+  await expect(download).toHaveAttribute("href", /passage-portrait-right-dark\.svg$/);
+
+  const study = studio.locator("#motion-study");
+  await study.getByRole("radio", { name: "Route" }).check();
+  const route = study.locator(".composition-route-path");
+  await expect(route).toHaveCSS("transition-duration", "0s");
+  await expect(route).toHaveCSS("opacity", "1");
+  const toggle = study.getByText("Preview the breathing skeleton", { exact: true });
+  const skeleton = study.locator(".mp-skeleton").first();
+  await expect(skeleton).toHaveCSS("animation-name", "none");
+  await toggle.click();
+  await expect(skeleton).toHaveCSS("animation-name", "mp-skeleton-pulse");
+  await toggle.click();
+  await expect(skeleton).toHaveCSS("animation-name", "none");
+
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  expect(await studio.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+});

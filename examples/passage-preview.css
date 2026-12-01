@@ -1,0 +1,57 @@
+.composition-passage { display: grid; gap: var(--space-6); }
+.composition-passage-controls:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--space-32)), 1fr)); gap: var(--space-4); max-inline-size: 40rem; }
+.composition-passage-controls .mp-field { min-inline-size: 0; }
+.composition-passage-controls select { white-space: normal; }
+.composition-passage-frame {
+  --composition-passage-inset: 6.667%;
+  --composition-passage-title-top: 16.25%;
+  --composition-passage-title-height: 67.5%;
+  --composition-passage-title-width: 34.028%;
+  container-type: inline-size;
+  border: var(--border-default);
+  background: var(--color-bg-secondary);
+}
+.composition-passage-frame[data-mp-passage-format="slide"] {
+  --composition-passage-inset: 7.5%;
+  --composition-passage-title-top: 17.222%;
+  --composition-passage-title-height: 65.556%;
+  --composition-passage-title-width: 32.5%;
+  max-inline-size: 56rem;
+}
+.composition-passage-frame[data-mp-passage-format="portrait"] {
+  --composition-passage-inset: 10%;
+  --composition-passage-title-top: 7.5%;
+  --composition-passage-title-height: 32.5%;
+  --composition-passage-title-width: 80%;
+  max-inline-size: 32rem;
+}
+.composition-passage-canvas { position: relative; }
+.composition-passage-canvas img { display: block; inline-size: 100%; block-size: auto; }
+.composition-passage-title {
+  position: absolute;
+  inset-block-start: var(--composition-passage-title-top);
+  inset-inline-start: var(--composition-passage-inset);
+  display: grid;
+  align-content: center;
+  inline-size: var(--composition-passage-title-width);
+  min-block-size: var(--composition-passage-title-height);
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(var(--text-small), 4.65cqi, var(--text-h1));
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-heading);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.composition-passage-title em { color: var(--color-human-text); font-weight: inherit; }
+.composition-passage-frame[data-mp-passage-format="portrait"] .composition-passage-title { font-size: clamp(var(--text-h3), 7cqi, var(--text-h1)); }
+.composition-passage-frame[data-mp-passage-side="right"] .composition-passage-title { inset-inline: auto var(--composition-passage-inset); text-align: end; }
+.composition-passage-downloads { gap: var(--space-4) var(--space-6); }
+@container (width < 15rem) {
+  .composition-passage-frame .composition-passage-title { position: static; inline-size: auto; min-block-size: auto; padding: var(--space-4); font-size: var(--text-h3); }
+}
+@media print {
+  .composition-passage { color-scheme: light; }
+  .composition-passage .composition-passage-controls, .composition-passage-downloads { display: none; }
+  .composition-passage-frame { break-inside: avoid; }
+}

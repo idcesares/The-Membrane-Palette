@@ -23,58 +23,7 @@
 .composition-visual-cover-content h3 { font-family: var(--font-serif); font-size: clamp(var(--text-h2), 4.7vw, var(--space-16)); line-height: var(--leading-display); letter-spacing: var(--tracking-display); font-weight: var(--weight-bold); margin: 0; }
 .composition-visual-cover-content em { font-weight: inherit; color: var(--color-human-text); }
 .composition-visual-cover-footer { padding-block-start: var(--space-6); border-block-start: var(--border-default); }
-.composition-passage { display: grid; gap: var(--space-6); border-block-start: var(--border-default); }
-.composition-passage-controls:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--space-32)), 1fr)); gap: var(--space-4); max-inline-size: 40rem; }
-.composition-passage-controls .mp-field { min-inline-size: 0; }
-.composition-passage-controls select { white-space: normal; }
-.composition-passage-frame {
-  --composition-passage-inset: 6.667%;
-  --composition-passage-title-top: 16.25%;
-  --composition-passage-title-height: 67.5%;
-  --composition-passage-title-width: 34.028%;
-  container-type: inline-size;
-  border: var(--border-default);
-  background: var(--color-bg-secondary);
-}
-.composition-passage-frame[data-mp-passage-format="slide"] {
-  --composition-passage-inset: 7.5%;
-  --composition-passage-title-top: 17.222%;
-  --composition-passage-title-height: 65.556%;
-  --composition-passage-title-width: 32.5%;
-  max-inline-size: 56rem;
-}
-.composition-passage-frame[data-mp-passage-format="portrait"] {
-  --composition-passage-inset: 10%;
-  --composition-passage-title-top: 7.5%;
-  --composition-passage-title-height: 32.5%;
-  --composition-passage-title-width: 80%;
-  max-inline-size: 32rem;
-}
-.composition-passage-canvas { position: relative; }
-.composition-passage-canvas img { inline-size: 100%; }
-.composition-passage-title {
-  position: absolute;
-  inset-block-start: var(--composition-passage-title-top);
-  inset-inline-start: var(--composition-passage-inset);
-  display: grid;
-  align-content: center;
-  inline-size: var(--composition-passage-title-width);
-  min-block-size: var(--composition-passage-title-height);
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(var(--text-small), 4.65cqi, var(--text-h1));
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-heading);
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
-.composition-passage-title em { color: var(--color-human-text); font-weight: inherit; }
-.composition-passage-frame[data-mp-passage-format="portrait"] .composition-passage-title { font-size: clamp(var(--text-h3), 7cqi, var(--text-h1)); }
-.composition-passage-frame[data-mp-passage-side="right"] .composition-passage-title { inset-inline: auto var(--composition-passage-inset); text-align: end; }
-.composition-passage-downloads { gap: var(--space-4) var(--space-6); }
-@container (width < 15rem) {
-  .composition-passage-frame .composition-passage-title { position: static; inline-size: auto; min-block-size: auto; padding: var(--space-4); font-size: var(--text-h3); }
-}
+.composition-visual-document .composition-passage { border-block-start: var(--border-default); }
 .composition-visual-teaching-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr); gap: var(--space-16); align-items: center; }
 .composition-teaching-card { background: var(--color-bg-secondary); padding: var(--space-8); border: var(--border-default); border-radius: var(--radius-lg); }
 .composition-visual-card-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); padding-block-end: var(--space-4); border-block-end: var(--border-default); }
@@ -124,9 +73,6 @@
   .composition-visual-document { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   /* This fixed dark specimen keeps its matching artwork on paper. */
   .composition-visual-cover { color-scheme: dark; }
-  .composition-passage { color-scheme: light; }
-  .composition-passage .composition-passage-controls, .composition-passage-downloads { display: none; }
-  .composition-passage-frame { break-inside: avoid; }
   .composition-visual-opening, .composition-visual-section { padding-block: var(--space-8); }
   .composition-visual-cover, .composition-teaching-card, .composition-visual-asset { break-inside: avoid; }
   .composition-visual-cover-content h3 { font-size: var(--text-h2); }

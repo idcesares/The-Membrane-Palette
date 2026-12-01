@@ -5,11 +5,12 @@
   const side = section.querySelector("#passage-side");
   const language = section.querySelector("#passage-language");
   const frame = section.querySelector(".composition-passage-frame");
-  const title = frame.querySelector("h3");
+  const title = frame.querySelector(".composition-passage-title");
   const titleStart = title.querySelector("span");
   const titleEmphasis = title.querySelector("em");
   const image = frame.querySelector("img");
   const darkSource = frame.querySelector("source");
+  const assetDirectory = image.getAttribute("src").replace(/[^/]+$/, "");
   const [lightDownload, darkDownload] = section.querySelectorAll("[download]");
   const dimensions = { website: [1440, 640], slide: [1600, 900], portrait: [900, 1200] };
   const titles = {
@@ -18,7 +19,7 @@
   };
 
   function updateArtwork() {
-    const asset = `../brand/visuals/passage-${format.value}-${side.value}`;
+    const asset = `${assetDirectory}passage-${format.value}-${side.value}`;
     const [width, height] = dimensions[format.value];
     frame.dataset.mpPassageFormat = format.value;
     frame.dataset.mpPassageSide = side.value;
