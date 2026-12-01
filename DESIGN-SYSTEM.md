@@ -588,7 +588,7 @@ The HTML/CSS implementation is [`components/chart`](components/chart/README.md);
 | `--duration-normal` | `250ms` | Entrances: dialogs, menus, toasts, tooltips, accordion panels |
 | `--duration-slow` | `400ms` | Larger surfaces: card hover lift, section reveals |
 | `--duration-slower` | `600ms` | Page-level changes: theme crossfade, view transitions. Stays `150ms` under reduced motion |
-| `--duration-loop` | `1600ms` | One cycle of an indefinite loader (shimmer, indeterminate bar; the spinner turns at half this). **Not** reduced — loaders change *what* they animate instead |
+| `--duration-loop` | `1600ms` | Base interval for indefinite loaders. The indeterminate bar uses one interval, the spinner turns in half an interval, and the skeleton fades over two. The interval stays the same under reduced motion |
 
 ### 8.3 Easing
 
@@ -649,7 +649,7 @@ Because a transition runs with the timing of the state it is heading *to*, an ov
 | Toast | Fade + rise in; fade + fall out (`data-leaving`, set by `membrane.js`, removes after the exit) | Instant |
 | Progress (indeterminate) | Bar sweeps once per `loop` | Bar holds in the middle and pulses |
 | Spinner | Rotates once per `loop / 2` | Full ring that pulses |
-| Skeleton | Shimmer sweeps once per `loop` | Solid shape that pulses |
+| Skeleton | Shape fades in place over two `loop` intervals | Same cadence with a smaller change in opacity |
 
 **Hover is a pointer thing.** Hover-only effects (button fills, card lift) sit inside `@media (hover: hover)` so a tap on a touch screen doesn't leave them stuck on. Focus styles never depend on hover.
 

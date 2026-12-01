@@ -56,7 +56,7 @@ Rules for generating UI with this system:
 - [Icon](components/icon/README.md): Sizes and colors an inline line-icon SVG from the --size-icon-* tokens (20/24/32/48px) and the register/status text colors.
 - [Alert](components/alert/README.md): An inline message about state — info, success, warning, error — or a human-register editorial note, with optional icon and actions.
 - [Progress](components/progress/README.md): Native <progress> bars (determinate or indeterminate, three sizes, register tones) and a spinner for short unmeasured waits.
-- [Skeleton](components/skeleton/README.md): Placeholder text lines, circles and blocks that hold a layout's shape while content loads; they pulse in place under reduced motion.
+- [Skeleton](components/skeleton/README.md): Placeholder text lines, circles and blocks that gently fade in place while content loads.
 - [Empty state](components/empty-state/README.md): What a view shows before it has content — icon on a warm wash, Fraunces title, one sentence of guidance and the next action.
 - [Toast](components/toast/README.md): A brief, polite confirmation of something the person just did — one live region per page, MembranePalette.toast() or a data-mp-toast button, auto-dismissed unless it's an error.
 - [Tooltip](components/tooltip/README.md): A short inverse-colored hint shown on hover and keyboard focus — CSS-only, hoverable, Escape-dismissible with membrane.js.

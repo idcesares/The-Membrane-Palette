@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Skeleton · Component reference · The Membrane Palette</title>
-  <meta name="description" content="Placeholder text lines, circles and blocks that hold a layout&#39;s shape while content loads; they pulse in place under reduced motion.">
+  <meta name="description" content="Placeholder text lines, circles and blocks that gently fade in place while content loads.">
   <meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1A1B1F" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../brand/idcesares-icon-monogram-light.svg" type="image/svg+xml">
@@ -42,7 +42,7 @@
 <header class="mp-stack" data-gap="3">
   <div class="mp-cluster" data-gap="2"><span class="mp-badge">Feedback</span><span class="mp-badge" data-tone="success">stable</span></div>
   <h1 class="type-h1">Skeleton</h1>
-  <p class="mp-text type-body-lg" data-tone="muted" data-measure>Placeholder text lines, circles and blocks that hold a layout&#39;s shape while content loads; they pulse in place under reduced motion.</p>
+  <p class="mp-text type-body-lg" data-tone="muted" data-measure>Placeholder text lines, circles and blocks that gently fade in place while content loads.</p>
   <nav class="mp-cluster" data-gap="4" aria-label="On this page">
     <a class="mp-link" href="#examples">Examples</a>
     <a class="mp-link" href="#guidance">Guidance</a>
@@ -94,7 +94,7 @@
   <div class="mp-prose">
 <p>Use skeletons when you know the <strong>shape</strong> of what&#39;s coming (a card, a list, a profile) and it takes longer than ~300ms. They prevent layout shift and feel calmer than a spinner. For an unknown or short wait, use a <a href="progress.html">spinner</a>.</p>
 <h3 id="guide-accessibility">Accessibility</h3>
-<ul><li>Skeleton shapes are <code>aria-hidden=&quot;true&quot;</code>; the loading region has <code>aria-busy=&quot;true&quot;</code> and a visually hidden <code>role=&quot;status&quot;</code> message.</li><li>Remove <code>aria-busy</code> (and the skeletons) in the same update that inserts the content.</li><li>Under <code>prefers-reduced-motion</code> the sweeping shimmer becomes a slow in-place pulse, so the placeholder never looks finished.</li></ul>
+<ul><li>Skeleton shapes are <code>aria-hidden=&quot;true&quot;</code>; the loading region has <code>aria-busy=&quot;true&quot;</code> and a visually hidden <code>role=&quot;status&quot;</code> message.</li><li>Remove <code>aria-busy</code> (and the skeletons) in the same update that inserts the content.</li><li>Skeletons slowly fade in place as content loads. Under <code>prefers-reduced-motion</code> the opacity changes less over the same cycle.</li></ul>
   </div>
 </section>
 <section class="mp-stack" data-gap="6" aria-labelledby="api">
@@ -128,7 +128,7 @@
     </tbody>
   </table>
 </div>
-  <p class="mp-text"><strong>Design tokens consumed:</strong> <code>--color-bg-active</code> <code>--color-bg-hover</code> <code>--duration-loop</code> <code>--ease-in-out</code> <code>--radius-full</code> <code>--radius-lg</code> <code>--radius-sm</code> <code>--space-10</code> <code>--space-32</code></p>
+  <p class="mp-text"><strong>Design tokens consumed:</strong> <code>--color-bg-active</code> <code>--duration-loop</code> <code>--ease-in-out</code> <code>--radius-full</code> <code>--radius-lg</code> <code>--radius-sm</code> <code>--space-10</code> <code>--space-32</code></p>
 </section>
 <section class="mp-stack" data-gap="4" aria-labelledby="source">
   <h2 class="type-h2" id="source">Source</h2>

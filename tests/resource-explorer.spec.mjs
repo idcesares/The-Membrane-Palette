@@ -61,8 +61,10 @@ test("failed refresh preserves results and retry restores the complete sample", 
 });
 
 test("canceling a load prevents a late failure from replacing the previous state", async ({ page }) => {
+  const testTime = new Date("2026-11-06T12:00:00Z");
   await page.goto("/examples/resource-explorer.html");
-  await page.clock.install();
+  await page.clock.install({ time: testTime });
+  await page.clock.pauseAt(testTime);
   await page.getByText("Explore example states", { exact: true }).click();
   await page.getByLabel("Example condition").selectOption("error");
   await page.getByRole("button", { name: "Load selected sample", exact: true }).click();

@@ -1,0 +1,45 @@
+.composition-motion-study {
+  margin: var(--space-6) 0 0;
+  min-inline-size: 0;
+  padding: var(--space-5);
+  border: var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-secondary);
+}
+.composition-study-art {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 54rem;
+  margin-inline: auto;
+}
+.composition-study-guides { stroke: var(--color-border-emphasis); }
+.composition-study-points { fill: var(--color-bg-secondary); stroke: var(--color-text-primary); }
+.composition-gesture-path, .composition-route-path { transition: opacity var(--transition-slow); }
+.composition-gesture-path { stroke: var(--color-human-text); opacity: 1; }
+.composition-route-path { stroke: var(--color-digital-text); opacity: 0; }
+.composition-motion-study:has([value="route"]:checked) .composition-gesture-path { opacity: 0; }
+.composition-motion-study:has([value="route"]:checked) .composition-route-path { opacity: 1; }
+
+/* Interpolate matching cubic segments on browsers that support SVG path data in CSS.
+   The two SVG paths supply the endpoints and the crossfade elsewhere. */
+@supports (d: path("M0 0C0 1 1 1 1 0")) {
+  .composition-gesture-path {
+    d: path("M48 134C80 153 103 125 126 101C150 76 174 49 199 56C211 58 222 63 232 68C267 85 270 118 300 146C326 171 345 176 368 153C378 144 385 141 392 136C428 108 459 70 493 56C527 42 549 49 573 66C581 71 587 76 592 80");
+    transition: d var(--transition-slow), opacity var(--transition-slow);
+  }
+  .composition-motion-study:has([value="route"]:checked) .composition-gesture-path {
+    d: path("M48 134C78 134 111 134 140 134C140 112 140 90 140 68C170 68 202 68 232 68C259 68 285 68 312 68C312 90 312 114 312 136C338 136 365 136 392 136C425 136 459 136 492 136C492 118 492 98 492 80C525 80 559 80 592 80");
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .composition-motion-study .composition-gesture-path, .composition-motion-study .composition-route-path { transition: none; }
+}
+
+.composition-breath-preview { margin-block-start: var(--space-6); }
+.composition-breath-preview summary { cursor: pointer; font-weight: var(--weight-semibold); }
+.composition-breath-preview p { padding-block: var(--space-3); }
+.composition-breath-preview .mp-card { max-inline-size: 26rem; }
+.composition-breath-preview:not([open]) .mp-skeleton { animation: none; }
+@media print {
+  .composition-breath-preview { display: none; }
+}

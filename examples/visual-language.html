@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="../membrane.css">
   <link rel="stylesheet" href="composition.css">
   <link rel="stylesheet" href="visual-language.css">
+  <link rel="stylesheet" href="motion-study.css">
+  <script src="visual-language.js" defer></script>
 </head>
 <body class="composition-page composition-visual-document">
   <a class="mp-skip-link" href="#main">Skip to content</a>
@@ -24,6 +26,8 @@
         <p class="mp-text type-body-lg" data-measure>Some ideas begin as a loose line. Give them a structure that helps someone follow.</p>
         <div class="mp-stack" data-gap="3">
           <a class="mp-link" href="#arrangements">Explore the visual vocabulary</a>
+          <a class="mp-link type-small" href="#passage-preview">Compose with Passage</a>
+          <a class="mp-link type-small" href="#motion-study">Try the motion study</a>
           <a class="mp-link type-small" href="#asset-library">Find an asset to work with</a>
         </div>
       </div>
@@ -38,6 +42,44 @@
       <div class="mp-stack" data-gap="3"><p>Curves, open seams and precise routes belong to the same family. Adjust their balance to the subject: a warmer invitation, a careful explanation, a moment to reflect.</p><p class="mp-text type-small" data-tone="muted">Original Membrane artwork. All teaching and presentation content on this page is illustrative; it describes no event, study or personal achievement.</p></div>
     </div>
 
+    <section class="mp-container composition-visual-section" id="motion-study" aria-labelledby="motion-heading">
+      <div class="mp-stack" data-gap="4">
+        <h2 class="type-h2" id="motion-heading">One line, two readings</h2>
+        <p class="mp-text" data-measure>Follow the same four points as a drawn gesture or a stepped route. Watch what changes between the points.</p>
+      </div>
+      <fieldset class="composition-motion-study">
+        <legend class="type-label">Line treatment</legend>
+        <div class="mp-cluster">
+          <label class="mp-choice"><input class="mp-radio" type="radio" name="line-treatment" value="gesture" checked> Gesture</label>
+          <label class="mp-choice"><input class="mp-radio" type="radio" name="line-treatment" value="route"> Route</label>
+        </div>
+        <svg class="composition-study-art" viewBox="0 0 640 216" role="img" aria-labelledby="line-title line-description">
+          <title id="line-title">Four points across a drawing</title>
+          <desc id="line-description">The gesture curves freely through four fixed points. The route connects the same points with right-angle turns.</desc>
+          <g class="composition-study-guides" fill="none" stroke-dasharray="2 7">
+            <path d="M48 30v156m184-156v156m160-156v156m200-156v156"/>
+          </g>
+          <g fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+            <path class="composition-gesture-path" d="M48 134C112 172 142 24 232 68S316 195 392 136S528 28 592 80"/>
+            <path class="composition-route-path" d="M48 134H140V68H232H312V136H392H492V80H592"/>
+          </g>
+          <g class="composition-study-points" stroke-width="3">
+            <circle cx="48" cy="134" r="6"/><circle cx="232" cy="68" r="6"/>
+            <circle cx="392" cy="136" r="6"/><circle cx="592" cy="80" r="6"/>
+          </g>
+        </svg>
+      </fieldset>
+      <details class="composition-breath-preview">
+        <summary>Preview the breathing skeleton</summary>
+        <p class="type-small">A loading card holds its shape while its lines fade in and out. Close the preview to stop the animation.</p>
+        <div class="mp-card" aria-hidden="true">
+          <div class="mp-skeleton" data-variant="circle"></div>
+          <div class="mp-skeleton" data-variant="text"></div>
+          <div class="mp-skeleton" data-variant="text"></div>
+        </div>
+      </details>
+    </section>
+
     <section class="mp-container composition-visual-section" id="presentation-cover" aria-labelledby="cover-label">
       <div class="composition-visual-section-heading"><h2 class="type-h3" id="cover-label">A presentation cover</h2><p class="composition-kicker">02 / Give an idea a first read</p></div>
       <div class="mp-surface composition-visual-cover" data-theme="dark">
@@ -49,6 +91,50 @@
         <div class="composition-visual-cover-footer"><p class="type-small">Keep the perspectives visible.<br> Make the interpretation inspectable.</p><span class="type-label">The Membrane Palette</span></div>
       </div>
       <p class="composition-visual-caption">One focal construction. Open space around the title. Supporting context stays outside the drawing.</p>
+    </section>
+
+    <section class="mp-container composition-visual-section composition-passage" id="passage-preview" aria-labelledby="passage-preview-label">
+      <div class="mp-stack" data-gap="4">
+        <h2 class="type-h1" id="passage-preview-label">Compose with Passage.</h2>
+        <p class="mp-text" data-measure>Choose a format, place the title in the clear space, and download the matching artwork.</p>
+      </div>
+      <div class="composition-passage-controls" hidden>
+        <div class="mp-field">
+          <label class="mp-field__label" for="passage-format">Format</label>
+          <select class="mp-input" id="passage-format">
+            <option value="website">Website hero</option>
+            <option value="slide">Presentation slide</option>
+            <option value="portrait">Portrait graphic</option>
+          </select>
+        </div>
+        <div class="mp-field">
+          <label class="mp-field__label" for="passage-side">Title clear space</label>
+          <select class="mp-input" id="passage-side">
+            <option value="left">Left</option>
+            <option value="right">Right</option>
+          </select>
+        </div>
+        <div class="mp-field">
+          <label class="mp-field__label" for="passage-language">Title language</label>
+          <select class="mp-input" id="passage-language">
+            <option value="en">English</option>
+            <option value="pt-BR" lang="pt-BR">Português brasileiro</option>
+          </select>
+        </div>
+      </div>
+      <div class="composition-passage-frame" data-mp-passage-format="website" data-mp-passage-side="left">
+        <div class="composition-passage-canvas">
+          <h3 class="composition-passage-title" lang="en"><span>A gesture becomes</span> <em>a route.</em></h3>
+          <picture>
+            <source media="screen and (prefers-color-scheme: dark)" srcset="../brand/visuals/passage-website-left-dark.svg">
+            <img src="../brand/visuals/passage-website-left-light.svg" alt="" width="1440" height="640" loading="lazy">
+          </picture>
+        </div>
+      </div>
+      <div class="composition-passage-downloads mp-cluster">
+        <a class="mp-link" href="../brand/visuals/passage-website-left-light.svg" download>Download light SVG</a>
+        <a class="mp-link" href="../brand/visuals/passage-website-left-dark.svg" download>Download dark SVG</a>
+      </div>
     </section>
 
     <section class="mp-container composition-visual-section" id="teaching-card" aria-labelledby="teaching-label">

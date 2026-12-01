@@ -19,11 +19,11 @@ const assets = [
     description: "An open organic trace meets a dotted boundary and continues as three aligned routes.",
     usage: "Website openings, editorial covers and section introductions about interpretation or translation.",
     limitations: "An expressive motif, not a measured process. Keep labels outside the artwork; preserve the crossing when cropping.",
-    draw: c => `
+    draw: (c, compact = false) => `
   <path d="M126 127C203 66 327 101 362 199C395 292 344 424 251 467C155 512 69 435 73 330C77 242 66 177 126 127Z" fill="${c.humanWash}"/>
   <rect x="463" y="119" width="239" height="367" rx="22" fill="${c.digitalWash}"/>
   <path d="M420 82C393 172 446 236 420 317C400 384 422 431 415 516" stroke="${c.ink}" stroke-width="2" stroke-dasharray="2 13"/>
-  <g stroke="${c.rule}" stroke-width="2"><path d="M487 151h31m-31 0v31m191-31h-31m31 0v31M487 454h31m-31 0v-31m191 31h-31m31 0v-31"/><path d="M521 190v225M568 190v225M615 190v225" stroke-dasharray="2 10"/></g>
+  <g stroke="${c.rule}" stroke-width="2"><path d="M487 151h31m-31 0v31m191-31h-31m31 0v31M487 454h31m-31 0v-31m191 31h-31m31 0v-31"/>${compact ? '' : '<path d="M521 190v225M568 190v225M615 190v225" stroke-dasharray="2 10"/>'}</g>
   <g stroke="${c.human}" stroke-width="8"><path d="M66 364C144 435 230 425 242 337C255 243 141 214 160 298C178 377 315 395 420 302"/><path d="M103 188C209 105 254 189 298 205C341 221 381 214 420 214" stroke-width="4"/><path d="M135 465C270 509 310 383 420 390" stroke-width="4"/></g>
   <g stroke="${c.digital}" stroke-width="6"><path d="M420 214h229"/><path d="M420 302h123v88h106"/><path d="M420 390h66v-88h163"/></g>
   <g fill="${c.digital}"><circle cx="661" cy="214" r="8"/><circle cx="661" cy="302" r="8"/><rect x="653" y="382" width="16" height="16" rx="2"/></g>
@@ -94,21 +94,68 @@ const assets = [
   },
 ];
 
-await mkdir(output, { recursive: true });
-const catalog = { schemaVersion: 1, name: "Membrane visual assets", generated: "Edit scripts/render-visual-assets.mjs, then run npm run render:visuals. Colors resolve from semantic tokens.", license: "MIT — repository LICENSE", source: "scripts/render-visual-assets.mjs", colorSource: "tokens/membrane.tokens.json", assets: [] };
-for (const asset of assets) {
-  const { draw, height, ...metadata } = asset;
+// Place the complete motif beside the title on wide canvases and below it in portrait.
+// Coordinates are in the SVG viewBox, measured from the top left.
+const passagePresets = [
+  {
+    format: "website", width: 1440, height: 640, scale: 1.12, artworkY: -14,
+    left: { artworkX: 590, titleArea: { x: 96, y: 104, width: 490, height: 432 } },
+    right: { artworkX: 12, titleArea: { x: 854, y: 104, width: 490, height: 432 } },
+  },
+  {
+    format: "slide", width: 1600, height: 900, scale: 1.18, artworkY: 96,
+    left: { artworkX: 672, titleArea: { x: 120, y: 155, width: 520, height: 590 } },
+    right: { artworkX: 98, titleArea: { x: 960, y: 155, width: 520, height: 590 } },
+  },
+  {
+    format: "portrait", width: 900, height: 1200, scale: 1.02, artworkY: 520,
+    left: { artworkX: 130, titleArea: { x: 90, y: 90, width: 720, height: 390 } },
+    right: { artworkX: -10, titleArea: { x: 90, y: 90, width: 720, height: 390 } },
+  },
+];
+
+async function renderAsset({ id, title, description, width, height, draw, fixedSize = false }) {
   const files = {};
   for (const mode of ["light", "dark"]) {
-    const name = `${asset.id}-${mode}.svg`;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 ${height}" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="${asset.id}-title ${asset.id}-description">
-  <title id="${asset.id}-title">${escape(asset.title)}</title>
-  <desc id="${asset.id}-description">${escape(asset.description)} Original Membrane illustration; not data.</desc>${draw(palette(mode))}
+    const name = `${id}-${mode}.svg`;
+    const dimensions = fixedSize ? ` width="${width}" height="${height}"` : "";
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}"${dimensions} fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="${id}-title ${id}-description">
+  <title id="${id}-title">${escape(title)}</title>
+  <desc id="${id}-description">${escape(description)} Original Membrane illustration; not data.</desc>${draw(palette(mode))}
 </svg>\n`;
     await writeFile(path.join(output, name), svg);
     files[mode] = name;
   }
-  catalog.assets.push({ ...metadata, width: 800, height, files });
+  return files;
 }
+
+await mkdir(output, { recursive: true });
+const catalog = { schemaVersion: 1, name: "Membrane visual assets", generated: "Edit scripts/render-visual-assets.mjs, then run npm run render:visuals. Colors resolve from semantic tokens.", license: "MIT — repository LICENSE", source: "scripts/render-visual-assets.mjs", colorSource: "tokens/membrane.tokens.json", assets: [] };
+for (const { draw, height, ...metadata } of assets) {
+  const width = 800;
+  const files = await renderAsset({ ...metadata, width, height, draw });
+  catalog.assets.push({ ...metadata, width, height, files });
+}
+
+const passage = assets.find(asset => asset.id === "passage");
+const presets = [];
+for (const preset of passagePresets) {
+  const { format, width, height, scale, artworkY } = preset;
+  for (const titleSide of ["left", "right"]) {
+    const { artworkX, titleArea } = preset[titleSide];
+    const titlePlacement = format === "portrait" ? `above the motif, aligned ${titleSide}` : `to the ${titleSide} of the motif`;
+    const files = await renderAsset({
+      id: `passage-${format}-${titleSide}`,
+      title: `Passage ${format} composition with ${titleSide} title space`,
+      description: `${passage.description} The canvas leaves open title space ${titlePlacement}.`,
+      width,
+      height,
+      fixedSize: true,
+      draw: colors => `\n  <g transform="translate(${artworkX} ${artworkY}) scale(${scale})">${passage.draw(colors, format === "portrait").replaceAll("\n", "\n  ")}\n  </g>`,
+    });
+    presets.push({ format, titleSide, width, height, titleArea, files });
+  }
+}
+catalog.assets.find(asset => asset.id === "passage").presets = presets;
 await writeFile(path.join(output, "catalog.json"), JSON.stringify(catalog, null, 2) + "\n");
-console.log(`✓ Rendered ${assets.length} original visual constructions in light and dark (${assets.length * 2} SVGs) and catalog`);
+console.log(`✓ Rendered ${assets.length} original visual constructions and ${presets.length} Passage presets in light and dark (${(assets.length + presets.length) * 2} SVGs) and catalog`);
