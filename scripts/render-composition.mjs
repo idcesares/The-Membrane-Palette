@@ -7,9 +7,15 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "docs", "composition", "previews");
 await mkdir(output, { recursive: true });
+const references = ["workshop", "research-explainer", "presentation", "resource-explorer", "form-journey", "visual-language"];
+const requested = process.argv.slice(2);
+if (requested.some(name => !references.includes(name))) {
+  throw new Error(`Choose a reference from ${references.join(", ")}`);
+}
+
 const browser = await chromium.launch({ args: ["--allow-file-access-from-files"] });
 try {
-  for (const name of ["workshop", "research-explainer", "presentation", "resource-explorer", "form-journey", "visual-language"]) {
+  for (const name of requested.length ? requested : references) {
     for (const colorScheme of ["light", "dark"]) {
       const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, colorScheme });
       try {
@@ -27,6 +33,14 @@ try {
             await slides.nth(i).screenshot({ path: path.join(output, `${name}-${i + 1}-${colorScheme}.png`), animations: "disabled" });
           }
           await slides.first().screenshot({ path: path.join(output, `${name}-${colorScheme}.png`), animations: "disabled" });
+          if (colorScheme === "light") {
+            await page.pdf({
+              path: path.join(output, "keep-the-question-in-view.pdf"),
+              preferCSSPageSize: true,
+              printBackground: true,
+              tagged: true,
+            });
+          }
         } else {
           await page.screenshot({ path: path.join(output, `${name}-${colorScheme}.png`), animations: "disabled" });
         }

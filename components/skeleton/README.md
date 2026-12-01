@@ -2,7 +2,7 @@
 name: Skeleton
 category: Feedback
 status: stable
-summary: Placeholder text lines, circles and blocks that gently fade in place while content loads.
+summary: Placeholder text lines, circles and blocks that hold a layout's shape while content loads; they pulse in place under reduced motion.
 ---
 
 # Skeleton

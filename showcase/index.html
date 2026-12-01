@@ -455,7 +455,6 @@
     }
 
     .composition-thumbnail .composition-thumbnail__dark,
-    .social-sheet .composition-thumbnail__dark { display: none; }
     :root[data-theme="dark"] .composition-thumbnail__light { display: none; }
     :root[data-theme="dark"] .composition-thumbnail__dark { display: block; }
 
@@ -1018,24 +1017,22 @@
       .color-step { min-height: 72px; }
     }
   
-    .social-gallery { display: grid; gap: var(--space-6, 1.5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); align-items: start; }
-    .social-study { min-width: 0; container-type: inline-size; }
-    .social-sheet { box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: .7rem; aspect-ratio: 4 / 5; padding: 6%; background: var(--color-bg-secondary); color: var(--color-text-primary); }
-    .social-sheet p, .social-study h4 { margin: 0; }
-    .social-sheet strong { font: 550 clamp(1.45rem, 11cqi, 3.4rem)/1.02 var(--font-serif); letter-spacing: -.035em; }
-    .social-sheet small { font: 500 .77rem/1.35 var(--font-mono); }
-    .social-sheet img { width: 100%; height: auto; display: block; }
-    .social-portrait { padding-inline: 0; background: var(--color-bg-primary); border-block: 1px solid var(--color-border-emphasis); }
-    .social-portrait > :not(img) { margin-inline: 5%; }
-    .social-portrait strong { font-size: clamp(1.4rem, 9cqi, 2.8rem); }
-    .social-study .mp-tabs__panel { padding: 0; }
-    .social-study .mp-tabs__list { margin-bottom: .4rem; }
-    .social-study h4 { margin-top: 1rem; }
-    .social-study .mp-card__body { margin-top: .35rem; }
-    .social-diagram { max-height: 37cqi; object-fit: contain; }
-    .social-sheet--story { aspect-ratio: 9 / 16; background: var(--color-digital-bg); color: var(--color-digital-text); }
-    .social-sheet--story strong { font-size: clamp(2rem, 14cqi, 4rem); }
-    .social-sheet--story footer { border-top: 1px solid currentColor; padding-top: .7rem; }
+    .social-gallery {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: stretch;
+    }
+    .social-gallery .mp-card { display: flex; flex-direction: column; gap: var(--space-4); }
+    .social-gallery .mp-card__title, .social-gallery .mp-card__body { margin: 0; }
+    .social-gallery img { display: block; inline-size: 100%; block-size: auto; border-radius: var(--radius-sm); }
+    .social-story-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+    .social-gallery .mp-card__footer { margin-block-start: auto; }
+    @media (width < 64rem) {
+      .social-gallery { grid-template-columns: minmax(0, 1fr); }
+      .social-gallery .mp-card > img { max-inline-size: 16rem; }
+    }
+
     </style>
 </head>
 <body>
@@ -3165,7 +3162,7 @@
     </div>
     <a class="mp-link" data-variant="standalone" href="../reference/skeleton.html">Reference<span class="mp-visually-hidden"> for Skeleton</span></a>
   </header>
-  <p class="gallery-item__summary">Placeholder text lines, circles and blocks that gently fade in place while content loads.</p>
+  <p class="gallery-item__summary">Placeholder text lines, circles and blocks that hold a layout&#39;s shape while content loads; they pulse in place under reduced motion.</p>
   <dl class="gallery-item__api"><div><dt>Classes</dt><dd><code>.mp-skeleton</code></dd></div><div><dt><code>data-variant</code></dt><dd>text · circle · block</dd></div></dl>
 <div class="gallery-example">
   <p class="gallery-example__title">Loading card</p>
@@ -4033,14 +4030,15 @@
           </article>
           <article class="mp-card">
             <div class="composition-thumbnail">
-              <img class="composition-thumbnail__light" src="../docs/composition/previews/presentation-light.png" alt="Presentation opening: Keep the question in view, with one supporting statement." width="1136" height="721" loading="lazy">
-              <img class="composition-thumbnail__dark" src="../docs/composition/previews/presentation-dark.png" alt="Presentation opening: Keep the question in view, with one supporting statement." width="1136" height="721" loading="lazy">
+              <img class="composition-thumbnail__light" src="../docs/composition/previews/presentation-light.png" alt="Keep the question in view. A presentation cover pairing a large serif title with Passage artwork." width="1136" height="640" loading="lazy">
+              <img class="composition-thumbnail__dark" src="../docs/composition/previews/presentation-dark.png" alt="Keep the question in view. A presentation cover pairing a large serif title with Passage artwork." width="1136" height="640" loading="lazy">
             </div>
             <p class="mp-card__overline">Present an argument</p>
             <h3 class="mp-card__title">Presentation</h3>
-            <p class="mp-card__body">Six canvases move from a question to a method and a qualification. Read on a phone or print six landscape pages.</p>
+            <p class="mp-card__body">Six distinct slide layouts move from a question to a trace comparison, a diagram, a method, a qualification, and a discussion prompt.</p>
             <div class="mp-card__footer">
               <a class="mp-link" href="../examples/presentation.html">View presentation</a>
+              <a class="mp-link" href="../docs/composition/previews/keep-the-question-in-view.pdf" download>Download presentation PDF</a>
               <a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/examples/presentation.html">Source for presentation</a>
             </div>
           </article>
@@ -4085,58 +4083,39 @@
           </article>
         </div>
 
-        <h3>Social art direction</h3>
-        <div class="social-gallery">
-          <article class="social-study">
-            <div class="social-sheet social-portrait">
-              <small>Retrato pessoal</small>
-              <img src="assets/isaac-portrait.webp" width="2047" height="1582" alt="Isaac smiling outdoors, arms folded, in front of a sunlit court.">
-              <strong>Isaac D’Césares</strong>
+        <section class="mp-stack" data-gap="6" id="social" aria-labelledby="social-title">
+          <div class="section-heading">
+            <div>
+              <h3 id="social-title">Social art direction</h3>
             </div>
-            <h4 class="mp-card__title">Portfolio portrait</h4>
-            <p class="mp-card__body">The court and afternoon light stay in the frame. A small editorial signature leaves the photograph room to speak.</p>
-          </article>
-          <article class="social-study">
-            <div class="mp-tabs">
-              <div class="mp-tabs__list" role="tablist" aria-label="Drawing with instructions">
-                <button class="mp-tabs__tab" type="button" role="tab" id="social-tab-0" aria-controls="social-panel-0" aria-selected="true">Draw</button>
-                <button class="mp-tabs__tab" type="button" role="tab" id="social-tab-1" aria-controls="social-panel-1" aria-selected="false" tabindex="-1">Translate</button>
-                <button class="mp-tabs__tab" type="button" role="tab" id="social-tab-2" aria-controls="social-panel-2" aria-selected="false" tabindex="-1">Compare</button>
+            <p>One exercise adapted for the feed and Stories, plus a portrait cropped for the Instagram profile. Review the full-size artboards and download the finished PNGs.</p>
+          </div>
+          <div class="social-gallery">
+            <article class="mp-card">
+              <h4 class="mp-card__title">Instagram profile</h4>
+              <img src="../brand/social/social-profile.png" width="1080" height="1080" loading="lazy" alt="Close portrait of Isaac D’Césares, composed for a circular crop.">
+              <p class="mp-card__body">Check the face and silhouette at thumbnail size.</p>
+              <div class="mp-card__footer"><a class="mp-link" href="../examples/social-kit.html#social-profile">Review profile crop</a></div>
+            </article>
+            <article class="mp-card">
+              <h4 class="mp-card__title">Instagram Stories</h4>
+              <div class="social-story-strip">
+                <img src="../brand/social/social-story-draw.png" width="1080" height="1920" loading="lazy" alt="Draw. An expressive line accompanies the opening prompt.">
+                <img src="../brand/social/social-story-translate.png" width="1080" height="1920" loading="lazy" alt="Translate. A stepped route accompanies the instructions.">
+                <img src="../brand/social/social-story-compare.png" width="1080" height="1920" loading="lazy" alt="Compare. Two kinds of line share the frame.">
               </div>
-              <div class="mp-tabs__panel" role="tabpanel" id="social-panel-0" aria-labelledby="social-tab-0" tabindex="0">
-                <div class="social-sheet"><small>Drawing with instructions · 01/03</small><strong>Draw a line that hesitates.</strong>
-                  <img class="social-diagram composition-thumbnail__light" src="../brand/visuals/field-notes-light.svg" alt="">
-                  <img class="social-diagram composition-thumbnail__dark" src="../brand/visuals/field-notes-dark.svg" alt="">
-                  <p>Use one continuous stroke. Where does your hand slow down?</p></div>
-              </div>
-              <div class="mp-tabs__panel" role="tabpanel" id="social-panel-1" aria-labelledby="social-tab-1" tabindex="0" hidden>
-                <div class="social-sheet"><small>Drawing with instructions · 02/03</small><strong>Give your line instructions.</strong>
-                  <img class="social-diagram composition-thumbnail__light" src="../brand/visuals/passage-light.svg" alt="">
-                  <img class="social-diagram composition-thumbnail__dark" src="../brand/visuals/passage-dark.svg" alt="">
-                  <p>Describe each turn to a partner. Keep your drawing out of sight.</p></div>
-              </div>
-              <div class="mp-tabs__panel" role="tabpanel" id="social-panel-2" aria-labelledby="social-tab-2" tabindex="0" hidden>
-                <div class="social-sheet"><small>Drawing with instructions · 03/03</small><strong>Where did the lines diverge?</strong>
-                  <img class="social-diagram composition-thumbnail__light" src="../brand/visuals/learning-loop-light.svg" alt="">
-                  <img class="social-diagram composition-thumbnail__dark" src="../brand/visuals/learning-loop-dark.svg" alt="">
-                  <p>Place the drawings together. Rewrite one instruction and try it again.</p></div>
-              </div>
-            </div>
-            <h4 class="mp-card__title">Learning carousel</h4>
-            <p class="mp-card__body">A freehand gesture becomes a set of instructions. Compare two drawings to discover what the translation changed.</p>
-          </article>
-          <article class="social-study">
-            <div class="social-sheet social-sheet--story" lang="pt-BR">
-              <small>Oficina ilustrativa</small><strong>Desenhar um algoritmo</strong>
-              <img class="composition-thumbnail__light" src="../brand/visuals/confluence-light.svg" alt="">
-              <img class="composition-thumbnail__dark" src="../brand/visuals/confluence-dark.svg" alt="">
-              <p>Traga um gesto. Em dupla, transforme-o em uma regra de desenho.</p>
-              <footer>Sábado · 10h<br>Ateliê de criação</footer>
-            </div>
-            <h4 class="mp-card__title">Workshop Story</h4>
-            <p class="mp-card__body">Confluence brings two paths together. The invitation turns that meeting into a drawing exercise for two people.</p>
-          </article>
-        </div>
+              <p class="mp-card__body">Three vertical frames take a reader from drawing a line to testing the instructions with a partner.</p>
+              <div class="mp-card__footer"><a class="mp-link" href="../examples/social-kit.html#social-story-draw">Review the Story sequence</a></div>
+            </article>
+            <article class="mp-card">
+              <h4 class="mp-card__title">Instagram feed</h4>
+              <img src="../brand/social/social-feed.png" width="1080" height="1350" loading="lazy" alt="A portrait-format post introducing the drawing and translation exercise.">
+              <p class="mp-card__body">A 4:5 post introduces the activity in a single frame.</p>
+              <div class="mp-card__footer"><a class="mp-link" href="../examples/social-kit.html#social-feed">Review the feed post</a></div>
+            </article>
+          </div>
+          <p><a class="mp-link" href="../examples/social-kit.html">Open the social kit</a></p>
+        </section>
         <p class="mp-text type-small" data-tone="muted">These compositions are illustrative. See the <a class="mp-link" href="../docs/composition/README.md">composition guide</a> for adaptation notes, creative freedom and the visual review rubric, and the <a class="mp-link" href="../docs/visual-language/README.md">visual language guide</a> for motifs, arrangements and editable assets.</p>
         <p class="mp-text type-small"><a class="mp-link" href="../docs/patterns/README.md">Complete task patterns</a> · <a class="mp-link" href="../docs/accessibility/README.md">Accessibility evidence and remaining checks</a></p>
       </div>

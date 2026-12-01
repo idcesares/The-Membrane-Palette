@@ -1183,7 +1183,7 @@ Use [experience patterns](docs/patterns/README.md) for forms, review/edit, loadi
 
 ### 16.4 Page patterns
 
-Full pages composed from the library live in `examples/` and are linted on every build exactly like component examples (no invented `mp-*` classes or attribute values). The composition references use local `composition-*` classes for page geometry and diagrams, with semantic-token styling in `examples/composition.css` and the task-specific stylesheets. All `examples/*.css` stylesheets pass the library's color/token guard; local `--composition-*` and `--mp-*` custom properties must be declared in their file. The showcase's Compositions section exposes six references through theme-aware previews, intended uses and source links:
+Full pages composed from the library live in `examples/` and are linted on every build exactly like component examples (no invented `mp-*` classes or attribute values). The composition references use local `composition-*` classes for page geometry and diagrams, with semantic-token styling in `examples/composition.css` and the task-specific stylesheets. All `examples/*.css` stylesheets pass the library's color/token guard; local `--composition-*` and `--mp-*` custom properties must be declared in their file. The showcase’s Compositions section presents theme-aware reference previews, artwork studies, and the presentation and social exports.
 
 | Pattern | File | Shows |
 |---|---|---|
@@ -1192,7 +1192,8 @@ Full pages composed from the library live in `examples/` and are linted on every
 | Dashboard | `examples/dashboard.html` | Product UI: stats, chart, steps, tabs, table, empty state, menu, toast |
 | Workshop | [`examples/workshop.html`](examples/workshop.html) | Human opening, ordered learning journey and preparation; illustrative workshop |
 | Research explainer | [`examples/research-explainer.html`](examples/research-explainer.html) | Human/membrane/digital relationship diagram, proposed method and limitation; no study or findings |
-| Presentation | [`examples/presentation.html`](examples/presentation.html) | Six-canvas argument, responsive reading view and six landscape print pages; illustrative content |
+| Presentation | [`examples/presentation.html`](examples/presentation.html) | Six distinct illustrative layouts, responsive reading view and a downloadable landscape PDF |
+| Social kit | [`examples/social-kit.html`](examples/social-kit.html) | Instagram profile crop, three Stories and a feed graphic with downloadable PNGs |
 | Resource explorer | [`examples/resource-explorer.html`](examples/resource-explorer.html) | Bilingual search/filter, adaptive list/detail, loading/cancel and state recovery; local illustrative catalog |
 | Form journey | [`examples/form-journey.html`](examples/form-journey.html) | Bilingual validation, retained answers, review/edit and local failure/retry/confirmation |
 | Visual language | [`examples/visual-language.html`](examples/visual-language.html) | Organic/structural artwork, website opening, presentation cover, teaching card and SVG downloads |

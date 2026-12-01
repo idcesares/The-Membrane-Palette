@@ -223,7 +223,7 @@ export interface MpProgressAttributes {
   "data-size"?: "sm" | "lg";
 }
 
-/** Skeleton — Placeholder text lines, circles and blocks that gently fade in place while content loads.
+/** Skeleton — Placeholder text lines, circles and blocks that hold a layout's shape while content loads; they pulse in place under reduced motion.
  *  Docs: components/skeleton/README.md */
 export interface MpSkeletonAttributes {
   "data-variant"?: "text" | "circle" | "block";
