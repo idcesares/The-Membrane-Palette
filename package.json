@@ -67,6 +67,7 @@
     "check:verbal": "node scripts/check-verbal-system.mjs",
     "test:build": "node --test scripts/tests/*.test.mjs",
     "render:social": "node scripts/render-social-image.mjs",
+    "render:social-kit": "node scripts/render-social-kit.mjs",
     "render:figures": "node scripts/render-doc-figures.mjs",
     "render:composition": "node scripts/render-composition.mjs",
     "render:visuals": "node scripts/render-visual-assets.mjs",

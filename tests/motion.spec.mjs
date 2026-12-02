@@ -7,6 +7,8 @@ const EASE_OUT = "cubic-bezier(0, 0, 0.2, 1)";
 const EASE_IN = "cubic-bezier(0.4, 0, 1, 1)";
 const style = (locator, prop, pseudo = null) =>
   locator.evaluate((el, [p, ps]) => getComputedStyle(el, ps).getPropertyValue(p), [prop, pseudo]);
+const animationFrames = (locator) => locator.evaluate((el) =>
+  el.getAnimations()[0].effect.getKeyframes().map(({ offset, computedOffset, easing, composite, ...styles }) => styles));
 
 test.describe("full motion", () => {
   test.beforeEach(async ({ page }) => {
@@ -31,7 +33,13 @@ test.describe("full motion", () => {
   test("loaders loop on the --duration-loop token", async ({ page }) => {
     expect(await style(page.locator(".mp-spinner").first(), "animation-name")).toBe("mp-spinner-rotate");
     expect(await style(page.locator(".mp-spinner").first(), "animation-duration")).toBe("0.8s");
-    expect(await style(page.locator(".mp-skeleton").first(), "animation-duration")).toBe("1.6s");
+  });
+
+  test("skeleton breathes in place on a slow opacity loop", async ({ page }) => {
+    const skeleton = page.locator(".mp-skeleton").first();
+    expect(await animationFrames(skeleton)).toEqual([{ opacity: "1" }, { opacity: "0.78" }, { opacity: "1" }]);
+    expect(await style(skeleton, "animation-duration")).toBe("3.2s");
+    expect(await style(skeleton, "animation-iteration-count")).toBe("infinite");
   });
 
   test("dismissed toast plays its exit, then leaves the DOM", async ({ page }) => {
@@ -64,9 +72,14 @@ test.describe("reduced motion", () => {
 
   test("loaders pulse instead of moving — never a frozen frame", async ({ page }) => {
     expect(await style(page.locator(".mp-spinner").first(), "animation-name")).toBe("mp-progress-pulse");
-    expect(await style(page.locator(".mp-skeleton").first(), "animation-name")).toBe("mp-skeleton-pulse");
     expect(await style(page.locator(".mp-progress:indeterminate").first(), "animation-name")).toBe("mp-progress-pulse");
     expect(await style(page.locator(".mp-spinner").first(), "animation-iteration-count")).toBe("infinite");
+  });
+
+  test("skeleton keeps a shallower in-place pulse", async ({ page }) => {
+    const skeleton = page.locator(".mp-skeleton").first();
+    expect(await animationFrames(skeleton)).toEqual([{ opacity: "1" }, { opacity: "0.9" }, { opacity: "1" }]);
+    expect(await style(skeleton, "animation-iteration-count")).toBe("infinite");
   });
 
   test("surfaces don't lift", async ({ page }) => {

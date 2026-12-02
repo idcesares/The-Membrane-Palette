@@ -588,7 +588,7 @@ The HTML/CSS implementation is [`components/chart`](components/chart/README.md);
 | `--duration-normal` | `250ms` | Entrances: dialogs, menus, toasts, tooltips, accordion panels |
 | `--duration-slow` | `400ms` | Larger surfaces: card hover lift, section reveals |
 | `--duration-slower` | `600ms` | Page-level changes: theme crossfade, view transitions. Stays `150ms` under reduced motion |
-| `--duration-loop` | `1600ms` | One cycle of an indefinite loader (shimmer, indeterminate bar; the spinner turns at half this). **Not** reduced — loaders change *what* they animate instead |
+| `--duration-loop` | `1600ms` | Base interval for indefinite loaders. The indeterminate bar uses one interval, the spinner turns in half an interval, and the skeleton fades over two. The interval stays the same under reduced motion |
 
 ### 8.3 Easing
 
@@ -649,7 +649,7 @@ Because a transition runs with the timing of the state it is heading *to*, an ov
 | Toast | Fade + rise in; fade + fall out (`data-leaving`, set by `membrane.js`, removes after the exit) | Instant |
 | Progress (indeterminate) | Bar sweeps once per `loop` | Bar holds in the middle and pulses |
 | Spinner | Rotates once per `loop / 2` | Full ring that pulses |
-| Skeleton | Shimmer sweeps once per `loop` | Solid shape that pulses |
+| Skeleton | Shape fades in place over two `loop` intervals | Same cadence with a smaller change in opacity |
 
 **Hover is a pointer thing.** Hover-only effects (button fills, card lift) sit inside `@media (hover: hover)` so a tap on a touch screen doesn't leave them stuck on. Focus styles never depend on hover.
 
@@ -1183,7 +1183,7 @@ Use [experience patterns](docs/patterns/README.md) for forms, review/edit, loadi
 
 ### 16.4 Page patterns
 
-Full pages composed from the library live in `examples/` and are linted on every build exactly like component examples (no invented `mp-*` classes or attribute values). The composition references use local `composition-*` classes for page geometry and diagrams, with semantic-token styling in `examples/composition.css` and the task-specific stylesheets. All `examples/*.css` stylesheets pass the library's color/token guard; local `--composition-*` and `--mp-*` custom properties must be declared in their file. The showcase's Compositions section exposes six references through theme-aware previews, intended uses and source links:
+Full pages composed from the library live in `examples/` and are linted on every build exactly like component examples (no invented `mp-*` classes or attribute values). The composition references use local `composition-*` classes for page geometry and diagrams, with semantic-token styling in `examples/composition.css` and the task-specific stylesheets. All `examples/*.css` stylesheets pass the library's color/token guard; local `--composition-*` and `--mp-*` custom properties must be declared in their file. The showcase’s Compositions section presents theme-aware reference previews, artwork studies, and the presentation and social exports.
 
 | Pattern | File | Shows |
 |---|---|---|
@@ -1192,7 +1192,8 @@ Full pages composed from the library live in `examples/` and are linted on every
 | Dashboard | `examples/dashboard.html` | Product UI: stats, chart, steps, tabs, table, empty state, menu, toast |
 | Workshop | [`examples/workshop.html`](examples/workshop.html) | Human opening, ordered learning journey and preparation; illustrative workshop |
 | Research explainer | [`examples/research-explainer.html`](examples/research-explainer.html) | Human/membrane/digital relationship diagram, proposed method and limitation; no study or findings |
-| Presentation | [`examples/presentation.html`](examples/presentation.html) | Six-canvas argument, responsive reading view and six landscape print pages; illustrative content |
+| Presentation | [`examples/presentation.html`](examples/presentation.html) | Six distinct illustrative layouts, responsive reading view and a downloadable landscape PDF |
+| Social kit | [`examples/social-kit.html`](examples/social-kit.html) | Instagram profile crop, three Stories and a feed graphic with downloadable PNGs |
 | Resource explorer | [`examples/resource-explorer.html`](examples/resource-explorer.html) | Bilingual search/filter, adaptive list/detail, loading/cancel and state recovery; local illustrative catalog |
 | Form journey | [`examples/form-journey.html`](examples/form-journey.html) | Bilingual validation, retained answers, review/edit and local failure/retry/confirmation |
 | Visual language | [`examples/visual-language.html`](examples/visual-language.html) | Organic/structural artwork, website opening, presentation cover, teaching card and SVG downloads |

@@ -33,7 +33,7 @@ Use skeletons when you know the **shape** of what's coming (a card, a list, a pr
 
 - Skeleton shapes are `aria-hidden="true"`; the loading region has `aria-busy="true"` and a visually hidden `role="status"` message.
 - Remove `aria-busy` (and the skeletons) in the same update that inserts the content.
-- Under `prefers-reduced-motion` the sweeping shimmer becomes a slow in-place pulse, so the placeholder never looks finished.
+- Skeletons slowly fade in place as content loads. Under `prefers-reduced-motion` the opacity changes less over the same cycle.
 
 ## API
 
@@ -59,5 +59,5 @@ _Generated from `skeleton.css` by `npm run build:components` — do not edit thi
 | `--mp-skeleton-width` | `100%` |
 | `--mp-skeleton-height` | `1rem` |
 
-**Design tokens consumed** — `--color-bg-active` `--color-bg-hover` `--duration-loop` `--ease-in-out` `--radius-full` `--radius-lg` `--radius-sm` `--space-10` `--space-32`
+**Design tokens consumed** — `--color-bg-active` `--duration-loop` `--ease-in-out` `--radius-full` `--radius-lg` `--radius-sm` `--space-10` `--space-32`
 <!-- /GENERATED:API -->

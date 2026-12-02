@@ -2,7 +2,7 @@
 
 Membrane's visual language joins an expressive mark with a useful structure: a curve and a route, a loose plane and a precise frame, an observation and an annotation. The relationship gives a piece its character. The typography, warm surfaces and human/digital registers keep it connected to the rest of the system.
 
-Start with the [working specimen](../../examples/visual-language.html). It shows a website opening, a presentation cover, a teaching card, grouped icons and a reasoning diagram. All example content is **ILLUSTRATIVE**. The drawings communicate ideas; they record no observations, measurements or research findings.
+Start with the [working specimen](../../examples/visual-language.html). It shows a website opening, a presentation cover, an interactive Passage preview, a teaching card, grouped icons and a reasoning diagram. All example content is **ILLUSTRATIVE**. The drawings communicate ideas; they record no observations, measurements or research findings.
 
 ## Choose a visual job
 
@@ -44,6 +44,18 @@ The [catalog](../../brand/visuals/catalog.json) records descriptions, purpose, l
 
 These are original Membrane constructions. They are expressive assets, not official logos, scientific models, charts or measurements. Preserve the [brand marks](../../DESIGN-SYSTEM.md#103-files) and their own clearspace rules.
 
+### Passage composition presets
+
+Use the [Passage preview](../../examples/visual-language.html#passage-preview) to see the gesture, seam and aligned routes recompose across the three formats.
+
+| Format | SVG canvas | Title clear space |
+|---|---:|---|
+| Website hero | 1440 × 640 | Vertically centered on the left or right |
+| Presentation slide | 1600 × 900 | Vertically centered on the left or right |
+| Portrait graphic | 900 × 1200 | Upper band, aligned left or right |
+
+Switch the preview title between English and Brazilian Portuguese to check how the text fits. The heading is live HTML and the download contains only the transparent vector artwork. Use the [catalog](../../brand/visuals/catalog.json) `titleArea` coordinates to place editable text in your own layout. Check the title at its final size and line breaks, and choose the light or dark SVG to match the export surface.
+
 ## Arrange for the idea
 
 | Arrangement | How to compose it | What to check |
@@ -70,7 +82,7 @@ Follow the [composition rubric](../composition/rubric.md), with two additional q
 
 ## Theme and accessible use
 
-Choose artwork for its **actual background**, including a dark panel on a light page. The specimen's presentation cover keeps its dark surface and asset on screen and paper; the remaining pictures follow the OS theme on screen and use light variants for the light print surface. Native `picture` sources follow media preferences, not a parent element's `data-theme`. Products with a manual theme control must update the selected asset too, or deliberately choose an explicit variant for a fixed surface.
+Choose artwork for its **actual background**, including a dark panel on a light page. The specimen's presentation cover keeps its dark surface and asset on screen and paper. The interactive Passage preview follows the hosted theme preference or the OS theme, and uses its light asset on paper. The other pictures follow the OS theme on screen and use light variants for the light print surface. Native `picture` sources follow media preferences, not a parent element's `data-theme`. Products with a manual theme control must update the selected asset too, or deliberately choose an explicit variant for a fixed surface.
 
 ```html
 <!-- Decorative art next to a complete textual explanation. -->
@@ -82,7 +94,7 @@ Choose artwork for its **actual background**, including a dark panel on a light 
 
 Use empty `alt` for decoration. For an illustration carrying necessary meaning, write a useful alternative describing that meaning and keep a caption or longer text equivalent nearby when needed. A meaningful diagram needs visible labels and a readable account of its relationships. SVG titles/descriptions help standalone inspection; they do not replace the HTML image's alternative. If embedding SVG markup inline more than once, namespace its IDs and ARIA references.
 
-The supplied artwork is static. A future motion treatment must retain a complete static reading and respect reduced motion. Inspect both themes, 360px, enlarged text, print and the final exported image. Automated page scans cannot establish screen-reader or participant usability results; keep those distinctions in the [evidence inventory](../accessibility/README.md).
+In the [motion study](../../examples/visual-language.html#motion-study), choose Gesture or Route to see one line change around four fixed points. The anchors preserve the relationship as the path straightens. Reduced motion switches directly to the selected drawing. The [Skeleton](../../components/skeleton/README.md) uses a slower opacity cycle to indicate waiting. Open its preview in the same study to see the difference in tempo. Inspect both themes, 360px, enlarged text, print and the final exported image. Automated page scans cannot establish screen-reader or participant usability results; keep those distinctions in the [evidence inventory](../accessibility/README.md).
 
 ## Editing and generation
 

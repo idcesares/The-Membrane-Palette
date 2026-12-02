@@ -31,38 +31,45 @@ for (const scheme of ["light", "dark"]) {
   });
 }
 
-test("social studies show themed artwork and support tab navigation", async ({ page }) => {
-  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
-  await page.goto("/");
-  const studies = page.locator(".social-gallery");
-  await expect(studies.getByRole("article")).toHaveCount(3);
-  const portrait = studies.getByRole("img", { name: /Isaac smiling/ });
-  await expect(portrait).toBeVisible();
-  await expect.poll(() => portrait.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
-
-  const tabList = studies.getByRole("tablist", { name: "Drawing with instructions" });
-  const draw = tabList.getByRole("tab", { name: "Draw" });
-  const translate = tabList.getByRole("tab", { name: "Translate" });
-  const compare = tabList.getByRole("tab", { name: "Compare" });
-  await expect(draw).toHaveAttribute("aria-selected", "true");
-  await draw.focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(translate).toBeFocused();
-  await expect(translate).toHaveAttribute("aria-selected", "true");
-  await page.keyboard.press("Tab");
-  await expect(studies.getByRole("tabpanel", { name: "Translate" })).toBeFocused();
-  await compare.click();
-  await expect(studies.getByRole("tabpanel", { name: "Compare" })).toBeVisible();
-
-  const motifs = studies.locator('img[src$=".svg"]:visible');
-  for (const theme of ["dark", "light"]) {
-    await expect(motifs).toHaveCount(2);
-    for (const motif of await motifs.all()) {
-      await expect(motif).toHaveAttribute("src", new RegExp(`-${theme}\\.svg$`));
-      await expect.poll(() => motif.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
-    }
-    if (theme === "dark") await page.getByRole("button", { name: "Dark mode", exact: true }).click();
+test("the showcase opens the social kit and its exact-size exports", async ({ page, request }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/#social");
+  const gallery = page.locator(".social-gallery");
+  await expect(gallery.getByRole("article")).toHaveCount(3);
+  await expect(gallery.locator(".social-story-strip img")).toHaveCount(3);
+  await page.getByRole("link", { name: "Open the social kit" }).click();
+  await expect(page).toHaveURL(/examples\/social-kit(?:\.html)?$/);
+  const heights = {
+    "social-profile": 1080,
+    "social-story-draw": 1920,
+    "social-story-translate": 1920,
+    "social-story-compare": 1920,
+    "social-feed": 1350,
+  };
+  for (const [id, height] of Object.entries(heights)) {
+    await expect(page.locator(`#${id}`)).toBeVisible();
+    const url = `/brand/social/${id}.png`;
+    await expect(page.locator(`a[download][href$="${url}"]`)).toHaveCount(1);
+    const response = await request.get(url);
+    expect(response.ok()).toBe(true);
+    expect(response.headers()["content-type"]).toContain("image/png");
+    const png = await response.body();
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1080, height]);
   }
+  const unsafeStoryCopy = await page.locator(".social-board--story").evaluateAll((boards) =>
+    boards.flatMap((board) => {
+      const { top, height } = board.getBoundingClientRect();
+      return [...board.querySelectorAll(".social-story-copy, .social-art-note")].filter((element) => {
+        const bounds = element.getBoundingClientRect();
+        return bounds.top < top + 0.14 * height || bounds.bottom > top + 0.65 * height;
+      }).map(() => board.id);
+    })
+  );
+  expect(unsafeStoryCopy).toEqual([]);
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
 for (const name of ["workshop", "research-explainer"]) {
@@ -94,6 +101,18 @@ test("presentation links follow the complete six-canvas argument", async ({ page
   await expect(page).toHaveURL(/#opening$/);
 });
 
+test("presentation composes six wide artboards", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/examples/presentation.html");
+  await page.evaluate(() => document.fonts.ready);
+  const slides = page.locator(".composition-slide");
+  await expect(slides).toHaveCount(6);
+  for (const slide of await slides.all()) {
+    const { width, height } = await slide.boundingBox();
+    expect(width / height).toBeCloseTo(16 / 9, 2);
+  }
+});
+
 test("presentation reflows with enlarged text instead of clipping it", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto("/examples/presentation.html");
@@ -117,7 +136,7 @@ for (const name of ["workshop", "research-explainer"]) {
   });
 }
 
-test("presentation prints six complete landscape pages", async ({ page, browserName }) => {
+test("presentation prints six complete landscape pages", async ({ page, browserName, request }) => {
   test.skip(browserName !== "chromium", "Playwright PDF output is Chromium-only");
   await page.goto("/examples/presentation.html");
   await page.evaluate(() => document.fonts.ready);
@@ -129,4 +148,11 @@ test("presentation prints six complete landscape pages", async ({ page, browserN
   expect(clipped).toEqual([]);
   const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
   expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)).toHaveLength(6);
+  const exported = await request.get("/docs/composition/previews/keep-the-question-in-view.pdf");
+  expect(exported.ok()).toBe(true);
+  const file = (await exported.body()).toString("latin1");
+  expect(file.match(/\/Type\s*\/Page\b/g)).toHaveLength(6);
+  for (const [, width, height] of file.matchAll(/\/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]/g)) {
+    expect(Number(width) / Number(height)).toBeCloseTo(16 / 9, 1);
+  }
 });

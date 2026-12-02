@@ -945,6 +945,19 @@ function renderComponentContrast() {
   return rows.join("\n");
 }
 
+// Reuse the authored studies in the showcase so both entry points stay in sync.
+const visualSpecimen = await readFile(rel("examples", "visual-language.html"), "utf8");
+const visualStudies = ["PASSAGE", "MOTION"].map((name) => {
+  const start = `<!-- SHOWCASE:${name} -->`;
+  const end = `<!-- /SHOWCASE:${name} -->`;
+  const section = visualSpecimen.split(start)[1]?.split(end);
+  if (section?.length !== 2) throw new Error(`Missing SHOWCASE:${name} markers in the visual specimen`);
+  return section[0].replace(/^ {4}/gm, "").trim()
+    .replace('class="mp-container composition-visual-section', 'class="showcase-visual-study')
+    .replace(/<(\/?)h([23])\b/g, (_, close, level) => `<${close}h${Number(level) + 1}`)
+    .replace('type-h1', 'type-h2');
+}).join("\n");
+
 const SHOWCASE = rel("showcase", "index.html");
 let html = await readFile(SHOWCASE, "utf8");
 const re = /(<!-- GENERATED:COMPONENT-GALLERY -->)[\s\S]*?(<!-- \/GENERATED:COMPONENT-GALLERY -->)/;
@@ -953,6 +966,9 @@ html = html.replace(re, (_, a, b) => `${a}\n${renderGallery()}\n        ${b}`);
 const contrastRe = /(<!-- GENERATED:COMPONENT-CONTRAST -->)[\s\S]*?(<!-- \/GENERATED:COMPONENT-CONTRAST -->)/;
 if (!contrastRe.test(html)) throw new Error("Marker GENERATED:COMPONENT-CONTRAST not found in showcase/index.html");
 html = html.replace(contrastRe, (_, a, b) => `${a}\n${renderComponentContrast()}\n                ${b}`);
+const studiesRe = /(<!-- GENERATED:VISUAL-STUDIES -->)[\s\S]*?(<!-- \/GENERATED:VISUAL-STUDIES -->)/;
+if (!studiesRe.test(html)) throw new Error("Marker GENERATED:VISUAL-STUDIES not found in showcase/index.html");
+html = html.replace(studiesRe, (_, a, b) => `${a}\n${pad(visualStudies, 10)}\n          ${b}`);
 await writeFile(SHOWCASE, html);
 
 const exampleCount = components.reduce((n, c) => n + c.examples.length, 0);

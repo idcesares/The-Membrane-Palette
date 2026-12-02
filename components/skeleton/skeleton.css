@@ -9,10 +9,8 @@
   width: var(--mp-skeleton-width);
   height: var(--mp-skeleton-height);
   border-radius: var(--radius-sm);
-  background:
-    linear-gradient(90deg, transparent, var(--color-bg-hover), transparent) 0 0 / 50% 100% no-repeat,
-    var(--color-bg-active);
-  animation: mp-skeleton-shimmer var(--duration-loop) var(--ease-in-out) infinite;
+  background: var(--color-bg-active);
+  animation: mp-skeleton-breathe calc(var(--duration-loop) * 2) var(--ease-in-out) infinite;
 }
 
 /* Text lines: body line height, slightly shorter last line. */
@@ -36,19 +34,18 @@
   border-radius: var(--radius-lg);
 }
 
-@keyframes mp-skeleton-shimmer {
-  from { background-position: -100% 0, 0 0; }
-  to { background-position: 200% 0, 0 0; }
+@keyframes mp-skeleton-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.78; }
 }
 
 @keyframes mp-skeleton-pulse {
-  50% { opacity: 0.55; }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.9; }
 }
 
-/* Reduced motion: the shimmer's sweep becomes a slow in-place pulse. */
 @media (prefers-reduced-motion: reduce) {
   .mp-skeleton {
-    background: var(--color-bg-active);
-    animation: mp-skeleton-pulse var(--duration-loop) var(--ease-in-out) infinite;
+    animation-name: mp-skeleton-pulse;
   }
 }

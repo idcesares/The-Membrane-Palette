@@ -6,6 +6,7 @@
   <title>Presentation composition · The Membrane Palette</title>
   <link rel="stylesheet" href="../membrane.css">
   <link rel="stylesheet" href="composition.css">
+  <link rel="stylesheet" href="presentation.css">
 </head>
 <body class="composition-page composition-deck-page">
   <a class="mp-skip-link" href="#main">Skip to presentation</a>
@@ -16,61 +17,87 @@
     </div>
   </header>
   <aside class="mp-container mp-section composition-deck-intro" data-size="sm" aria-label="Reading and printing this presentation">
-    <p class="mp-text" data-measure>Six canvases, one argument. Read vertically on a phone or print six landscape pages using the browser's CSS page size. Every canvas contains illustrative content.</p>
+    <p class="mp-text" data-measure>Six slides about how to read learning traces. Read online or <a class="mp-link" href="../docs/composition/previews/keep-the-question-in-view.pdf" download>download the landscape PDF</a>. The examples are illustrative.</p>
   </aside>
   <main class="composition-deck" id="main">
-    <section class="composition-slide mp-surface" id="opening" aria-labelledby="opening-title">
-      <p class="composition-kicker">01 / Opening · The Membrane Palette</p>
-      <h1 class="type-display composition-slide__heading" id="opening-title">Keep the question in view.</h1>
-      <p class="mp-text type-body-lg composition-slide__statement">A learning trace becomes useful when we can explain what it represents, and what it leaves out.</p>
-      <div class="composition-slide__footer"><span class="type-small">Illustrative argument · No study or findings</span><a class="mp-link" href="#question">Read the question</a></div>
-    </section>
-    <section class="composition-slide mp-surface" data-tone="secondary" id="question" aria-labelledby="question-title">
-      <p class="composition-kicker">02 / Question</p>
-      <h2 class="type-display composition-slide__heading" id="question-title">A return visit. Several possible meanings.</h2>
-      <p class="mp-text type-body-lg composition-slide__statement">Revising a concept. Checking a detail. Helping a peer. The same event could belong to different experiences.</p>
-      <div class="composition-slide__footer"><span class="type-small">Illustrative possibilities · No participant accounts</span><a class="mp-link" href="#translation">Examine the relationship</a></div>
-    </section>
-    <section class="composition-slide mp-surface" id="translation" aria-labelledby="translation-title">
-      <p class="composition-kicker">03 / Translation</p>
-      <h2 class="type-display composition-slide__heading" id="translation-title">Keep the experience beside the record.</h2>
-      <figure class="composition-diagram">
-        <ol class="composition-flow" aria-label="The relationship between experience and record">
-          <li><span class="composition-flow__label">Human</span><p class="mp-text">A learner returns.</p></li>
-          <li><span class="composition-flow__label">Membrane</span><p class="mp-text">Ask what it meant.</p></li>
-          <li><span class="composition-flow__label">Digital</span><p class="mp-text">A page was opened.</p></li>
-        </ol>
-        <figcaption class="mp-text type-small" data-tone="muted">Interpretation connects the experience to its partial digital representation.</figcaption>
-      </figure>
-      <div class="composition-slide__footer"><span class="type-small">Illustrative conceptual diagram</span><a class="mp-link" href="#method">Consider a method</a></div>
-    </section>
-    <section class="composition-slide mp-surface" data-tone="secondary" id="method" aria-labelledby="method-title">
-      <p class="composition-kicker">04 / Proposed method</p>
-      <h2 class="type-display composition-slide__heading" id="method-title">Compare. Ask. Document the gaps.</h2>
-      <div class="mp-prose">
-        <ol>
-          <li>Define the question and the events it concerns.</li>
-          <li>Compare consented accounts with the traces, case by case.</li>
-          <li>Record alternative explanations before grouping observations.</li>
-        </ol>
+    <section class="composition-slide deck-cover mp-surface" data-theme="dark" id="opening" aria-labelledby="opening-title">
+      <p class="composition-kicker deck-index"><span>01 / 06</span><span>Learning traces</span></p>
+      <div class="deck-cover__copy">
+        <h1 class="composition-slide__heading" id="opening-title">Keep the question in view.</h1>
+        <p class="composition-slide__statement">A learning trace becomes useful when we can explain what it represents and what it leaves out.</p>
       </div>
-      <div class="composition-slide__footer"><span class="type-small">Illustrative method sketch · Not a study protocol</span><a class="mp-link" href="#limitation">Keep the qualification</a></div>
+      <picture class="deck-cover__art">
+        <source media="screen and (max-width: 64rem)" srcset="../brand/visuals/passage-dark.svg">
+        <img src="../brand/visuals/passage-slide-left-dark.svg" alt="" width="1600" height="900">
+      </picture>
+      <div class="composition-slide__footer"><span>Illustrative argument</span><a class="mp-link" href="#question">Read the question</a></div>
     </section>
-    <section class="composition-slide mp-surface" id="limitation" aria-labelledby="limitation-title">
-      <p class="composition-kicker">05 / Qualification</p>
-      <h2 class="type-display composition-slide__heading" id="limitation-title">Agreement is still an interpretation.</h2>
-      <p class="mp-text type-body-lg composition-slide__statement">An account and a trace may agree. That alone would not establish that an intervention caused learning.</p>
-      <div class="composition-slide__footer"><span class="type-small">Illustrative reasoning · No causal result claimed</span><a class="mp-link" href="#next-step">Carry the question forward</a></div>
+    <section class="composition-slide deck-question mp-surface" id="question" aria-labelledby="question-title">
+      <p class="composition-kicker deck-index"><span>02 / 06</span><span>Question</span></p>
+      <h2 class="composition-slide__heading" id="question-title">A return visit. Several possible meanings.</h2>
+      <div class="deck-question__pair">
+        <div class="deck-question__account">
+          <h3 class="deck-label">Possible experiences</h3>
+          <ul>
+            <li>Revising a concept</li>
+            <li>Checking a detail</li>
+            <li>Helping a peer</li>
+          </ul>
+        </div>
+        <div class="deck-question__trace">
+          <h3 class="deck-label">Recorded event</h3>
+          <p><code>page_open</code></p>
+          <dl><dt>Resource</dt><dd>Concept notes</dd></dl>
+        </div>
+      </div>
+      <div class="composition-slide__footer"><span>Illustrative examples</span><a class="mp-link" href="#translation">Examine the relationship</a></div>
     </section>
-    <section class="composition-slide mp-surface" data-tone="secondary" id="next-step" aria-labelledby="next-title">
-      <p class="composition-kicker">06 / Next step</p>
-      <h2 class="type-display composition-slide__heading" id="next-title">What evidence would change your reading?</h2>
-      <p class="mp-text type-body-lg composition-slide__statement">Name the missing context before making a stronger claim.</p>
-      <div class="composition-slide__footer"><span class="type-small">Illustrative discussion prompt · The Membrane Palette</span><a class="mp-link" href="#opening">Return to the opening</a></div>
+    <section class="composition-slide deck-translation mp-surface" id="translation" aria-labelledby="translation-title">
+      <p class="composition-kicker deck-index"><span>03 / 06</span><span>Translation</span></p>
+      <h2 class="composition-slide__heading" id="translation-title">Keep the experience beside the record.</h2>
+      <figure class="deck-diagram">
+        <ol aria-label="The relationship between experience and record">
+          <li><div class="deck-diagram__node"><span class="deck-label">Experience</span><strong>A learner returns.</strong></div><span class="deck-diagram__line" aria-hidden="true"></span></li>
+          <li><div class="deck-diagram__node"><span class="deck-label">Interpretation</span><strong>Ask what the return meant.</strong></div><span class="deck-diagram__line" aria-hidden="true"></span></li>
+          <li><div class="deck-diagram__node"><span class="deck-label">Record</span><strong>A page was opened.</strong></div></li>
+        </ol>
+        <figcaption>Interpretation connects the experience to its partial digital representation.</figcaption>
+      </figure>
+      <div class="composition-slide__footer"><span>Conceptual diagram</span><a class="mp-link" href="#method">Consider a method</a></div>
+    </section>
+    <section class="composition-slide deck-method mp-surface" id="method" aria-labelledby="method-title">
+      <p class="composition-kicker deck-index"><span>04 / 06</span><span>Proposed method</span></p>
+      <h2 class="composition-slide__heading" id="method-title">Compare. Ask. Document the gaps.</h2>
+      <ol class="deck-method__steps">
+        <li><strong>Define the question.</strong><span>Identify the events it concerns.</span></li>
+        <li><strong>Compare case by case.</strong><span>Read consented accounts alongside traces.</span></li>
+        <li><strong>Keep alternatives visible.</strong><span>Record other explanations before grouping observations.</span></li>
+      </ol>
+      <div class="composition-slide__footer"><span>Illustrative method sketch</span><a class="mp-link" href="#limitation">Keep the qualification</a></div>
+    </section>
+    <section class="composition-slide deck-qualification mp-surface" data-theme="dark" id="limitation" aria-labelledby="limitation-title">
+      <p class="composition-kicker deck-index"><span>05 / 06</span><span>Qualification</span></p>
+      <div class="deck-qualification__signal" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="deck-qualification__copy">
+        <h2 class="composition-slide__heading" id="limitation-title">Agreement is still an interpretation.</h2>
+        <p class="composition-slide__statement">An account and a trace may agree. Establishing whether an intervention caused learning requires additional evidence.</p>
+      </div>
+      <div class="composition-slide__footer"><span>Causal limitation</span><a class="mp-link" href="#next-step">Carry the question forward</a></div>
+    </section>
+    <section class="composition-slide deck-close mp-surface" id="next-step" aria-labelledby="next-title">
+      <p class="composition-kicker deck-index"><span>06 / 06</span><span>Next step</span></p>
+      <div class="deck-close__card">
+        <h2 class="composition-slide__heading" id="next-title">What evidence would change your reading?</h2>
+        <div class="deck-close__prompt">
+          <p class="deck-label">Discussion prompt</p>
+          <p class="composition-slide__statement">Name the missing context before making a stronger claim.</p>
+        </div>
+      </div>
+      <div class="composition-slide__footer"><span>The Membrane Palette</span><a class="mp-link" data-variant="quiet" href="#opening">Return to the opening</a></div>
     </section>
   </main>
   <footer class="composition-footer"><div class="mp-container mp-stack" data-gap="4">
-    <p class="mp-text type-small">Composition note: open statement, question, diagram, method, qualification, closing. The method canvas exceeds the calm-slide 30-word default so its steps remain explicit. No type is reduced to fit the copy.</p>
+    <p class="mp-text type-small">The six layouts use type, space and connected diagrams to distinguish each part of the argument.</p>
     <p class="mp-text type-small"><a class="mp-link" href="research-explainer.html">Read the full explainer</a> · <a class="mp-link" href="../docs/composition/rubric.md">Review the rendered piece</a></p>
   </div></footer>
 </body>

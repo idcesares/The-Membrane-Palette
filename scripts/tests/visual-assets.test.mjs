@@ -34,14 +34,14 @@ test("standalone visual assets resolve each theme from semantic tokens", async (
   const catalog = JSON.parse(await readFile(path.join(directory, "catalog.json"), "utf8"));
   assert.ok(catalog.assets.length >= 2);
   const referenced = [];
-  for (const asset of catalog.assets) {
+  for (const asset of catalog.assets.flatMap(asset => [asset, ...(asset.presets ?? [])])) {
     for (const [theme, colors] of [["light", ["#123456", "#abcdef"]], ["dark", ["#fedcba", "#654321"]]]) {
       const file = asset.files[theme];
       assert.equal(path.basename(file), file, "downloads stay beside the catalog");
       referenced.push(file);
       const svg = await readFile(path.join(directory, file), "utf8");
       assert.match(svg, /<svg[^>]+xmlns="http:\/\/www.w3.org\/2000\/svg"/);
-      assert.match(svg, /viewBox="0 0 \d+ \d+"/);
+      assert.ok(svg.includes(`viewBox="0 0 ${asset.width} ${asset.height}"`));
       assert.match(svg, /<title[^>]*>[^<]+<\/title>/);
       assert.match(svg, /<desc[^>]*>[^<]+<\/desc>/);
       for (const color of colors) assert.ok(svg.includes(color), `${file} must resolve ${color}`);
@@ -49,6 +49,31 @@ test("standalone visual assets resolve each theme from semantic tokens", async (
     }
   }
   assert.deepEqual((await readdir(directory)).filter(f => f.endsWith(".svg")).sort(), referenced.sort());
+});
+
+test("Passage publishes a distinct composition for each format and title side", async () => {
+  render();
+  const directory = path.join(fixture, "brand/visuals");
+  const catalog = JSON.parse(await readFile(path.join(directory, "catalog.json"), "utf8"));
+  const passage = catalog.assets.find(asset => asset.id === "passage");
+  assert.equal(passage.files.light, "passage-light.svg");
+
+  const sizes = { website: [1440, 640], slide: [1600, 900], portrait: [900, 1200] };
+  assert.equal(passage.presets?.length, 6, "three formats have two title placements each");
+  for (const [format, size] of Object.entries(sizes)) {
+    const compositions = [];
+    for (const side of ["left", "right"]) {
+      const preset = passage.presets.find(entry => entry.format === format && entry.titleSide === side);
+      assert.ok(preset, `${format} supports a ${side} title`);
+      assert.deepEqual([preset.width, preset.height], size);
+      for (const theme of ["light", "dark"]) assert.equal(preset.files[theme], `passage-${format}-${side}-${theme}.svg`);
+      const svg = await readFile(path.join(directory, preset.files.light), "utf8");
+      const placement = svg.match(/<g transform="([^"]+)">/);
+      assert.ok(placement, `${preset.files.light} places the complete Passage motif`);
+      compositions.push(placement[1]);
+    }
+    assert.notEqual(...compositions, `${format} positions the motif for the title side`);
+  }
 });
 
 test("visual asset generation is repeatable without random geometry", async () => {

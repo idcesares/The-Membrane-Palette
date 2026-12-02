@@ -10,7 +10,8 @@ Start with one sentence: **what should this person understand or be able to do a
 |---|---|---|
 | Invite someone to learn | [Workshop](../../examples/workshop.html) | Human opening, a visible learning journey, practical preparation |
 | Explain a research question | [Research explainer](../../examples/research-explainer.html) | Question, relationship diagram, method, limitation |
-| Present an argument | [Presentation](../../examples/presentation.html) | Opening, question, translation, method, qualification, next step |
+| Present an argument | [Presentation](../../examples/presentation.html) · [PDF](previews/keep-the-question-in-view.pdf) | Illustrated cover, paired trace and interpretations, translation diagram, method, qualification and discussion |
+| Adapt an exercise for social | [Social kit](../../examples/social-kit.html) | Square profile crop, three vertical Stories and a 4:5 feed post |
 | Find and inspect a resource | [Resource explorer](../../examples/resource-explorer.html) | Search/filter, adaptive list/detail, bilingual content and recoverable sample states |
 | Enter, review and confirm information | [Form journey](../../examples/form-journey.html) | Focused error summary, retained answers, review/edit, local failure/retry and confirmation |
 | Give a piece visual character | [Visual language](../../examples/visual-language.html) | Original organic/structural motifs across a website opening, presentation cover and teaching card; editable SVG catalog |
@@ -52,7 +53,9 @@ These are starting points, not new token values or universal limits. The [creati
 | Web page | Fluid container; reading copy near the existing `--measure` (65ch) | Reflow diagrams and columns at narrow widths; preserve the DOM reading order |
 | Editorial slide | 16:9; one idea; usually no more than 30 words | Cut copy before reducing type. The presentation reference prints as six landscape pages |
 | Evidence or technical slide | Question + one diagram/table + method or source + qualification | More than 30 words is valid when needed for interpretation; inspect the full-size export and keep the first read obvious |
-| Social card | Square 1080×1080 or portrait 1080×1350; one statement and one support | Test the image at phone-feed size; move supporting detail into the caption or another card |
+| Social profile | 1080×1080 source with a circle crop | Center the face within the circle, preview at thumbnail size and use the actual photograph |
+| Story sequence | 1080×1920 per frame, one action per frame | Reserve space for platform UI and let the change in artwork advance the exercise |
+| Feed post | 1080×1350, portrait | Give the first line a clear focal point. Keep supporting detail in the caption or a follow-up card |
 | Poster or one-pager | A4/A3 portrait; opening, evidence, reading path, provenance | Inspect a print at its intended size. Keep captions and source text readable; split the piece before shrinking them |
 
 For fixed canvases, choose type and margins relative to the available short side, then check the actual export. Web `clamp()` sizes depend on the viewport and do not automatically become a print scale. The presentation sets print-specific layout and type from existing tokens. Its screen view reflows vertically, rather than scaling a tiny slide to fit a phone.
@@ -60,6 +63,12 @@ For fixed canvases, choose type and margins relative to the available short side
 The deck uses the named `membrane-slide` print page. Its landscape size, zero margins and hidden navigation apply only to the presentation; the workshop and research page retain the reader's selected paper size and their own header/footer.
 
 For pt-BR, adapt the wording and set `lang="pt-BR"`; allow longer labels to reflow and use `Intl` for dates and numbers. Translate the sample-content labels too. Follow [VOICE.md](../../VOICE.md) for register, [PROFILE.md](../../PROFILE.md) for personal facts, and [BRAND-VOICE.md](../../BRAND-VOICE.md) for public expression.
+
+## Presentation and social references
+
+The presentation uses a consistent grid and type hierarchy across six layouts. The cover introduces the motif. The evidence slide pairs one visible trace with several possible readings. The translation slide makes the relationship directional, and the split method slide gives the steps a separate reading order. A dark caveat frames the limit before the deck closes with a prompt. Compare how IBM applies a shared grid across different compositions. [IBM Design Language layout](https://www.ibm.com/design/language/layout/overview/) · [IBM Developer presentation templates](https://www.ibm.com/brand/experience-guides/developer/implementation/templates/)
+
+The social kit keeps the drawing exercise recognizable across formats. The profile uses a tight photographic crop and a thumbnail check. The feed post gives the exercise a single strong opening. The Story sequence uses a curved line, a routed line and an overlay so each frame adds an instruction. Spotify Wrapped’s recurring motif across individual share cards was a reference for keeping the sequence recognizable. [Spotify Wrapped design](https://newsroom.spotify.com/2024-12-04/10-years-spotify-wrapped/) Essential Story copy occupies the central area, using Meta's paid placement guidance as a conservative reference. Check the final overlay in the target placement. [Meta Instagram Stories image guidance](https://en-gb.facebook.com/business/ads-guide/update/image/instagram-story)
 
 ## Inspect before handing over
 
@@ -70,6 +79,7 @@ Preview images are entry points, not visual regression baselines. Regenerate the
 ```bash
 npm run build:system
 npm run render:composition
+npm run render:social-kit
 ```
 
 | Reference | Light preview | Dark preview |
@@ -101,7 +111,7 @@ The renderer also captures a phone preview for each reference and each of the si
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="previews/presentation-dark.png">
-  <img src="previews/presentation-light.png" alt="Opening canvas of an illustrative presentation: Keep the question in view. A large serif heading leads, with one supporting statement and a quiet source and navigation line.">
+  <img src="previews/presentation-light.png" alt="Opening canvas of an illustrative presentation: Keep the question in view. A large serif heading and Passage illustration share the canvas.">
 </picture>
 
 ## Relationship to RSE

@@ -9,6 +9,8 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 
 ### Added
 
+- Passage artwork presets for website openings, slides and portrait cards. The visual specimen previews English and Brazilian Portuguese titles and offers themed SVG downloads. A keyboard-operated motion study shows a drawn gesture and a stepped route through the same four points.
+
 - **Component-token contrast gate:** `npm run build:components` now measures the pairs each component paints through its `--mp-*` knobs (`COMPONENT_GATE`, 258 checks across 13 components), for the defaults and for every tone, variant or state rule that reassigns a knob, in both modes and over page and card surfaces. The token gate only measured semantic pairs, so a variant could pair two individually valid tokens below the minimum without failing. The WCAG math moved to `scripts/lib/contrast.mjs`, shared by both gates. The showcase lists every gated pair in a generated Component Contrast table under the token matrix (worst case per mode, linked to each reference page).
 - **Component reference pages:** `reference/` holds one generated page per component (and an index): live examples with their HTML, the README guidance, classes, attributes and states, component tokens with resolved light and dark values, and the contrast pairs the build verified. The showcase gallery links each component to its page; the pages ship on the site and are covered by html-validate, axe in both themes, the link and self-containment checks. The manifest gains `contrast` per component (worst ratio per pair and mode, with the rule it came from).
 - **Token values module:** `tokens/tokens.mjs` (+ `tokens.d.mts`, exported as `./tokens.mjs`) gives every public token's CSS reference and light/dark color values, with `tokenValue(name, scheme)` and `chartColors(scheme)`, for canvas, chart libraries and native code. Names are exactly `MpToken`: primitives and deprecated aliases don't compile.
@@ -25,6 +27,8 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 - **Delivery and coverage:** the showcase, README, specification and generated agent index link to composition guidance; the site build ships and inlines it. Accessibility, phone-overflow and link suites discover every example page, with additional deck navigation, enlarged-text and print checks.
 
 ### Changed
+
+- Skeletons breathe in place over a 3.2-second opacity cycle. Reduced motion narrows the change in opacity.
 
 - Browser CI uses Ubuntu 24.04, which is supported by the pinned Playwright release; the moving `ubuntu-latest` label now selects an unsupported Ubuntu 26.04 host.
 - Action labels now prioritize a concise, clear verb phrase over a universal three-word limit; translation and enlarged-text readability determine when additional words are necessary.

@@ -23,6 +23,7 @@
 .composition-visual-cover-content h3 { font-family: var(--font-serif); font-size: clamp(var(--text-h2), 4.7vw, var(--space-16)); line-height: var(--leading-display); letter-spacing: var(--tracking-display); font-weight: var(--weight-bold); margin: 0; }
 .composition-visual-cover-content em { font-weight: inherit; color: var(--color-human-text); }
 .composition-visual-cover-footer { padding-block-start: var(--space-6); border-block-start: var(--border-default); }
+.composition-visual-document .composition-passage { border-block-start: var(--border-default); }
 .composition-visual-teaching-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr); gap: var(--space-16); align-items: center; }
 .composition-teaching-card { background: var(--color-bg-secondary); padding: var(--space-8); border: var(--border-default); border-radius: var(--radius-lg); }
 .composition-visual-card-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); padding-block-end: var(--space-4); border-block-end: var(--border-default); }

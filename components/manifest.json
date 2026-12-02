@@ -1928,7 +1928,6 @@
       },
       "tokensUsed": [
         "--color-bg-active",
-        "--color-bg-hover",
         "--duration-loop",
         "--ease-in-out",
         "--radius-full",
