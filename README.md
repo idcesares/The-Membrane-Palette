@@ -65,9 +65,85 @@ When a design element relates to the human side — education, community, ethics
 
 <br>
 
+## Quick Start
+
+### Option A — CDN (jsDelivr, recommended)
+
+Save this as an HTML file and open it in a browser to see a styled button.
+
+```html
+<!-- Everything: tokens + base + components -->
+<link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2.2.0/membrane.css">
+<button class="mp-button" type="button">Save draft</button>
+```
+
+Add the script if you use Tabs, Menu, Combobox or Toast.
+
+```html
+<!-- Adds component behaviors and tooltip Escape and dialog fallbacks -->
+<script src="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2.2.0/components/membrane.js" defer></script>
+```
+
+The fonts come with it: `membrane.css` declares self-hosted Fraunces, Instrument Sans and JetBrains Mono (variable, latin + latin-ext, `font-display: swap`) with size-matched fallbacks, so there is no Google Fonts link to add and almost no layout shift while they load. To start downloading the body font sooner, preload it: `<link rel="preload" href="…/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`.
+
+Only want the tokens? Link `tokens/design-tokens.css` (and optionally `tokens/base.css`) instead — the component bundle is a separate file, `components/membrane-components.css`, and the fonts are `fonts/fonts.css`.
+
+> **Note:** Do not use `raw.githubusercontent.com` — GitHub serves raw files as `text/plain` and browsers reject them as stylesheets. The snippets above are pinned to release `2.2.0` (git tag `v2.2.0`). To follow later compatible 2.x releases, replace `@2.2.0` with `@2`. An unpinned jsDelivr URL tracks the default branch and is not an install target.
+
+### Option B — Tailwind CSS v4
+
+```css
+@import "tailwindcss";
+@import "./membrane-tailwind.css";   /* from tokens/ */
+```
+
+Load `tokens/design-tokens.css` and `fonts/fonts.css` on the page too (the utilities reference the token custom properties, and `font-mp-*` needs the font faces). Tailwind's default palette is removed, so only on-brand utilities exist:
+
+```html
+<button class="bg-mp-primary hover:bg-mp-primary-hover text-mp-on-accent rounded-full px-6 py-2">Join workshop</button>
+<article class="bg-mp-surface-2 text-mp-fg border border-mp-border rounded-mp-lg shadow-mp-raised p-6">
+  <h3 class="font-mp-display text-mp-h3">…</h3>
+</article>
+```
+
+`bg-blue-500`, `text-white` or `rounded-md` simply don't compile, which keeps hand-written and agent-written utility code on-brand. Spacing (`p-4` = `--space-4`) and breakpoints already match.
+
+### Using it from a framework
+
+The library is CSS plus attributes, so it works unchanged in React, Vue, Svelte or Astro. Write the same classes and `data-*` options. For type safety, import the generated types:
+
+```tsx
+import type { MpAttrs } from "…/components/membrane.d.ts";
+
+const save: MpAttrs<"button"> = { "data-variant": "secondary", "data-size": "sm" };
+<button className="mp-button" {...save}>Save draft</button>
+// { "data-variant": "primary" } fails to compile: the CSS has no such option.
+```
+
+Boolean options (`data-icon-only`, `data-full-width`…) are presence attributes: pass `true` to set them and leave them out to unset them.
+
+Where you need literal values rather than CSS — a canvas, a charting library, a native bridge — import the token module. Only public tokens type-check, and the chart palette comes in assignment order:
+
+```js
+import { tokenValue, chartColors } from "https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2.2.0/tokens/tokens.mjs";
+
+const scheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+tokenValue("--color-text-primary", scheme); // "#2A2622" in light
+chartColors(scheme);                         // six series colors, in order
+```
+
+### Option C — Copy the files
+
+Copy `membrane.css` **and the `fonts/` folder next to it**: the stylesheet loads its fonts from `fonts/*.woff2`, and the folder's `OFL-*.txt` files are the font licenses, which must travel with the fonts. Add `components/membrane.js` if you use Tabs, Menu, Combobox or Toast. Regenerate with `npm run build:system` when you fork and modify the sources.
+
+npm distribution isn't set up for now — the CDN link above is the supported integration path until that changes.
+
+<br>
+
 ## What This Is
 
-A **design system with a framework-free CSS component library**. Link one stylesheet, write semantic HTML, and you get the brand: tokens, typography, dark mode, page defaults, self-hosted fonts and 35 accessible components — or use the same tokens from Tailwind, TypeScript, a charting library or a native app.
+A **design system with a framework-free CSS component library**. Link one stylesheet, write semantic HTML, and you get the brand: tokens, typography, dark mode, page defaults, self-hosted fonts and 35 components with automated contrast and accessibility checks — or use the same tokens from Tailwind, TypeScript, a charting library or a native app.
 
 | File | Purpose |
 |------|---------|
@@ -157,76 +233,6 @@ This repo is written to be machine-consumable, not just human-readable. If you'r
 The component API and agent index are **generated from source**, and documented HTML is linted: the build fails if a README example uses a class, attribute value or token the CSS doesn't implement. Composition guidance is authored and reviewed against rendered references.
 
 **The one rule that matters most when editing this repo:** `tokens/membrane.tokens.json` and `components/<name>/<name>.css` are library sources; bundled CSS, token/base/font CSS, the manifest, `llms.txt` and the marked regions of the READMEs, spec and showcase are build output. Local page styles such as `examples/composition.css` are authored sources. CI fails if generated artifacts don't match a fresh `npm run build:system`.
-
-<br>
-
-## Quick Start
-
-### Option A — CDN (jsDelivr, recommended)
-
-```html
-<!-- Everything: tokens + base + components -->
-<link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2.2.0/membrane.css">
-
-<!-- Needed for Tabs, Menu, Combobox and Toast; adds tooltip Escape and dialog fallbacks -->
-<script src="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2.2.0/components/membrane.js" defer></script>
-
-```
-
-The fonts come with it: `membrane.css` declares self-hosted Fraunces, Instrument Sans and JetBrains Mono (variable, latin + latin-ext, `font-display: swap`) with size-matched fallbacks, so there is no Google Fonts link to add and almost no layout shift while they load. To start downloading the body font sooner, preload it: `<link rel="preload" href="…/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`.
-
-Only want the tokens? Link `tokens/design-tokens.css` (and optionally `tokens/base.css`) instead — the component bundle is a separate file, `components/membrane-components.css`, and the fonts are `fonts/fonts.css`.
-
-> **Note:** Do not use `raw.githubusercontent.com` — GitHub serves raw files as `text/plain` and browsers reject them as stylesheets. The snippets above are pinned to release `2.2.0` (git tag `v2.2.0`). To follow later compatible 2.x releases, replace `@2.2.0` with `@2`. An unpinned jsDelivr URL tracks the default branch and is not an install target.
-
-### Option B — Tailwind CSS v4
-
-```css
-@import "tailwindcss";
-@import "./membrane-tailwind.css";   /* from tokens/ */
-```
-
-Load `tokens/design-tokens.css` and `fonts/fonts.css` on the page too (the utilities reference the token custom properties, and `font-mp-*` needs the font faces). Tailwind's default palette is removed, so only on-brand utilities exist:
-
-```html
-<button class="bg-mp-primary hover:bg-mp-primary-hover text-mp-on-accent rounded-full px-6 py-2">Join workshop</button>
-<article class="bg-mp-surface-2 text-mp-fg border border-mp-border rounded-mp-lg shadow-mp-raised p-6">
-  <h3 class="font-mp-display text-mp-h3">…</h3>
-</article>
-```
-
-`bg-blue-500`, `text-white` or `rounded-md` simply don't compile, which keeps hand-written and agent-written utility code on-brand. Spacing (`p-4` = `--space-4`) and breakpoints already match.
-
-### Using it from a framework
-
-The library is CSS plus attributes, so it works unchanged in React, Vue, Svelte or Astro. Write the same classes and `data-*` options. For type safety, import the generated types:
-
-```tsx
-import type { MpAttrs } from "…/components/membrane.d.ts";
-
-const save: MpAttrs<"button"> = { "data-variant": "secondary", "data-size": "sm" };
-<button className="mp-button" {...save}>Save draft</button>
-// { "data-variant": "primary" } fails to compile: the CSS has no such option.
-```
-
-Boolean options (`data-icon-only`, `data-full-width`…) are presence attributes: pass `true` to set them and leave them out to unset them.
-
-Where you need literal values rather than CSS — a canvas, a charting library, a native bridge — import the token module. Only public tokens type-check, and the chart palette comes in assignment order:
-
-```js
-import { tokenValue, chartColors } from "https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2.2.0/tokens/tokens.mjs";
-
-const scheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-tokenValue("--color-text-primary", scheme); // "#2A2622" in light
-chartColors(scheme);                         // six series colors, in order
-```
-
-### Option C — Copy the files
-
-Copy `membrane.css` **and the `fonts/` folder next to it**: the stylesheet loads its fonts from `fonts/*.woff2`, and the folder's `OFL-*.txt` files are the font licenses, which must travel with the fonts. Add `components/membrane.js` if you use Tabs, Menu, Combobox or Toast. Regenerate with `npm run build:system` when you fork and modify the sources.
-
-npm distribution isn't set up for now — the CDN link above is the supported integration path until that changes.
 
 <br>
 
@@ -391,6 +397,8 @@ Fluid type scale from `--text-xs` (0.75rem) to `--text-display` (clamp up to 3.7
 <br>
 
 ## Accessibility
+
+The suite checks contrast and runs axe on documented examples. The [accessibility evidence](docs/accessibility/README.md) records test scope, dated results, and outstanding manual screen-reader and usability checks.
 
 - **Automated contrast gate:** the build verifies every foreground/background pair the UI depends on, in both modes, before writing CSS — text on every surface, button labels on resting *and hover* fills, register and status text on their washes (over both page and card surfaces), form-control boundaries and focus rings (WCAG 1.4.11), chart series, and every code syntax color. The full list is generated into `DESIGN-SYSTEM.md` §13.1. A second gate measures what each component actually paints through its `--mp-*` knobs, for every tone, variant and state. A failing pair aborts the build.
 - **Component lint:** components may only use semantic tokens; docs may only show classes and values the CSS implements. CI runs both builds on every push and PR and fails if any generated file is stale.
