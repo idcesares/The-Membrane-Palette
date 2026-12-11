@@ -47,17 +47,36 @@ nav button,nav button[aria-pressed=true]{margin:0;padding:12px 3px;line-height:1
 header small{letter-spacing:.03em}header{gap:5px}strong{font-size:20px}
 aside{padding:18px 0}figure{padding-top:8px}
 }
+
+.field{position:relative;isolation:isolate}
+.field input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y pinch-zoom}
+.field input::-webkit-slider-thumb{width:20%}
+.field input::-moz-range-thumb{width:20%;border:0}
+.field:has(:focus-visible){outline:2px solid var(--sea);outline-offset:-3px}
+.field svg{overflow:visible}
+.cursor{position:absolute;left:var(--x);top:6%;bottom:5%;width:1px;background:var(--ink);pointer-events:none}
+.cursor b,.cursor i{position:absolute;left:50%;transform:translate(-50%,-50%);background:var(--ink);color:var(--paper);white-space:nowrap}
+.cursor b{font:13px monospace;padding:5px 9px;border-radius:3px}
+.cursor i{top:var(--y);border:2px solid var(--paper);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;gap:5px}
+.cursor i:before,.cursor i:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(135deg)}
+.cursor i:after{transform:rotate(-45deg)}
+.field:active i{background:var(--sea)}
+figcaption{padding:0 6% 14px;display:flex;justify-content:space-between}
+.reading{font-weight:bold}
+#lesson{font:15px/1.45 Arial;margin:10px 0 0}
+@media(min-width:761px){section{padding-bottom:clamp(110px,10vw,152px)}article{align-items:stretch}figure{align-self:end}section p{max-width:min(38ch,90%)}}
+@media(max-width:760px){.field{margin-top:18px}.cursor b{font-size:11px;padding:4px;left:var(--offset)}.cursor i{width:30px;height:30px}}
 </style>
 <header><strong>≋ &nbsp; Membrane Lab</strong><small>Isaac D’Césares &nbsp; / &nbsp; Study 01</small></header>
 <nav aria-label="Creative atlas"><button>Living Editorial</button><button>Computational Organic</button><button>Quiet Futurism</button></nav>
 <article>
 <section><span class="tag">Field notes &nbsp; / &nbsp; Photography</span>
 <h1>How long<br>is <em>a wave?</em></h1>
-<p>Would you freeze the spray or follow the water as it pulls away? Slide the shutter speed to see what changes.</p>
+<p>Would you freeze the spray or follow the water as it pulls away? Drag across the artwork to change the shutter speed.</p>
 <button class="primary" id="tryIt">Try it on your R50</button></section>
-<figure><svg viewBox="0 0 640 410" role="img" aria-label="Abstract wave contours merging into a longer trace as exposure increases"></svg><figcaption></figcaption></figure></article>
+<figure><div class="field"><svg viewBox="0 0 640 410" role="img" aria-label="Abstract wave contours merging into a longer trace as exposure increases"></svg><div class="cursor"><b></b><i></i></div><input aria-describedby="lesson" aria-label="Shutter speed" type="range" min="0" max="7" value="3"></div><figcaption></figcaption></figure></article>
 <aside>
-<label>Shutter speed <output></output><input aria-label="Shutter speed" type="range" min="0" max="7" value="3"><span class="row"><small>Freeze</small><small>Trace</small></span></label>
+<div class="reading">Shutter speed <output></output><p id="lesson"></p></div>
 <label>Human / digital <output></output><input aria-label="Human and digital balance" type="range" min="0" max="100" value="75"><span class="row"><small>Grid</small><small>Gesture</small></span></label>
 <label>Contour density <output></output><input aria-label="Contour density" type="range" min="8" max="70" value="42"><span class="row"><small>Sparse</small><small>Dense</small></span></label>
 </aside>
@@ -72,7 +91,7 @@ aside{padding:18px 0}figure{padding-top:8px}
 <script>
 const $=s=>document.querySelector(s), tabs=[...document.querySelectorAll('nav button')], sliders=[...document.querySelectorAll('input')];
 const times=['1/1000','1/500','1/250','1/125','1/60','1/30','1/15','1/8'];
-const notes=['Living Editorial gives the question room to linger. Clay catches the eye before the finer lines draw it toward the water.','Computational Organic puts the wave first. Follow one dot across the field and watch how the traces gather.','Quiet Futurism isolates a single luminous edge. The dark field gives small changes in the trace more weight.'];
+const notes=['In Living Editorial, follow the line beneath the question. It opens into a wave as it reaches the sun.','In Computational Organic, the wave folds into a ring. Watch the gaps between the dots close as exposure lengthens.','In Quiet Futurism, watch where the two colors cross. The finer ripples fade first as the shutter stays open.'];
 let mode=0,pins=[];
 function render(){
  const [t,h,n]=sliders.map(s=>+s.value),a=h/100,b=t/7;
@@ -84,21 +103,43 @@ function render(){
  $('article').className=['','organic','quiet'][mode];
  $('#notes').textContent=notes[mode];
  document.querySelectorAll('output').forEach((el,i)=>el.textContent=[times[t]+' s',h+' / '+(100-h),n][i]);
- $('figcaption').textContent='FIG. 0'+(mode+1)+'  /  '+times[t]+' s  ·  '+(t<3?'Sharp spray':t<5?'Soft edges':'Long trails');
+ const x=.10+.80*b;
+ $('.field').style.setProperty('--x',100*x+'%');
+ $('.field').style.setProperty('--offset',(t===0?9:t===7?-9:0)+'px');
+ $('.cursor b').textContent=times[t]+' s';
+ $('figcaption').innerHTML='<span>Freeze</span><span>Drag to expose</span><span>Trace</span>';
+ $('#lesson').textContent=[
+ 'A thousandth of a second catches individual droplets.',
+ 'Fast spray still looks crisp. Look for the spaces between droplets.',
+ 'The fastest droplets begin to stretch into short marks.',
+ 'The crest holds its shape while the spray softens.',
+ 'Look for a soft edge where the foam meets the water.',
+ 'Separate droplets begin to read as a single gesture.',
+ 'Brace the camera. Let the foam draw a path across the frame.',
+ 'The water leaves a long trace. A still rock gives it scale.'
+ ][t];
  let art='<defs><clipPath id="disc"><circle cx="330" cy="205" r="186"/></clipPath></defs>';
  if(mode===0)art+='<circle cx="422" cy="132" r="92" fill="var(--clay)"/>';
  if(mode===1)art+='<circle cx="330" cy="205" r="186" fill="var(--paper)"/><g clip-path="url(#disc)">';
  if(mode===2)for(let i=0;i<16;i++)art+='<path d="M'+(30+39*i)+' 55v300" stroke="var(--sea)" opacity=".17"/>';
  const {sin,cos,PI}=Math;
+ const extend=mode!==1&&!matchMedia("(max-width:760px)").matches;
+ let handle=205;
  for(let j=0;j<n;j++){
  let u=j/(n-1),d='',color=(j+.5)/n<a?'var(--clay)':'var(--sea)';
- for(let i=0;i<=200;i++){
+ for(let i=extend?-174:0;i<=200;i++){
  let q=i/200,x=q*640,y=225+(u-.5)*(mode===2?84:204)+sin(q*7+u*3)*48+a*42*sin(11*q-4*u)+(1-b)**2*(20*sin(48*q+u*7)+8*sin(113*q+u*11))+b*18*cos(5*q+u*6);
  if(mode===1){let angle=q*PI*2,r=36+u*130+(.25+.13*(1-b))*(48*sin(angle+u*3)+42*a*sin(3*angle-4*u)+25*(1-b)*sin(12*angle+u*7));x=330+r*cos(angle);y=205+r*sin(angle)}
- d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+ if(q<.15 && extend){
+   const w=Math.min(1,(.15-q)/.30),blend=w*w*(3-2*w);
+   y+=(365+12*sin(9*q+u*2)+(u-.5)*19-y)*blend;
+ }
+ if(mode!==1 && j===Math.floor(n/2) && i===Math.round((.1+.8*b)*200))handle=y;
+ d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
  }
  art+='<path d="'+d+(mode===1?'Z':'')+'" stroke="'+color+'" fill="none" stroke-width="'+(1+b*1.7)+'" opacity="'+(.94-b*.46)+'" '+(mode===1?'stroke-dasharray="'+(.6+b*6)+' 4" stroke-linecap="round"':'')+'/>';
  }
+ $('.field').style.setProperty('--y',Math.min(85,Math.max(15,(handle/410-.06)/.89*100))+'%');
  $('svg').innerHTML=art+(mode===1?'</g>':'');
 }
 function set(i,v){mode=i;sliders.forEach((s,k)=>s.value=v[k]);render()}
@@ -117,5 +158,6 @@ function showPins(){
 }
 $('#save').onclick=()=>{pins.push([mode,sliders.map(s=>+s.value)]);showPins()};
 try{pins=JSON.parse(localStorage.getItem('membrane.studies'))||[]}catch{}
+matchMedia('(max-width:760px)').addEventListener('change',render);
 showPins();render()
 </script></html>
