@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thought · Membrane Lab 02</title>
+<style>
+:root{--paper:#faf6ee;--ink:#1a1b1f;--clay:#944425;--sea:#145c56;--line:#c8c1b5}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:auto;padding:0 5vw 40px;max-width:1550px;font:16px/1.5 Arial,sans-serif}
+header,nav,.pair,footer,.scale{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid;padding:20px 0}strong{font:bold 24px Georgia;letter-spacing:-1px}
+small,.tag,output{font:12px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}
+button{background:none;border:0;color:inherit;cursor:pointer;font:inherit;min-height:46px;padding:0}
+nav{justify-content:start;gap:30px;border-bottom:1px solid var(--line)}nav button{padding:15px 0;border-bottom:3px solid transparent;font-size:14px}
+nav button[aria-pressed=true]{border-color:currentColor;color:var(--clay)}
+main{display:grid;grid-template-columns:40% 56%;gap:4%;align-items:center;padding:38px 0}
+.tag{color:var(--clay)}
+h1{font:normal clamp(50px,5.65vw,94px)/.98 Georgia;letter-spacing:-.055em;margin:24px 0}
+em{color:var(--clay)}p{max-width:40ch;margin:16px 0 24px}
+#next{background:var(--ink);color:var(--paper);border-radius:50px;padding:0 21px}
+figure{margin:0;min-width:0}.pair>*{text-align:center;flex:1;color:var(--clay)}.pair>*+*{color:var(--sea)}
+.pair b{font:normal clamp(32px,4vw,60px)/1.1 Georgia;display:block;letter-spacing:-.04em}
+svg{display:block;width:100%;overflow:visible}
+circle{transition:transform .85s cubic-bezier(.22,.72,.12,1)}
+figcaption{font-size:13px;text-align:center}figcaption span{white-space:nowrap}
+#mix{padding-top:18px}input{display:block;width:100%;height:44px;accent-color:var(--sea);cursor:pointer;margin:0}
+output{color:var(--sea);font-weight:bold}
+footer,details{border-top:1px solid var(--line);padding:18px 0}footer p{margin:0;max-width:65ch}summary{cursor:pointer;padding:10px 0}details p{max-width:72ch}
+table{width:100%;max-width:690px;border-collapse:collapse}th,td{padding:8px 0;border-bottom:1px solid var(--line);text-align:left}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){svg.grouped text{animation:reveal .85s both}@keyframes reveal{0%,65%{opacity:0}100%{opacity:1}}}
+@media(prefers-reduced-motion:reduce){circle{transition:none}}
+@media(max-width:820px){main{display:flex;flex-direction:column;gap:22px;padding:22px 0}section,figure{width:100%;max-width:510px}h1{margin:12px 0;font-size:clamp(40px,10vw,56px)}p{margin:12px 0 16px}header{flex-wrap:wrap;padding:14px 0}strong{font-size:20px}small,.tag{font-size:10px}nav{justify-content:space-between;gap:4px}nav button{font-size:13px}footer{align-items:start;flex-direction:column}figcaption{font-size:12px}table{font-size:13px}}
+</style>
+<header><strong>≋ &nbsp; Membrane Lab</strong><small>Isaac D’Césares &nbsp; / &nbsp; Study 02</small></header>
+<nav aria-label="Investigation"><button>01 &nbsp; Observe</button><button>02 &nbsp; Regroup</button><button>03 &nbsp; Test</button></nav>
+<main>
+<section><span class="tag">Thought &nbsp; / &nbsp; Classroom experiment</span>
+<h1></h1><p id="prompt"></p><button id="next"></button></section>
+<figure>
+<div class="pair"><div><small>Method A</small><b></b></div><div><small>Method B</small><b></b></div></div>
+<svg role="img" viewBox="0 0 600 330" aria-label="Student results. Exact counts are in the data table below."></svg>
+<figcaption></figcaption>
+<div id="mix" hidden><label class="scale" for="share">Introductory tasks <output for="share"></output></label>
+<input id="share" type="range" min="0" max="100" step="10" value="50">
+<div class="scale"><small>All advanced</small><small>All introductory</small></div></div>
+</figure>
+</main>
+<footer><small>Field note &nbsp; / &nbsp; Simulated data</small><p id="note" aria-live="polite"></p></footer>
+<details><summary>Inspect the numbers and assumptions</summary>
+<table><caption>Students who passed / students assessed</caption><thead><tr><th>Task</th><th>Method A</th><th>Method B</th></tr></thead>
+<tbody><tr><th>Introductory</th><td>72 / 80</td><td>19 / 20</td></tr><tr><th>Advanced</th><td>6 / 20</td><td>32 / 80</td></tr><tr><th>Overall</th><td>78 / 100</td><td>51 / 100</td></tr></tbody></table>
+<p>Each fictional student completes one task. In Test, both methods receive the same mix of tasks. The projected rate is the introductory pass rate times the introductory share, plus the advanced pass rate times the remaining share. These estimates assume the rates within each level stay fixed.</p>
+<p>This reversal is called Simpson’s paradox. The example gives no information about how students were assigned to methods. Even after adjusting for difficulty, we cannot conclude that a method caused better results.</p>
+</details>
+<script>
+const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
+const svg=$('svg'),ns=svg.namespaceURI,share=$('#share');
+const data=[[[72,80],[6,20]],[[19,20],[32,80]]];
+let step=0;
+const colors=['var(--clay)','var(--sea)'];
+function add(tag,attrs,text=''){
+ const e=document.createElementNS(ns,tag);
+ for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
+ e.textContent=text;svg.append(e);return e
+}
+const dots=[];
+data.forEach((rows,m)=>rows.forEach(([pass,total],r)=>{
+ for(let j=0;j<total;j++){
+ const i=(r?rows[0][1]:0)+j;
+ const node=add('circle',{r:6,stroke:colors[m],'stroke-width':1.6,fill:j<pass?colors[m]:'var(--paper)'});
+ dots.push({node,m,r,j,i,total});
+ }
+}));
+function label(x,y,text,size=19){
+ add('text',{x,y,'text-anchor':'middle',fill:'currentColor','font-family':'Arial','font-size':size},text)
+}
+function project(){
+ const w=+share.value/100;share.setAttribute("aria-valuetext",share.value+" percent introductory");
+ $('output').textContent=share.value+'%';
+ const rates=data.map((rows,m)=>{
+ const rate=100*rows.reduce((sum,[p,n],r)=>sum+p/n*(r?1-w:w),0);
+ all('.pair b')[m].textContent=+rate.toFixed(1)+'%';
+ return rate
+ });
+ svg.querySelectorAll("path,text").forEach(e=>e.remove());
+ for(let i=0;i<=10;i++){
+ let y=290-25*i;
+ add('path',{d:'M55 '+y+'H545',stroke:'var(--line)',opacity:.55});
+ if(i%2===0)label(26,y+6,i*10+'%',16)
+ }
+ rates.forEach((rate,m)=>{
+ const x=150+300*m,y=290-rate*2.5;
+ for(let j=-9;j<=9;j++){
+ const dx=6*j;
+ add('path',{d:'M'+(x+dx)+' 290 Q'+(x-dx*.7)+' '+((290+y)/2)+' '+(x+dx)+' '+y,stroke:colors[m],fill:'none','stroke-width':1.8});
+ }
+ add('path',{d:'M'+(x-58)+' '+y+'h116',stroke:colors[m],'stroke-width':5})
+ });
+ $('#note').textContent='At '+share.value+'% introductory and '+(100-share.value)+'% advanced, B leads by '+ +(rates[1]-rates[0]).toFixed(1)+' percentage points. The mix changes the gap. The lead holds across every shared mix.';
+}
+function show(k){
+ step=k;svg.classList.toggle("grouped",k===1);all('nav button').forEach((el,i)=>el.setAttribute('aria-pressed',i===k));
+ $('h1').innerHTML=['Which method<br><em>works better?</em>','What did we<br><em>overlook?</em>','What if the<br><em>mix matched?</em>'][k];
+ $('#prompt').textContent=['Two groups of 100 students tried different teaching methods. A has the higher pass rate. Before recommending it, what would you want to know?','B leads at both difficulty levels. So why does A lead overall? Follow the dots. Most students in A had the easier task.','Give both groups the same share of introductory tasks. Can you make A come out ahead without changing either method’s results within each level?'][k];
+ $('#next').textContent=['Group by difficulty →','Try a fairer comparison →','Start again'][k];
+ $('#mix').hidden=k!==2;
+ $('figcaption').textContent=k===2?'Projected pass rates for the same task mix':'One dot per student. Solid dots show who passed.';
+ dots.forEach(({node})=>node.style.display=k===2?'none':'');
+ if(k===2)return project();
+ svg.querySelectorAll("path,text").forEach(e=>e.remove());
+ all('.pair b').forEach((el,m)=>el.textContent=k?'':(m?'51%':'78%'));
+ dots.forEach(({node,m,r,j,i,total})=>{
+ const a=i*2.39996,rad=Math.sqrt(i)*13;
+ let x=150+300*m,y=165;
+ if(k===0){x+=Math.cos(a)*rad;y+=Math.sin(a)*rad}
+ else{x+=(j%16-(Math.min(total,16)-1)/2)*15;y=48+155*r+Math.floor(j/16)*15}
+ node.style.transform='translate('+x+'px,'+y+'px)';
+ });
+ if(k)for(let r=0;r<2;r++){
+ label(300,22+155*r,r?'Advanced':'Introductory',22);
+ data.forEach((rows,m)=>{const [p,n]=rows[r];label(150+300*m,139+155*r,p+' / '+n+'   ·   '+Math.round(p/n*100)+'%',22)})
+ }
+ $('#note').textContent=k?'The same 200 students tell a different story once we compare similar tasks. A pass rate alone cannot establish which method caused more learning.':'A leads by 27 percentage points. That describes the two groups. It leaves the reason for the gap open.';
+}
+all('nav button').forEach((b,i)=>b.onclick=()=>show(i));
+$('#next').onclick=()=>{if(step===2)share.value=50;show((step+1)%3)};
+share.oninput=project;show(0)
+</script></html>
