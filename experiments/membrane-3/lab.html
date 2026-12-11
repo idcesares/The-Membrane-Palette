@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Membrane Lab · Time in a wave</title>
+<style>
+/* Portable study, frozen swatches from the 2.x palette. */
+:root{--paper:#faf6ee;--ink:#1a1b1f;--clay:#944425;--sea:#145c56;--line:#c8c1b5;--mono:12px/1.5 monospace}
+*{box-sizing:border-box}body{margin:auto;max-width:1540px;padding:0 4vw 48px;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid}strong{font: bold 23px Georgia;letter-spacing:-1px}
+small,.tag,output{font:var(--mono);letter-spacing:.07em;text-transform:uppercase}
+button,summary{cursor:pointer;min-height:44px;font:inherit;color:inherit}
+button{background:none;border:1px solid var(--line);border-radius:30px;padding:8px 17px}
+button[aria-pressed=true],.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+nav{justify-content:start;padding:20px 0}nav button{font-size:14px}
+article{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:43% 57%;align-items:center;border-block:1px solid var(--line);min-height:430px}
+section{padding:42px 0 42px 2vw;z-index:1}
+h1{font:normal clamp(52px,6.3vw,98px)/.96 Georgia;letter-spacing:-.055em;margin:24px 0}
+em,.tag{color:var(--clay)}p{max-width:40ch;margin:16px 0 24px}
+figure{margin:0}svg{display:block;width:100%}figcaption{text-align:right;font:var(--mono);padding:0 16px 14px}
+.organic{grid-template-columns:54% 46%;background:#f0ebe1}.organic section{order:2;padding:36px 3vw}.organic h1{font-family:Arial;font-weight:600;letter-spacing:-.07em}
+.quiet{--ink:#faf6ee;--paper:#1a1b1f;--clay:#efaa84;--sea:#70c7ba;background:var(--paper);color:var(--ink);grid-template-columns:46% 54%}
+.quiet h1{font:normal clamp(42px,5vw,78px)/1.07 Arial;letter-spacing:-.05em}.quiet em{font-style:normal}
+aside{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4vw;padding:26px 0}
+input{width:100%;accent-color:var(--sea);margin:0;height:34px;cursor:pointer}
+label{font-weight:bold}output{color:var(--sea);font-weight:bold}
+footer,details{border-top:1px solid var(--line);padding:16px 0}summary{font-weight:bold;padding:10px 0}details p{max-width:68ch}
+#notes{max-width:65ch;margin:0}dialog{width:min(460px,92%);background:var(--paper);color:inherit;border:1px solid;padding:28px}dialog::backdrop{background:#1a1b1faa}h2{font:36px Georgia;margin:0}
+@media(max-width:760px){header{padding:14px 0}header small{font-size:10px}nav{gap:5px}nav button{font-size:12px;padding:7px 10px}article,.organic,.quiet{display:flex;flex-direction:column;align-items:stretch}section,.organic section{padding:24px 12px 0;order:0}h1{margin:14px 0}figure{width:100%;max-width:460px;margin:auto}aside{grid-template-columns:1fr;gap:18px}figcaption{font-size:10px}p{margin:12px 0 16px}}
+</style>
+<header><strong>≋ &nbsp; Membrane Lab</strong><small>Isaac D’Césares &nbsp; / &nbsp; Study 01</small></header>
+<nav aria-label="Creative atlas"><button>Living Editorial</button><button>Computational Organic</button><button>Quiet Futurism</button></nav>
+<article>
+<section><span class="tag">Field notes &nbsp; / &nbsp; Photography</span>
+<h1>How long<br>is <em>a wave?</em></h1>
+<p>At the water’s edge, two photographs taken a second apart can feel like different places. How much time would you let into the frame?</p>
+<button class="primary" id="tryIt">Try it on your R50 ↗</button></section>
+<figure><svg viewBox="0 0 640 410" role="img" aria-label="Abstract wave contours merging into a longer trace as exposure increases"></svg><figcaption></figcaption></figure></article>
+<aside>
+<label>Shutter speed <output></output><input aria-label="Shutter speed" type="range" min="0" max="7" value="3"><span class="row"><small>Freeze</small><small>Trace</small></span></label>
+<label>Human / digital <output></output><input aria-label="Human and digital balance" type="range" min="0" max="100" value="75"><span class="row"><small>Grid</small><small>Gesture</small></span></label>
+<label>Contour density <output></output><input aria-label="Contour density" type="range" min="8" max="70" value="42"><span class="row"><small>Sparse</small><small>Dense</small></span></label>
+</aside>
+<footer><p id="notes"></p><div class="row"><button id="reset">Reset</button><button id="save">Pin study +</button></div></footer>
+<div id="pins" class="row"></div>
+<details><summary>Constitution &nbsp; / &nbsp; Why this study exists</summary>
+<p><b>Curiosity.</b> A simple question invites you to predict what the wave will do. A precise control lets you challenge that prediction.</p>
+<p><b>Connection.</b> A moment at the shore gives an abstract fraction of a second a human scale. The contours are an illustration, not a physical simulation.</p>
+<p><b>Possibility.</b> Leave the screen with a two-frame assignment. Decide for yourself which image tells the story.</p>
+<p>Stillness is the default. Every line responds to a choice. The lesson must survive if the illustration disappears.</p></details>
+<dialog><h2>Two frames, one tide.</h2><p>In daylight, choose Tv on your Canon R50 and Auto ISO. Frame moving water with a fixed point in view. Try 1/1000 s, then 1/15 s. Brace the camera for the slower exposure.</p><p>If the aperture value blinks, adjust the speed until it stops or try softer light. Compare the edge of the foam with the fixed point. Which frame feels more like standing there?</p><form method="dialog"><button class="primary">Back to the wave</button></form></dialog>
+<script>
+const $=s=>document.querySelector(s), tabs=[...document.querySelectorAll('nav button')], sliders=[...document.querySelectorAll('input')];
+const times=['1/1000','1/500','1/250','1/125','1/60','1/30','1/15','1/8'];
+const notes=['Living Editorial gives the question room to linger. Clay catches the eye before the finer lines draw it toward the water.','Computational Organic puts the wave first. Follow one dot across the field and watch how the traces gather.','Quiet Futurism isolates a single luminous edge. The dark field gives small changes in the trace more weight.'];
+let mode=0,pins=[];
+function render(){
+ const [t,h,n]=sliders.map(s=>+s.value),a=h/100,b=t/7;
+ tabs.forEach((el,i)=>el.setAttribute('aria-pressed',i===mode));
+ $('article').className=['','organic','quiet'][mode];
+ $('#notes').textContent=notes[mode];
+ document.querySelectorAll('output').forEach((el,i)=>el.textContent=[times[t]+' s',h+' / '+(100-h),n][i]);
+ $('figcaption').textContent='FIG. 0'+(mode+1)+'  /  '+times[t]+' s  ·  '+(t<3?'Sharp spray':t<5?'Soft edges':'Long trails');
+ let art='<defs><clipPath id="disc"><circle cx="330" cy="205" r="186"/></clipPath></defs>';
+ if(mode===0)art+='<circle cx="422" cy="132" r="92" fill="var(--clay)"/>';
+ if(mode===1)art+='<circle cx="330" cy="205" r="186" fill="var(--paper)"/><g clip-path="url(#disc)">';
+ if(mode===2)for(let i=0;i<16;i++)art+='<path d="M'+(30+39*i)+' 55v300" stroke="var(--sea)" opacity=".17"/>';
+ const {sin,cos,PI}=Math;
+ for(let j=0;j<n;j++){
+ let u=j/(n-1),d='',color=u<a?'var(--clay)':'var(--sea)';
+ for(let i=0;i<=200;i++){
+ let q=i/200,x=q*640,y=225+(u-.5)*(mode===2?84:204)+sin(q*7+u*3)*48+a*42*sin(11*q-4*u)+(1-b)*12*sin(48*q+u*7)+b*18*cos(5*q+u*6);
+ if(mode===1){let angle=q*PI*2,r=35+u*146+(y-225)*.26;x=330+r*cos(angle);y=205+r*sin(angle)}
+ d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+ }
+ art+='<path d="'+d+'" stroke="'+color+'" fill="none" stroke-width="'+(1+b*1.7)+'" opacity="'+(.94-b*.46)+'" '+(mode===1?'stroke-dasharray="'+(.6+b*6)+' 4" stroke-linecap="round"':'')+'/>';
+ }
+ $('svg').innerHTML=art+(mode===1?'</g>':'');
+}
+function set(i,v){mode=i;sliders.forEach((s,k)=>s.value=v[k]);render()}
+tabs.forEach((el,i)=>el.onclick=()=>{mode=i;render()});
+sliders.forEach(s=>s.oninput=render);
+$('#tryIt').onclick=()=>$('dialog').showModal();
+$('#reset').onclick=()=>set(mode,[3,75,42]);
+function showPins(){
+ $('#pins').replaceChildren();
+ pins.forEach(([i,v],k)=>{
+ const btn=document.createElement('button');btn.textContent=tabs[i].textContent+' · '+times[v[0]]+' s · '+v[1]+'% · '+v[2];btn.onclick=()=>set(i,v);
+ const del=document.createElement('button');del.textContent='×';del.setAttribute('aria-label','Remove study '+(k+1));del.onclick=()=>{pins.splice(k,1);showPins()};
+ const group=document.createElement('div');group.append(btn,del);$('#pins').append(group)
+ });
+ try{localStorage.setItem('membrane.studies',JSON.stringify(pins))}catch{}
+}
+$('#save').onclick=()=>{pins.push([mode,sliders.map(s=>+s.value)]);showPins()};
+try{pins=JSON.parse(localStorage.getItem('membrane.studies'))||[]}catch{}
+showPins();render()
+</script></html>
