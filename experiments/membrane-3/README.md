@@ -33,3 +33,9 @@ Hold the controls fixed while switching directions. Pin a favorite, then move th
 Record what drew attention, when the idea became clear, and what someone would try next. Distinguish observed behavior from taste. Compare an unbranded still, a keyboard-only pass, a narrow screen and a version without artwork. Verify contrast and focus before promotion.
 
 Next, test the same principle in a research abstract and a dense tool. Promote a pattern only where it serves the reader. Keep experimental styles isolated until mapped to semantic tokens. This portable sketch uses a frozen palette and system fonts. Production components, agent contracts, distribution and releases remain unchanged.
+
+## Study 02 · Thought
+
+Open [Thought](./thought.html) offline. Compare two teaching methods, regroup the same 200 fictional observations by task difficulty, then vary a shared mix. Counts and assumptions are available below the visualization.
+
+Design hypothesis — keeping each observation identifiable through movement helps readers see how a comparison can reverse. Ask readers what changed and what stayed fixed. Try again with reduced motion. Can they explain why the observed rates alone cannot establish causation?
