@@ -26,14 +26,35 @@ label{font-weight:bold}output{color:var(--sea);font-weight:bold}
 footer,details{border-top:1px solid var(--line);padding:16px 0}summary{font-weight:bold;padding:10px 0}details p{max-width:68ch}
 #notes{max-width:65ch;margin:0}dialog{width:min(460px,92%);background:var(--paper);color:inherit;border:1px solid;padding:28px}dialog::backdrop{background:#1a1b1faa}h2{font:36px Georgia;margin:0}
 @media(max-width:760px){header{padding:14px 0}header small{font-size:10px}nav{gap:5px}nav button{font-size:12px;padding:7px 10px}article,.organic,.quiet{display:flex;flex-direction:column;align-items:stretch}section,.organic section{padding:24px 12px 0;order:0}h1{margin:14px 0}figure{width:100%;max-width:460px;margin:auto}aside{grid-template-columns:1fr;gap:18px}figcaption{font-size:10px}p{margin:12px 0 16px}}
+nav{gap:0;padding:0}
+nav button,nav button[aria-pressed=true]{background:none;color:var(--ink);border:none;border-radius:0;border-bottom:3px solid transparent;padding:17px 0 14px;margin-right:32px}
+nav button[aria-pressed=true]{color:var(--clay);border-color:currentColor;font-weight:normal}
+output{float:right;font:500 15px monospace;text-transform:none;letter-spacing:0}
+input{appearance:none;background:transparent;height:44px;display:block}
+input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,var(--sea) var(--fill),var(--line) var(--fill))}
+input::-webkit-slider-thumb{appearance:none;background:var(--paper);border:3px solid var(--sea);width:17px;height:17px;border-radius:50%;margin-top:-7px}
+input::-moz-range-track{background:var(--line);height:2px}
+input::-moz-range-progress{background:var(--sea);height:2px}
+input::-moz-range-thumb{background:var(--paper);border:3px solid var(--sea);border-radius:50%}
+#tryIt:after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 2px 1px 12px}
+#pins>div{display:flex;align-items:center;max-width:100%;margin-bottom:12px}
+#pins button{font-size:14px}
+#pins button+button{min-width:44px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;box-shadow:0 0 0 6px var(--sea)}
+@media(max-width:760px){
+nav{display:grid;grid-template-columns:1fr 1.55fr 1fr}
+nav button,nav button[aria-pressed=true]{margin:0;padding:12px 3px;line-height:1.35;font-size:clamp(12px,3.4vw,14px);text-wrap:balance}
+header small{letter-spacing:.03em}header{gap:5px}strong{font-size:20px}
+aside{padding:18px 0}figure{padding-top:8px}
+}
 </style>
 <header><strong>≋ &nbsp; Membrane Lab</strong><small>Isaac D’Césares &nbsp; / &nbsp; Study 01</small></header>
 <nav aria-label="Creative atlas"><button>Living Editorial</button><button>Computational Organic</button><button>Quiet Futurism</button></nav>
 <article>
 <section><span class="tag">Field notes &nbsp; / &nbsp; Photography</span>
 <h1>How long<br>is <em>a wave?</em></h1>
-<p>At the water’s edge, two photographs taken a second apart can feel like different places. How much time would you let into the frame?</p>
-<button class="primary" id="tryIt">Try it on your R50 ↗</button></section>
+<p>Would you freeze the spray or follow the water as it pulls away? Slide the shutter speed to see what changes.</p>
+<button class="primary" id="tryIt">Try it on your R50</button></section>
 <figure><svg viewBox="0 0 640 410" role="img" aria-label="Abstract wave contours merging into a longer trace as exposure increases"></svg><figcaption></figcaption></figure></article>
 <aside>
 <label>Shutter speed <output></output><input aria-label="Shutter speed" type="range" min="0" max="7" value="3"><span class="row"><small>Freeze</small><small>Trace</small></span></label>
@@ -55,6 +76,10 @@ const notes=['Living Editorial gives the question room to linger. Clay catches t
 let mode=0,pins=[];
 function render(){
  const [t,h,n]=sliders.map(s=>+s.value),a=h/100,b=t/7;
+ sliders.forEach((s,i)=>{
+   s.style.setProperty('--fill',100*(s.value-s.min)/(s.max-s.min)+'%');
+   s.setAttribute('aria-valuetext',[times[t]+' seconds',h+'% human, '+(100-h)+'% digital',n+' contours'][i]);
+ });
  tabs.forEach((el,i)=>el.setAttribute('aria-pressed',i===mode));
  $('article').className=['','organic','quiet'][mode];
  $('#notes').textContent=notes[mode];
@@ -66,13 +91,13 @@ function render(){
  if(mode===2)for(let i=0;i<16;i++)art+='<path d="M'+(30+39*i)+' 55v300" stroke="var(--sea)" opacity=".17"/>';
  const {sin,cos,PI}=Math;
  for(let j=0;j<n;j++){
- let u=j/(n-1),d='',color=u<a?'var(--clay)':'var(--sea)';
+ let u=j/(n-1),d='',color=(j+.5)/n<a?'var(--clay)':'var(--sea)';
  for(let i=0;i<=200;i++){
- let q=i/200,x=q*640,y=225+(u-.5)*(mode===2?84:204)+sin(q*7+u*3)*48+a*42*sin(11*q-4*u)+(1-b)*12*sin(48*q+u*7)+b*18*cos(5*q+u*6);
- if(mode===1){let angle=q*PI*2,r=35+u*146+(y-225)*.26;x=330+r*cos(angle);y=205+r*sin(angle)}
+ let q=i/200,x=q*640,y=225+(u-.5)*(mode===2?84:204)+sin(q*7+u*3)*48+a*42*sin(11*q-4*u)+(1-b)**2*(20*sin(48*q+u*7)+8*sin(113*q+u*11))+b*18*cos(5*q+u*6);
+ if(mode===1){let angle=q*PI*2,r=36+u*130+(.25+.13*(1-b))*(48*sin(angle+u*3)+42*a*sin(3*angle-4*u)+25*(1-b)*sin(12*angle+u*7));x=330+r*cos(angle);y=205+r*sin(angle)}
  d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
  }
- art+='<path d="'+d+'" stroke="'+color+'" fill="none" stroke-width="'+(1+b*1.7)+'" opacity="'+(.94-b*.46)+'" '+(mode===1?'stroke-dasharray="'+(.6+b*6)+' 4" stroke-linecap="round"':'')+'/>';
+ art+='<path d="'+d+(mode===1?'Z':'')+'" stroke="'+color+'" fill="none" stroke-width="'+(1+b*1.7)+'" opacity="'+(.94-b*.46)+'" '+(mode===1?'stroke-dasharray="'+(.6+b*6)+' 4" stroke-linecap="round"':'')+'/>';
  }
  $('svg').innerHTML=art+(mode===1?'</g>':'');
 }
