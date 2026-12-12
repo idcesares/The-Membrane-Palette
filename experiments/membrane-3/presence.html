@@ -19,8 +19,13 @@ label{font-weight:bold}footer{border-top:1px solid #c8c1b5;padding:18px 0}footer
 :focus-visible{outline:3px solid #145c56;outline-offset:3px}
 [hidden]{display:none!important}#print{max-width:960px;margin:24px auto}#print img{width:100%;display:block}#print canvas,#print img{box-shadow:0 5px 25px #302b2220;margin-bottom:20px}
 @media(max-width:800px){main,section{display:contents}body{display:flex;flex-direction:column}header{padding:14px 0;gap:8px}header small{letter-spacing:0}strong{font-size:20px}small{font-size:10px}h1{font-size:clamp(38px,9vw,56px);margin:8px 0}h1 br{display:none}section small{margin-top:18px}p{margin:4px 0 10px}figure{order:1}#write{order:2;margin:12px 0 20px}footer{order:3}nav{margin:0}button{font-size:14px;padding:8px 14px}.row{gap:8px}#print{width:100%}}
+#motion{font:13px Arial;border:1px solid var(--line,#b6afa2);border-radius:24px;padding:6px 15px;min-height:44px}
+#motion:disabled{opacity:.75}
+header small{margin-left:auto}
+@media(max-width:700px){header small{order:3;width:100%;margin:0}header{gap:4px}}
+html:not(.alive) *{animation:none!important;transition:none!important}
 </style>
-<header><strong>≋ &nbsp; Membrane Lab</strong><small>Isaac D’Césares &nbsp; / &nbsp; Study 03</small></header>
+<header><strong>≋ &nbsp; Membrane Lab</strong><small>Isaac D’Césares &nbsp; / &nbsp; Study 03</small><button id="motion">Pause motion</button></header>
 <main>
 <section><small>Presence &nbsp; / &nbsp; A diptych</small>
 <h1>What did <br><em>you notice?</em></h1>
@@ -38,6 +43,23 @@ label{font-weight:bold}footer{border-top:1px solid #c8c1b5;padding:18px 0}footer
 <p id="read" aria-live="polite"></p></div>
 <footer><small>Field note &nbsp; / &nbsp; 03</small><p>What would someone learn about you from the space between these two frames?</p><p>Your photo stays in this tab. Changing the source resets both frames.</p><button id="original" hidden>Restore illustration</button></footer>
 <script>
+const motionButton=document.querySelector('#motion');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let moving=null, stopScene=()=>{},playScene=()=>{};
+function motion(){
+ const on=!reduced.matches && moving!==false;
+ document.documentElement.classList.toggle('alive',on);
+ motionButton.disabled=reduced.matches;
+ motionButton.textContent=reduced.matches?'Reduced motion':on?'Pause motion':'Play motion';
+ stopScene();
+ if(on&&!document.hidden)playScene();
+}
+function active(){return document.documentElement.classList.contains('alive')&&!document.hidden}
+motionButton.onclick=()=>{moving=!active();motion()};
+reduced.addEventListener('change',motion);
+document.addEventListener('visibilitychange',motion);
+motion();
+
 const $=s=>document.querySelector(s), view=$('#view'),v=view.getContext('2d'),paper=$('#paper'),p=paper.getContext('2d');
 const coast=document.createElement('canvas');coast.width=2400;coast.height=1600;
 const c=coast.getContext('2d');c.scale(2,2);
@@ -79,34 +101,62 @@ function fit(){
  const r=Math.min(view.width/source.width,view.height/source.height);
  return [r,(view.width-r*source.width)/2,(view.height-r*source.height)/2]
 }
-function draw(){
- const f=frames[index],[r,l,t]=fit(),[x,y,s]=bounds(f);
+function draw(displayFrame){
+ const f=displayFrame||frames[index],[r,l,t]=fit(),[x,y,s]=bounds(f);
  v.fillStyle='#1a1b1f';v.fillRect(0,0,view.width,view.height);
  v.drawImage(source,l,t,r*source.width,r*source.height);
  v.fillStyle='rgba(13,29,31,.54)';v.fillRect(0,0,view.width,view.height);
  v.drawImage(source,x,y,s,s,l+x*r,t+y*r,s*r,s*r);
+ if(source===coast && active() && !drag){
+  v.save();
+  for(let i=0;i<87;i++){
+   const angle=clock*.0016+i*7.13;
+   const y=494+(i*47)%205,x=830+Math.sin(i*87)*(28+(y-494)*.22)+12*Math.cos(angle);
+   v.fillStyle='rgba(255,232,167,'+(.32+.31*Math.sin(angle))+')';
+   v.fillRect(x,y,17+14*Math.sin(angle),2.6);
+  }
+  v.restore();
+ }
  v.strokeStyle='#fff8de';v.lineWidth=4;v.strokeRect(l+x*r,t+y*r,s*r,s*r);
  $('output').textContent=f.z.toFixed(2)+'×';
  $('#zoom').value=f.z;
 }
-function select(i){
+let clock=0, glints, travel,previousTime=0;
+function shimmer(now){
+ if(now-previousTime>65){clock=now;previousTime=now;draw()}
+ glints=requestAnimationFrame(shimmer)
+}
+stopScene=()=>{cancelAnimationFrame(glints);cancelAnimationFrame(travel);draw()};
+playScene=()=>{if(source===coast&&!$('main').hidden&&!drag)glints=requestAnimationFrame(shimmer)};
+function select(i,animate=false){
+ const old={...frames[index]};
  index=i;$('#print').hidden=true;$('main').hidden=false;
  tabs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
  $('#prompt').textContent=i?'Stay with the same scene. Find a detail you almost missed. Drag or use the arrow keys to frame it.':'Follow your first instinct. Drag the square or use the arrow keys to frame what caught your eye.';
- $('#caption').value=frames[i].title;$('#next').textContent=i?'See the pair →':'Take a second look →';draw()
+ $('#caption').value=frames[i].title;$('#next').textContent=i?'See the pair →':'Take a second look →';
+ stopScene();
+ if(!active()||!animate){motion();return}
+ const begin=performance.now(),dest=frames[i];
+ function glide(now){
+  const t=Math.max(0,Math.min(1,(now-begin)/720)),w=t*t*(3-2*t);
+  const f={};for(const key of ['x','y','z'])f[key]=old[key]+(dest[key]-old[key])*w;
+  draw(f);
+  if(t<1)travel=requestAnimationFrame(glide);else motion()
+ }
+ draw(old);travel=requestAnimationFrame(glide)
 }
 function pos(e){let b=view.getBoundingClientRect(),[r,l,t]=fit();return [((e.clientX-b.left)*view.width/b.width-l)/r,((e.clientY-b.top)*view.height/b.height-t)/r]}
 function move(e){if(!drag||drag.id!==e.pointerId)return;let [x,y]=pos(e),f=frames[index];f.x=(x-drag.x)/source.width;f.y=(y-drag.y)/source.height;draw()}
 view.onpointerdown=e=>{
- view.setPointerCapture(e.pointerId);let [x,y]=pos(e),[l,t,s]=bounds(frames[index]),inside=x>=l&&x<=l+s&&y>=t&&y<=t+s;
+ stopScene();view.setPointerCapture(e.pointerId);let [x,y]=pos(e),[l,t,s]=bounds(frames[index]),inside=x>=l&&x<=l+s&&y>=t&&y<=t+s;
  drag={id:e.pointerId,x:inside?x-l-s/2:0,y:inside?y-t-s/2:0};move(e)
 }
-view.onpointermove=move;view.onlostpointercapture=()=>drag=null;
-view.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();const f=frames[index],step=bounds(f)[2]/(e.shiftKey?10:50);f.x+=d[0]*step/source.width;f.y+=d[1]*step/source.height;draw()};
-$('#zoom').oninput=e=>{frames[index].z=+e.target.value;draw()};
+view.onpointermove=move;view.onlostpointercapture=()=>{drag=null;motion()};
+view.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();stopScene();const f=frames[index],step=bounds(f)[2]/(e.shiftKey?10:50);f.x+=d[0]*step/source.width;f.y+=d[1]*step/source.height;draw()};
+$('#zoom').oninput=e=>{const z=+e.target.value;stopScene();frames[index].z=z;draw()};
 $('#caption').oninput=e=>frames[index].title=e.target.value;
-$('#reset').onclick=()=>{Object.assign(frames[index],{x:.5,y:.5,z:1.5});draw()};
-tabs.forEach((b,i)=>b.onclick=()=>select(i));
+$('#reset').onclick=()=>{stopScene();Object.assign(frames[index],{x:.5,y:.5,z:1.5});draw()};
+tabs.forEach((b,i)=>b.onclick=()=>select(i,true));
 $('#upload').onclick=()=>$('#file').click();
 $('#file').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;e.target.value='';
@@ -115,7 +165,7 @@ $('#file').onchange=async e=>{
 };
 $('#original').onclick=()=>start(coast);
 $('#next').onclick=()=>{
- if(!index)return select(1);
+ if(!index)return select(1,true);stopScene();
  $('main').hidden=true;$('#print').hidden=false;
  p.fillStyle='#faf6ee';p.fillRect(0,0,2400,1570);p.fillStyle='#1a1b1f';p.font='62px Georgia';p.fillText('Presence',102,115);
  p.font='30px monospace';p.fillText('MEMBRANE   /   03',1980,110);
@@ -129,5 +179,5 @@ $('#next').onclick=()=>{
 };
 $('#edit').onclick=()=>{select(index);tabs[index].focus()};
 $('#download').onclick=()=>{const link=document.createElement('a');link.download='membrane-presence.png';link.href=$('#preview').src;document.body.append(link);link.click();link.remove()};
-start(coast)
+start(coast);
 </script></html>
