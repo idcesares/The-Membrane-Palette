@@ -66,8 +66,13 @@ figcaption{padding:0 6% 14px;display:flex;justify-content:space-between}
 #lesson{font:15px/1.45 Arial;margin:10px 0 0}
 @media(min-width:761px){section{padding-bottom:clamp(110px,10vw,152px)}article{align-items:stretch}figure{align-self:end}section p{max-width:min(38ch,90%)}}
 @media(max-width:760px){.field{margin-top:18px}.cursor b{font-size:11px;padding:4px;left:var(--offset)}.cursor i{width:30px;height:30px}}
+#motion{font:13px Arial;border:1px solid var(--line,#b6afa2);border-radius:24px;padding:6px 15px;min-height:44px}
+#motion:disabled{opacity:.75}
+header small{margin-left:auto}
+@media(max-width:700px){header small{order:3;width:100%;margin:0}header{gap:4px}}
+html:not(.alive) *{animation:none!important;transition:none!important}
 </style>
-<header><strong>≋ &nbsp; Membrane Lab</strong><small>Isaac D’Césares &nbsp; / &nbsp; Study 01</small></header>
+<header><strong>≋ &nbsp; Membrane Lab</strong><small>Isaac D’Césares &nbsp; / &nbsp; Study 01</small><button id="motion">Pause motion</button></header>
 <nav aria-label="Creative atlas"><button>Living Editorial</button><button>Computational Organic</button><button>Quiet Futurism</button></nav>
 <article>
 <section><span class="tag">Field notes &nbsp; / &nbsp; Photography</span>
@@ -86,15 +91,33 @@ figcaption{padding:0 6% 14px;display:flex;justify-content:space-between}
 <p><b>Curiosity.</b> A simple question invites you to predict what the wave will do. A precise control lets you challenge that prediction.</p>
 <p><b>Connection.</b> A moment at the shore gives an abstract fraction of a second a human scale. The contours are an illustration, not a physical simulation.</p>
 <p><b>Possibility.</b> Leave the screen with a two-frame assignment. Decide for yourself which image tells the story.</p>
-<p>Stillness is the default. Every line responds to a choice. The lesson must survive if the illustration disappears.</p></details>
+<p>Stillness is the default. Pause the tide to compare details at the same instant. The lesson must survive if the illustration disappears.</p></details>
 <dialog><h2>Two frames, one tide.</h2><p>In daylight, choose Tv on your Canon R50 and Auto ISO. Frame moving water with a fixed point in view. Try 1/1000 s, then 1/15 s. Brace the camera for the slower exposure.</p><p>If the aperture value blinks, adjust the speed until it stops or try softer light. Compare the edge of the foam with the fixed point. Which frame feels more like standing there?</p><form method="dialog"><button class="primary">Back to the wave</button></form></dialog>
 <script>
+const motionButton=document.querySelector('#motion');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let moving=null, stopScene=()=>{},playScene=()=>{};
+function motion(){
+ const on=!reduced.matches && moving!==false;
+ document.documentElement.classList.toggle('alive',on);
+ motionButton.disabled=reduced.matches;
+ motionButton.textContent=reduced.matches?'Reduced motion':on?'Pause motion':'Play motion';
+ stopScene();
+ if(on&&!document.hidden)playScene();
+}
+function active(){return document.documentElement.classList.contains('alive')&&!document.hidden}
+motionButton.onclick=()=>{moving=!active();motion()};
+reduced.addEventListener('change',motion);
+document.addEventListener('visibilitychange',motion);
+motion();
+
 const $=s=>document.querySelector(s), tabs=[...document.querySelectorAll('nav button')], sliders=[...document.querySelectorAll('input')];
 const times=['1/1000','1/500','1/250','1/125','1/60','1/30','1/15','1/8'];
 const notes=['In Living Editorial, follow the line beneath the question. It opens into a wave as it reaches the sun.','In Computational Organic, the wave folds into a ring. Watch the gaps between the dots close as exposure lengthens.','In Quiet Futurism, watch where the two colors cross. The finer ripples fade first as the shutter stays open.'];
-let mode=0,pins=[];
-function render(){
+let flow=0, mode=0,pins=[];
+function render(sceneOnly=false){
  const [t,h,n]=sliders.map(s=>+s.value),a=h/100,b=t/7;
+ if(sceneOnly!==true){
  sliders.forEach((s,i)=>{
    s.style.setProperty('--fill',100*(s.value-s.min)/(s.max-s.min)+'%');
    s.setAttribute('aria-valuetext',[times[t]+' seconds',h+'% human, '+(100-h)+'% digital',n+' contours'][i]);
@@ -118,6 +141,7 @@ function render(){
  'Brace the camera. Let the foam draw a path across the frame.',
  'The water leaves a long trace. A still rock gives it scale.'
  ][t];
+ }
  let art='<defs><clipPath id="disc"><circle cx="330" cy="205" r="186"/></clipPath></defs>';
  if(mode===0)art+='<circle cx="422" cy="132" r="92" fill="var(--clay)"/>';
  if(mode===1)art+='<circle cx="330" cy="205" r="186" fill="var(--paper)"/><g clip-path="url(#disc)">';
@@ -128,11 +152,11 @@ function render(){
  for(let j=0;j<n;j++){
  let u=j/(n-1),d='',color=(j+.5)/n<a?'var(--clay)':'var(--sea)';
  for(let i=extend?-174:0;i<=200;i++){
- let q=i/200,x=q*640,y=225+(u-.5)*(mode===2?84:204)+sin(q*7+u*3)*48+a*42*sin(11*q-4*u)+(1-b)**2*(20*sin(48*q+u*7)+8*sin(113*q+u*11))+b*18*cos(5*q+u*6);
- if(mode===1){let angle=q*PI*2,r=36+u*130+(.25+.13*(1-b))*(48*sin(angle+u*3)+42*a*sin(3*angle-4*u)+25*(1-b)*sin(12*angle+u*7));x=330+r*cos(angle);y=205+r*sin(angle)}
+ let q=i/200,x=q*640,y=225+(u-.5)*(mode===2?84:204)+sin(q*7+u*3+flow*.42)*48+a*42*sin(11*q-4*u-flow*.6)+(1-b)**2*(20*sin(48*q+u*7-flow*2)+8*sin(113*q+u*11))+b*18*cos(5*q+u*6);
+ if(mode===1){let angle=q*PI*2,r=36+u*130+(.25+.13*(1-b))*(48*sin(angle+u*3)+42*a*sin(3*angle-4*u-flow)+25*(1-b)*sin(12*angle+u*7));x=330+r*cos(angle);y=205+r*sin(angle)}
  if(q<.15 && extend){
    const w=Math.min(1,(.15-q)/.30),blend=w*w*(3-2*w);
-   y+=(365+12*sin(9*q+u*2)+(u-.5)*19-y)*blend;
+   y+=(365+12*sin(9*q+u*2-flow)+(u-.5)*19-y)*blend;
  }
  if(mode!==1 && j===Math.floor(n/2) && i===Math.round((.1+.8*b)*200))handle=y;
  d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
@@ -159,5 +183,25 @@ function showPins(){
 $('#save').onclick=()=>{pins.push([mode,sliders.map(s=>+s.value)]);showPins()};
 try{pins=JSON.parse(localStorage.getItem('membrane.studies'))||[]}catch{}
 matchMedia('(max-width:760px)').addEventListener('change',render);
-showPins();render()
+showPins();render();
+let tide,last=0,elapsed=0;
+function advance(now){
+ if(!active())return;
+ if(!last)last=now;
+ if(now-last>=50){
+  elapsed+=Math.min(80,now-last);last=now;
+  flow=Math.sin(elapsed/1800)+.23*Math.sin(elapsed/730);
+  render(true);
+ }
+ tide=requestAnimationFrame(advance);
+}
+stopScene=()=>{cancelAnimationFrame(tide);last=0};
+playScene=()=>{if(!document.querySelector('dialog').open)tide=requestAnimationFrame(advance)};
+document.querySelector('dialog').addEventListener('close',motion);
+document.querySelector('#tryIt').addEventListener('click',stopScene);
+document.querySelector('aside').addEventListener('pointerdown',stopScene);
+document.querySelector('.field').addEventListener('pointerdown',stopScene);
+document.addEventListener('pointerup',motion);
+document.addEventListener('pointercancel',motion);
+motion();
 </script></html>
