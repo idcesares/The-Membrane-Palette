@@ -39,3 +39,9 @@ Next, test the same principle in a research abstract and a dense tool. Promote a
 Open [Thought](./thought.html) offline. Compare two teaching methods, regroup the same 200 fictional observations by task difficulty, then vary a shared mix. Counts and assumptions are available below the visualization.
 
 Design hypothesis — keeping each observation identifiable through movement helps readers see how a comparison can reverse. Ask readers what changed and what stayed fixed. Try again with reduced motion. Can they explain why the observed rates alone cannot establish causation?
+
+## Study 03 · Presence
+
+Open [Presence](./presence.html) offline. Use the original imagined Guanabara scene or a local photo. Frame an immediate impression and a detail discovered later. Title the crops, then compare or save the 2400 × 1570 PNG. The tab holds the working state until reload. Changing sources clears both frames.
+
+Design question — can someone recognize a point of view in the distance between two crops? Invite two people to frame the same image independently. Compare their pairs before revealing the titles.
