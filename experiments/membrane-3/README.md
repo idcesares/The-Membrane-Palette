@@ -1,5 +1,7 @@
 # Membrane 3 · Studio notebook
 
+**Continuing in Codex?** Read the [creative and engineering handoff](CODEX-HANDOFF.md) and use the [kickoff prompt](CODEX-HANDOFF.md#ready-to-paste-kickoff). The next experiment tests the same idea in a research explanation and an everyday tool.
+
 Experimental work only. [Download the Lab](./lab.html) and open it in a browser. No build, network or account required. Pins stay in the current browser where local storage is available.
 
 ## Constitution · draft 01
