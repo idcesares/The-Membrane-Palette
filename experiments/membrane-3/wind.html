@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="wind.css">
   <script src="meadow.js" defer></script>
   <script src="wind.js" defer></script>
+  <script src="passage.js" defer></script>
 </head>
 <body>
   <header>
@@ -52,6 +53,15 @@
       </figure>
     </div>
     <p role="status" id="status"></p>
+    <div class="passage" hidden>
+      <svg width="83" height="30" viewBox="0 0 83 30" aria-hidden="true">
+        <path d="M1 20 Q15 3 33 15 T82 10" fill="none" stroke="currentColor"/>
+        <circle cx="11" cy="12.5" r="4"/><circle cx="23" cy="11" r="3"/>
+        <circle cx="69" cy="17" r="5"/>
+      </svg>
+      <span>Can you keep a <em>pause?</em></span>
+      <a href="bells.html" id="pass"><span>Play A sea of bells</span> <span aria-hidden="true">→</span></a>
+    </div>
     <details>
       <summary>How far does one stroke travel?</summary>
       <div class="bench">

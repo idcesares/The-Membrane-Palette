@@ -111,5 +111,6 @@ function chimes(voices, period) {
     }
     return new Blob([bytes], { type: 'audio/wav' });
   }
-  return { enable, note, now, hush, listen, render };
+  function sleep() { live?.context.suspend(); }
+  return { enable, note, now, hush, listen, sleep, render };
 }

@@ -25,6 +25,20 @@ header, .edition, button, .track, .controls { display: flex; align-items: center
 header { margin: 0 var(--edge); padding: 1.1rem 0; gap: 1.8rem; position: relative; z-index: 1 }
 .edition { margin-right: auto; gap: .6rem; font: .8rem var(--mono); letter-spacing: .07em; color: var(--gold) }
 .edition span { font: 500 1.2rem var(--display); letter-spacing: -.025em; color: var(--ink) }
+#wind {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-control-md, 44px);
+  gap: .45rem;
+  text-decoration: none;
+  font-size: .93rem;
+  font-weight: 550;
+}
+#wind span:first-child { font-size: 1.3rem; color: var(--gold) }
+#wind span:last-child { text-decoration: underline; text-wrap: balance }
+.edition[hidden] { display: none }
+.edition[hidden] + #wind { margin-right: auto }
+h1:focus { outline: none }
 svg { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; fill: none }
 button, a { color: inherit; text-underline-offset: .25em }
 button {
@@ -130,10 +144,11 @@ dialog a, dialog button { color: var(--gold) }
   .invitation p { margin-top: .6rem }
 }
 @media (max-width: 47.999rem) {
-  header { gap: .8rem; padding-block: .55rem }
-  .edition { gap: .4rem }
-  .edition span { display: none }
+  header { gap: .55rem; padding-block: .55rem }
+  .edition { display: none }
+  #wind { margin-right: auto; font-size: .86rem; line-height: 1.25; gap: .3rem }
   #sound { min-width: 6.8rem }
+  #motion { min-width: 0; max-width: 5rem; flex-shrink: 0 }
   button { font-size: .86rem }
   .water { min-height: max(35rem, 72svh) }
   .invitation { margin-top: 1rem }
@@ -147,8 +162,12 @@ dialog a, dialog button { color: var(--gold) }
   #play { min-width: 44px; height: 44px }
   #play:has(span:not([hidden])) { padding-inline: .6rem; font-size: .8rem }
 }
+@media (max-width: 26rem) {
+  #sound svg { display: none }
+  #sound { min-width: 5.2rem }
+  header { gap: .4rem }
+}
 @media (max-width: 22rem) {
   main { --edge: .85rem }
-  header { gap: .4rem }
   .invitation p { font-size: .92rem }
 }

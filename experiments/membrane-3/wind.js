@@ -35,7 +35,7 @@ function advance(now) {
   scene.draw(time);
 }
 
-studyMotion(document.getElementById('motion'), enabled => {
+const windMotion = studyMotion(document.getElementById('motion'), enabled => {
   cancelAnimationFrame(frame);
   moving = enabled;
   last = 0;
@@ -58,6 +58,7 @@ document.getElementById('left').onclick = () => steer(-1);
 document.getElementById('right').onclick = () => steer(1);
 document.getElementById('calm').onclick = () => steer(0);
 field.onkeydown = event => {
+  if (!field.getClientRects().length) return;
   const direction = { ArrowLeft: -1, ArrowRight: 1, Home: 0 }[event.key];
   if (direction === undefined) return;
   event.preventDefault();
@@ -108,7 +109,9 @@ document.getElementById('hold').onclick = () => {
   held.getContext('2d').drawImage(field, 0, 0);
   document.getElementById('reference').textContent = 'Held ' + ++impression + ' · ' + state.textContent;
   select('pair');
-  statusLine.textContent = 'Frame held. Change the wind to try another composition.';
+  document.querySelector('.passage').hidden = false;
+  statusLine.textContent = document.getElementById('reference').textContent +
+    (impression === 1 ? '. You can now play A sea of bells.' : '.');
 };
 
 document.getElementById('save').onclick = () => {

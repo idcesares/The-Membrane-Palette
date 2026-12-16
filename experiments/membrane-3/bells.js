@@ -24,7 +24,9 @@ let playing = false, reversed = false, sound = false, moving = false, saving = f
 let elapsed = 0, epoch = null, tick = () => performance.now();
 let frame, lastFrame = 0, tide = 0, previous = 0;
 const active = new Set();
-const visible = () => !document.hidden && !dialog.open;
+const visiting = parent !== window && location.search === '?visit';
+let present = !visiting, channel, visit = 0;
+const visible = () => present && !document.hidden && !dialog.open;
 const clock = () => elapsed + (epoch === null ? 0 : tick() - epoch);
 const onset = note => reversed ? (period - note.time) % period : note.time;
 const next = (at, after) => at + (Math.floor((after - at) / period) + 1) * period;
@@ -92,13 +94,20 @@ function refresh() {
   }
 }
 
+const water = document.querySelector('.water');
+let paintedSize;
 function resize() {
+  if (!present || !water.clientWidth) return;
+  const size = [water.clientWidth, water.clientHeight, devicePixelRatio].join('/');
+  if (size === paintedSize) return;
+  paintedSize = size;
   ocean.size();
   ocean.paint(tide, performance.now());
 }
 resize();
-new ResizeObserver(resize).observe(document.querySelector('.water'));
-studyMotion($('motion'), enabled => { moving = enabled; refresh(); });
+new ResizeObserver(resize).observe(water);
+const bellMotion = studyMotion($('motion'), enabled => { moving = enabled; refresh(); },
+  motion => channel?.postMessage({ motion }));
 document.addEventListener('visibilitychange', transport);
 
 function score() {
@@ -162,8 +171,9 @@ function play() {
 }
 $('play').onclick = async () => {
   if (notes.length) return play();
+  const started = visit;
   if (!sound) await toggleSound();
-  if (notes.length || !visible()) return;
+  if (started !== visit || notes.length || !visible()) return;
   // An original twelve-beat phrase with room for a second hand.
   const phrase = [[0,0], [3,2], [4,3], [3,5], [1,8], [2,10], [4,11], [0,14], [3,14], [2,17], [1,18], [2,20]];
   for (const [index, step] of phrase) notes.push({ index, time: Math.round(step * period / 24) });
@@ -173,7 +183,7 @@ $('play').onclick = async () => {
   score();
 };
 document.addEventListener('keydown', event => {
-  if (event.altKey || event.metaKey || event.ctrlKey || event.repeat || dialog.open) return;
+  if (!visible() || event.altKey || event.metaKey || event.ctrlKey || event.repeat) return;
   if (/^[1-5]$/.test(event.key)) touch(Number(event.key) - 1);
   if (event.code === 'Space' && !event.target.closest('button, a')) {
     event.preventDefault();
@@ -199,16 +209,21 @@ function remove(count) {
 $('undo').onclick = () => remove(1);
 $('clear').onclick = () => remove(notes.length);
 
+function setSound(enabled) {
+  sound = enabled;
+  $('sound').setAttribute('aria-pressed', sound);
+  $('sound').querySelector('span').textContent = sound ? 'Sound on' : 'Sound off';
+  transport();
+}
 async function toggleSound() {
   const button = $('sound');
   if (button.hasAttribute('aria-busy')) return;
+  const started = visit;
   button.setAttribute('aria-busy', 'true');
   try {
     if (!sound) await audio.enable();
-    sound = !sound;
-    button.setAttribute('aria-pressed', sound);
-    button.querySelector('span').textContent = sound ? 'Sound on' : 'Sound off';
-    transport();
+    if (started !== visit) return audio.sleep();
+    setSound(!sound);
   } catch {
     $('message').textContent = 'Sound is unavailable here. You can still compose with light.';
   } finally { button.removeAttribute('aria-busy'); }
@@ -229,6 +244,41 @@ $('guide').onclick = () => {
   transport();
 };
 dialog.onclose = () => { refresh(); transport(); };
+
+if (visiting) {
+  document.querySelector('.edition').hidden = true;
+  $('wind').lastElementChild.textContent = 'Back to your print';
+  $('wind').onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    channel.postMessage('back');
+  };
+  function connect(event) {
+    const origin = location.protocol === 'file:' ? 'null' : location.origin;
+    if (event.source !== parent || event.origin !== origin ||
+        event.data !== 'visit' || !event.ports.length) return;
+    window.removeEventListener('message', connect);
+    channel = event.ports[0];
+    channel.onmessage = ({ data }) => {
+      present = data.visible;
+      if (present) {
+        resize();
+        scrollTo(0, 0);
+        document.querySelector('h1').focus({ preventScroll: true });
+      } else {
+        visit++;
+        hands.clear();
+        dialog.close();
+        playing = false;
+        setSound(false);
+        audio.sleep();
+        score();
+      }
+      bellMotion.show(present, data.motion);
+    };
+  }
+  window.addEventListener('message', connect);
+}
 
 $('save').onclick = async () => {
   saving = true;

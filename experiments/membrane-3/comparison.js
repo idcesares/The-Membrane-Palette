@@ -33,18 +33,30 @@ function comparison(root, initial, render) {
 
 // The page decides whether stopping means finishing a transition or
 // freezing a frame. A static comparison needs no motion controller.
-function studyMotion(button, change) {
+function studyMotion(button, change, onChoice) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let requested = true;
+  let requested = true, present = true;
   function sync() {
     const enabled = requested && !reduced.matches;
     button.disabled = reduced.matches;
     button.setAttribute('aria-pressed', enabled);
     button.textContent = reduced.matches ? 'Reduced motion' : enabled ? 'Motion on' : 'Motion off';
-    change(enabled && !document.hidden);
+    change(present && enabled && !document.hidden);
   }
-  button.onclick = () => { requested = !requested; sync(); };
+  button.onclick = () => {
+    requested = !requested;
+    sync();
+    onChoice?.(requested);
+  };
   reduced.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
   sync();
+  return {
+    get requested() { return requested; },
+    show(visible, preference = requested) {
+      present = visible;
+      requested = preference;
+      sync();
+    },
+  };
 }

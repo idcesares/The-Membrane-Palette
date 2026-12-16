@@ -62,7 +62,30 @@ figcaption {
 #left, #right { padding: 0; font-size: 1.4rem }
 #hold { background: var(--accent); color: var(--paper); border-color: transparent }
 #save { min-width: 7rem }
-#status { color: var(--color-info-text, #09655e) }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+[hidden] { display: none !important }
+.passage {
+  display: flex;
+  align-items: center;
+  gap: .25rem 1.2rem;
+  flex-wrap: wrap;
+  margin: .25rem 0 1rem;
+}
+.passage > span { font: 430 1.5rem/1.25 var(--serif); letter-spacing: -.03em }
+.passage svg, #pass { color: var(--color-action-secondary, #09655e); fill: currentColor }
+#pass {
+  display: inline-flex;
+  min-height: var(--mp-comparison-height);
+  align-items: center;
+  gap: .5rem;
+  text-decoration: none;
+  text-underline-offset: .25em;
+  font-weight: 600;
+}
+#pass span:first-child { text-decoration: underline }
+#pass span:last-child { font-size: 1.3rem }
+html:has(#bells:not([hidden])) { background: #04131d; overflow: hidden }
+#bells { position: fixed; inset: 0; width: 100%; height: 100%; border: 0 }
 details { border-top: 1px solid var(--mp-comparison-rule); margin-top: .4rem }
 summary { cursor: pointer; padding: .9rem 0; font: 500 1.25rem var(--serif) }
 .bench { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; margin-block: .4rem }
@@ -97,6 +120,10 @@ input { display: block; width: 100%; height: var(--mp-comparison-height); margin
   header span { font-size: 1.13rem }
   nav { gap: .7rem; font-size: .85rem }
   .prints { grid-auto-flow: row; gap: 0 }
+  .passage { column-gap: .8rem; margin-bottom: .45rem }
+  .passage svg { width: 3.5rem }
+  .passage > span { font-size: 1.3rem }
+  .passage > span + #pass { margin-left: 4.3rem }
   .lead p { font-size: 1rem }
   .bench { gap: .6rem }
   .actions { flex-wrap: wrap; gap: .5rem; justify-content: center }
