@@ -257,7 +257,15 @@ ${items
     breadcrumb: [["Components", "index.html"]],
     body: `<header class="mp-stack" data-gap="3">
   <h1 class="type-h1">Component reference</h1>
-  <p class="mp-text type-body-lg" data-tone="muted" data-measure>${components.length} components. Each page shows live examples with their HTML, the guidance from the README, the API read from the CSS, component tokens with their light and dark values, and the contrast pairs the build verified. Generated from <code>components/manifest.json</code>.</p>
+  <p class="mp-text type-body-lg" data-tone="muted" data-measure>Choose one of ${components.length} components to try it, copy its HTML and check its API, theme values and contrast.</p>
+  <nav class="mp-cluster" aria-label="Component categories">
+    ${categories.map((cat) => `<a class="mp-link" href="#cat-${cat.toLowerCase()}">${escapeHtml(cat)}</a>`).join("\n    ")}
+  </nav>
+  <div class="mp-cluster">
+    <a class="mp-link" href="../showcase/index.html#install">Install the library</a>
+    <a class="mp-link" href="../docs/composition/README.md">Composition guide</a>
+    <a class="mp-link" href="../components/manifest.json">Component manifest</a>
+  </div>
 </header>
 ${groups}`,
   });
@@ -267,7 +275,7 @@ await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
 await writeFile(path.join(OUT, "index.html"), indexPage());
 for (const [i, c] of components.entries()) {
-  const md = await readFile(rel(c.docs), "utf8");
+  const md = (await readFile(rel(c.docs), "utf8")).replace(/\r\n/g, "\n");
   await writeFile(path.join(OUT, `${c.slug}.html`), componentPage(c, md, components[i - 1], components[i + 1]));
 }
 const written = (await readdir(OUT)).length;

@@ -8,6 +8,8 @@ For a mixed body of work, start with the [starter page](../../examples/starter.h
 
 | Intent | Start here | Composition move |
 |---|---|---|
+| Bring different pieces together | [Starter](../../examples/starter.html) | Use a shared detail to connect a drawing, an essay and a tool |
+| Frame a photograph | [Photography](creative-latitude.md#personal-photography-and-social-graphics) | Keep the frame intact and give the caption a reason to be there |
 | Invite someone to learn | [Workshop](../../examples/workshop.html) | Human opening, a visible learning journey, practical preparation |
 | Explain a research question | [Research explainer](../../examples/research-explainer.html) | Question, relationship diagram, method, limitation |
 | Present an argument | [Presentation](../../examples/presentation.html) · [PDF](previews/keep-the-question-in-view.pdf) | Illustrated cover, paired trace and interpretations, translation diagram, method, qualification and discussion |
@@ -17,7 +19,6 @@ For a mixed body of work, start with the [starter page](../../examples/starter.h
 | Give a piece visual character | [Visual language](../../examples/visual-language.html) | Original organic/structural motifs across a website opening, presentation cover and teaching card; editable SVG catalog |
 | Publish an essay | [Article](../../examples/article.html) | Reading measure, progressive explanation, pull quote |
 | Help someone inspect a system | [Dashboard](../../examples/dashboard.html) | Overview, comparisons, detail, action |
-| Start a general page | [Starter](../../examples/starter.html) | Hero, related content, a clear next action |
 
 The composition references contain **ILLUSTRATIVE** content. They are specimens, not an announced workshop, an actual study, a research finding or a portfolio claim. The explorer and form journey demonstrate local interactions and transmit no information. Replace sample copy with verified content before public use. The sample labels belong in screenshots and exports as well as in source. See [complete task patterns](../patterns/README.md) for behavior, adaptation and recovery, and [accessibility evidence](../accessibility/README.md) for coverage and outstanding manual checks.
 
@@ -25,9 +26,9 @@ The composition references contain **ILLUSTRATIVE** content. They are specimens,
 
 | Register | When it helps | How it appears |
 |---|---|---|
-| Human | Learning, participation, interpretation, consequences | Fraunces-led opening, human text/accent roles, generous pauses |
+| Human | Gesture, emphasis, participation, interpretation | Fraunces-led opening, human text/accent roles, generous pauses |
 | Digital | Code, method, architecture, precision | Mono labels or code, digital text/accent roles, aligned detail |
-| Membrane | Translation between an experience and a system | Warm neutral canvas, a visible relationship between the two registers |
+| Membrane | A relationship between two ways of seeing the same thing | Warm neutral canvas, a visible relationship between the two registers |
 
 Registers can meet on a single canvas. A research diagram can show a human question, a digital record and the interpretation connecting them. Labels and structure must explain the relationship even without color. Teal is also the link/action color; its presence alone does not make a section technical. Use semantic tokens for every role and follow the [visual specification](../../DESIGN-SYSTEM.md).
 

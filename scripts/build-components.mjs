@@ -195,8 +195,8 @@ for (const s of ORDER) if (!dirs.includes(s)) fail(`components/${s}`, "listed in
 
 const components = [];
 for (const slug of ORDER.filter((s) => dirs.includes(s))) {
-  const css = await readFile(rel("components", slug, `${slug}.css`), "utf8");
-  const md = await readFile(rel("components", slug, "README.md"), "utf8");
+  const css = (await readFile(rel("components", slug, `${slug}.css`), "utf8")).replace(/\r\n/g, "\n");
+  const md = (await readFile(rel("components", slug, "README.md"), "utf8")).replace(/\r\n/g, "\n");
   components.push({ slug, css, md, ...parseCss(slug, css), ...parseReadme(slug, md) });
 }
 
@@ -805,7 +805,9 @@ await writeFile(rel("tokens", "tokens.d.mts"), tokensDts);
 
 const llms = `# The Membrane Palette
 
-> A token-based design system and framework-free CSS component library where human warmth meets digital precision. Terracotta (human register) and deep teal (digital register) on warm cream, Fraunces + Instrument Sans + JetBrains Mono, automatic dark mode, WCAG contrast gate-checked at build time. Use it by linking one stylesheet and writing semantic HTML with \`mp-\` classes.
+> Membrane translates Isaac D’Césares’ point of view across subjects and media. Start with what caught his attention, who will receive the piece and which detail or decision to preserve. Curiosity → Connection → Possibility can happen in one image. Give a familiar task a direct route.
+
+For writing, start with [Voice](VOICE.md). For a collection, read [Brand voice](BRAND-VOICE.md) and see the [starter](examples/starter.html). For images, slides and pages, use the [composition guide](docs/composition/README.md). The CSS library includes self-hosted type, semantic tokens, automatic dark mode and build-time contrast checks.
 
 Rules for generating UI with this system:
 
@@ -842,7 +844,7 @@ ${CATEGORIES.map((cat) => components.filter((c) => c.meta.category === cat).map(
 
 ## Optional
 
-- [Starter page](examples/starter.html): a complete landing page to copy from
+- [Starter page](examples/starter.html): a mixed collection linking a drawing, an essay and an interface
 - [Article pattern](examples/article.html): long-form essay page
 - [Dashboard pattern](examples/dashboard.html): product UI with stats, a chart, a table, tabs, steps, pagination, an empty state, a menu and toasts
 - [Workshop composition](examples/workshop.html): human opening, learning journey and preparation; illustrative workshop
@@ -853,7 +855,7 @@ ${CATEGORIES.map((cat) => components.filter((c) => c.meta.category === cat).map(
 - [Visual language specimen](examples/visual-language.html): original motifs, website opening, presentation cover, teaching card and editable light/dark SVGs
 - [Tailwind v4 theme](tokens/membrane-tailwind.css): mp- utilities mapped onto the semantic tokens
 - [Resolved tokens (JSON)](tokens/tokens.resolved.json): every token's light and dark value as plain hex, for charting libraries and native apps
-- [Live showcase](${SITE}): every component rendered in light and dark mode
+- [Live showcase](${SITE}): writing, compositions, installation, the component gallery and token search
 - [Component reference](${SITE}reference/): one page per component with live examples, guidance, API, component tokens with light/dark values and verified contrast
 - [Changelog](CHANGELOG.md): versions, deprecations, migration notes
 `;
@@ -914,7 +916,7 @@ ${examples}
   }).join("\n");
 
   // No re-indenting: example HTML is inserted verbatim so <pre> content stays exact.
-  return `<div class="gallery-layout">
+  return `<div class="gallery-layout" id="gallery">
 <nav class="gallery-index" aria-label="Components">
 ${index}
 </nav>
@@ -946,7 +948,7 @@ function renderComponentContrast() {
 }
 
 // Reuse the authored studies in the showcase so both entry points stay in sync.
-const visualSpecimen = await readFile(rel("examples", "visual-language.html"), "utf8");
+const visualSpecimen = (await readFile(rel("examples", "visual-language.html"), "utf8")).replace(/\r\n/g, "\n");
 const visualStudies = ["PASSAGE", "MOTION"].map((name) => {
   const start = `<!-- SHOWCASE:${name} -->`;
   const end = `<!-- /SHOWCASE:${name} -->`;

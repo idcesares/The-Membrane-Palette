@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The Isaac D'Césares Design System: a token-based visual language and framework-free CSS component library for warm, precise digital education products. Explore The Membrane Palette, typography, the component library, dark mode, and accessibility.">
+  <meta name="description" content="Isaac D’Césares’ design system for writing, images and software. Read the voice and composition guides, explore the artwork or use the CSS components.">
   <meta name="author" content="Isaac D'Césares">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)">
@@ -12,9 +12,9 @@
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
-  <meta property="og:site_name" content="Isaac D'Césares Design System">
-  <meta property="og:title" content="Isaac D'Césares Design System">
-  <meta property="og:description" content="A token-based visual language and CSS component library for warm, precise digital education products, built around The Membrane Palette.">
+  <meta property="og:site_name" content="The Membrane Palette · Isaac D’Césares">
+  <meta property="og:title" content="The Membrane Palette · Isaac D’Césares">
+  <meta property="og:description" content="Isaac D’Césares’ design system for writing, images and software. Read the voice and composition guides, explore the artwork or use the CSS components.">
   <meta property="og:url" content="https://membrane-palette.dcesares.dev/">
   <meta property="og:image" content="https://membrane-palette.dcesares.dev/assets/idcesares-social-design-system-og.png">
   <meta property="og:image:width" content="1200">
@@ -23,10 +23,10 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://membrane-palette.dcesares.dev/assets/idcesares-social-design-system-og.png">
-  <meta name="twitter:title" content="Isaac D'Césares Design System">
-  <meta name="twitter:description" content="Explore The Membrane Palette, typography, components, dark mode, and accessibility patterns.">
+  <meta name="twitter:title" content="The Membrane Palette · Isaac D’Césares">
+  <meta name="twitter:description" content="Isaac D’Césares’ design system for writing, images and software. Read the voice and composition guides, explore the artwork or use the CSS components.">
 
-  <title>Isaac D'Césares Design System | The Membrane Palette</title>
+  <title>Membrane · Isaac D’Césares</title>
   <link rel="icon" href="../brand/idcesares-icon-monogram-light.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/idcesares-icon-monogram-touch.png">
   <link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
@@ -38,7 +38,7 @@
       "name": "Isaac D'Césares Design System",
       "alternateName": "The Membrane Palette",
       "url": "https://membrane-palette.dcesares.dev/",
-      "description": "A token-based visual language and CSS component library for warm, precise digital education products.",
+      "description": "Isaac D’Césares’ design system for writing, images and software. Read the voice and composition guides, explore the artwork or use the CSS components.",
       "creator": {
         "@type": "Person",
         "name": "Isaac D'Césares",
@@ -51,7 +51,8 @@
         "design tokens",
         "component library",
         "CSS custom properties",
-        "education technology",
+        "composition",
+        "writing",
         "accessibility"
       ]
     }
@@ -78,7 +79,6 @@
     *, *::before, *::after { box-sizing: border-box; }
 
     html {
-      scroll-behavior: smooth;
       scroll-padding-top: calc(var(--size-nav) + var(--space-4));
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -90,38 +90,86 @@
       font-size: var(--text-body);
       line-height: var(--leading-body);
       color: var(--color-text-primary);
-      background:
-        radial-gradient(720px 420px at 8% 0%, var(--bg-glow-terracotta), transparent 72%),
-        radial-gradient(620px 380px at 94% 12%, var(--bg-glow-teal), transparent 74%),
-        linear-gradient(180deg, var(--color-bg-primary), var(--color-bg-secondary));
-      transition: background var(--transition-slow), color var(--transition-slow);
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      opacity: 0.36;
-      background-image:
-        linear-gradient(var(--color-border-default) 1px, transparent 1px),
-        linear-gradient(90deg, var(--color-border-default) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.82), transparent 72%);
-      pointer-events: none;
+      background: var(--color-bg-primary);
     }
 
     code { font-family: var(--font-mono); }
 
-    .brand__mark {
-      font-family: var(--font-serif);
-      font-size: var(--text-h3);
-      font-weight: var(--weight-bold);
-      letter-spacing: var(--tracking-display);
+    .site-nav .mp-navbar__inner { flex-wrap: nowrap; gap: var(--space-3); min-height: var(--size-nav); }
+    .site-nav .mp-navbar__actions { margin-inline-start: 0; }
+    @container (width < 19rem) {
+      .site-nav .theme-toggle__dot { display: none; }
+      .site-nav .mp-button.theme-toggle { padding-inline: 0; }
+      .site-nav .theme-toggle, .site-nav .site-index summary { font-size: var(--text-xs); }
+      .site-nav .site-index summary { padding-inline: var(--space-1); }
     }
-
-    .brand__mark span:first-child { color: var(--color-action-primary); }
-    .brand__mark span:last-child { color: var(--color-action-secondary); }
+    .site-nav .mp-navbar__brand { margin-inline-end: auto; min-height: var(--size-touch-target); gap: var(--space-4); }
+    .site-nav .mp-navbar__link {
+      font-size: var(--text-small);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .site-index summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: var(--size-touch-target);
+      padding-inline: var(--space-2);
+      font-weight: var(--weight-semibold);
+      font-size: var(--text-small);
+      cursor: pointer;
+      list-style: none;
+    }
+    .site-index summary::-webkit-details-marker { display: none; }
+    .site-index summary::after {
+      content: "";
+      inline-size: 0.45em;
+      block-size: 0.45em;
+      border-inline-end: var(--border-width-medium) solid;
+      border-block-end: var(--border-width-medium) solid;
+      transform: translateY(-15%) rotate(45deg);
+    }
+    .site-index[open] summary::after { transform: translateY(15%) rotate(225deg); }
+    .site-index[open] nav {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline-end: max(var(--site-margin), (100% - var(--container-xl)) / 2);
+      inline-size: min(38rem, 100% - 2 * var(--site-margin));
+      max-block-size: calc(95dvh - var(--size-nav));
+      overflow: auto;
+      background: var(--color-bg-primary);
+      padding: var(--space-4);
+      border: var(--border-default);
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+      gap: var(--space-4);
+    }
+    .site-index .label { margin: var(--space-2) var(--space-3); }
+    .site-index a { display: flex; overflow-wrap: anywhere; }
+    @media (width < 40rem) {
+      .site-index[open] nav > :last-child { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .site-index nav > :last-child .label { grid-column: 1 / -1; }
+    }
+    .site-index nav > div { min-width: 0; }
+    .site-index nav .label { overflow-wrap: anywhere; }
+    @container (width < 18rem) {
+      .site-nav .site-index[open] nav, .site-nav .site-index[open] nav > :last-child { grid-template-columns: minmax(0, 1fr); }
+    }
+    .site-index nav a { border-radius: var(--radius-sm); }
+    .site-nav :focus-visible, .routes a:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: var(--focus-ring-offset);
+    }
+    @media (width < 64rem) {
+      .site-nav .mp-navbar__nav { display: none; }
+    }
+    @media (width < 40rem) {
+      .site-nav .mp-navbar__inner { gap: 0; }
+      .site-nav .brand__name { display: none; }
+      .site-index[open] nav { inset-inline: 0; inline-size: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+      .site-nav .theme-toggle { padding-inline: var(--space-2); min-height: var(--size-touch-target); }
+    }
 
     .brand__name {
       font-family: var(--font-sans);
@@ -130,7 +178,7 @@
       letter-spacing: 0;
     }
 
-    /* Brand marks (section 06). Each tile is a real data-theme surface. */
+    /* Brand marks. Each tile is a real data-theme surface. */
     .brand-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
@@ -194,6 +242,7 @@
     .showcase-visual-study { min-inline-size: 0; }
     .showcase-visual-studies :is(h3, p) { margin-block: 0; }
 
+    .site-nav .theme-toggle { min-height: var(--size-touch-target); }
     .theme-toggle__dot {
       width: 0.72rem;
       height: 0.72rem;
@@ -214,39 +263,109 @@
 
     .muted { margin: 0; color: var(--color-text-secondary); }
 
-    /* Hero ------------------------------------------------------------ */
-
-    .hero {
+    /* The drawing and the routes into the library */
+    .hero { padding-block: clamp(var(--space-6), 4vw, var(--space-16)); }
+    .opening {
       display: grid;
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-      gap: clamp(var(--space-8), 5vw, var(--space-16));
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
       align-items: center;
-      padding: var(--space-16) 0;
+      gap: var(--space-6);
+      padding-block-end: var(--space-8);
     }
-
     .hero h1 {
       margin: 0;
-      font-family: var(--font-serif);
-      font-size: var(--text-display);
-      font-weight: var(--weight-bold);
-      line-height: var(--leading-display);
+      font: var(--weight-semibold) clamp(3rem, 7.1vw, 6.75rem)/1 var(--font-serif);
       letter-spacing: var(--tracking-display);
+      overflow-wrap: anywhere;
     }
-
-    .hero h1 span {
-      color: var(--color-human-text);
-      font-style: italic;
-    }
-
     .hero__lede {
-      max-width: 60ch;
-      margin: var(--space-6) 0 var(--space-8);
+      max-inline-size: 40ch;
+      margin-block: var(--space-5) var(--space-6);
       color: var(--color-text-secondary);
       font-size: var(--text-body-lg);
       line-height: var(--leading-body-lg);
+      text-wrap: pretty;
     }
-
-    .hero__install { margin-top: var(--space-8); }
+    .hero__detail {
+      margin-block: 0 var(--space-5);
+      max-width: 46ch;
+      text-wrap: pretty;
+    }
+    .opening__art img { display: block; width: 100%; height: auto; }
+    .opening__art .composition-thumbnail__dark { display: none; }
+    .routes {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+    .routes > div {
+      position: relative;
+      border-block-start: var(--border-default);
+      padding-block: var(--space-5);
+    }
+    .routes a::before { content: ""; position: absolute; inset: 0; }
+    .routes a {
+      color: var(--color-text-primary);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-1);
+      font: var(--weight-semibold) var(--text-h3)/var(--leading-heading) var(--font-serif);
+      letter-spacing: var(--tracking-heading);
+    }
+    .routes a::after {
+      content: "↗" / "";
+      color: var(--color-digital-text);
+      font: var(--text-body-lg) var(--font-sans);
+    }
+    .routes [href^="#"]::after { content: "↓" / ""; }
+    .routes span {
+      display: block;
+      margin-block-start: var(--space-2);
+      color: var(--color-text-secondary);
+      font-size: var(--text-small);
+    }
+    @media (hover: hover) {
+      .routes a:hover, .site-index summary:hover { color: var(--color-human-text); }
+      .routes > div:has(a:hover) { border-color: var(--color-human-text); }
+    }
+    .voice { background: var(--color-bg-secondary); }
+    .voice__pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-8);
+    }
+    .voice__pair p {
+      margin: 0;
+      font: var(--weight-medium) var(--text-h1)/var(--leading-heading) var(--font-serif);
+      letter-spacing: var(--tracking-heading);
+      text-wrap: balance;
+    }
+    .voice__pair [lang] { color: var(--color-human-text); font-style: italic; }
+    .install-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: var(--space-8);
+      align-items: start;
+    }
+    .install-grid .hero__install { margin: 0; }
+    .hero__install .mp-code-block__header { flex-wrap: wrap; }
+    @media (width < 64rem) {
+      .routes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-5); }
+      .install-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (width < 48rem) {
+      .opening, .voice__pair { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+      .hero h1 { font-size: min(17vw, clamp(2.5rem, 14vw, 5rem)); }
+      .hero__lede { margin-block: var(--space-3); }
+      .opening { padding-block-end: var(--space-3); }
+      .opening__art { width: min(84%, 22rem); margin-inline: auto; }
+      .routes > div { padding-block: var(--space-4); }
+      .routes a { font-size: var(--text-h4); text-wrap: balance; overflow-wrap: anywhere; }
+      .routes span { display: none; }
+      .routes a::after, .routes [href^="#"]::after { content: none; }
+    }
 
     /* The install snippet should read in full, not scroll sideways. */
     .hero__install pre {
@@ -255,6 +374,7 @@
     }
 
     .membrane-map {
+      margin-block-end: var(--space-8);
       position: relative;
       border: var(--border-default);
       border-radius: var(--radius-lg);
@@ -306,7 +426,7 @@
       box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-border-default), transparent 20%);
     }
 
-    .register h2,
+    .register h3,
     .specimen h2,
     .section-heading h2 {
       margin: 0;
@@ -317,7 +437,7 @@
       letter-spacing: var(--tracking-heading);
     }
 
-    .register h2 { font-size: clamp(1.25rem, 0.9vw + 0.6rem, 1.5rem); }
+    .register h3 { font-size: clamp(1.25rem, 0.9vw + 0.6rem, 1.5rem); }
 
     .register p {
       margin: var(--space-3) 0 0;
@@ -465,7 +585,7 @@
 
     .data-palette {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
       gap: var(--space-3);
     }
 
@@ -911,30 +1031,11 @@
 
     .reference-table tr[hidden] { display: none; }
 
-    /* Quote band & footer -------------------------------------------- */
-
-    .quote-band {
-      padding: var(--space-20) 0;
-      background:
-        radial-gradient(680px 300px at 12% 0%, var(--bg-glow-focal-loaded), transparent 70%),
-        radial-gradient(520px 260px at 88% 80%, var(--bg-glow-teal), transparent 72%),
-        var(--gradient-depth);
-    }
-
-    .quote-band__inner {
-      display: grid;
-      grid-template-columns: minmax(0, 0.76fr) minmax(280px, 0.44fr);
-      gap: var(--space-12);
-      align-items: end;
-    }
-
-    .quote-band .mp-quote { margin: 0; }
-
-    .quote-band .mp-quote__text {
-      font-size: var(--text-h1);
-      font-weight: var(--weight-semibold);
-      line-height: var(--leading-heading);
-      letter-spacing: var(--tracking-heading);
+    .signature {
+      inline-size: 8rem;
+      block-size: 1.5rem;
+      background-color: var(--color-text-primary);
+      mask: url("../brand/idcesares-logo-compact-primary.svg") center / contain no-repeat;
     }
 
     .footer {
@@ -944,19 +1045,11 @@
     }
 
     /* The register map needs ~600px for its three columns of token names. */
-    @media (width < 80rem) {
-      .hero { grid-template-columns: minmax(0, 1fr); }
-      .hero > :first-child { max-width: 46rem; }
-    }
-
     @media (max-width: 1024px) {
-      .hero,
-      .section-heading,
-      .quote-band__inner {
+      .section-heading {
         grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-4);
       }
-
-      .hero { min-height: auto; }
 
       .membrane-map__grid {
         grid-template-columns: 1fr;
@@ -979,7 +1072,7 @@
 
       .gallery-index {
         position: static;
-        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
         max-height: none;
         padding: var(--space-5);
         border: var(--border-default);
@@ -989,21 +1082,32 @@
     }
 
     @media (width < 48rem) {
-      .hero { padding-top: var(--space-12); }
+      .band { padding-block: var(--space-10); }
 
       .membrane-map {
         min-height: auto;
         padding: var(--space-3);
       }
 
-      .register,
-      .specimen,
-      .theme-card {
-        padding: var(--space-4);
+      /* Reflow the specimens even when text grows independently of the viewport. */
+      .site-nav .mp-navbar__inner, main > .mp-container, .band > .mp-container, .footer {
+        width: calc(100% - 2 * min(var(--site-margin), 6vw));
       }
-
-      .gallery-item { padding: var(--space-5); }
-      .gallery-example__stage { padding: var(--space-8) var(--space-4); }
+      main, .footer { overflow-wrap: anywhere; }
+      .hero .mp-button, .hero__install .mp-button { white-space: normal; }
+      .specimen-grid, .type-stack, .gallery-item, .gallery-example, .membrane-map__grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .gallery-item, .gallery-index, .specimen, .theme-card, .register {
+        padding: min(var(--space-4), 5vw);
+      }
+      .gallery-example__stage { padding: var(--space-8) min(var(--space-4), 4vw); }
+      .gallery-example__stage :is(.mp-button, .mp-tag, .mp-badge, .mp-code) { white-space: normal; }
+      .gallery-example__stage .mp-tabs { grid-template-columns: minmax(0, 1fr); }
+      .gallery-example__stage .mp-tabs__list { min-width: 0; }
+      .gallery-example__stage :is(.mp-empty, .mp-chart) { padding-inline: min(var(--space-3), 3vw); }
+      .gallery-example__stage .mp-chart__bars { grid-template-columns: minmax(0, 1fr) auto; }
+      .gallery-example__stage .mp-chart__label { grid-column: 1 / -1; }
 
       .type-row,
       .spacing-row,
@@ -1013,10 +1117,10 @@
         grid-template-columns: 1fr;
       }
 
-      .color-rail { grid-template-columns: repeat(5, 1fr); }
+      .color-rail { grid-template-columns: repeat(auto-fit, minmax(min(3rem, 100%), 1fr)); }
       .color-step { min-height: 72px; }
     }
-  
+
     .social-gallery {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
@@ -1036,25 +1140,57 @@
     </style>
 </head>
 <body>
-  <a class="mp-skip-link" href="#main">Skip to content</a>
+  <!-- Explicit zero keeps the primary routes in document order on WebKit
+       configurations that otherwise tab only to form controls. -->
+  <a tabindex="0" class="mp-skip-link" href="#main">Skip to content</a>
 
-  <header class="mp-navbar">
+  <header class="mp-navbar site-nav">
     <div class="mp-navbar__inner">
-      <a class="mp-navbar__brand" href="#top" aria-label="dc Isaac D'Césares Design System">
-        <span class="brand__mark" aria-hidden="true"><span>d</span><span>c</span></span>
-        <span class="brand__name">Isaac D'Césares</span>
+      <a tabindex="0" class="mp-navbar__brand" href="#top" aria-label="Isaac D’Césares · Membrane home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="56 -1498 2066 1523" aria-hidden="true" width="43" height="32">
+          <title>dc</title>
+          <path fill="var(--color-action-primary)" d="M762 -158.9 752.5 -162.4V-1254.5Q752.5 -1278.9 745.3 -1289.4Q738.1 -1300 722.8 -1303.2L682.5 -1307.6Q665.6 -1312 658.2 -1321.3Q650.8 -1330.5 650.8 -1344.8Q650.8 -1361.7 660.4 -1371.7Q670.1 -1381.7 695.8 -1391.4L926 -1471.5Q963.4 -1485.7 986.1 -1491.9Q1008.8 -1498.1 1029.9 -1498.1Q1061.7 -1498.1 1078.2 -1480.2Q1094.6 -1462.3 1094.6 -1434.2V-159.8Q1094.6 -128.5 1101.6 -114.4Q1108.6 -100.2 1124.4 -94.6L1157.6 -84.7Q1175.9 -77.9 1183.9 -67.3Q1192 -56.6 1192 -41.9Q1192 -22.4 1179 -11.2Q1166.1 0 1137.8 0H883.3Q833.4 0 797.7 -34.1Q762 -68.3 762 -119.1ZM55.9 -442Q55.9 -601.1 119.4 -719.1Q182.8 -837.2 292 -902.1Q401.1 -967.1 537.7 -967.1Q653.4 -967.1 737.5 -917.7Q821.7 -868.2 879 -770.8L803.7 -716.2Q761.4 -785.1 712.9 -817.5Q664.4 -849.8 606.3 -849.8Q549 -849.8 504.4 -812.4Q459.7 -775 434.5 -693Q409.3 -611.1 409.3 -476.6Q409.3 -354 433.8 -276.9Q458.3 -199.9 501 -163.6Q543.8 -127.2 598.6 -127.2Q659.1 -127.2 711.4 -165Q763.7 -202.8 809 -283.8L858 -230.9Q779.6 -109.7 681.9 -42.3Q584.2 25.1 461.8 25.1Q344.4 25.1 252.7 -33.9Q161.1 -92.8 108.5 -197.9Q55.9 -303 55.9 -442Z"/>
+          <path fill="var(--color-action-secondary)" d="M2119 -683.3Q2119 -617.4 2072.9 -573Q2026.7 -528.6 1949 -528.6Q1872.9 -528.6 1833.3 -570.7Q1793.6 -612.7 1793.6 -681.5V-724.5Q1793.6 -790.1 1760.8 -828.3Q1728.1 -866.6 1672.8 -866.6Q1624.2 -866.6 1585 -833.4Q1545.7 -800.2 1522.8 -736Q1499.8 -671.8 1499.8 -579.2Q1499.8 -456.5 1539.8 -372.9Q1579.9 -289.2 1649.9 -246.5Q1719.9 -203.8 1809.5 -203.8Q1887.2 -203.8 1945.8 -231.2Q2004.4 -258.6 2043.3 -317.7Q2062.1 -336.7 2072.8 -343.5Q2083.4 -350.3 2094.2 -350.1Q2109 -350 2115.8 -335.8Q2122.7 -321.7 2122.3 -301.3Q2116.7 -210.8 2060.3 -136.5Q2004 -62.3 1907.9 -18.7Q1811.8 24.9 1686.2 24.9Q1543.8 24.9 1432 -32.9Q1320.3 -90.7 1255.8 -196.7Q1191.3 -302.6 1191.3 -447.2Q1191.3 -596.2 1255.9 -713.7Q1320.4 -831.3 1437.5 -899.2Q1554.5 -967.2 1712.2 -967.2Q1839.3 -967.2 1930.4 -928.9Q2021.4 -890.7 2070.2 -826.3Q2119 -762 2119 -683.3Z"/>
+        </svg>
+        <span class="brand__name">Isaac D’Césares</span>
       </a>
       <nav class="mp-navbar__nav" aria-label="Showcase sections">
         <ul class="mp-navbar__links">
-          <li><a class="mp-navbar__link" href="#palette">Palette</a></li>
-          <li><a class="mp-navbar__link" href="#type">Type</a></li>
-          <li><a class="mp-navbar__link" href="#rhythm">Rhythm</a></li>
-          <li><a class="mp-navbar__link" href="#components">Components</a></li>
-          <li><a class="mp-navbar__link" href="#compositions">Compositions</a></li>
-          <li><a class="mp-navbar__link" href="#reference">Reference</a></li>
-          <li><a class="mp-navbar__link" href="#brand">Brand</a></li>
+          <li><a tabindex="0" class="mp-navbar__link" href="#voice">Writing</a></li>
+          <li><a tabindex="0" class="mp-navbar__link" href="#compositions">Compositions</a></li>
+          <li><a tabindex="0" class="mp-navbar__link" href="#gallery">Gallery</a></li>
+          <li><a tabindex="0" class="mp-navbar__link" href="#token-table-heading">Tokens</a></li>
         </ul>
       </nav>
+      <details class="site-index">
+        <summary>Index</summary>
+        <nav aria-label="Showcase index">
+          <div>
+            <p class="label">Guides</p>
+            <a tabindex="0" class="mp-navbar__link" href="../VOICE.md">Voice</a>
+            <a tabindex="0" class="mp-navbar__link" href="../BRAND-VOICE.md">Brand voice</a>
+            <a tabindex="0" class="mp-navbar__link" href="../docs/composition/README.md">Composition</a>
+            <a tabindex="0" class="mp-navbar__link" href="#compositions">Examples</a>
+            <a tabindex="0" class="mp-navbar__link" href="#social">Social graphics</a>
+          </div>
+          <div>
+            <p class="label">Visual language</p>
+            <a tabindex="0" class="mp-navbar__link" href="#artwork">Artwork and motion</a>
+            <a tabindex="0" class="mp-navbar__link" href="#palette">Palette</a>
+            <a tabindex="0" class="mp-navbar__link" href="#type">Typography</a>
+            <a tabindex="0" class="mp-navbar__link" href="#rhythm">Rhythm</a>
+            <a tabindex="0" class="mp-navbar__link" href="#brand">Brand marks</a>
+          </div>
+          <div>
+            <p class="label">Code</p>
+            <a tabindex="0" class="mp-navbar__link" href="#install">Install</a>
+            <a tabindex="0" class="mp-navbar__link" href="../reference/index.html">Component reference</a>
+            <a tabindex="0" class="mp-navbar__link" href="#gallery">Gallery</a>
+            <a tabindex="0" class="mp-navbar__link" href="#reference">Tokens and contrast</a>
+            <a tabindex="0" class="mp-navbar__link" href="../DESIGN-SYSTEM.md">Specification</a>
+          </div>
+        </nav>
+      </details>
       <div class="mp-navbar__actions">
         <button class="mp-button theme-toggle" type="button" data-variant="ghost" data-size="sm" aria-pressed="false">
           <span class="theme-toggle__dot" aria-hidden="true"></span>
@@ -1066,19 +1202,294 @@
 
   <main id="main">
     <section class="mp-container hero" id="top">
-      <div>
-        <h1>The Membrane Palette, rendered as a living <span>design system</span>.</h1>
-        <p class="hero__lede">Tokens, a component library and a contrast gate for work that moves between human pedagogy and digital precision. The specimens below use the same CSS and JavaScript you can install in your project.</p>
+      <div class="opening">
+        <div>
+          <h1>Membrane</h1>
+          <p class="hero__lede">Isaac D’Césares’ design system for writing, images and software.</p>
+          <p class="hero__detail">In a drawing of a familiar walk, there’s a puddle by the first bend. Does it make it onto the map?</p>
+          <div class="mp-cluster">
+            <a tabindex="0" class="mp-button" href="../examples/social-kit.html#stories" hreflang="pt-BR">See the three drawings</a>
+            <a tabindex="0" class="mp-link" href="#artwork">Explore artwork and motion</a>
+          </div>
+        </div>
+        <div class="opening__art">
+          <img class="composition-thumbnail__light" src="../brand/visuals/passage-light.svg" width="800" height="600" alt="Passage. A terracotta line loops across a dotted boundary and continues in teal along a grid.">
+          <img class="composition-thumbnail__dark" src="../brand/visuals/passage-dark.svg" width="800" height="600" alt="Passage. A terracotta line loops across a dotted boundary and continues in teal along a grid.">
+        </div>
+      </div>
+      <nav class="routes" aria-label="Guides and tools">
+        <div>
+          <a tabindex="0" href="../VOICE.md" aria-describedby="voice-description">Voice guide</a>
+          <span id="voice-description">Writing in English and Portuguese</span>
+        </div>
+        <div>
+          <a tabindex="0" href="../docs/composition/README.md" aria-describedby="composition-description">Composition guide</a>
+          <span id="composition-description">Pages, images and presentations</span>
+        </div>
+        <div>
+          <a tabindex="0" href="../reference/index.html" aria-describedby="component-description">Component reference</a>
+          <span id="component-description">Live examples, HTML and API</span>
+        </div>
+        <div>
+          <a tabindex="0" href="#install" aria-describedby="install-description">Install</a>
+          <span id="install-description">Copy the CSS and JavaScript links</span>
+        </div>
+      </nav>
+    </section>
+
+    <section class="band voice" id="voice" aria-labelledby="voice-title">
+      <div class="mp-container mp-stack" data-gap="8">
+        <h2 class="label" id="voice-title">Writing · An illustrative caption</h2>
+        <div class="voice__pair">
+          <p lang="pt-BR">Do lado de dentro do vidro, a rua continuava.</p>
+          <p>The street went on inside the glass.</p>
+        </div>
+        <p class="mp-text" data-measure>In Portuguese, you’re already inside the glass when the street appears. In English, you follow the street in. Both leave you looking at the reflection.</p>
         <div class="mp-cluster">
-          <a class="mp-button" href="../reference/index.html">Component reference</a>
-          <a class="mp-button" href="#components" data-variant="secondary">Browse the gallery</a>
-          <a class="mp-link" href="#artwork">Explore artwork and motion</a>
-          <a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/DESIGN-SYSTEM.md">Read the specification</a>
+          <a class="mp-link" href="../VOICE.md">Read the voice guide</a>
+          <a class="mp-link" href="../BRAND-VOICE.md">Write for a public audience</a>
+          <a class="mp-link" href="../docs/composition/creative-latitude.md#personal-photography-and-social-graphics">Compose around a photograph</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="compositions" aria-labelledby="compositions-title">
+      <div class="mp-container mp-stack" data-gap="8">
+        <div class="section-heading">
+          <div>
+            <p class="label">Compositions</p>
+            <h2 id="compositions-title">Pages, slides and images</h2>
+          </div>
+          <p>The same drawing needs room for a title on a slide and room for a question on a phone. <a class="mp-link" href="#artwork">Change its format</a> or go straight to the <a class="mp-link" href="#examples">page examples</a> and <a class="mp-link" href="#social">social graphics</a>.</p>
+        </div>
+        <div class="mp-stack showcase-visual-studies" data-gap="10" id="artwork">
+          <!-- GENERATED:VISUAL-STUDIES -->
+          <section class="showcase-visual-study composition-passage" id="passage-preview" aria-labelledby="passage-preview-label">
+            <div class="mp-stack" data-gap="4">
+              <h3 class="type-h2" id="passage-preview-label">Compose with Passage.</h3>
+              <p class="mp-text" data-measure>Choose a format, place the title in the clear space, and download the matching artwork.</p>
+            </div>
+            <div class="composition-passage-controls" hidden>
+              <div class="mp-field">
+                <label class="mp-field__label" for="passage-format">Format</label>
+                <select class="mp-input" id="passage-format">
+                  <option value="website">Website hero</option>
+                  <option value="slide">Presentation slide</option>
+                  <option value="portrait">Portrait graphic</option>
+                </select>
+              </div>
+              <div class="mp-field">
+                <label class="mp-field__label" for="passage-side">Title clear space</label>
+                <select class="mp-input" id="passage-side">
+                  <option value="left">Left</option>
+                  <option value="right">Right</option>
+                </select>
+              </div>
+              <div class="mp-field">
+                <label class="mp-field__label" for="passage-language">Title language</label>
+                <select class="mp-input" id="passage-language">
+                  <option value="en">English</option>
+                  <option value="pt-BR" lang="pt-BR">Português brasileiro</option>
+                </select>
+              </div>
+            </div>
+            <div class="composition-passage-frame" data-mp-passage-format="website" data-mp-passage-side="left">
+              <div class="composition-passage-canvas">
+                <h4 class="composition-passage-title" lang="en"><span>A gesture becomes</span> <em>a route.</em></h4>
+                <picture>
+                  <source media="screen and (prefers-color-scheme: dark)" srcset="../brand/visuals/passage-website-left-dark.svg">
+                  <img src="../brand/visuals/passage-website-left-light.svg" alt="" width="1440" height="640" loading="lazy">
+                </picture>
+              </div>
+            </div>
+            <div class="composition-passage-downloads mp-cluster">
+              <a class="mp-link" href="../brand/visuals/passage-website-left-light.svg" download>Download light SVG</a>
+              <a class="mp-link" href="../brand/visuals/passage-website-left-dark.svg" download>Download dark SVG</a>
+            </div>
+          </section>
+          <section class="showcase-visual-study" id="motion-study" aria-labelledby="motion-heading">
+            <div class="mp-stack" data-gap="4">
+              <h3 class="type-h2" id="motion-heading">One line, two readings</h3>
+              <p class="mp-text" data-measure>Follow the same four points as a drawn gesture or a stepped route. Watch what changes between the points.</p>
+            </div>
+            <fieldset class="composition-motion-study">
+              <legend class="type-label">Line treatment</legend>
+              <div class="mp-cluster">
+                <label class="mp-choice"><input class="mp-radio" type="radio" name="line-treatment" value="gesture" checked> Gesture</label>
+                <label class="mp-choice"><input class="mp-radio" type="radio" name="line-treatment" value="route"> Route</label>
+              </div>
+              <svg class="composition-study-art" viewBox="0 0 640 216" role="img" aria-labelledby="line-title line-description">
+                <title id="line-title">Four points across a drawing</title>
+                <desc id="line-description">The gesture curves freely through four fixed points. The route connects the same points with right-angle turns.</desc>
+                <g class="composition-study-guides" fill="none" stroke-dasharray="2 7">
+                  <path d="M48 30v156m184-156v156m160-156v156m200-156v156"/>
+                </g>
+                <g fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+                  <path class="composition-gesture-path" d="M48 134C112 172 142 24 232 68S316 195 392 136S528 28 592 80"/>
+                  <path class="composition-route-path" d="M48 134H140V68H232H312V136H392H492V80H592"/>
+                </g>
+                <g class="composition-study-points" stroke-width="3">
+                  <circle cx="48" cy="134" r="6"/><circle cx="232" cy="68" r="6"/>
+                  <circle cx="392" cy="136" r="6"/><circle cx="592" cy="80" r="6"/>
+                </g>
+              </svg>
+            </fieldset>
+            <details class="composition-breath-preview">
+              <summary>Preview the breathing skeleton</summary>
+              <p class="type-small">A loading card holds its shape while its lines fade in and out. Close the preview to stop the animation.</p>
+              <div class="mp-card" aria-hidden="true">
+                <div class="mp-skeleton" data-variant="circle"></div>
+                <div class="mp-skeleton" data-variant="text"></div>
+                <div class="mp-skeleton" data-variant="text"></div>
+              </div>
+            </details>
+          </section>
+          <!-- /GENERATED:VISUAL-STUDIES -->
+          <div class="mp-cluster">
+            <a class="mp-link" href="../examples/visual-language.html">Explore the full visual specimen</a>
+            <a class="mp-link" href="../docs/visual-language/README.md">Read the visual language guide</a>
+          </div>
+        </div>
+        <div class="mp-stack" data-gap="4" id="examples">
+          <h3 class="type-h2">Page examples</h3>
+          <p class="mp-text" data-measure>In the <a class="mp-link" href="../examples/starter.html">starter page</a>, a drawing sits beside a tool for finding your way back. Follow the links into the work, or start with an <a class="mp-link" href="../examples/article.html">essay</a> or a <a class="mp-link" href="../examples/dashboard.html">dashboard</a>.</p>
+        </div>
+        <div class="mp-grid composition-references">
+          <article class="mp-card">
+            <div class="composition-thumbnail">
+              <img class="composition-thumbnail__light" src="../docs/composition/previews/workshop-light.png" alt="Workshop opening with a teaching question, preparation panel and learning journey." width="1440" height="1000" loading="lazy">
+              <img class="composition-thumbnail__dark" src="../docs/composition/previews/workshop-dark.png" alt="Workshop opening with a teaching question, preparation panel and learning journey." width="1440" height="1000" loading="lazy">
+            </div>
+            <p class="mp-card__overline">Invite someone to learn</p>
+            <h3 class="mp-card__title">Workshop</h3>
+            <p class="mp-card__body">A human opening, an ordered path and practical preparation. Use it to introduce a learning experience.</p>
+            <div class="mp-card__footer">
+              <a class="mp-link" href="../examples/workshop.html">View workshop</a>
+              <a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/examples/workshop.html">Source for workshop</a>
+            </div>
+          </article>
+          <article class="mp-card" data-tone="digital">
+            <div class="composition-thumbnail">
+              <img class="composition-thumbnail__light" src="../docs/composition/previews/research-explainer-light.png" alt="Research question and diagram connecting human experience, interpretation and a digital record." width="1440" height="1000" loading="lazy">
+              <img class="composition-thumbnail__dark" src="../docs/composition/previews/research-explainer-dark.png" alt="Research question and diagram connecting human experience, interpretation and a digital record." width="1440" height="1000" loading="lazy">
+            </div>
+            <p class="mp-card__overline">Explain a relationship</p>
+            <h3 class="mp-card__title">Research explainer</h3>
+            <p class="mp-card__body">A question becomes a diagram, with the proposed method and limitation nearby. Use it for careful conceptual explanation.</p>
+            <div class="mp-card__footer">
+              <a class="mp-link" href="../examples/research-explainer.html">View research explainer</a>
+              <a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/examples/research-explainer.html">Source for research explainer</a>
+            </div>
+          </article>
+          <article class="mp-card">
+            <div class="composition-thumbnail">
+              <img class="composition-thumbnail__light" src="../docs/composition/previews/presentation-light.png" alt="Keep the question in view. A presentation cover pairing a large serif title with Passage artwork." width="1136" height="640" loading="lazy">
+              <img class="composition-thumbnail__dark" src="../docs/composition/previews/presentation-dark.png" alt="Keep the question in view. A presentation cover pairing a large serif title with Passage artwork." width="1136" height="640" loading="lazy">
+            </div>
+            <p class="mp-card__overline">Present an argument</p>
+            <h3 class="mp-card__title">Presentation</h3>
+            <p class="mp-card__body">Six distinct slide layouts move from a question to a trace comparison, a diagram, a method, a qualification, and a discussion prompt.</p>
+            <div class="mp-card__footer">
+              <a class="mp-link" href="../examples/presentation.html">View presentation</a>
+              <a class="mp-link" href="../docs/composition/previews/keep-the-question-in-view.pdf" download>Download presentation PDF</a>
+              <a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/examples/presentation.html">Source for presentation</a>
+            </div>
+          </article>
+          <article class="mp-card" data-tone="digital">
+            <div class="composition-thumbnail">
+              <img class="composition-thumbnail__light" src="../docs/composition/previews/resource-explorer-light.png" alt="Resource explorer: an illustrative bilingual working reference." width="1440" height="1000" loading="lazy">
+              <img class="composition-thumbnail__dark" src="../docs/composition/previews/resource-explorer-dark.png" alt="Resource explorer: an illustrative bilingual working reference." width="1440" height="1000" loading="lazy">
+            </div>
+            <p class="mp-card__overline">Find and inspect</p>
+            <h3 class="mp-card__title">Resource explorer</h3>
+            <p class="mp-card__body">Search and filter a bilingual catalog, keep a selected resource in context, and explore cancel, retry, partial and empty states.</p>
+            <div class="mp-card__footer">
+              <a class="mp-link" href="../examples/resource-explorer.html">View resource explorer</a>
+              <a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/examples/resource-explorer.html">Source for resource explorer</a>
+            </div>
+          </article>
+          <article class="mp-card" data-tone="digital">
+            <div class="composition-thumbnail">
+              <img class="composition-thumbnail__light" src="../docs/composition/previews/form-journey-light.png" alt="Form journey: an illustrative bilingual working reference." width="1440" height="1000" loading="lazy">
+              <img class="composition-thumbnail__dark" src="../docs/composition/previews/form-journey-dark.png" alt="Form journey: an illustrative bilingual working reference." width="1440" height="1000" loading="lazy">
+            </div>
+            <p class="mp-card__overline">Complete a task</p>
+            <h3 class="mp-card__title">Form journey</h3>
+            <p class="mp-card__body">Enter a learning goal, correct errors, review and edit your choices, then try a local confirmation with deliberate failure and retry.</p>
+            <div class="mp-card__footer">
+              <a class="mp-link" href="../examples/form-journey.html">View form journey</a>
+              <a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/examples/form-journey.html">Source for form journey</a>
+            </div>
+          </article>
+          <article class="mp-card">
+            <div class="composition-thumbnail">
+              <img class="composition-thumbnail__light" src="../docs/composition/previews/visual-language-light.png" alt="Visual language specimen combining an organic trace with precise routes, editorial typography and warm surfaces." width="1440" height="1000" loading="lazy">
+              <img class="composition-thumbnail__dark" src="../docs/composition/previews/visual-language-dark.png" alt="Visual language specimen combining an organic trace with precise routes, editorial typography and warm surfaces." width="1440" height="1000" loading="lazy">
+            </div>
+            <p class="mp-card__overline">Compose with original artwork</p>
+            <h3 class="mp-card__title">Visual language</h3>
+            <p class="mp-card__body">Organic gestures meet precise frames across a website opening, presentation cover and teaching card. Includes six original constructions with editable SVG downloads.</p>
+            <div class="mp-card__footer">
+              <a class="mp-link" href="../examples/visual-language.html">View visual language</a>
+              <a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/examples/visual-language.html">Source for visual language</a>
+            </div>
+          </article>
+        </div>
+
+        <section class="mp-stack" data-gap="6" id="social" aria-labelledby="social-title">
+          <div class="section-heading">
+            <div>
+              <h3 id="social-title">Social art direction</h3>
+            </div>
+            <p>One exercise adapted for the feed and Stories, plus a portrait cropped for the Instagram profile. Review the full-size artboards and download the finished PNGs.</p>
+          </div>
+          <div class="social-gallery">
+            <article class="mp-card">
+              <h4 class="mp-card__title">Instagram profile</h4>
+              <img src="../brand/social/social-profile.png" width="1080" height="1080" loading="lazy" alt="Close portrait of Isaac D’Césares, composed for a circular crop.">
+              <p class="mp-card__body">Check the face and silhouette at thumbnail size.</p>
+              <div class="mp-card__footer"><a class="mp-link" href="../examples/social-kit.html#social-profile">Review profile crop</a></div>
+            </article>
+            <article class="mp-card">
+              <h4 class="mp-card__title">Instagram Stories</h4>
+              <div class="social-story-strip">
+                <img src="../brand/social/social-story-draw.png" width="1080" height="1920" loading="lazy" alt="Draw. An expressive line accompanies the opening prompt.">
+                <img src="../brand/social/social-story-translate.png" width="1080" height="1920" loading="lazy" alt="Translate. A stepped route accompanies the instructions.">
+                <img src="../brand/social/social-story-compare.png" width="1080" height="1920" loading="lazy" alt="Compare. Two kinds of line share the frame.">
+              </div>
+              <p class="mp-card__body">A remembered walk, a route on a grid and the puddle that only the first drawing shows.</p>
+              <div class="mp-card__footer"><a class="mp-link" href="../examples/social-kit.html#social-story-draw">Review the Story sequence</a></div>
+            </article>
+            <article class="mp-card">
+              <h4 class="mp-card__title">Instagram feed</h4>
+              <img src="../brand/social/social-feed.png" width="1080" height="1350" loading="lazy" alt="A portrait-format post introducing the drawing and translation exercise.">
+              <p class="mp-card__body">A 4:5 post introduces the activity in a single frame.</p>
+              <div class="mp-card__footer"><a class="mp-link" href="../examples/social-kit.html#social-feed">Review the feed post</a></div>
+            </article>
+          </div>
+          <p><a class="mp-link" href="../examples/social-kit.html">Open the social kit</a></p>
+        </section>
+        <p class="mp-text type-small" data-tone="muted">These compositions are illustrative. See the <a class="mp-link" href="../docs/composition/README.md">composition guide</a> for adaptation notes, creative freedom and the visual review rubric, and the <a class="mp-link" href="../docs/visual-language/README.md">visual language guide</a> for motifs, arrangements and editable assets.</p>
+        <p class="mp-text type-small"><a class="mp-link" href="../docs/patterns/README.md">Complete task patterns</a> · <a class="mp-link" href="../docs/accessibility/README.md">Accessibility evidence and remaining checks</a></p>
+      </div>
+    </section>
+
+    <section class="band band--secondary" id="install" aria-labelledby="install-title">
+      <div class="mp-container install-grid">
+        <div class="mp-stack" data-gap="4">
+          <h2 class="type-h2" id="install-title">Install the library</h2>
+          <p class="mp-text">Paste these tags into the <code>&lt;head&gt;</code> of your page. The stylesheet includes the fonts, tokens and components.</p>
+          <p class="mp-text" data-tone="muted">Keep the script for tabs, menus, comboboxes, toasts, tooltip dismissal and dialog fallbacks.</p>
+          <div class="mp-cluster">
+            <a class="mp-link" href="../examples/starter.html">Open the starter page</a>
+            <a class="mp-link" href="../reference/index.html">Component reference</a>
+            <a class="mp-link" href="#gallery">Browse the gallery</a>
+          </div>
         </div>
         <figure class="mp-code-block hero__install" data-theme="dark">
           <figcaption class="mp-code-block__header">
             <span>Install v2.2.0</span>
-            <button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy install snippet</button>
+            <button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm" aria-live="polite">Copy install snippet</button>
           </figcaption>
           <pre tabindex="0"><code>&lt;<span class="mp-syntax-keyword">link</span> <span class="mp-syntax-function">rel</span>=<span class="mp-syntax-string">"stylesheet"</span>
   <span class="mp-syntax-function">href</span>=<span class="mp-syntax-string">"https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2.2.0/membrane.css"</span>&gt;
@@ -1089,90 +1500,90 @@
   <span class="mp-syntax-function">defer</span>&gt;&lt;/<span class="mp-syntax-keyword">script</span>&gt;</code></pre>
         </figure>
       </div>
-
-      <div class="membrane-map" role="group" aria-label="Membrane palette register map">
-        <div class="membrane-map__grid">
-          <article class="register register--human">
-            <div>
-              <p class="label">Human Register</p>
-              <h2>Warm, pedagogical, tactile.</h2>
-              <p>Used for education, ethics, community, invitation, and voice.</p>
-            </div>
-            <div class="swatches">
-              <div class="swatch">
-                <span class="swatch__chip" style="background: var(--color-terracotta);"></span>
-                <strong>Terracotta</strong><code title="--color-terracotta">--color-terracotta</code>
-              </div>
-              <div class="swatch">
-                <span class="swatch__chip" style="background: var(--color-amber);"></span>
-                <strong>Amber</strong><code title="--color-amber">--color-amber</code>
-              </div>
-              <div class="swatch">
-                <span class="swatch__chip" style="background: var(--color-burgundy);"></span>
-                <strong>Burgundy</strong><code title="--color-burgundy">--color-burgundy</code>
-              </div>
-            </div>
-          </article>
-
-          <article class="register register--membrane">
-            <div>
-              <p class="label">The Membrane</p>
-              <h2>The translation surface.</h2>
-              <p>Warm cream and neutral grays hold the tension without flattening it into white space.</p>
-              <div class="bridge-line" aria-hidden="true">
-                <span class="bridge-line__bar"></span>
-                <span class="bridge-line__ticks"><span>human</span><span>digital</span></span>
-              </div>
-            </div>
-            <div class="swatches">
-              <div class="swatch">
-                <span class="swatch__chip" style="background: var(--color-cream);"></span>
-                <strong>Warm Cream</strong><code title="--color-cream">--color-cream</code>
-              </div>
-              <div class="swatch">
-                <span class="swatch__chip" style="background: var(--color-neutral-200);"></span>
-                <strong>Warm Gray</strong><code title="--color-neutral-200">--color-neutral-200</code>
-              </div>
-              <div class="swatch">
-                <span class="swatch__chip" style="background: var(--gradient-membrane);"></span>
-                <strong>Bridge Gradient</strong><code title="--gradient-membrane">--gradient-membrane</code>
-              </div>
-            </div>
-          </article>
-
-          <article class="register register--digital">
-            <div>
-              <p class="label">Digital Register</p>
-              <h2>Precise, systemic, deep.</h2>
-              <p>Used for code, structure, navigation, analytical surfaces, and technical clarity.</p>
-            </div>
-            <div class="swatches">
-              <div class="swatch">
-                <span class="swatch__chip" style="background: var(--color-teal);"></span>
-                <strong>Deep Teal</strong><code title="--color-teal">--color-teal</code>
-              </div>
-              <div class="swatch">
-                <span class="swatch__chip" style="background: var(--color-chart-5);"></span>
-                <strong>Steel Blue · data only</strong><code title="--color-chart-5">--color-chart-5</code>
-              </div>
-              <div class="swatch">
-                <span class="swatch__chip" style="background: var(--color-charcoal);"></span>
-                <strong>Charcoal</strong><code title="--color-charcoal">--color-charcoal</code>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
     </section>
 
     <section class="band" id="palette">
       <div class="mp-container">
         <div class="section-heading">
           <div>
-            <p class="label">01 / Palette</p>
-            <h2>Color as semantic register, not decoration.</h2>
+            <p class="label">Palette</p>
+            <h2>What the colors do</h2>
           </div>
-          <p>The palette is organized around what a surface is doing: warming a human moment, clarifying a digital one, or holding the membrane between them. Components only ever see the semantic tier.</p>
+          <p>Choose colors by their role. For text, backgrounds and actions, use semantic tokens so the colors change together when someone switches themes.</p>
+        </div>
+
+        <div class="membrane-map" role="group" aria-label="Membrane palette register map">
+          <div class="membrane-map__grid">
+            <article class="register register--human">
+              <div>
+                <p class="label">Human Register</p>
+                <h3>Gesture and emphasis</h3>
+                <p>In Passage, a terracotta line loops back across itself.</p>
+              </div>
+              <div class="swatches">
+                <div class="swatch">
+                  <span class="swatch__chip" style="background: var(--color-terracotta);"></span>
+                  <strong>Terracotta</strong><code title="--color-terracotta">--color-terracotta</code>
+                </div>
+                <div class="swatch">
+                  <span class="swatch__chip" style="background: var(--color-amber);"></span>
+                  <strong>Amber</strong><code title="--color-amber">--color-amber</code>
+                </div>
+                <div class="swatch">
+                  <span class="swatch__chip" style="background: var(--color-burgundy);"></span>
+                  <strong>Burgundy</strong><code title="--color-burgundy">--color-burgundy</code>
+                </div>
+              </div>
+            </article>
+
+            <article class="register register--membrane">
+              <div>
+                <p class="label">The Membrane</p>
+                <h3>Room to look</h3>
+                <p>Warm cream and gray leave space for the original colors of a photograph.</p>
+                <div class="bridge-line" aria-hidden="true">
+                  <span class="bridge-line__bar"></span>
+                  <span class="bridge-line__ticks"><span>human</span><span>digital</span></span>
+                </div>
+              </div>
+              <div class="swatches">
+                <div class="swatch">
+                  <span class="swatch__chip" style="background: var(--color-cream);"></span>
+                  <strong>Warm Cream</strong><code title="--color-cream">--color-cream</code>
+                </div>
+                <div class="swatch">
+                  <span class="swatch__chip" style="background: var(--color-neutral-200);"></span>
+                  <strong>Warm Gray</strong><code title="--color-neutral-200">--color-neutral-200</code>
+                </div>
+                <div class="swatch">
+                  <span class="swatch__chip" style="background: var(--gradient-membrane);"></span>
+                  <strong>Bridge Gradient</strong><code title="--gradient-membrane">--gradient-membrane</code>
+                </div>
+              </div>
+            </article>
+
+            <article class="register register--digital">
+              <div>
+                <p class="label">Digital Register</p>
+                <h3>Direction and detail</h3>
+                <p>A teal line turns at right angles. In an interface, teal also identifies a link.</p>
+              </div>
+              <div class="swatches">
+                <div class="swatch">
+                  <span class="swatch__chip" style="background: var(--color-teal);"></span>
+                  <strong>Deep Teal</strong><code title="--color-teal">--color-teal</code>
+                </div>
+                <div class="swatch">
+                  <span class="swatch__chip" style="background: var(--color-chart-5);"></span>
+                  <strong>Steel Blue · data only</strong><code title="--color-chart-5">--color-chart-5</code>
+                </div>
+                <div class="swatch">
+                  <span class="swatch__chip" style="background: var(--color-charcoal);"></span>
+                  <strong>Charcoal</strong><code title="--color-charcoal">--color-charcoal</code>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
 
         <div class="specimen-grid">
@@ -1232,29 +1643,29 @@
       <div class="mp-container">
         <div class="section-heading">
           <div>
-            <p class="label">02 / Typography</p>
-            <h2>Three voices, one hierarchy.</h2>
+            <p class="label">Typography</p>
+            <h2>Type at reading size</h2>
           </div>
-          <p>Fraunces carries human authority, Instrument Sans keeps reading precise, and JetBrains Mono makes the builder layer visible without becoming the whole personality.</p>
+          <p>Fraunces gives a title its shape. Instrument Sans carries the longer passages. JetBrains Mono keeps characters aligned in code and tables.</p>
         </div>
 
         <article class="specimen specimen--full">
           <div class="type-stack">
             <div class="type-row">
               <div class="type-row__meta"><code>.type-display</code><span>--text-display · Fraunces 700</span></div>
-              <div class="type-display">Human intelligence has texture.</div>
+              <div class="type-display">Inside the glass</div>
             </div>
             <div class="type-row">
               <div class="type-row__meta"><code>.type-h1</code><span>--text-h1 · Fraunces 700</span></div>
-              <div class="type-h1">Translation, not decoration.</div>
+              <div class="type-h1">The street went on inside the glass.</div>
             </div>
             <div class="type-row">
               <div class="type-row__meta"><code>.type-h2</code><span>--text-h2 · Fraunces 600</span></div>
-              <div class="type-h2">Headings are warm, composed, and deliberate.</div>
+              <div class="type-h2">A note on reflections</div>
             </div>
             <div class="type-row">
               <div class="type-row__meta"><code>.type-h3</code><span>--text-h3 · Fraunces 600</span></div>
-              <div class="type-h3">Learning platforms with institutional memory</div>
+              <div class="type-h3">Where the window ends</div>
             </div>
             <div class="type-row">
               <div class="type-row__meta"><code>.type-h4</code><span>--text-h4 · Instrument Sans 600</span></div>
@@ -1289,8 +1700,8 @@
       <div class="mp-container">
         <div class="section-heading">
           <div>
-            <p class="label">03 / Rhythm</p>
-            <h2>Spacing, motion, and theme behavior are part of the voice.</h2>
+            <p class="label">Rhythm</p>
+            <h2>Space, motion and theme</h2>
           </div>
           <p>The 4px spacing base gives the system a measured cadence. Motion is modest, accessible, and only used to clarify interaction.</p>
         </div>
@@ -1360,10 +1771,10 @@
       <div class="mp-container">
         <div class="section-heading">
           <div>
-            <p class="label">04 / Components</p>
-            <h2>A component library made of tokens.</h2>
+            <p class="label">Components</p>
+            <h2>Component gallery</h2>
           </div>
-          <p>Framework-free components in one stylesheet. Classes name the thing (<code>mp-button</code>), <code>data-*</code> attributes choose the option, and ARIA drives the state — so the look and what assistive tech hears can't disagree. Every component also has a <a class="mp-link" href="../reference/index.html">reference page</a> with its examples, API, component tokens and verified contrast.</p>
+          <p><a class="mp-link" href="#gallery">Find a component</a> or try the form below to see how several work together. Each <a class="mp-link" href="../reference/index.html">reference page</a> includes copyable HTML, options, states, tokens and verified contrast.</p>
         </div>
 
         <div class="specimen-grid">
@@ -1443,7 +1854,7 @@
         </div>
 
 <!-- GENERATED:COMPONENT-GALLERY -->
-<div class="gallery-layout">
+<div class="gallery-layout" id="gallery">
 <nav class="gallery-index" aria-label="Components">
   <div class="gallery-index__group">
     <p class="gallery-index__heading">Layout</p>
@@ -3904,231 +4315,14 @@
       </div>
     </section>
 
-    <section class="band" id="compositions" aria-labelledby="compositions-title">
-      <div class="mp-container mp-stack" data-gap="8">
-        <div class="section-heading">
-          <div>
-            <p class="label">05 / Compositions</p>
-            <h2 id="compositions-title">Complete compositions</h2>
-          </div>
-          <p>Choose a reference by what someone needs to understand or do. These references connect the same components into visual compositions and complete tasks, including bilingual exploration and a form journey.</p>
-        </div>
-        <div class="mp-stack showcase-visual-studies" data-gap="10" id="artwork">
-          <!-- GENERATED:VISUAL-STUDIES -->
-          <section class="showcase-visual-study composition-passage" id="passage-preview" aria-labelledby="passage-preview-label">
-            <div class="mp-stack" data-gap="4">
-              <h3 class="type-h2" id="passage-preview-label">Compose with Passage.</h3>
-              <p class="mp-text" data-measure>Choose a format, place the title in the clear space, and download the matching artwork.</p>
-            </div>
-            <div class="composition-passage-controls" hidden>
-              <div class="mp-field">
-                <label class="mp-field__label" for="passage-format">Format</label>
-                <select class="mp-input" id="passage-format">
-                  <option value="website">Website hero</option>
-                  <option value="slide">Presentation slide</option>
-                  <option value="portrait">Portrait graphic</option>
-                </select>
-              </div>
-              <div class="mp-field">
-                <label class="mp-field__label" for="passage-side">Title clear space</label>
-                <select class="mp-input" id="passage-side">
-                  <option value="left">Left</option>
-                  <option value="right">Right</option>
-                </select>
-              </div>
-              <div class="mp-field">
-                <label class="mp-field__label" for="passage-language">Title language</label>
-                <select class="mp-input" id="passage-language">
-                  <option value="en">English</option>
-                  <option value="pt-BR" lang="pt-BR">Português brasileiro</option>
-                </select>
-              </div>
-            </div>
-            <div class="composition-passage-frame" data-mp-passage-format="website" data-mp-passage-side="left">
-              <div class="composition-passage-canvas">
-                <h4 class="composition-passage-title" lang="en"><span>A gesture becomes</span> <em>a route.</em></h4>
-                <picture>
-                  <source media="screen and (prefers-color-scheme: dark)" srcset="../brand/visuals/passage-website-left-dark.svg">
-                  <img src="../brand/visuals/passage-website-left-light.svg" alt="" width="1440" height="640" loading="lazy">
-                </picture>
-              </div>
-            </div>
-            <div class="composition-passage-downloads mp-cluster">
-              <a class="mp-link" href="../brand/visuals/passage-website-left-light.svg" download>Download light SVG</a>
-              <a class="mp-link" href="../brand/visuals/passage-website-left-dark.svg" download>Download dark SVG</a>
-            </div>
-          </section>
-          <section class="showcase-visual-study" id="motion-study" aria-labelledby="motion-heading">
-            <div class="mp-stack" data-gap="4">
-              <h3 class="type-h2" id="motion-heading">One line, two readings</h3>
-              <p class="mp-text" data-measure>Follow the same four points as a drawn gesture or a stepped route. Watch what changes between the points.</p>
-            </div>
-            <fieldset class="composition-motion-study">
-              <legend class="type-label">Line treatment</legend>
-              <div class="mp-cluster">
-                <label class="mp-choice"><input class="mp-radio" type="radio" name="line-treatment" value="gesture" checked> Gesture</label>
-                <label class="mp-choice"><input class="mp-radio" type="radio" name="line-treatment" value="route"> Route</label>
-              </div>
-              <svg class="composition-study-art" viewBox="0 0 640 216" role="img" aria-labelledby="line-title line-description">
-                <title id="line-title">Four points across a drawing</title>
-                <desc id="line-description">The gesture curves freely through four fixed points. The route connects the same points with right-angle turns.</desc>
-                <g class="composition-study-guides" fill="none" stroke-dasharray="2 7">
-                  <path d="M48 30v156m184-156v156m160-156v156m200-156v156"/>
-                </g>
-                <g fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-                  <path class="composition-gesture-path" d="M48 134C112 172 142 24 232 68S316 195 392 136S528 28 592 80"/>
-                  <path class="composition-route-path" d="M48 134H140V68H232H312V136H392H492V80H592"/>
-                </g>
-                <g class="composition-study-points" stroke-width="3">
-                  <circle cx="48" cy="134" r="6"/><circle cx="232" cy="68" r="6"/>
-                  <circle cx="392" cy="136" r="6"/><circle cx="592" cy="80" r="6"/>
-                </g>
-              </svg>
-            </fieldset>
-            <details class="composition-breath-preview">
-              <summary>Preview the breathing skeleton</summary>
-              <p class="type-small">A loading card holds its shape while its lines fade in and out. Close the preview to stop the animation.</p>
-              <div class="mp-card" aria-hidden="true">
-                <div class="mp-skeleton" data-variant="circle"></div>
-                <div class="mp-skeleton" data-variant="text"></div>
-                <div class="mp-skeleton" data-variant="text"></div>
-              </div>
-            </details>
-          </section>
-          <!-- /GENERATED:VISUAL-STUDIES -->
-          <div class="mp-cluster">
-            <a class="mp-link" href="../examples/visual-language.html">Explore the full visual specimen</a>
-            <a class="mp-link" href="../docs/visual-language/README.md">Read the visual language guide</a>
-          </div>
-        </div>
-        <div class="mp-grid composition-references">
-          <article class="mp-card">
-            <div class="composition-thumbnail">
-              <img class="composition-thumbnail__light" src="../docs/composition/previews/workshop-light.png" alt="Workshop opening with a teaching question, preparation panel and learning journey." width="1440" height="1000" loading="lazy">
-              <img class="composition-thumbnail__dark" src="../docs/composition/previews/workshop-dark.png" alt="Workshop opening with a teaching question, preparation panel and learning journey." width="1440" height="1000" loading="lazy">
-            </div>
-            <p class="mp-card__overline">Invite someone to learn</p>
-            <h3 class="mp-card__title">Workshop</h3>
-            <p class="mp-card__body">A human opening, an ordered path and practical preparation. Use it to introduce a learning experience.</p>
-            <div class="mp-card__footer">
-              <a class="mp-link" href="../examples/workshop.html">View workshop</a>
-              <a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/examples/workshop.html">Source for workshop</a>
-            </div>
-          </article>
-          <article class="mp-card" data-tone="digital">
-            <div class="composition-thumbnail">
-              <img class="composition-thumbnail__light" src="../docs/composition/previews/research-explainer-light.png" alt="Research question and diagram connecting human experience, interpretation and a digital record." width="1440" height="1000" loading="lazy">
-              <img class="composition-thumbnail__dark" src="../docs/composition/previews/research-explainer-dark.png" alt="Research question and diagram connecting human experience, interpretation and a digital record." width="1440" height="1000" loading="lazy">
-            </div>
-            <p class="mp-card__overline">Explain a relationship</p>
-            <h3 class="mp-card__title">Research explainer</h3>
-            <p class="mp-card__body">A question becomes a diagram, with the proposed method and limitation nearby. Use it for careful conceptual explanation.</p>
-            <div class="mp-card__footer">
-              <a class="mp-link" href="../examples/research-explainer.html">View research explainer</a>
-              <a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/examples/research-explainer.html">Source for research explainer</a>
-            </div>
-          </article>
-          <article class="mp-card">
-            <div class="composition-thumbnail">
-              <img class="composition-thumbnail__light" src="../docs/composition/previews/presentation-light.png" alt="Keep the question in view. A presentation cover pairing a large serif title with Passage artwork." width="1136" height="640" loading="lazy">
-              <img class="composition-thumbnail__dark" src="../docs/composition/previews/presentation-dark.png" alt="Keep the question in view. A presentation cover pairing a large serif title with Passage artwork." width="1136" height="640" loading="lazy">
-            </div>
-            <p class="mp-card__overline">Present an argument</p>
-            <h3 class="mp-card__title">Presentation</h3>
-            <p class="mp-card__body">Six distinct slide layouts move from a question to a trace comparison, a diagram, a method, a qualification, and a discussion prompt.</p>
-            <div class="mp-card__footer">
-              <a class="mp-link" href="../examples/presentation.html">View presentation</a>
-              <a class="mp-link" href="../docs/composition/previews/keep-the-question-in-view.pdf" download>Download presentation PDF</a>
-              <a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/examples/presentation.html">Source for presentation</a>
-            </div>
-          </article>
-          <article class="mp-card" data-tone="digital">
-            <div class="composition-thumbnail">
-              <img class="composition-thumbnail__light" src="../docs/composition/previews/resource-explorer-light.png" alt="Resource explorer: an illustrative bilingual working reference." width="1440" height="1000" loading="lazy">
-              <img class="composition-thumbnail__dark" src="../docs/composition/previews/resource-explorer-dark.png" alt="Resource explorer: an illustrative bilingual working reference." width="1440" height="1000" loading="lazy">
-            </div>
-            <p class="mp-card__overline">Find and inspect</p>
-            <h3 class="mp-card__title">Resource explorer</h3>
-            <p class="mp-card__body">Search and filter a bilingual catalog, keep a selected resource in context, and explore cancel, retry, partial and empty states.</p>
-            <div class="mp-card__footer">
-              <a class="mp-link" href="../examples/resource-explorer.html">View resource explorer</a>
-              <a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/examples/resource-explorer.html">Source for resource explorer</a>
-            </div>
-          </article>
-          <article class="mp-card" data-tone="digital">
-            <div class="composition-thumbnail">
-              <img class="composition-thumbnail__light" src="../docs/composition/previews/form-journey-light.png" alt="Form journey: an illustrative bilingual working reference." width="1440" height="1000" loading="lazy">
-              <img class="composition-thumbnail__dark" src="../docs/composition/previews/form-journey-dark.png" alt="Form journey: an illustrative bilingual working reference." width="1440" height="1000" loading="lazy">
-            </div>
-            <p class="mp-card__overline">Complete a task</p>
-            <h3 class="mp-card__title">Form journey</h3>
-            <p class="mp-card__body">Enter a learning goal, correct errors, review and edit your choices, then try a local confirmation with deliberate failure and retry.</p>
-            <div class="mp-card__footer">
-              <a class="mp-link" href="../examples/form-journey.html">View form journey</a>
-              <a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/examples/form-journey.html">Source for form journey</a>
-            </div>
-          </article>
-          <article class="mp-card">
-            <div class="composition-thumbnail">
-              <img class="composition-thumbnail__light" src="../docs/composition/previews/visual-language-light.png" alt="Visual language specimen combining an organic trace with precise routes, editorial typography and warm surfaces." width="1440" height="1000" loading="lazy">
-              <img class="composition-thumbnail__dark" src="../docs/composition/previews/visual-language-dark.png" alt="Visual language specimen combining an organic trace with precise routes, editorial typography and warm surfaces." width="1440" height="1000" loading="lazy">
-            </div>
-            <p class="mp-card__overline">Compose with original artwork</p>
-            <h3 class="mp-card__title">Visual language</h3>
-            <p class="mp-card__body">Organic gestures meet precise frames across a website opening, presentation cover and teaching card. Includes six original constructions with editable SVG downloads.</p>
-            <div class="mp-card__footer">
-              <a class="mp-link" href="../examples/visual-language.html">View visual language</a>
-              <a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/examples/visual-language.html">Source for visual language</a>
-            </div>
-          </article>
-        </div>
-
-        <section class="mp-stack" data-gap="6" id="social" aria-labelledby="social-title">
-          <div class="section-heading">
-            <div>
-              <h3 id="social-title">Social art direction</h3>
-            </div>
-            <p>One exercise adapted for the feed and Stories, plus a portrait cropped for the Instagram profile. Review the full-size artboards and download the finished PNGs.</p>
-          </div>
-          <div class="social-gallery">
-            <article class="mp-card">
-              <h4 class="mp-card__title">Instagram profile</h4>
-              <img src="../brand/social/social-profile.png" width="1080" height="1080" loading="lazy" alt="Close portrait of Isaac D’Césares, composed for a circular crop.">
-              <p class="mp-card__body">Check the face and silhouette at thumbnail size.</p>
-              <div class="mp-card__footer"><a class="mp-link" href="../examples/social-kit.html#social-profile">Review profile crop</a></div>
-            </article>
-            <article class="mp-card">
-              <h4 class="mp-card__title">Instagram Stories</h4>
-              <div class="social-story-strip">
-                <img src="../brand/social/social-story-draw.png" width="1080" height="1920" loading="lazy" alt="Draw. An expressive line accompanies the opening prompt.">
-                <img src="../brand/social/social-story-translate.png" width="1080" height="1920" loading="lazy" alt="Translate. A stepped route accompanies the instructions.">
-                <img src="../brand/social/social-story-compare.png" width="1080" height="1920" loading="lazy" alt="Compare. Two kinds of line share the frame.">
-              </div>
-              <p class="mp-card__body">Three vertical frames take a reader from drawing a line to testing the instructions with a partner.</p>
-              <div class="mp-card__footer"><a class="mp-link" href="../examples/social-kit.html#social-story-draw">Review the Story sequence</a></div>
-            </article>
-            <article class="mp-card">
-              <h4 class="mp-card__title">Instagram feed</h4>
-              <img src="../brand/social/social-feed.png" width="1080" height="1350" loading="lazy" alt="A portrait-format post introducing the drawing and translation exercise.">
-              <p class="mp-card__body">A 4:5 post introduces the activity in a single frame.</p>
-              <div class="mp-card__footer"><a class="mp-link" href="../examples/social-kit.html#social-feed">Review the feed post</a></div>
-            </article>
-          </div>
-          <p><a class="mp-link" href="../examples/social-kit.html">Open the social kit</a></p>
-        </section>
-        <p class="mp-text type-small" data-tone="muted">These compositions are illustrative. See the <a class="mp-link" href="../docs/composition/README.md">composition guide</a> for adaptation notes, creative freedom and the visual review rubric, and the <a class="mp-link" href="../docs/visual-language/README.md">visual language guide</a> for motifs, arrangements and editable assets.</p>
-        <p class="mp-text type-small"><a class="mp-link" href="../docs/patterns/README.md">Complete task patterns</a> · <a class="mp-link" href="../docs/accessibility/README.md">Accessibility evidence and remaining checks</a></p>
-      </div>
-    </section>
-
     <section class="band" id="reference">
       <div class="mp-container">
         <div class="section-heading">
           <div>
-            <p class="label">06 / Reference</p>
-            <h2>Every token, every ratio — generated, not hand-typed.</h2>
+            <p class="label">Reference</p>
+            <h2>Tokens and contrast</h2>
           </div>
-          <p>The tables below are rendered from <code>tokens/membrane.tokens.json</code> by the same build that writes the CSS, and the component gallery above and the <a class="mp-link" href="../reference/index.html">component reference</a> from each component's README and CSS. There is no second copy to fall out of sync.</p>
+          <p><a class="mp-link" href="#token-table-heading">Find a token</a> or check contrast for <a class="mp-link" href="#contrast-heading">color pairs</a> and <a class="mp-link" href="#component-contrast-heading">component states</a>. The build reads the same sources that produce the CSS.</p>
         </div>
 
         <div class="specimen-grid">
@@ -4185,14 +4379,14 @@
             <div class="mp-stack" data-gap="4">
               <p class="type-small muted">The component API and index are generated from source. Composition guidance adds reviewed examples of complete pieces.</p>
               <ul class="mp-stack agent-list" data-gap="2">
-                <li><a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/components/manifest.json">components/manifest.json</a> — classes, allowed values, states, knobs, verified contrast, examples</li>
+                <li><a class="mp-link" href="../components/manifest.json">components/manifest.json</a> — classes, allowed values, states, knobs, verified contrast, examples</li>
                 <li><a class="mp-link" href="../reference/index.html">Component reference</a> — one page per component, generated from the manifest and READMEs</li>
-                <li><a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/tokens/tokens.mjs">tokens.mjs</a> — typed token values and the chart palette for canvas, charts and native code</li>
+                <li><a class="mp-link" href="../tokens/tokens.mjs">tokens.mjs</a> — typed token values and the chart palette for canvas, charts and native code</li>
                 <li><a class="mp-link" href="../llms.txt">llms.txt</a> — the index and the house rules</li>
                 <li><a class="mp-link" href="../examples/starter.html">Starter</a>, <a class="mp-link" href="../examples/article.html">article</a> and <a class="mp-link" href="../examples/dashboard.html">dashboard</a> — full pages to copy, linted against the library</li>
                 <li><a class="mp-link" href="../docs/composition/README.md">Composition guide</a> — intent routes, creative freedom and a visual review rubric</li>
                 <li><a class="mp-link" href="../examples/workshop.html">Workshop</a>, <a class="mp-link" href="../examples/research-explainer.html">research explainer</a> and <a class="mp-link" href="../examples/presentation.html">presentation</a> — three rendered compositions with illustrative content</li>
-                <li><a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/tokens/membrane-tailwind.css">Tailwind v4 theme</a> — only on-brand <code>mp-</code> utilities compile</li>
+                <li><a class="mp-link" href="../tokens/membrane-tailwind.css">Tailwind v4 theme</a> — only on-brand <code>mp-</code> utilities compile</li>
               </ul>
               <figure class="mp-code-block">
                 <figcaption class="mp-code-block__header"><span>manifest.json</span><span>excerpt</span></figcaption>
@@ -7256,8 +7450,8 @@
       <div class="mp-container">
         <div class="section-heading">
           <div>
-            <p class="label">07 / Brand marks</p>
-            <h2>The name, outlined.</h2>
+            <p class="label">Brand marks</p>
+            <h2>Wordmarks and monograms</h2>
           </div>
           <p>Set in Fraunces 700 with <code>WONK</code>, shaped with real kerning and converted to paths, so the files need no font. Leave clear space equal to the height of the lowercase <em>d</em> on every side. Use the file — never retype, recolor or stretch the mark.</p>
         </div>
@@ -7331,21 +7525,38 @@
       </div>
     </section>
 
-    <section class="quote-band mp-surface" data-theme="dark">
-      <div class="mp-container quote-band__inner">
-        <figure class="mp-quote">
-          <blockquote class="mp-quote__text"><p>Human intelligence, amplified with technological intentionality.</p></blockquote>
-        </figure>
-        <p class="type-body muted">This showcase is a working reference for that proposition: the same custom properties shape color, type, spacing, state, code, and atmosphere — and this band is just <code>data-theme="dark"</code> on a section.</p>
-      </div>
-    </section>
   </main>
 
-  <footer class="mp-container footer">
-    Isaac D'Césares Design System · v2.2 · Source: <code>tokens/membrane.tokens.json</code> + <code>components/</code> · <a class="mp-link" data-variant="quiet" href="../llms.txt">llms.txt</a>
+  <footer class="mp-container footer mp-stack" data-gap="4">
+    <div class="mp-cluster" data-justify="between">
+      <p class="mp-text">The Membrane Palette</p>
+      <span class="signature" role="img" aria-label="D’Césares"></span>
+    </div>
+    <div class="mp-cluster">
+      <a class="mp-link" href="#top">Back to top</a>
+      <a class="mp-link" href="../DESIGN-SYSTEM.md">Read the specification</a>
+      <a class="mp-link" href="../docs/accessibility/README.md">Accessibility evidence</a>
+      <a class="mp-link" href="../llms.txt">llms.txt</a>
+      <a class="mp-link" href="https://github.com/idcesares/The-Membrane-Palette">GitHub</a>
+    </div>
   </footer>
 
   <script>
+    (function initIndex() {
+      const index = document.querySelector('.site-index');
+      document.addEventListener('click', (event) => {
+        if (!index.contains(event.target) || event.target.closest('a')) index.open = false;
+      });
+      document.addEventListener('focusin', (event) => {
+        if (!index.contains(event.target)) index.open = false;
+      });
+      index.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !index.open) return;
+        index.open = false;
+        index.querySelector('summary').focus();
+      });
+    })();
+
     (function initThemeToggle() {
       const button = document.querySelector('.theme-toggle');
       const root = document.documentElement;
@@ -7389,12 +7600,14 @@
         const button = event.target.closest('.gallery-copy');
         if (!button) return;
         button.dataset.copyLabel ??= button.textContent;
-        const code = button.closest('figure').querySelector('code').textContent;
+        const code = button.closest('figure').querySelector('code');
         try {
-          await navigator.clipboard.writeText(code);
+          await navigator.clipboard.writeText(code.textContent);
           button.textContent = 'Copied';
         } catch (e) {
-          button.textContent = 'Select & copy';
+          const selection = window.getSelection();
+          selection.selectAllChildren(code);
+          button.textContent = 'Selected · copy manually';
         }
         setTimeout(() => { button.textContent = button.dataset.copyLabel; }, 1600);
       });
@@ -7434,7 +7647,8 @@
           row.hidden = !match;
           if (match) shown += 1;
         }
-        count.textContent = query ? `${shown} of ${total} tokens` : `${total} tokens`;
+        count.textContent = query && !shown ? 'No tokens found. Clear the search or try a different name.'
+          : query ? `${shown} of ${total} tokens` : `${total} tokens`;
       }
 
       input.addEventListener('input', apply);

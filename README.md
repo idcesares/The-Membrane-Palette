@@ -33,7 +33,9 @@
 
 <p align="center">
   <a href="https://membrane-palette.dcesares.dev/"><strong>Live Showcase</strong></a> &nbsp;•&nbsp;
-  <a href="#quick-start">Quick Start</a> &nbsp;•&nbsp;
+  <a href="VOICE.md">Voice</a> &nbsp;•&nbsp;
+  <a href="docs/composition/README.md">Composition</a> &nbsp;•&nbsp;
+  <a href="#quick-start">Install</a> &nbsp;•&nbsp;
   <a href="#components">Components</a> &nbsp;•&nbsp;
   <a href="#for-ai-agents">For AI Agents</a> &nbsp;•&nbsp;
   <a href="#token-architecture">Architecture</a> &nbsp;•&nbsp;
@@ -54,7 +56,18 @@ Membrane translates Isaac D’Césares’ way of looking at things into what he 
 
 **Curiosity → Connection → Possibility.** Follow what catches your attention, find the relationship worth sharing and leave someone room to make something of it. Sometimes a single sentence or an image is enough.
 
-For a piece of writing, start with [Voice](VOICE.md). For a public collection, see [Brand voice](BRAND-VOICE.md). For a visual composition or product, use the [design system](DESIGN-SYSTEM.md) and [starter page](examples/starter.html). The [profile](PROFILE.md) supplies factual claims.
+## Find what you need
+
+| If you’re working on… | Start here | See it in use |
+|---|---|---|
+| A sentence or a caption | [Voice](VOICE.md) | [The same thought in Portuguese and English](VOICE.md#one-voice-at-different-distances) |
+| A collection | [Brand voice](BRAND-VOICE.md#the-structure-of-a-collection) | [A drawing, an essay and a tool](examples/starter.html) |
+| A photograph, a page or a talk | [Composition](docs/composition/README.md) | [Framing a photograph](docs/composition/creative-latitude.md#personal-photography-and-social-graphics) · [Slides](examples/presentation.html) |
+| A working interface | [Install](#quick-start) · [Component reference](reference/index.html) | [Search and return to a result](examples/resource-explorer.html) · [Review and correct an answer](examples/form-journey.html) |
+
+The [profile](PROFILE.md) supplies factual claims. The [design system](DESIGN-SYSTEM.md) governs visual decisions and interface behavior.
+
+Membrane 3.0 is in development on this branch. The installation links below use the published library, **2.2.0**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/idcesares-figure-membrane-dark.png">
@@ -167,7 +180,7 @@ A **design system with a framework-free CSS component library**. Link one styles
 | [`BRAND-VOICE.md`](BRAND-VOICE.md) | **Brand application.** How the voice is expressed publicly without inventing biography. |
 | [`DESIGN-SYSTEM.md`](DESIGN-SYSTEM.md) | **Visual/UI specification.** Principles, color, type, spacing, components, dark mode, accessibility. |
 | [`reference/`](reference/index.html) | **Generated component reference.** One page per component: live examples with their HTML, README guidance, classes, attributes, component tokens with light/dark values and the contrast pairs the build verified. |
-| [`showcase/index.html`](showcase/index.html) | **Living reference.** Every component and token, plus a [composition gallery](showcase/index.html#compositions) with previews and source links, plus [interactive artwork and motion studies](showcase/index.html#artwork) — [live](https://membrane-palette.dcesares.dev/). |
+| [`showcase/index.html`](showcase/index.html) | **Showcase.** [Writing](showcase/index.html#voice), [compositions](showcase/index.html#compositions), [installation](showcase/index.html#install), [components](showcase/index.html#components) and [tokens](showcase/index.html#reference) — [live](https://membrane-palette.dcesares.dev/). |
 | [`examples/`](examples/) | **Pattern pages** to copy — [starter](examples/starter.html), [article](examples/article.html), [dashboard](examples/dashboard.html) — linted against the library. |
 | [`docs/composition/`](docs/composition/README.md) | **Complete compositions.** Intent routes, fixed principles and creative freedom, a visual rubric, and rendered workshop, research explainer and presentation references. |
 | [`docs/patterns/`](docs/patterns/README.md) | **Complete tasks.** Forms, states/recovery, component selection, adaptive layouts, data explanations, optional AI interactions and incremental adoption. Working references: [resource explorer](examples/resource-explorer.html) and [form journey](examples/form-journey.html), both English/pt-BR. |
@@ -239,6 +252,8 @@ The component API and agent index are **generated from source**, and documented 
 <br>
 
 ## Running Locally
+
+The site build renders Voice, Brand voice and the composition guides as HTML under `dist/guides/`. Edit the Markdown sources. The same files remain available at their original URLs. Links in the source checkout open the Markdown directly.
 
 ```bash
 git clone https://github.com/idcesares/The-Membrane-Palette.git

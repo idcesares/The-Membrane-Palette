@@ -63,7 +63,7 @@ test("failed refresh preserves results and retry restores the complete sample", 
 test("canceling a load prevents a late failure from replacing the previous state", async ({ page }) => {
   const testTime = new Date("2026-11-06T12:00:00Z");
   await page.goto("/examples/resource-explorer.html");
-  await page.clock.install({ time: testTime });
+  await page.clock.install({ time: new Date(testTime.getTime() - 60_000) });
   await page.clock.pauseAt(testTime);
   await page.getByText("Explore example states", { exact: true }).click();
   await page.getByLabel("Example condition").selectOption("error");
@@ -138,7 +138,7 @@ test("mobile detail keeps failure recovery reachable without losing selection", 
 test("keyboard loading preserves its action focus and restores it after cancellation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/examples/resource-explorer.html");
-  await page.clock.install({ time: new Date("2026-11-06T12:00:00Z") });
+  await page.clock.install({ time: new Date("2026-11-06T11:59:00Z") });
   await page.clock.pauseAt(new Date("2026-11-06T12:00:00Z"));
   await page.locator("#search-button").focus();
   await page.keyboard.press("Enter");

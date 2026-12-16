@@ -2,6 +2,7 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execSync } from "node:child_process";
+import { buildGuides, linkGuides } from "./lib/guides.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -20,7 +21,7 @@ await mkdir(dist, { recursive: true });
 // The showcase links one level up (../tokens/, ../components/…) so it works
 // straight from the repo; in dist those folders sit beside index.html.
 const showcaseHtml = await readFile(path.join(root, "showcase", "index.html"), "utf8");
-const deployedHtml = showcaseHtml.replace(/(href|src)="\.\.\//g, '$1="');
+const deployedHtml = linkGuides(showcaseHtml.replace(/(href=|src=|url\()"\.\.\//g, '$1"'));
 await writeFile(path.join(dist, "index.html"), deployedHtml);
 
 // Served for any missing path, so its links must be root-relative.
@@ -75,7 +76,7 @@ const liftShowcasePaths = (html) => html.replace(/(href|src)="\.\.\/showcase\//g
 for (const file of examplePages) {
   const html = await readFile(path.join(root, "examples", file), "utf8");
   // Standalone examples follow the OS. The hosted copies also honor the showcase preference.
-  const deployedExample = liftShowcasePaths(html).replace(
+  const deployedExample = linkGuides(liftShowcasePaths(html)).replace(
     '  <link rel="stylesheet" href="../membrane.css">',
     '  <script src="../assets/theme-preference.js"></script>\n  <link rel="stylesheet" href="../membrane.css">',
   );
@@ -86,9 +87,10 @@ const referencePages = (await readdir(path.join(root, "reference"))).filter((f) 
 await mkdir(path.join(dist, "reference"), { recursive: true });
 for (const file of referencePages) {
   const html = await readFile(path.join(root, "reference", file), "utf8");
-  await writeFile(path.join(dist, "reference", file), liftShowcasePaths(html));
+  await writeFile(path.join(dist, "reference", file), linkGuides(liftShowcasePaths(html)));
 }
-const urls = [siteUrl, ...examplePages.map((f) => `${siteUrl}examples/${f}`), ...referencePages.map((f) => `${siteUrl}reference/${f}`)];
+const guidePages = await buildGuides(root, dist);
+const urls = [siteUrl, ...guidePages.map((file) => siteUrl + file), ...examplePages.map((f) => `${siteUrl}examples/${f}`), ...referencePages.map((f) => `${siteUrl}reference/${f}`)];
 await writeFile(
   path.join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url>\n    <loc>${u}</loc>\n  </url>\n`).join("")}</urlset>\n`

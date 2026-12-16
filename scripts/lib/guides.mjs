@@ -1,0 +1,117 @@
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { escapeHtml, markdown } from "./markdown.mjs";
+
+// Keep source links usable in the checkout. The public site also offers HTML
+// editions, while the Markdown originals remain available at the same URLs.
+const guides = new Map([
+  ["VOICE.md", "voice"],
+  ["BRAND-VOICE.md", "brand-voice"],
+  ["docs/composition/README.md", "composition"],
+  ["docs/composition/creative-latitude.md", "creative-latitude"],
+  ["docs/composition/rubric.md", "rubric"],
+]);
+
+function destination(file) {
+  return guides.has(file) ? `guides/${guides.get(file)}.html` : file;
+}
+
+export function linkGuides(html) {
+  return html.replace(/href="(\.\.\/)?([^"#]+\.md)(#[^"]*)?"/g, (original, base, file, hash) =>
+    guides.has(file) ? `href="${base || ""}${destination(file)}${hash || ""}"` : original
+  );
+}
+
+function renderGuide(source, file) {
+  const link = (href) => {
+    if (/^(https?:|#)/.test(href)) return href;
+    const [relative, hash] = href.split("#");
+    const target = path.posix.join(path.posix.dirname(file), relative);
+    return "../" + destination(target) + (hash ? "#" + hash : "");
+  };
+  // The composition guide already links to every preview in its table.
+  // Avoid printing the GitHub-only <picture> markup a second time.
+  const text = source.replace(/\r\n/g, "\n")
+    .replace(/^---$/gm, "")
+    .replace(/^### [^\n]+\n\n<picture>[\s\S]*?<\/picture>/gm, "");
+  const title = escapeHtml(text.split("\n")[0].replace(/^# /, ""));
+  const body = markdown(text, { link }).replace(/id="(?=\d)/g, 'id="section-');
+  const contents = [...body.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)]
+    .map(([, id, label]) => `<a class="mp-link" href="#${id}">${label}</a>`).join("\n        ");
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${title} · Membrane</title>
+  <link rel="icon" href="../brand/idcesares-icon-monogram-light.svg" type="image/svg+xml">
+  <script src="../assets/theme-preference.js"></script>
+  <link rel="stylesheet" href="../membrane.css">
+  <style>
+    .guide { display: grid; gap: var(--space-8); align-items: start; }
+    .guide article { min-width: 0; }
+    .guide nav { min-width: 0; font-size: var(--text-small); }
+    .guide nav a { display: flex; align-items: center; min-height: var(--size-touch-target); }
+    .guide summary { font-weight: var(--weight-semibold); cursor: pointer; padding-block: var(--space-3); }
+    .guide summary:focus-visible { outline: var(--focus-ring); }
+    header.mp-container, footer.mp-container { padding-block: var(--space-6); }
+    header.mp-container { border-bottom: var(--border-default); margin-block-end: var(--space-8); }
+    .guide-header nav a[aria-current] { color: var(--color-human-text); font-weight: var(--weight-semibold); }
+    .guide-header nav a { min-height: var(--size-touch-target); display: inline-flex; align-items: center; }
+    .guide .mp-table-wrap { margin-block-end: var(--space-6); }
+    .guide .mp-table { margin: 0; }
+    .guide td { min-width: 10rem; vertical-align: top; }
+    .guide article :target { scroll-margin-block-start: var(--space-6); }
+    .guide td:first-child { min-width: 7rem; }
+    @media (width >= 64rem) {
+      .guide { grid-template-columns: minmax(0, 1fr) 3fr; }
+      .guide nav { position: sticky; top: var(--space-6); max-height: 90vh; overflow: auto; padding: var(--space-2); }
+    }
+  </style>
+</head>
+<body>
+  <a class="mp-skip-link" href="#main">Skip to content</a>
+  <header class="mp-container mp-cluster guide-header" data-size="lg" data-justify="between">
+    <a class="mp-navbar__brand" href="../index.html">Membrane</a>
+    <nav class="mp-cluster" aria-label="Guides and tools">
+      <a class="mp-link" href="voice.html"${file === "VOICE.md" ? ' aria-current="page"' : ""}>Voice</a>
+      <a class="mp-link" href="composition.html"${file === "docs/composition/README.md" ? ' aria-current="page"' : ""}>Composition</a>
+      <a class="mp-link" href="../reference/index.html">Components</a>
+      <a class="mp-link" href="../index.html#install">Install</a>
+    </nav>
+  </header>
+  <main class="guide mp-container" data-size="lg">
+    <nav aria-label="On this page">
+      ${contents ? `<details open>
+        <summary>On this page</summary>
+        <div class="mp-stack" data-gap="1">
+        ${contents}
+        </div>
+      </details>
+      <script>if (matchMedia("(width < 64rem)").matches) document.querySelector("details").open = false;</script>
+      ` : ""}<a class="mp-link" href="../${file}">Read the Markdown source</a>
+    </nav>
+    <article id="main" class="mp-prose" tabindex="-1">
+${body}
+    </article>
+  </main>
+  <footer class="mp-container mp-cluster" data-size="lg" data-justify="between">
+    <a class="mp-link" href="../index.html">Back to Membrane</a>
+    <a class="mp-link" href="#main">Back to the text</a>
+  </footer>
+</body>
+</html>
+`;
+}
+
+export async function buildGuides(root, dist) {
+  await mkdir(path.join(dist, "guides"), { recursive: true });
+  const pages = [];
+  for (const file of guides.keys()) {
+    const source = await readFile(path.join(root, file), "utf8");
+    const page = destination(file);
+    await writeFile(path.join(dist, page), renderGuide(source, file));
+    pages.push(page);
+  }
+  return pages;
+}

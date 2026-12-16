@@ -215,6 +215,9 @@
 
   confirmButton.addEventListener("click", () => {
     if (!["review", "failure"].includes(stage)) return;
+    // A pointer click in WebKit can leave focus on the previous control.
+    // Anchor focus here so a later move during the request is respected.
+    confirmButton.focus({ preventScroll: true });
     const fail = byId("fail-next-confirmation").checked;
     byId("fail-next-confirmation").checked = false;
     stage = "submitting";

@@ -3,6 +3,10 @@ import { readdirSync } from "node:fs";
 
 export const PAGES = [
   "/",
+  ...readdirSync(new URL("../dist/guides/", import.meta.url))
+    .filter((file) => file.endsWith(".html"))
+    .sort()
+    .map((file) => `/guides/${file}`),
   ...readdirSync(new URL("../examples/", import.meta.url))
     .filter((file) => file.endsWith(".html"))
     .sort()

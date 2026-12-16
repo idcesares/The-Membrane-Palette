@@ -36,7 +36,7 @@ test.describe("full motion", () => {
   });
 
   test("skeleton breathes in place on a slow opacity loop", async ({ page }) => {
-    const skeleton = page.locator(".mp-skeleton").first();
+    const skeleton = page.locator("#component-skeleton .mp-skeleton").first();
     expect(await animationFrames(skeleton)).toEqual([{ opacity: "1" }, { opacity: "0.78" }, { opacity: "1" }]);
     expect(await style(skeleton, "animation-duration")).toBe("3.2s");
     expect(await style(skeleton, "animation-iteration-count")).toBe("infinite");
@@ -77,7 +77,7 @@ test.describe("reduced motion", () => {
   });
 
   test("skeleton keeps a shallower in-place pulse", async ({ page }) => {
-    const skeleton = page.locator(".mp-skeleton").first();
+    const skeleton = page.locator("#component-skeleton .mp-skeleton").first();
     expect(await animationFrames(skeleton)).toEqual([{ opacity: "1" }, { opacity: "0.9" }, { opacity: "1" }]);
     expect(await style(skeleton, "animation-iteration-count")).toBe("infinite");
   });
