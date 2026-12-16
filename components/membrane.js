@@ -393,7 +393,7 @@
         title: trigger.dataset.mpToast,
         body: trigger.dataset.mpToastBody,
         tone: trigger.dataset.mpToastTone,
-        closeLabel: trigger.dataset.mpToastCloseLabel || (isPortuguese(trigger) ? "Fechar" : undefined),
+        closeLabel: trigger.dataset.mpToastCloseLabel || (isPortuguese(trigger) ? "Fechar" : "Dismiss"),
       });
     }
   });

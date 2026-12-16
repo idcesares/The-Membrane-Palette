@@ -274,3 +274,28 @@ test("combobox and toast localize status and close labels for pt-BR", async ({ p
   const close = page.locator('.mp-toast-region:not([data-placement="inline"]) .mp-toast__close').last();
   await expect(close).toHaveAttribute("aria-label", "Fechar");
 });
+
+for (const { pageLang, triggerLang, expected, override } of [
+  { pageLang: "pt-BR", triggerLang: "en", expected: "Dismiss" },
+  { pageLang: "en", triggerLang: "pt-BR", expected: "Fechar" },
+  { pageLang: "pt-BR", triggerLang: "en", expected: "Close notice", override: "Close notice" },
+]) {
+  test(`toast: ${triggerLang} trigger on a ${pageLang} page uses "${expected}"`, async ({ page }) => {
+    await page.evaluate(({ pageLang, triggerLang, override }) => {
+      document.documentElement.lang = pageLang;
+      const section = document.createElement("section");
+      section.lang = triggerLang;
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.textContent = "Show mixed-language toast";
+      trigger.dataset.mpToast = "Mixed-language test notice";
+      if (override) trigger.dataset.mpToastCloseLabel = override;
+      section.append(trigger);
+      document.querySelector("main").append(section);
+    }, { pageLang, triggerLang, override });
+
+    await page.getByRole("button", { name: "Show mixed-language toast", exact: true }).click();
+    const toast = page.locator(".mp-toast").filter({ hasText: "Mixed-language test notice" });
+    await expect(toast.locator(".mp-toast__close")).toHaveAccessibleName(expected);
+  });
+}
