@@ -20,6 +20,12 @@ Isaac asked for more life after reviewing the static studies. Give movement a su
 
 For the Living Boundary, name the two things it relates. For the field of points, name what each point represents. For tactile texture, explain what the surface contributes to the photograph or story. Remove any effect that makes the action, evidence or subject harder to see.
 
+## Show the decision behind the artifact
+
+Try removing the introductory biography. Give a new visitor one minute to identify a choice the builder made, the constraint it addressed and a way to explore the consequence. If the visitor can name only the colors or the technology stack, bring a working example closer to the opening.
+
+In a working tool, the clearest expression of care may be an unchanged selection after regrouping. In a gallery, a short caption may be enough. Keep the craft visible at the point where it helps someone understand or act. Avoid interrupting a finished photograph with a technical explanation.
+
 ## A short critique
 
 Compare the same task at the same viewport and state. Cover the name. Pause motion. Remove the signature artwork. Try the task again with only a keyboard. Review the smallest screen and a still capture.

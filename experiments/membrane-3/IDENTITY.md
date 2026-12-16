@@ -4,6 +4,14 @@ The [public brand guide](../../BRAND-VOICE.md) names Isaac’s practices **Resea
 
 **Translation** is a capability. It brings a technical mechanism into a human decision. **Computational Humanism** is a working philosophy for deciding why that translation matters. **Membrane** is the design system through which the relationship can be experienced. These can coexist without appearing together in public copy.
 
+## Let the builder be seen
+
+Give the reader access to a decision inside the work. What was difficult to understand? What did someone choose to build? What can a visitor now inspect or change? Leave out a step when the answer is already clear.
+
+The same person may open a class with a question, document a constraint in a README and leave a photograph almost wordless. What connects these choices is respect for the other person’s judgment. Preserve a reader’s opportunity to disagree, test or reinterpret.
+
+Use the [Verbal System 3.0 working draft](VERBAL-SYSTEM.md) for paired examples, editorial review and a test of whether this direction transfers. The root authorities remain in effect.
+
 ## How the voice travels
 
 Start with [VOICE.md](../../VOICE.md). Identify who is speaking, who is listening, what they already know and the decision in front of them. Context → nuance → intention → action is a useful reasoning sequence. Enter it where the reader needs you. For public materials, apply [BRAND-VOICE.md](../../BRAND-VOICE.md). Check biographical claims against [PROFILE.md](../../PROFILE.md).
