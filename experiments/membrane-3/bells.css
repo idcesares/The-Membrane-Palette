@@ -1,0 +1,154 @@
+:root {
+  color-scheme: dark;
+  --ink: #fcf5dc;
+  --pearl: #b2d6d1;
+  --gold: #ffb47e;
+  --line: #92c7c15e;
+  --display: var(--font-serif, Georgia, serif);
+  --mono: var(--font-mono, Consolas, monospace);
+  font: 100%/1.45 var(--font-sans, system-ui, sans-serif);
+  color: var(--ink);
+  background: #04131d;
+}
+* { box-sizing: border-box }
+body, p, h1, h2, h3 { margin: 0 }
+main {
+  --edge: clamp(1.25rem, 5vw, 6rem);
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.water { flex: 1; position: relative; min-height: max(34rem, 71svh); isolation: isolate }
+canvas, #voices { position: absolute; inset: 0; width: 100%; height: 100% }
+canvas { z-index: -1 }
+header, .edition, button, .track, .controls { display: flex; align-items: center }
+header { margin: 0 var(--edge); padding: 1.1rem 0; gap: 1.8rem; position: relative; z-index: 1 }
+.edition { margin-right: auto; gap: .6rem; font: .8rem var(--mono); letter-spacing: .07em; color: var(--gold) }
+.edition span { font: 500 1.2rem var(--display); letter-spacing: -.025em; color: var(--ink) }
+svg { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; fill: none }
+button, a { color: inherit; text-underline-offset: .25em }
+button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: 550 .93rem var(--font-sans, system-ui, sans-serif);
+  justify-content: center;
+  gap: .6rem;
+  min-height: var(--size-control-md, 44px);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled { cursor: default; color: #87a3a7 }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px }
+#sound { border: 1px solid #a3cfc288; border-radius: 99px; min-width: 8.5rem }
+#sound[aria-pressed="true"] { color: #08242a; background: var(--ink) }
+#motion { min-width: 5.4rem }
+.invitation { margin: clamp(1.4rem, 5vh, 4rem) var(--edge) 0; width: fit-content }
+h1 { font: 385 clamp(3.8rem, 7vw, 8rem)/1.06 var(--display); letter-spacing: -.042em; word-spacing: .065em }
+em { color: var(--gold); font-weight: 355 }
+.invitation p { font-size: clamp(1rem, 1.35vw, 1.28rem); margin-top: 1rem; color: #d0e5dc }
+#voices { pointer-events: none }
+#voices button {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transform: translate(-50%, -50%);
+}
+#voices span {
+  position: absolute;
+  top: -1.75rem;
+  background: #04131ded;
+  padding: .18rem .55rem;
+  border-radius: 1rem;
+  font: .8rem var(--mono);
+  opacity: 0;
+}
+#voices button:focus-visible span { opacity: 1 }
+.instrument { padding: .9rem var(--edge) 1.15rem; background: #04131d }
+.track, .controls { gap: clamp(1rem, 2.4vw, 2.7rem) }
+#play { height: 46px; min-width: 46px; border: 1px solid currentColor; border-radius: 99px }
+#play:has(span:not([hidden])) { color: var(--gold); padding: 0 1rem; gap: .36rem }
+#play path { fill: currentColor; stroke: none }
+#score {
+  flex: 1;
+  position: relative;
+  height: 49px;
+  background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 12px;
+}
+#score::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 12.5% 100%;
+  border-right: 1px solid var(--line);
+}
+#dots i {
+  width: .68rem;
+  height: .68rem;
+  border-radius: 50%;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 12px currentColor;
+  background: currentColor;
+}
+#cursor {
+  position: absolute;
+  width: 1px;
+  height: calc(100% + 14px);
+  background: var(--ink);
+  top: -7px;
+  box-shadow: 0 0 8px var(--pearl);
+}
+.duration, #count { font: .8rem var(--mono); color: var(--pearl) }
+.controls { margin-top: 1rem }
+#guide { margin-right: auto; color: var(--pearl); text-decoration: underline }
+#reverse[aria-pressed="true"] { color: var(--gold); text-decoration: underline }
+#save { border-radius: 99px; padding: 0 1.4rem; background: var(--gold); color: #04131d }
+#save:disabled { background: #213941; color: #bcd1ce }
+#message:not(:empty) { padding-top: .5rem; color: var(--gold) }
+dialog {
+  width: min(90%, 36rem);
+  background: #0a252e;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: clamp(1rem, 4vw, 2.25rem);
+}
+dialog::backdrop { background: #03131cdc }
+dialog form { float: right; margin-left: .7rem }
+dialog h2 { font: 450 2rem/1.12 var(--display); letter-spacing: -.035em }
+dialog p, dialog h3 { margin-top: 1rem }
+dialog ol { font: .86rem/1.7 var(--mono); columns: 2; padding-left: 2.2em }
+dialog a, dialog button { color: var(--gold) }
+@media (hover: hover) {
+  button:enabled:hover { text-decoration: underline }
+  #voices button:hover span { opacity: 1 }
+}
+@media (min-width: 48rem) and (max-height: 48rem) {
+  .invitation { margin-top: 1rem }
+  .invitation p { margin-top: .6rem }
+}
+@media (max-width: 47.999rem) {
+  header { gap: .8rem; padding-block: .55rem }
+  .edition { gap: .4rem }
+  .edition span { display: none }
+  #sound { min-width: 6.8rem }
+  button { font-size: .86rem }
+  .water { min-height: max(35rem, 72svh) }
+  .invitation { margin-top: 1rem }
+  .invitation p { font-size: 1rem; margin-top: .6rem }
+  h1 { font-size: clamp(2.85rem, 12vw, 4rem) }
+  .controls { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 .4rem; margin-top: .45rem }
+  #guide { grid-column: span 3 }
+  #count { text-align: right }
+  #save { padding: 0 .9rem }
+  .instrument { padding-block: .8rem }
+  #play { min-width: 44px; height: 44px }
+  #play:has(span:not([hidden])) { padding-inline: .6rem; font-size: .8rem }
+}
+@media (max-width: 22rem) {
+  main { --edge: .85rem }
+  header { gap: .4rem }
+  .invitation p { font-size: .92rem }
+}
