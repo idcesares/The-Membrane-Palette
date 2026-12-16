@@ -2,6 +2,8 @@
 
 **Experimental editorial guidance.** Isaac asked for a closer relationship between the way he thinks and the way Membrane speaks. This draft proposes how to do that. The existing [Profile](../../PROFILE.md), [Voice](../../VOICE.md) and [Brand voice](../../BRAND-VOICE.md) remain authoritative. The [identity guide](IDENTITY.md) explains the evidence classes.
 
+[Compare two openings for the trilogy](VOICE-REVIEW.md) in Brazilian Portuguese and English. The review includes short versions for a classroom, a teacher’s tool and a developer check.
+
 ## A question worth asking before writing
 
 **What could someone see, decide or make after reading this?**
