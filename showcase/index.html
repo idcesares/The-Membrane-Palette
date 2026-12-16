@@ -330,6 +330,24 @@
       .routes a:hover, .site-index summary:hover { color: var(--color-human-text); }
       .routes > div:has(a:hover) { border-color: var(--color-human-text); }
     }
+    .walk { border-block-start: var(--border-default); padding-block: var(--space-10) var(--space-16); }
+    .walk__sequence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+    .walk__sequence figure { margin: 0; }
+    .walk__sequence svg { display: block; width: 100%; stroke-linecap: round; stroke-linejoin: round; }
+    .walk__sequence .social-wash { fill: var(--color-human-bg); }
+    .walk__sequence .social-gesture { fill: none; stroke: var(--color-human-text); stroke-width: 10; }
+    .walk__sequence .social-detail { fill: var(--color-human-bg); stroke: var(--color-human-text); stroke-width: 5; stroke-dasharray: 8 9; }
+    .walk__sequence .social-grid { fill: none; stroke: var(--color-border-emphasis); stroke-width: 2; }
+    .walk__sequence .social-route { fill: none; stroke: var(--color-digital-text); stroke-width: 8; }
+    .walk__sequence .social-node { fill: var(--color-digital-text); }
+    .walk__sequence .social-anchor { fill: var(--color-bg-primary); stroke: var(--color-text-primary); stroke-width: 5; }
+    .walk__sequence .social-annotation { fill: none; stroke: var(--color-text-primary); stroke-width: 4; }
+    @media (width < 48rem) {
+      .walk__sequence { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+      .walk__sequence figure { display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: var(--space-2); }
+      .walk__sequence figcaption { font-size: var(--text-h4); }
+    }
+
     .voice { background: var(--color-bg-secondary); }
     .voice__pair {
       display: grid;
@@ -1208,7 +1226,7 @@
           <p class="hero__lede">Isaac D’Césares’ design system for writing, images and software.</p>
           <p class="hero__detail">In a drawing of a familiar walk, there’s a puddle by the first bend. Does it make it onto the map?</p>
           <div class="mp-cluster">
-            <a tabindex="0" class="mp-button" href="../examples/social-kit.html#stories" hreflang="pt-BR">See the three drawings</a>
+            <a tabindex="0" class="mp-button" href="#drawings">Compare the drawings</a>
             <a tabindex="0" class="mp-link" href="#artwork">Explore artwork and motion</a>
           </div>
         </div>
@@ -1235,6 +1253,45 @@
           <span id="install-description">Copy the CSS and JavaScript links</span>
         </div>
       </nav>
+    </section>
+
+    <section class="mp-container mp-stack walk" data-gap="6" id="drawings" aria-labelledby="walk-title">
+      <h2 class="type-h2" id="walk-title">From a drawing to a map</h2>
+      <p class="mp-text" data-measure>In <i>Passage</i>, a freehand line meets a grid. Here’s what happens when the line traces a walk.</p>
+      <!-- The three drawings from examples/social-kit.html#stories, with the comparison in text below. -->
+      <div class="walk__sequence">
+          <figure>
+            <figcaption class="type-h3">Draw.</figcaption>
+            <svg viewBox="0 0 880 410" aria-hidden="true">
+              <path class="social-wash" d="M14 249C82 128 212 211 322 111S549 19 693 78c116 48 187 156 150 239-41 90-148 23-272 24S442 419 288 394 0 349 14 249Z"/>
+              <path class="social-gesture" d="M77 303c74-27 138-115 219-111 63 3 117 81 173 38 47-36 62-94 126-113 52-15 107 18 201 0"/>
+              <path class="social-detail" d="M272 116c45-21 90-6 101 22 9 26-42 39-71 34-39-6-74-36-30-56Zm15 22c13-8 26-10 44-7"/>
+              <circle class="social-anchor" cx="77" cy="303" r="12"/><circle class="social-anchor" cx="796" cy="117" r="12"/>
+            </svg>
+          </figure>
+          <figure>
+            <figcaption class="type-h3">Translate.</figcaption>
+            <svg viewBox="0 0 880 410" aria-hidden="true">
+              <path class="social-grid" d="M29 57h822M29 117h822M29 179h822M29 241h822M29 303h822M29 365h822M77 24v362m144-362v362M365 24v362m144-362v362M653 24v362M796 24v362"/>
+              <path class="social-route" d="M77 303h144v-62h288V117h287"/>
+              <circle class="social-node" cx="221" cy="241" r="9"/><circle class="social-node" cx="509" cy="117" r="9"/>
+              <circle class="social-anchor" cx="77" cy="303" r="12"/><circle class="social-anchor" cx="796" cy="117" r="12"/>
+            </svg>
+          </figure>
+          <figure>
+            <figcaption class="type-h3">Compare.</figcaption>
+            <svg viewBox="0 0 880 410" aria-hidden="true">
+              <path class="social-grid" d="M29 57h822M29 117h822M29 179h822M29 241h822M29 303h822M29 365h822M77 24v362m144-362v362M365 24v362m144-362v362M653 24v362M796 24v362"/>
+              <path class="social-route" d="M77 303h144v-62h288V117h287"/>
+              <path class="social-gesture" d="M77 303c74-27 138-115 219-111 63 3 117 81 173 38 47-36 62-94 126-113 52-15 107 18 201 0"/>
+              <path class="social-detail" d="M272 116c45-21 90-6 101 22 9 26-42 39-71 34-39-6-74-36-30-56Zm15 22c13-8 26-10 44-7"/>
+              <circle class="social-annotation" cx="319" cy="139" r="82"/>
+              <circle class="social-anchor" cx="77" cy="303" r="12"/><circle class="social-anchor" cx="796" cy="117" r="12"/>
+            </svg>
+          </figure>
+      </div>
+      <p class="mp-text type-body-lg" data-measure>Both routes start and end at the same points. Only the original drawing shows the puddle by the first bend.</p>
+      <div><a class="mp-link" href="../examples/social-kit.html#stories" hreflang="pt-BR">View the three Stories in Portuguese</a></div>
     </section>
 
     <section class="band voice" id="voice" aria-labelledby="voice-title">
