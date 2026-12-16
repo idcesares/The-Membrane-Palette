@@ -1,102 +1,82 @@
-# Membrane 3 · Codex handoff
+# Membrane 3 · From seven studies to one experience
 
-**Working branch** `explore/membrane-3` · **Stage** synthesis after three interactive studies · **Status** exploratory
+**Current Codex handoff · 16 December 2026 · explore/membrane-3**
 
-Start here after the [repository instructions](../../AGENTS.md). Isaac D’Césares directs the creative work. He gave broad latitude to explore on this branch. This brief is self-contained. The [studio notebook](README.md) holds the original Constitution and Atlas. The three HTML files beside it are the executable record. No access to chat history or private workspaces is needed.
+Read [AGENTS.md](../../AGENTS.md) first. Isaac asked us to consolidate the seven studies. This brief replaces the [original classroom assignment](https://github.com/idcesares/The-Membrane-Palette/blob/12e24f32d65810a55b80ca4a0e4a22ecec123900/experiments/membrane-3/CODEX-HANDOFF.md). Studies 04 and 05 already exist. Work inside this experiment and preserve concurrent edits. Leave the released system, master, publishing and public identity unchanged.
 
-## First mission · Show what survives a change of medium
+## The creative decision
 
-**Make the same act of thinking recognizable in two very different interfaces.** Start with a reader’s ability to change perspective without losing their place. This is a candidate design principle. Try to disprove it.
+**Let someone recognize a choice they made, even as the medium changes.** This is a design hypothesis. Isaac confirmed the order **Curiosity → Connection → Possibility**. Keep that order in the experience. Visitors need never see those words.
 
-1. Run the trilogy first. Save a baseline and write down a specific moment in each study when the interface helps someone see a relationship. Also identify one place where the effect competes with the task.
-2. Build a short research explanation using the simulated classroom numbers in Thought. Keep the original comparison visible as a reader changes the grouping. Separate observation, interpretation and uncertainty. Give the reader a way to inspect the denominators. Use the existing [research explainer](../../examples/research-explainer.html) as a reference.
-3. Build a compact working tool for the same fictional dataset. A teacher should be able to find which group had more advanced tasks, compare pass rates within that level, and clear the filter without losing context. Prefer direct controls and a quiet default. Keep the totals and selected scope unambiguous.
-4. Try a shared behavior in both. For example, preserve the selected cohort while the surrounding evidence reorganizes. Compare a still version with a motion-enabled version at identical states. The dense tool may work best with only a persistent label and focus restoration. Keep the stronger version for each use.
-5. Deliver both runnable studies, a small comparison page or clear navigation, repeatable checks and a short decision record in this directory. Capture before and after evidence. Document what to keep, revise or retire and the next open question. Commit only intended changes on the experiment branch. Keep the original studies usable independently.
+Consider the moment just after drawing across a meadow. Your hand has stopped. The grass still moves. You hold a print because you want to keep that particular arrangement. Under water, the same question takes a different form. Can you keep the time between two touches? When the lights return, even the hesitation belongs to the piece.
 
-The brief sets the outcome. Adapt the medium, composition and implementation as the evidence warrants. If a change needs more scope, finish the independent experiment and describe the proposed expansion. No merge, production migration, public release or deployment is part of this mission.
+This is where Computational Humanism becomes practical. Give a person enough control to make a difference, enough evidence to recognize it and the freedom to decide what happens next. Let people go straight to the tool they came for.
 
-## Creative direction and decision history
+## What the seven studies contribute
 
-**Confirmed by Isaac** — Curiosity → Connection → Possibility, in that order. He found the studies coherent and particularly valued the organic quality of Time. After seeing all three, he asked for greater depth and life. Motion was added subsequently. His assessment of that revision is still open.
-
-**Working philosophy** — computational humanism. Give people a way to see something they could not see before and enough understanding to make their own next move. The name Membrane suggests a selective boundary between human experience and computation. The interesting moment is when a person crosses it and discovers something they can use.
-
-| Intention | A design decision | What to observe |
+| Study | What the visitor can recognize | Design consequence |
 | --- | --- | --- |
-| Curiosity | Pose a concrete question with a plausible first answer. For a familiar task, go directly to the action. | Can a person predict or choose something before the explanation? |
-| Connection | Keep a familiar reference visible when the view changes. Name assumptions and limits in ordinary language. | Can they say what stayed fixed and what changed? |
-| Possibility | Offer a reversible experiment, a field assignment or something they can take away. | Can they use the insight on a new case without the interface? |
+| [Time](lab.html) | How a shutter choice changes the trace of a wave | Keep the setting near the hand as the image changes. |
+| [Thought](thought.html) | The same fictional students under a different grouping | Keep counts legible through the change. |
+| [Presence](presence.html) | Two readings of one photograph | Preserve both crops and their titles. Keep private photos local. |
+| [Reading](reading.html) | Why a ranking reverses | Keep the overall rates visible. Let movement explain the regrouping once. |
+| [Register](register.html) | Which rows still count after filtering | Resolve immediately. Keep columns and focus predictable. |
+| [Wind](wind.html) | A particular bend among moving stems | Preserve the exact held print even when it is out of view. |
+| [Bells](bells.html) | The rhythm of a phrase, including its gaps | Keep the visitor's timing intact. Let light, score and optional sound share it. |
 
-Isaac’s voice often moves from context through nuance and intention to action. Compress that sequence when the audience already knows the context. The educator reveals complexity in stages. The researcher shows evidence and limits. The maker lets people manipulate the underlying relationship. The curator protects attention. The photographer chooses framing, light and silence. These are ways to make choices, never mandatory personas or five new themes.
+The register is the strongest counterexample to adding atmosphere everywhere. In the [classroom trial](CLASSROOM.md), the animated lookup moved a target by about 93 pixels. Keep the final instant lookup as the control when judging whether the family feels coherent.
 
-**Open creative bets** — Living Editorial carries reflective work, Computational Organic makes relationships visible, and Quiet Futurism suits precise tools. The original 45 / 35 / 20 blend was a taste sketch. The human–digital sliders in Time are experimental controls. Neither is a scoring system or a required allocation. The Living Boundary, fields of points and tactile print texture are candidates for a signature. Test recognition without any of them.
+## What should feel related
 
-Keep the warmth of paper, clay and deep teal, the tension between expressive type and exact numerals, deliberate space and the occasional trace of a hand. Let Rio enter through light, terrain, rhythm and materials. Avoid interchangeable landmark imagery. The studies use system fonts and frozen swatches for portability. Before changing typography, compare the type system already in the repo.
+**Composition.** Let Wind keep its paper grain, warm margins and crisp horizon. Let Bells fill the screen with depth and translucent light. Carry the relationship between the serif title, the brief invitation and the instrument across the change. Compare the two at phone size with the wordmark covered. If the only resemblance comes from the logo, revisit spacing, type and placement of the action. Use the existing semantic tokens where they fit. Keep pigments and drawing physics local.
 
-## What is actually in the branch
+**Behavior.** The print stays still because someone chose to hold it. The bells repeat because someone played them. Give those events priority over ambient effects. Try an immediate cut first. Keep a transition only if it helps a visitor find their place. Leave room for the first return without a tooltip, countdown or automatic melody.
 
-| Study | Interaction and reason | Verify before reuse |
+**Voice.** The [bilingual gallery draft](README.md) belongs at collection scale. Inside the work, keep the two-line Bells invitation. Offer a single optional passage near a deliberately held print. Make the destination clear in visible text. The return is plain and practical.
+
+| ILLUSTRATIVE copy | English | Português brasileiro |
 | --- | --- | --- |
-| [01 · Time](lab.html) | The wave is a shutter control. One question carries three compositions. Dragging changes the contour, field note and exposure. Pins allow comparison. The R50 exercise takes the idea outside the page. | Check 1/1000 and 1/8, keyboard operation, mode switching and recalled pins. Geometry illustrates motion blur. It does not simulate optics. Pins retain parameters, not an exact animated frame. |
-| [02 · Thought](thought.html) | Two hundred fictional observations gather and regroup. Each dot keeps its identity as the apparent ranking reverses. A shared task mix lets the reader test the explanation. | Verify counts, endpoints and the 50% case below. Confirm labels stay readable and the data table works without animation. No causal claim follows. |
-| [03 · Presence](presence.html) | First glance and second look become a titled diptych. A crop travels between viewpoints. Water glints in an imagined Guanabara illustration. Optional photos stay local. | Test portrait and landscape fixtures, drag, arrows, interrupted travel, zoom and editing. Preserve original pixels in selected crops. The 2400 × 1570 preview rendered. The browser download event previously timed out. Verify a saved PNG independently and retain the image fallback. |
+| Invitation | Can you keep a pause? | Dá pra guardar uma pausa? |
+| Destination | Play A sea of bells | Tocar em Um mar de sinos |
+| Return from a connected session | Back to your print | Voltar à sua imagem |
+| Standalone destination without a held print | Visit Wind | Conhecer o estudo Vento |
 
-**Thought fixtures.** Introductory tasks yielded 72/80 for A and 19/20 for B. Advanced tasks yielded 6/20 and 32/80. A leads overall 78% to 51%. B leads within both groups. With identical introductory share w from 0 to 1, expected percentages are A = 30 + 60w and B = 40 + 55w. At half, expect 60% and 67.5%. Test all 11 slider positions. These projections hold within-level rates fixed. Assignment and causation remain unknown.
+Try the copy in the current English interface. Keep Portuguese available for editorial review. If the question competes with the print, test the destination alone. Preserve the [identity evidence rules](IDENTITY.md) and [verbal guidance](VERBAL-SYSTEM.md). All new wording is illustrative.
 
-**Evidence boundary.** Prior Chrome checks covered narrow and wide compositions and selected interactions. The latest motion pass was inspected in narrow frames. A zoom reset was found and corrected. There is no formal user study, complete cross-browser result or evidence that the three examples already constitute production-ready primitives.
+## Build this now · Wind ↔ Bells
 
-## What life means here
+Start with the existing [Wind](WIND.md) and [Bells](BELLS.md) pages. Make one working round trip. Use the current standalone URLs as independent entry points. Skip the new gallery, eighth artwork and production component extraction for this pass.
 
-- **Ambient** — a slow tide or reflected light gives the scene a sense of time. Move only when the subject benefits. Keep labels and task controls stable.
-- **Responsive** — direct manipulation takes precedence. Stop idle motion while framing, dragging or comparing. A gesture should be interruptible and the final state immediately readable.
-- **Meaningful** — motion can carry identity across a transformation. A student remains the same dot. A crop remains tied to the same photograph. Finish with stillness.
-- **User control** — respect reduced motion at load and when it changes. Make pause reachable by keyboard and touch. Stop invisible work in hidden tabs. Keep the full explanation available in a still frame. Compare against an unanimated baseline.
+In Wind, brush a few stems and choose **Hold this frame**. Offer the passage only after that deliberate hold. The reference canvas is filled on initialization too, so its pixels alone cannot signal intent. Keep drawing, comparing, replacing a print and saving a pair available. Opening Bells should be a choice.
 
-Inspect the existing code critically. Time rebuilds SVG paths during its tide. Profile at maximum density on a narrow screen before choosing an optimization. Thought’s entrance can replay on visibility changes. Presence has several ways to interrupt travel. Check whether its control label still matches actual playback after zoom. Treat these as investigation leads. Address them when relevant, without turning the first mission into a rewrite.
+Arrive in Bells with a clean score on first entry and sound off. Let the visitor play their own rhythm. Keep a visible way back outside the help dialog. Returning should reveal the exact held image and label, the arrangement the visitor chose, and a sensible focus position. Browser Back should agree with the visible return. If someone goes back into Bells during the same visit, preserve their edits and pause playback until requested. Respect Clear and the newest hold.
 
-## Architecture to test
+**Architecture to try.** Prefer a small in-memory host that keeps the two instruments alive for the connected visit if that is the simplest reliable way to preserve pixels offline. Compare it with ordinary navigation before committing to it. Keep each instrument responsible for its drawing, score and export. The shared layer needs only navigation, visibility, focus and the lifetime of the visit. Avoid serializing images into URLs or depending on the browser's back/forward cache. A reload may end the visit. No durable storage is needed.
 
-| Layer | Existing anchor | Candidate extension |
-| --- | --- | --- |
-| Identity and voice | [Profile](../../PROFILE.md), [Voice](../../VOICE.md), [Brand voice](../../BRAND-VOICE.md) | Keep facts, writing behavior and public expression distinct. Illustrative copy and fictional data stay labeled. |
-| Grammar and material | [Visual authority](../../DESIGN-SYSTEM.md), [token source](../../tokens/membrane.tokens.json) | Map repeated choices to semantic roles before proposing new tokens. Keep personal art direction explicit. |
-| Behavior | Framework-free CSS components, HTML and ARIA, standalone study scripts | Compare shared pause, interruption and focus behavior. Leave subject-specific geometry and data logic with their studies. |
-| Composition | [Intent routes](../../docs/composition/README.md), [creative latitude](../../docs/composition/creative-latitude.md), [rubric](../../docs/composition/rubric.md) | Describe a route by audience, desired capability, reference that persists, interaction, still fallback and exit action. |
-| Agent guidance | Generated component manifest, types and llms.txt | Start with one validated example and a counterexample. Consider machine-readable intent only after independent implementations reveal recurring ambiguity. |
+Check [comparison.js](comparison.js) and [bells.js](bells.js) before choosing the host. Hiding a panel with CSS can leave its document visible to the browser. Explicitly suspend hidden rendering, audio, clocks and shortcuts. Avoid duplicate IDs, competing globals, focusable hidden controls and accumulating listeners. Handle direct entry, Back and Forward without history traps. Keep sound opt-in and reduced motion independent. Document any simpler architecture that passes the same checks.
 
-Keep the current CSS contract and build pipeline intact. Generated CSS, manifests, reference pages and dist are outputs. A later production proposal should use existing semantic tokens, native states, contrast checks and the repository generation commands. Keep Isaac’s personal creative direction separable from reusable mechanics. No framework, new registry, MCP server or agent package is needed to start. Superpowers, selected Matt Pocock skills, Uizze, CodeGraph and RTK were discussed as optional aids. Check local availability before relying on them.
+## Evidence to bring back
 
-## Run, observe, revise
-
-From the repo root, inspect the current worktree and preserve other work. If the remote experiment exists but the checkout points elsewhere, use a clean worktree tracking the experiment. Never reset someone else’s checkout.
+Run from the repository root with the project's dependencies and Playwright Chromium available. Serve the repository root for the font review. Also exercise the standalone files offline.
 
 ```sh
 git status --short --branch
 git log -5 --oneline
-python3 -m http.server 4173 --bind 127.0.0.1 --directory experiments/membrane-3
+node experiments/membrane-3/check-voice-examples.mjs
+node experiments/membrane-3/check-classroom.mjs
+node experiments/membrane-3/check-wind.mjs
+node experiments/membrane-3/check-bells.mjs
+python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Open /lab.html, /thought.html and /presence.html on that server. Opening each file directly also exercises offline behavior. The normal npm dev command serves generated dist. Verify experimental paths directly. Use an available managed preview when the browser runs separately.
+Add a repeatable round-trip check beside the existing checks. At 360, 768 and 1440 CSS pixels exercise keyboard, touch emulation, motion on, motion off and a live reduced-motion change. Compare the held canvas pixel hash and caption before and after both return paths. Replace the print and repeat. Verify focus, score preservation, silent return, inactive shortcuts, download behavior, direct links and no overflow. Run the existing checks after the changes. Distinguish actual devices from emulation.
 
-- Inspect at 360, 768 and 1440 CSS pixels. Check touch, keyboard, zoom, visible focus, wrapping, contrast, reading order, empty states, interrupted gestures and backtracking. Test motion enabled, paused, reduced and hidden then restored.
-- For each change, state the hypothesis, inspect a real render, exercise the path, identify the weakest moment, revise and inspect again. Capture the same content and state for comparisons. Use a short sequence to judge transitions. Keep personal images out of fixtures, screenshots and commits.
-- Run focused browser tests for experiments. Follow the root instructions for affected surfaces, including npm run build:system after source changes and npm test for component, showcase or example changes. Run npm run check:verbal for voice changes. Use the documented pinned environment for canonical visual baselines. Inspect generated diffs and run git diff --check. Separate pre-existing failures and unverified checks from passed checks.
-- Review without the name, logo and decorative effects. Can the reader still recognize a thoughtful invitation, compare evidence accurately and act? Can a repeat user finish directly? Distinguish observed behavior, engineering results and taste. Never claim a human reaction without actual feedback.
+Capture one uninterrupted silent performance starting with an empty score. Touch twice close together, wait, then touch a third bell. Keep the pointer and score visible through two returns of the whole phrase, about 20 seconds. The [existing recording](evidence/bells.webm) lasts about 7.9 seconds. It shows the artwork but ends before the first full loop. Include a motion-off still and comparable views of the held print before and after the trip.
 
-## After this mission
+A pixel match answers an engineering question. To check the human one, invite a person to play without explaining the loop. Ask what they expect to happen next and see whether they anticipate the return with sound off. Ask them to find their print again. If nobody tried it, leave recognition and discoverability open.
 
-1. Decide which behaviors transfer. Record the exception where the effect should disappear. Resolve verified performance and accessibility issues before extracting shared code.
-2. Prototype one shared pattern against the existing tokens and component conventions. Preserve offline study access. Compare an independently produced composition against the reference before expanding agent guidance.
-3. Test portability across a portfolio, photography work, a functional product and an academic presentation. These are candidate proving grounds. Work on other repositories and public releases requires a separate decision.
-4. Present Isaac with a small reviewable change, alternatives rejected, evidence, outstanding risks and a recommendation. Keep unproven experiments easy to remove.
+Commit the implementation and concise evidence on the experiment branch. Report the runnable entry point, commit, checks, limitations and the one moment you would change. Give Isaac a concrete choice between the question and the direct link, with comparable renders. If the connection feels forced, keep the studies independently accessible and show where it broke.
 
-## Ready-to-paste kickoff
+## After this pass
 
-```text
-Continue The Membrane Palette on explore/membrane-3. Verify the checkout and preserve existing work. Read AGENTS.md and experiments/membrane-3/CODEX-HANDOFF.md first. Treat the handoff as working context and execute its first mission through implementation, browser review, tests and a focused commit.
-
-Act as a design engineer with creative judgment. Keep Curiosity → Connection → Possibility in that order. Open Time, Thought and Presence before editing. Find one behavior that feels unmistakably Isaac’s, show how it transfers to a research explanation and a dense everyday tool, and demonstrate where stillness works better. Build both studies inside the experiment. Challenge the proposed approach if the evidence favors a better one.
-
-Work autonomously. Inspect the actual renders, revise weak spots, and verify the result with motion on and off. Leave production, releases and master untouched. Finish with runnable previews, evidence, the commit ID, limitations and one creative judgment for Isaac.
-```
+Use the result to decide whether a collection needs a shared navigation layer. Test the same reasoning against Reading and Register, where the useful thing to carry is the selected comparison. Record the evidence in [Decisions](DECISIONS.md) before proposing a shared pattern. Keep the emotional order, the public wording and production promotion as separate decisions.
