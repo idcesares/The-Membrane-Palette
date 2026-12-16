@@ -4,6 +4,32 @@
 
 Experimental work only. [Download the Lab](./lab.html) and open it in a browser. No build, network or account required. Pins stay in the current browser where local storage is available.
 
+## What do you notice the second time?
+
+*Illustrative gallery copy · English and português brasileiro · 01–07*
+
+Touch two jellyfish in [A sea of bells](bells.html), one just after the other, and wait. Eight seconds later the lights come back in the same rhythm. That long pause you left at the end? It’s part of the piece. Try **Reverse** and see where it goes.
+
+How much time fits in a [photograph of a wave](lab.html)? Leave the shutter open a little longer and the spray begins to draw a line. [Brush across a meadow](wind.html) and you can draw one yourself. Hold the print, change the wind and see how far beyond your fingertips the flowers bend.
+
+Sometimes a small change in the [frame](presence.html) gives a boat in the distance a whole picture of its own. What might we be leaving out when we [compare two classes](thought.html)? In this fictional [classroom](reading.html), one method leads overall. The other leads at both levels of difficulty. In the [register](register.html), look at how many students in each group got the harder task. What would you want to know before choosing a method for your own class?
+
+### O que a gente percebe da segunda vez?
+
+Toque em duas águas-vivas em [Um mar de sinos](bells.html), uma logo depois da outra, e espere. Oito segundos depois, as luzes voltam no mesmo ritmo. Sabe aquela pausa comprida que você deixou no fim? Ela também faz parte da música. Experimente inverter a sequência em **Reverse** e veja onde a pausa foi parar.
+
+Quanto tempo será que cabe na [foto de uma onda](lab.html)? Com o obturador aberto por mais um instante, a água começa a desenhar um traço. No [campo de flores](wind.html), quem faz o traço é você. Guarde uma imagem, mude o vento e repare até onde o seu gesto chegou.
+
+Às vezes, basta mudar um pouco o [enquadramento](presence.html) para aquele barco lá no fundo ganhar uma foto só pra ele. E quando a gente [compara duas turmas](thought.html), o que fica de fora? Neste [exemplo fictício](reading.html), um método leva vantagem no resultado geral. Quando a gente separa as tarefas por dificuldade, o outro sai na frente nos dois níveis. Dá uma olhada no [registro](register.html). Quantos alunos de cada turma receberam a tarefa mais difícil? O que mais você gostaria de saber antes de escolher um método para a sua turma?
+
+## Editorial handoff · one collection, seven studies
+
+The proposed opening starts with 07 because the visitor supplies the first phrase. Keep the existing two lines on the instrument itself. Let the first return happen before offering the question about silence. Keep every study directly accessible. A teacher who arrives for a number should land on the register with the comparison in view.
+
+Try one transition before building a gallery. After someone holds a print in [Wind](WIND.md), offer a quiet link beside the held image, **Can you keep a pause?** / **Dá pra guardar uma pausa?** Open [Bells](BELLS.md) without starting sound. Preserve the print on return. Test the trip with keyboard and touch. If the first print disappears, the transition has broken the very thing it promises. This is a proposal for the experiment branch.
+
+For the next recording, start with an empty score and sound off. Play two close notes and a third after a longer gap. Leave the score and the hand or pointer in view for two full cycles. The current [performance](evidence/bells.webm) lasts about 7.9 seconds, just short of one loop. Ask someone to tap along when they think the phrase will return. Then ask what they recognized. Check the static score separately with motion off. The recording alone cannot tell us what someone perceived.
+
 ## Constitution · draft 01
 
 **Computational humanism.** Give people a way to see something they could not see before, and enough understanding to make their own next move.
