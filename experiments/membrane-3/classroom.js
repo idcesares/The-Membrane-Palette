@@ -13,11 +13,3 @@ const classroom = (() => {
   }
   return { methods, levels, result };
 })();
-
-// Also support a bare HTTP server rooted at this folder, without missing font requests.
-if (location.protocol === 'file:' || location.pathname.includes('/experiments/membrane-3/')) {
-  const fonts = document.createElement('link');
-  fonts.rel = 'stylesheet';
-  fonts.href = '../../fonts/fonts.css';
-  document.head.append(fonts);
-}

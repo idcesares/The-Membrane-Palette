@@ -1,10 +1,9 @@
 const { methods, levels, result } = classroom;
 const $ = id => document.getElementById(id);
 const svg = document.querySelector('svg');
-const preference = matchMedia('(prefers-reduced-motion: reduce)');
-let motion = true;
-let grouped = false;
-let progress = 0;
+let motion = false;
+let grouped = new URLSearchParams(location.search).get('by') === 'difficulty';
+let progress = Number(grouped);
 let frame;
 
 for (const method of methods) {
@@ -21,9 +20,11 @@ for (const button of anchors) {
   button.onclick = () => {
     const trace = button.matches('[aria-pressed=false]') ? button.dataset.method : null;
     for (const other of anchors) other.setAttribute('aria-pressed', other.dataset.method === trace);
-    for (const bundle of svg.children) {
+    clearLight();
+    for (const bundle of svg.querySelectorAll('path')) {
       bundle.style.opacity = trace && trace !== bundle.dataset.method ? 0.16 : 1;
     }
+    if (trace && motion) illuminate(trace);
   };
 }
 
@@ -35,6 +36,7 @@ const bundles = methods.flatMap((method, m) => {
     const count = result(method, level).tasks;
     const path = document.createElementNS(svg.namespaceURI, 'path');
     path.dataset.method = method;
+    path.id = 'ink-' + method + '-' + level;
     svg.append(path);
     const start = 90 + m * 180 + (offset + count / 2 - 50) * 1.14;
     offset += count;
@@ -52,7 +54,8 @@ function draw(t) {
       const d = i + 2.5 - count / 2;
       const y = start + d * 1.14;
       const z = end + d;
-      const ridge = 180 + ((y + z) / 2 - 180) * .74 + (m === l ? (m ? 5 : -5) : 0);
+      const ripple = m === l || t === 1 ? 0 : Math.sin(Math.PI * t) * (l - m) * (22 + d * 1.4);
+      const ridge = 180 + ((y + z) / 2 - 180) * .74 + (m === l ? (m ? 5 : -5) : 0) + ripple;
       const x = 400 + (ridge - 180) * .72;
       ink += `M0 ${y} C165 ${y} ${x - 145} ${ridge + 90} ${x} ${ridge} S635 ${z} 800 ${z}`;
     }
@@ -60,38 +63,56 @@ function draw(t) {
   }
 }
 
+// A single glint follows the chosen strands. SVG use keeps it attached
+// when the reader changes grouping before the light reaches the end.
+function clearLight() {
+  svg.querySelector('#sweep rect').getAnimations().forEach(animation => animation.cancel());
+  svg.querySelectorAll('use').forEach(node => node.remove());
+}
+function duration() {
+  return parseFloat(getComputedStyle(svg).getPropertyValue('--duration-slower')) || 600;
+}
+function illuminate(method) {
+  for (const path of svg.querySelectorAll('path[data-method="' + method + '"]')) {
+    const glint = document.createElementNS(svg.namespaceURI, 'use');
+    glint.setAttribute('href', '#' + path.id);
+    glint.setAttribute('mask', 'url(#sweep)');
+    svg.append(glint);
+  }
+  const rect = svg.querySelector('#sweep rect');
+  const sweep = rect.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(1010px)' }],
+    { duration: duration(), easing: 'ease-in-out' });
+  sweep.onfinish = clearLight;
+}
+
 function move() {
   cancelAnimationFrame(frame);
   const from = progress;
   const to = Number(grouped);
-  if (!motion || preference.matches || document.hidden || from === to) return draw(to);
+  if (!motion || from === to) return draw(to);
+  const length = duration();
   const begin = performance.now();
   function step(now) {
-    const t = Math.min(1, Math.max(0, now - begin) / 580);
+    const t = Math.min(1, Math.max(0, now - begin) / length);
     draw(from + (to - from) * t * t * (3 - 2 * t));
     if (t < 1) frame = requestAnimationFrame(step);
   }
   frame = requestAnimationFrame(step);
 }
 
-function updateMotion() {
-  const on = motion && !preference.matches;
-  $('motion').disabled = preference.matches;
-  $('motion').setAttribute('aria-pressed', on);
-  $('motion').textContent = preference.matches ? 'Reduced motion' : on ? 'Motion on' : 'Motion off';
-  if (!on) move();
-}
-$('motion').onclick = () => { motion = !motion; updateMotion(); };
-preference.addEventListener('change', updateMotion);
-document.addEventListener('visibilitychange', () => { if (document.hidden) move(); });
+studyMotion($('motion'), enabled => {
+  motion = enabled;
+  if (!enabled) {
+    clearLight();
+    move();
+  }
+});
 
-function show(byLevel) {
-  grouped = byLevel;
-  $('method').setAttribute('aria-pressed', !grouped);
-  $('level').setAttribute('aria-pressed', grouped);
-  $('measure').textContent = grouped ? 'Passed / assigned' : 'Tasks assigned';
+function show(key, view) {
+  grouped = key === 'level';
+  view.querySelector('#measure').textContent = grouped ? 'Passed / assigned' : 'Tasks assigned';
   const keys = Object.keys(levels);
-  $('breakdown').innerHTML = methods.map((method, i) => {
+  view.querySelector('#breakdown').innerHTML = methods.map((method, i) => {
     const heading = grouped ? levels[keys[i]].label : 'Method ' + method;
     const rows = keys.map((key, j) => {
       const id = grouped ? methods[j] : method;
@@ -115,10 +136,4 @@ function show(byLevel) {
     `<section><h2>${title}</h2><p>${text}</p></section>`).join('');
   move();
 }
-$('method').onclick = () => show(false);
-$('level').onclick = () => show(true);
-// A teacher arriving from the register can read the comparison immediately.
-grouped = new URLSearchParams(location.search).get('by') === 'difficulty';
-progress = Number(grouped);
-updateMotion();
-show(grouped);
+comparison(document.querySelector('.mp-comparison'), grouped ? 'level' : 'method', show);

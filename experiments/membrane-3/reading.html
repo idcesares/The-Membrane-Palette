@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Would you choose A? · Classroom reading</title>
+  <script src="comparison.js"></script>
+  <link rel="stylesheet" href="comparison.css">
   <link rel="stylesheet" href="classroom.css">
   <script src="classroom.js" defer></script>
   <script src="reading.js" defer></script>
@@ -11,31 +13,43 @@
 <body>
   <header>
     <span>Classroom <i>04</i></span>
-    <nav aria-label="Classroom studies">
+    <nav aria-label="Comparison studies">
       <a href="reading.html" aria-current="page">Reading</a>
       <a href="register.html">Register</a>
+      <a href="wind.html">Wind</a>
     </nav>
   </header>
-  <main>
+  <main class="mp-comparison">
     <div class="lead">
       <h1>Would you <em>choose A?</em></h1>
       <p>Two groups of 100 students tried different teaching methods. Each student did one task. What would you ask before recommending a method?</p>
     </div>
     <figure aria-label="Pass rates for the same 200 fictional students">
-      <div class="toolbar">
-        <div class="switch" role="group" aria-label="Group students by">
-          <button aria-pressed="true" id="method">By method</button>
-          <button aria-pressed="false" id="level">By difficulty</button>
+      <div class="mp-comparison__bar">
+        <div class="mp-comparison__choices" role="group" aria-label="Group students by">
+          <button aria-pressed="true" id="method" data-mp-view="method">By method</button>
+          <button aria-pressed="false" id="level" data-mp-view="level">By difficulty</button>
         </div>
-        <button id="motion" aria-pressed="true">Motion on</button>
+        <button id="motion" data-mp-motion aria-pressed="true">Motion on</button>
       </div>
       <div class="plate">
-        <div class="overall">
+        <div class="mp-comparison__reference overall">
           <h2>Overall</h2>
           <div id="anchors"></div>
         </div>
-        <svg viewBox="0 0 800 360" preserveAspectRatio="none" aria-hidden="true"></svg>
-        <div class="detail">
+        <svg viewBox="0 0 800 360" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="light">
+              <stop stop-color="white" stop-opacity="0"/>
+              <stop offset=".5" stop-color="white"/>
+              <stop offset="1" stop-color="white" stop-opacity="0"/>
+            </linearGradient>
+            <mask id="sweep" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="360">
+              <rect x="-210" width="210" height="360" fill="url(#light)"/>
+            </mask>
+          </defs>
+        </svg>
+        <div class="mp-comparison__view detail">
           <h2 id="measure">Tasks assigned</h2>
           <div id="breakdown"></div>
         </div>

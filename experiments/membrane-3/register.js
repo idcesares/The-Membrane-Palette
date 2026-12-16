@@ -16,16 +16,13 @@ for (const key of filters) {
     </tr>`;
   });
   document.querySelector('table').insertAdjacentHTML('beforeend',
-    `<tbody id="rows-${key}">${rows.join('')}</tbody>`);
-  $(key).onclick = () => select(key);
+    `<tbody ${level ? '' : 'class="mp-comparison__reference"'} id="rows-${key}">${rows.join('')}</tbody>`);
 }
 
-function select(key) {
+function select(key, view) {
   for (const filter of filters) {
-    $(filter).setAttribute('aria-pressed', key === filter);
     $('rows-' + filter).hidden = filter !== 'all' && key !== 'all' && filter !== key;
   }
-  $('clear').disabled = key === 'all';
   $('feedback').textContent = '';
   const level = key === 'all' ? null : key;
   const url = new URL(location.href);
@@ -34,15 +31,10 @@ function select(key) {
   if (url.href !== location.href) history.replaceState(null, '', url);
   const a = result('A', level);
   const b = result('B', level);
-  $('scope').textContent = `${level ? levels[level].label : 'All levels'} · ${a.tasks + b.tasks} tasks`;
-  $('comparison').textContent = `In A, ${a.passed} of ${a.tasks} passed (${a.rate}%). In B, ${b.passed} of ${b.tasks} passed (${b.rate}%). ` +
+  view.querySelector('#scope').textContent = `${level ? levels[level].label : 'All levels'} · ${a.tasks + b.tasks} tasks`;
+  view.querySelector('#comparison').textContent = `In A, ${a.passed} of ${a.tasks} passed (${a.rate}%). In B, ${b.passed} of ${b.tasks} passed (${b.rate}%). ` +
     `${a.rate > b.rate ? 'A' : 'B'} leads by ${Math.abs(a.rate - b.rate)} percentage points.`;
 }
-
-$('clear').onclick = () => {
-  select('all');
-  $('all').focus();
-};
 
 $('copy').onclick = async () => {
   const scope = $('scope').textContent;
@@ -61,4 +53,4 @@ $('copy').onclick = async () => {
   }
 };
 const initial = new URLSearchParams(location.search).get('level');
-select(keys.includes(initial) ? initial : 'all');
+comparison(document.querySelector('.mp-comparison'), initial, select);

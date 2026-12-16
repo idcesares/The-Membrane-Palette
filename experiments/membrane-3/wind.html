@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draw with the wind · Field study 06</title>
+  <script src="comparison.js"></script>
+  <link rel="stylesheet" href="comparison.css">
+  <link rel="stylesheet" href="wind.css">
+  <script src="meadow.js" defer></script>
+  <script src="wind.js" defer></script>
+</head>
+<body>
+  <header>
+    <span>Field study <i>06</i></span>
+    <nav aria-label="Comparison studies">
+      <a href="reading.html">Reading</a>
+      <a href="register.html">Register</a>
+      <a href="wind.html" aria-current="page">Wind</a>
+    </nav>
+  </header>
+  <main class="mp-comparison">
+    <div class="lead">
+      <h1>Draw with <em>the wind.</em></h1>
+      <p id="guide">Brush a few stems to one side. Use the arrows to turn the whole meadow. Hold a frame, then try a different wind.</p>
+    </div>
+    <div class="mp-comparison__bar">
+      <div class="mp-comparison__choices" role="group" aria-label="Arrangement">
+        <button data-mp-view="single">One print</button>
+        <button data-mp-view="pair">Compare</button>
+      </div>
+      <button id="motion" data-mp-motion aria-pressed="true">Motion on</button>
+      <div class="actions">
+        <div role="group" aria-label="Wind direction">
+          <button id="left" aria-label="Wind to the left">←</button>
+          <button id="calm">Center</button>
+          <button id="right" aria-label="Wind to the right">→</button>
+        </div>
+        <button id="hold">Hold this frame</button>
+        <button id="save">Save print</button>
+      </div>
+    </div>
+    <div class="prints">
+      <figure class="mp-comparison__reference" hidden>
+        <canvas id="held" width="1440" height="720" role="img" aria-label="Held impression of the meadow"></canvas>
+        <figcaption id="reference">First impression · at rest</figcaption>
+      </figure>
+      <figure class="mp-comparison__view">
+        <canvas id="field" width="1440" height="720" tabindex="0" aria-describedby="guide"
+          aria-label="Wind through a flowering meadow above the bay. Left and right arrows bend the stems. Home returns to calm."></canvas>
+        <figcaption><span id="state">Breeze</span> <span>Botanical print · 06</span></figcaption>
+      </figure>
+    </div>
+    <p role="status" id="status"></p>
+    <details>
+      <summary>How far does one stroke travel?</summary>
+      <div class="bench">
+        <p>Try the same stroke across the tallest poppy. Widen its reach and watch the flowers beside it. Turn motion off to compare exact poses.</p>
+        <label for="reach">Brush reach <output for="reach" id="amount">11% of the print</output>
+          <input type="range" id="reach" min="3" max="45" value="11">
+        </label>
+        <button id="repeat">Try the stroke</button>
+      </div>
+      <p class="note">Changing the reach repeats the stroke from center. It also sets the width of your next gesture. <a href="meadow.js">Inspect the drawing code</a></p>
+    </details>
+  </main>
+</body>
+</html>

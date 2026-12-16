@@ -1,0 +1,76 @@
+/* Local prototype. Fallbacks support the folder-only preview. */
+.mp-comparison {
+  --mp-comparison-accent: var(--color-bg-inverse, #20221f);
+  --mp-comparison-on-accent: var(--color-text-inverse, #faf6ee);
+  --mp-comparison-rule: var(--color-border-emphasis, #c9c3b7);
+  --mp-comparison-focus: var(--focus-ring, 3px solid #09655e);
+  --mp-comparison-height: var(--size-control-md, 44px);
+}
+.mp-comparison__bar, .mp-comparison__choices {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1, .25rem);
+}
+.mp-comparison__bar {
+  padding-block: var(--space-2, .5rem);
+  border-block: var(--border-width-thin, 1px) solid var(--mp-comparison-rule);
+  justify-content: space-between;
+  font-weight: var(--weight-semibold, 600);
+  font-size: .93rem;
+}
+.mp-comparison__bar button {
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full, 999px);
+  min-height: var(--mp-comparison-height);
+  padding: var(--space-2, .5rem) var(--space-3, .75rem);
+  cursor: pointer;
+}
+.mp-comparison__bar button:disabled {
+  color: var(--color-text-secondary, #625e55);
+  cursor: default;
+}
+.mp-comparison__choices [aria-pressed="true"] {
+  background: var(--mp-comparison-accent);
+  color: var(--mp-comparison-on-accent);
+  border-color: currentColor;
+}
+.mp-comparison__bar [data-mp-motion],
+.mp-comparison__bar [data-mp-reset] {
+  padding-inline: var(--space-1, .25rem);
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.mp-comparison__bar :disabled:is([data-mp-motion], [data-mp-reset]) { text-decoration: none }
+[data-mp-motion]::before {
+  content: "";
+  display: inline-block;
+  width: .5rem;
+  height: .5rem;
+  border: 1px solid;
+  border-radius: 50%;
+  margin-right: .5rem;
+}
+[data-mp-motion][aria-pressed="true"]::before {
+  background: var(--color-action-secondary, #09655e);
+  border-color: transparent;
+}
+.mp-comparison :focus-visible {
+  outline: var(--mp-comparison-focus);
+  outline-offset: var(--focus-ring-offset, 3px);
+}
+@media (hover: hover) {
+  .mp-comparison__choices button:hover { text-decoration: underline }
+}
+@media (max-width: 47.999rem) {
+  .mp-comparison__bar { font-size: .86rem }
+  .mp-comparison__choices { gap: 0 }
+  .mp-comparison__bar button { padding-inline: .5rem }
+  [data-mp-motion]::before { display: none }
+}
+@media (forced-colors: active) {
+  .mp-comparison__choices [aria-pressed="true"] { border-color: Highlight; text-decoration: underline }
+}

@@ -2,8 +2,7 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import { layout, serve } from './study-fixtures.mjs';
 import { chromium, expect } from '@playwright/test';
 
 const capture = process.argv[2];
@@ -21,15 +20,6 @@ async function save(page, name) {
   // Let the browser's native tap highlight fade before recording the state.
   if (page.viewportSize().width === 360) await page.waitForTimeout(350);
   await page.screenshot({ path: join(capture, name + '.png'), fullPage: true });
-}
-async function layout(page) {
-  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'horizontal overflow');
-  if (!await page.evaluate(() => !!window.axe)) {
-    await page.addScriptTag({ path: createRequire(import.meta.url).resolve('axe-core/axe.min.js') });
-  }
-  const issues = await page.evaluate(async () => (await axe.run()).violations.map(v =>
-    [v.id, v.nodes.map(n => n.target)]));
-  assert.deepEqual(issues, []);
 }
 async function study(width, reducedMotion) {
   const page = await browser.newPage({
@@ -50,15 +40,7 @@ async function study(width, reducedMotion) {
         x, y + scrollY, width, height];
     }));
   const label = width + '-' + reducedMotion;
-  // Serve only the test fixtures from disk. A same-origin URL lets axe read
-  // stylesheets, which Chromium disallows for file:// XMLHttpRequests.
-  await page.route('**/*', route => {
-    const { pathname } = new URL(route.request().url());
-    if (!/^\/(experiments\/membrane-3|fonts)\/[\w.-]+\.(html|js|css|woff2)$/.test(pathname)) {
-      return route.abort();
-    }
-    return route.fulfill({ path: fileURLToPath(new URL('../..' + pathname, import.meta.url)) });
-  });
+  await serve(page);
   await page.goto('https://classroom.test/experiments/membrane-3/reading.html');
   await page.evaluate(() => document.fonts.ready);
   await layout(page);
@@ -136,7 +118,7 @@ async function study(width, reducedMotion) {
   await activate('#copy');
   assert.match(await page.evaluate(() => getSelection().toString()), /19 of 20 passed/);
   await el('.exit').click();
-  assert.deepEqual(await paths(), finish);
+  await expect.poll(paths).toEqual(finish);
   await page.close();
   console.log(label, 'passed');
 }
@@ -155,7 +137,8 @@ async function transition() {
   await page.clock.runFor(288);
   const middle = await sample();
   await save(page, 'crossing');
-  await page.clock.runFor(320);
+  // Allow the last animation frame after the 600 ms token boundary.
+  await page.clock.runFor(400);
   const finish = await sample();
   assert.equal(new Set([start, middle, finish]).size, 3);
   await press('#method');

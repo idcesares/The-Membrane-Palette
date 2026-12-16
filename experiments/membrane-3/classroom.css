@@ -1,16 +1,16 @@
 /* Study 04 and 05 share typography and the two method inks. */
 :root {
-  --paper: #faf6ee;
-  --ink: #20221f;
-  --muted: #625e55;
-  --rule: #c9c3b7;
-  --clay: #a1401d;
-  --sea: #09655e;
-  --serif: Fraunces, Georgia, serif;
-  --mono: "JetBrains Mono", Consolas, monospace;
+  --paper: var(--color-bg-primary, #faf6ee);
+  --ink: var(--color-text-primary, #20221f);
+  --muted: var(--color-text-secondary, #625e55);
+  --rule: var(--color-border-emphasis, #c9c3b7);
+  --clay: var(--color-action-primary-hover, #a1401d);
+  --sea: var(--color-info-text, #09655e);
+  --serif: var(--font-serif, Georgia, serif);
+  --mono: var(--font-mono, Consolas, monospace);
   background: var(--paper);
   color: var(--ink);
-  font: 100%/1.45 "Instrument Sans", "Segoe UI", sans-serif;
+  font: 100%/1.45 var(--font-sans, "Segoe UI", sans-serif);
 }
 * { box-sizing: border-box }
 body { width: min(90%, 78rem); margin: auto; padding-bottom: 3rem }
@@ -27,7 +27,7 @@ button {
 }
 :focus-visible { outline: 3px solid var(--sea); outline-offset: 3px }
 button:disabled { cursor: default; color: var(--muted) }
-header, nav, .lead, .toolbar, figcaption, .summary {
+header, nav, .lead, figcaption, .summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -36,7 +36,7 @@ header, nav, .lead, .toolbar, figcaption, .summary {
 header { border-bottom: 1px solid; padding: .8rem 0 }
 header span { font: 600 1.4rem var(--serif); letter-spacing: -.045em }
 header i { font-weight: 400; color: var(--clay); margin-left: .2em }
-nav, .toolbar, .summary button { font-size: .93rem; font-weight: 600 }
+nav, .summary button { font-size: .93rem; font-weight: 600 }
 nav { gap: 1.6rem }
 nav a { display: grid; align-items: center; min-height: 44px; text-decoration: none }
 nav [aria-current] { color: var(--clay); text-decoration: underline 2px }
@@ -44,22 +44,7 @@ nav [aria-current] { color: var(--clay); text-decoration: underline 2px }
 h1 { font: 440 clamp(3rem, 6.1vw, 5.5rem)/1 var(--serif); letter-spacing: -.05em; word-spacing: .04em }
 em { color: var(--clay); font-weight: 390; white-space: nowrap; letter-spacing: -.04em }
 .lead p { max-width: 24rem; font-size: 1.12rem }
-.toolbar { border-block: 1px solid var(--rule); padding: .55rem 0 }
-.switch { display: flex; gap: .25rem }
-.switch button { border-radius: 2rem }
-.switch [aria-pressed="true"], #copy { background: var(--ink); color: var(--paper) }
-#motion, #clear { padding-inline: .4rem; text-decoration: underline }
-#motion::before {
-  content: "";
-  display: inline-block;
-  width: .5rem;
-  height: .5rem;
-  border: 1px solid;
-  border-radius: 50%;
-  margin-right: .5rem;
-}
-#motion[aria-pressed="true"]::before { background: var(--sea); border-color: var(--sea) }
-:disabled:is(#clear, #motion) { text-decoration: none }
+#copy { background: var(--ink); color: var(--paper) }
 [data-method="A"] { color: var(--clay) }
 [data-method="B"] { color: var(--sea) }
 h2, figcaption, caption span {
@@ -83,6 +68,10 @@ h2, figcaption, caption span {
 small { font: .88rem/1.4 var(--mono) }
 svg { width: 100%; height: var(--height); margin-top: 1.5rem }
 path { fill: none; stroke: currentColor; stroke-width: 3.25 }
+svg use {
+  filter: brightness(2);
+  pointer-events: none;
+}
 #breakdown section { display: grid; grid-template-rows: 16.667% repeat(2, 33.333%); align-items: center }
 #breakdown h3 { font: 520 1.45rem/1.1 var(--serif); letter-spacing: -.03em }
 #breakdown p { display: flex; align-items: center; gap: .8rem; font-size: 1.05rem }
@@ -90,7 +79,7 @@ path { fill: none; stroke: currentColor; stroke-width: 3.25 }
 #breakdown small { color: var(--ink) }
 #breakdown b + small { margin-right: auto }
 figcaption { flex-wrap: wrap; gap: .4rem; padding: .9rem 0; border-bottom: 1px solid var(--ink) }
-figcaption span:first-child { font: 1rem/1.4 "Instrument Sans", "Segoe UI", sans-serif; text-transform: none; letter-spacing: normal }
+figcaption span:first-child { font: 1rem/1.4 var(--font-sans, "Segoe UI", sans-serif); text-transform: none; letter-spacing: normal }
 #notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; margin: 1.7rem 0 }
 #notes h2, .summary h2 { color: var(--clay); margin-bottom: .5rem }
 #notes p { font-size: 1.08rem; max-width: 42ch }
@@ -101,7 +90,7 @@ figcaption span:first-child { font: 1rem/1.4 "Instrument Sans", "Segoe UI", sans
 .register .lead { padding: 2rem 0; align-items: baseline }
 .register h1 { font-size: clamp(2.15rem, 4vw, 3rem) }
 .register .lead p { font-size: .95rem; color: var(--muted) }
-.register .toolbar { border-bottom: 0 }
+.register .mp-comparison__bar { border-bottom: 0 }
 table { table-layout: fixed; border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums }
 th[scope="col"]:first-child { width: 20% }
 th[scope="col"]:last-child { width: 26% }
@@ -115,7 +104,7 @@ thead { background: var(--ink); color: var(--paper); font-size: .9rem }
 td { font: .97rem var(--mono) }
 tbody { border-bottom: 1px solid var(--rule) }
 tbody tr + tr { border-top: 1px dotted var(--rule) }
-#rows-all { background: #eee9df; border-color: var(--ink) }
+#rows-all { background: var(--color-bg-secondary, #eee9df); border-color: var(--ink) }
 td:last-child { font-weight: 700 }
 meter {
   appearance: none;
@@ -123,7 +112,7 @@ meter {
   height: .55rem;
   margin-right: 1rem;
   vertical-align: middle;
-  background: #d5d0c6;
+  background: var(--color-border-default, #d5d0c6);
   border: 0;
   color: inherit;
 }
@@ -135,7 +124,7 @@ meter::-moz-meter-bar { background: currentColor }
 #feedback { color: var(--sea); white-space: pre-line; font-size: .94rem; min-height: 1.5rem }
 
 @media (hover: hover) {
-  a:hover, #anchors button:hover span, .switch button:hover { text-decoration: underline }
+  a:hover, #anchors button:hover span { text-decoration: underline }
   #copy:hover { background: var(--sea) }
 }
 @media (max-width: 62rem) {
@@ -149,13 +138,8 @@ meter::-moz-meter-bar { background: currentColor }
 @media (max-width: 47rem) {
   body { width: calc(100% - 2rem) }
   header span { font-size: 1.13rem }
-  nav { gap: .9rem }
-  header, .toolbar { gap: .25rem; flex-wrap: wrap }
-  .toolbar { font-size: .86rem }
-  .switch { gap: 0; flex-wrap: wrap }
-  .switch button { padding: .5rem .62rem }
-  #motion, #clear { padding-inline: .1rem }
-  #motion::before { display: none }
+  nav { gap: .7rem; font-size: .85rem }
+  header { gap: .25rem; flex-wrap: wrap }
   .lead { padding: 1.6rem 0 }
   .lead p { font-size: 1rem }
   .plate { grid-template-columns: 5.4rem minmax(0, 1fr) 8.4rem; gap: .4rem; --height: 17rem }
@@ -170,8 +154,8 @@ meter::-moz-meter-bar { background: currentColor }
   #notes p { font-size: 1rem }
   .register .lead { padding: 1.25rem 0 }
   .register .lead p { margin-top: .5rem }
-  .register .toolbar { display: block }
-  .register .switch { justify-content: space-between }
+  .register .mp-comparison__bar { display: block }
+  .register .mp-comparison__choices { justify-content: space-between }
   #clear { display: block; margin-left: auto }
   caption { padding-top: 0 }
   caption span { float: none; display: block; font-size: .68rem }
@@ -190,6 +174,6 @@ meter::-moz-meter-bar { background: currentColor }
   .plate { grid-template-columns: 5.4rem minmax(0, 1fr) 7.7rem }
   .plate small { font-size: .66rem }
   #breakdown strong { font-size: 1.02rem }
-  .toolbar { font-size: .8rem }
+  .mp-comparison__bar { font-size: .8rem }
   th[scope="col"] { font-size: .7rem }
 }
