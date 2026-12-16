@@ -1,8 +1,8 @@
 # Composing with Membrane
 
-A complete piece needs an argument, a reading order and a reason for its visual choices. Components supply the vocabulary. Composition connects that vocabulary to what someone needs to understand or do.
+What deserves attention here? Use [Voice](../../VOICE.md) to locate the thought, then decide how much the words, image, spacing and behavior each need to do. A photograph may ask for quiet. A critical decision may need its consequence beside the action. Choose the medium and density accordingly.
 
-Start with one sentence: **what should this person understand or be able to do after seeing the piece?** Choose the format and register from that sentence, then lay out the content.
+For a mixed body of work, start with the [starter page](../../examples/starter.html). For a collection of images, see [personal photography](creative-latitude.md#personal-photography-and-social-graphics). For a working tool, see the [resource explorer](../../examples/resource-explorer.html). The references below are available by purpose. Use the relevant parts independently.
 
 ## Choose the closest reference
 

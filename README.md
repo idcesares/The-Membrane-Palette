@@ -19,7 +19,7 @@
 </h1>
 
 <p align="center">
-  <em>A token-based design system and component library where human warmth meets digital precision.</em>
+  <em>Isaac D’Césares’ design system for writing, images and software.</em>
 </p>
 
 <br>
@@ -50,9 +50,11 @@
 
 ## The Concept
 
-Every design system makes trade-offs. This one makes a specific bet: **the best interfaces hold the human and the digital simultaneously** — warm without being casual, precise without being cold.
+Membrane translates Isaac D’Césares’ way of looking at things into what he makes. A photographer chooses what stays in the frame. A writer chooses which detail changes the reading. A developer chooses what a person can change, keep or undo. The common ground is the judgment behind those choices.
 
-The **Membrane Palette** is organized around a central metaphor — the translation zone between registers:
+**Curiosity → Connection → Possibility.** Follow what catches your attention, find the relationship worth sharing and leave someone room to make something of it. Sometimes a single sentence or an image is enough.
+
+For a piece of writing, start with [Voice](VOICE.md). For a public collection, see [Brand voice](BRAND-VOICE.md). For a visual composition or product, use the [design system](DESIGN-SYSTEM.md) and [starter page](examples/starter.html). The [profile](PROFILE.md) supplies factual claims.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/idcesares-figure-membrane-dark.png">
@@ -61,7 +63,7 @@ The **Membrane Palette** is organized around a central metaphor — the translat
 
 Steel Blue exists only as a data color (`--color-chart-5`); it never appears in UI chrome.
 
-When a design element relates to the human side — education, community, ethics — it gravitates toward warm tones. When it relates to the digital side — code, AI, systems — it gravitates toward cool tones. When it bridges both (which is most of the time), it uses the neutral membrane colors with accents from either register.
+Choose a register by the work a detail does. Warm accents can bring a gesture forward. Cooler accents can clarify relationships and fine distinctions. The neutral canvas gives either room to breathe. Keep the semantic colors for actions and status consistent across subjects.
 
 <br>
 
@@ -101,7 +103,7 @@ Only want the tokens? Link `tokens/design-tokens.css` (and optionally `tokens/ba
 Load `tokens/design-tokens.css` and `fonts/fonts.css` on the page too (the utilities reference the token custom properties, and `font-mp-*` needs the font faces). Tailwind's default palette is removed, so only on-brand utilities exist:
 
 ```html
-<button class="bg-mp-primary hover:bg-mp-primary-hover text-mp-on-accent rounded-full px-6 py-2">Join workshop</button>
+<button class="bg-mp-primary hover:bg-mp-primary-hover text-mp-on-accent rounded-full px-6 py-2">Save selection</button>
 <article class="bg-mp-surface-2 text-mp-fg border border-mp-border rounded-mp-lg shadow-mp-raised p-6">
   <h3 class="font-mp-display text-mp-h3">…</h3>
 </article>
@@ -196,11 +198,11 @@ A **design system with a framework-free CSS component library**. Link one styles
   <div class="mp-field">
     <label class="mp-field__label" for="email">Email</label>
     <input class="mp-input" id="email" type="email" aria-describedby="email-hint">
-    <p class="mp-field__hint" id="email-hint">We'll only send the workshop materials.</p>
+    <p class="mp-field__hint" id="email-hint">Where should we send the invitation?</p>
   </div>
   <label class="mp-choice"><input class="mp-switch" type="checkbox" role="switch"> Remind me a day before</label>
   <div class="mp-cluster">
-    <button class="mp-button" type="submit">Join workshop</button>
+    <button class="mp-button" type="submit">Request invitation</button>
     <button class="mp-button" type="button" data-variant="ghost">Maybe later</button>
   </div>
 </form>
@@ -388,7 +390,7 @@ Fluid type scale from `--text-xs` (0.75rem) to `--text-display` (clamp up to 3.7
 
 ## Design Principles
 
-1. **Translation, Not Decoration** — Every element carries meaning. If it can't answer "what does this translate?", it doesn't belong.
+1. **Translation** — Give the detail that matters a visible consequence.
 2. **Warmth at the Foundation** — Default surfaces are warm, never clinical. Cream, not white. Charcoal, not black.
 3. **Confident Restraint** — Authoritative without being loud. Generous whitespace, limited palette.
 4. **The Maker's Mark** — Choices feel considered rather than generated. Optical adjustments, thoughtful type pairing.

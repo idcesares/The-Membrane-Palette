@@ -16,6 +16,7 @@ Baseline reconstructed from the project discussion and the [handoff](CODEX-HANDO
 | 10 | Editorial proposal, 2026-12-16 | Give the developer practice more visibility through decisions and working artifacts. Preserve the existing public descriptors. See the [voice draft](VERBAL-SYSTEM.md). | Test against a short project introduction, a research explanation and an image-led piece. |
 | 11 | Editorial proposal, 2026-12-16 | Connect art, education and development through a question the visitor can pursue. Keep each surface useful on its own. | Does a suggested next step help, or distract from a complete experience? |
 | 12 | Isaac’s editorial feedback, 2026-12-16 | In the [trilogy openings](VOICE-REVIEW.md), keep reflection and experimentation connected. Let B flow through a shared idea instead of a sequence of commands. | The new bilingual lines remain illustrative. This preference applies to editorial introductions. |
+| 13 | Direction from Isaac, 2026-12-16 | Membrane translates personal expression across subjects and media. General guidance lives in [Voice](../../VOICE.md), [Brand voice](../../BRAND-VOICE.md) and [Design system](../../DESIGN-SYSTEM.md). The studies are archived. This supersedes the open-ended study program and the Wind to Bells assignment. | Specific wording remains illustrative unless separately approved. |
 
 ## Updating the record
 

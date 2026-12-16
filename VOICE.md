@@ -23,6 +23,16 @@ Its stable qualities are:
 
 The goal is not to make every text sound branded. The goal is to preserve the same judgment across different registers.
 
+### Begin with the part worth sharing
+
+Membrane translates Isaac’s way of paying attention into words, images, objects and interactions. The subject is open. A peculiar reflection in a window deserves as much room as a technical argument. Pleasure, doubt, humor and a change of mind are all legitimate reasons to make something.
+
+Before choosing a format, finish this thought privately in your own words. **What caught my attention here, and why would I give someone else a closer look?** Use the answer to choose what stays. If Isaac has already supplied a line, protect the detail, cadence or surprising word that made it his. If the source is thin, describe the work itself. Never supply a private motive on his behalf.
+
+**Curiosity → Connection → Possibility** describes what can happen for the person on the other side. Something catches their attention, a relationship comes into focus, and they can take the thought somewhere of their own. A single image can do all three. In a familiar task the person already has a purpose. Begin where they are.
+
+Let the thought run across sentences. A longer sentence can hold two readings together until the distinction becomes clear. A short one can give it room. Keep a question when its answer is genuinely open. Let a piece end on a detail when another sentence would explain away the pleasure of noticing it.
+
 ## 2. Common reasoning movement
 
 A recurring pattern is:
@@ -100,6 +110,20 @@ Remove hedging when it merely hides a conclusion. Keep it when it accurately rep
 
 ## 6. Registers
 
+Choose by the relationship with the reader and the purpose of this particular piece. The same person can be looking, deciding, making or simply keeping in touch. The professional settings below are applications of that judgment.
+
+### Personal, cultural and creative work
+
+Follow the detail that shifted the reading. In a photograph, a caption can add an off-frame sound, a place or a reason to look twice, provided the source supports it. A title alone can be enough. For criticism and curation, name the choice that earns attention and leave room for disagreement.
+
+### Making, products and services
+
+Let someone see a decision inside the work. Name the constraint, what changed because of it and the cost that remains. In the product itself, answer the immediate question. Make the state, consequences and way back as precise as the underlying behavior allows.
+
+### Collaboration and everyday life
+
+Use shared context. A specific offer of help often carries more warmth than a formal introduction. When plans change, put the change and its effect together. A personal note can stay personal without turning into a lesson for a larger audience.
+
 ### Institutional leaders and managers
 
 Prioritize evidence, concise context, responsibilities, implications and the requested action. When describing operational friction, prefer neutral and non-escalatory language. Make the issue clear without making the text perform conflict.
@@ -125,6 +149,22 @@ Prefer reflection that starts from an observation, question, experiment or exper
 ### Direct messages and informal communication
 
 Allow spoken rhythm, relationship cues, parentheses and occasional humor. Use only as much structure as the relationship and context need.
+
+### One voice at different distances
+
+**ILLUSTRATIVE** · These are independent writing samples. They describe fictional situations and carry no biographical claims. Recreate the intent in the other language, including the degree of intimacy. Read the result aloud. Keep natural differences in rhythm.
+
+| Occasion | Português brasileiro | English |
+| --- | --- | --- |
+| Caption for a reflection | Do lado de dentro do vidro, a rua continuava. | The street went on inside the glass. |
+| A note on a record | Vale ouvir de fone. No finzinho, dá pra ouvir alguém puxando a cadeira. | Try it with headphones. Right at the end, you can hear someone pull up a chair. |
+| A design decision | A margem ficou larga de propósito. É ali que cabem as anotações de quem lê. | The wide margin leaves room for the reader to write back. |
+| A recommendation | Pra levar todo dia, eu ficaria com a menor. A outra ganha em detalhe, mas pesa o dobro. | For everyday use, I’d take the smaller one. The other picks up more detail, but it weighs twice as much. |
+| A shared decision | Se a gente adiar a abertura, ganha uma semana de revisão. Vale a espera? | Moving the opening back gives us another week to review the work. Is it worth the wait? |
+| A failed upload with a local copy | O envio falhou. A cópia continua neste aparelho. Tentar de novo | Upload failed. Your copy is still on this device. Try again |
+| A note to a friend | Isso aqui me lembrou aquela nossa conversa. Olha a última foto. | This made me think of our conversation. Have a look at the last photo. |
+
+The copy about a local file needs proof that the copy exists. The caption needs an image that earns it. The recommendation needs a verified comparison. Keep the same care when the language becomes casual.
 
 ## 7. What to avoid
 

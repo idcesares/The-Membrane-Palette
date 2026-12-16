@@ -22,19 +22,23 @@ This design system is the **visual and interactive authority** for the Isaac D'C
 
 ## 1. Design Principles
 
-Five principles govern every design decision. They are derived directly from the brand essence and listed in priority order.
+Membrane translates Isaac’s point of view into decisions a person can see, read or use. Begin with the subject and the relationship to the audience. Curiosity → Connection → Possibility can unfold across an essay, happen at once in an image or already be underway when someone opens a tool.
 
-### 1.1 Translation, Not Decoration
-Every visual element must carry meaning. A color is not chosen because it "looks nice" — it is chosen because it communicates a specific register (human, digital, or the bridge between them). Ornament for its own sake is excluded. If a design element cannot answer "what does this translate?", it does not belong.
+### 1.1 Translation
+
+Choose the detail that makes this piece particular. Give it a visible consequence. In a photographic sequence, two adjacent frames can reveal a change in distance. In a comparison, aligned values can do the same work. In a product, keeping the original available gives someone freedom to revise.
 
 ### 1.2 Warmth at the Foundation
-The default surface is warm, never clinical. Backgrounds carry subtle warmth (cream, not white; charcoal, not black). This principle ensures that even the most technical content — code blocks, data visualizations, system diagrams — is presented in a context that feels human. Inspired by how Anthropic uses cream tones and hand-drawn textures to soften cutting-edge AI, and how Perplexity uses warm accent tones to escape the "tech brand" trap.
+
+Use the warm canvas tokens for the surrounding surface. Preserve the colors of original work. Let hospitality show in a readable measure, a clear way back, an honest description of what will be shared or enough silence around an image.
 
 ### 1.3 Confident Restraint
-The brand is authoritative without being loud. This manifests as generous whitespace, deliberate typography, and a limited but meaningful color palette. Like the photo — arms crossed, direct gaze, warm smile — confidence is communicated through composure, not volume. No gradients-for-gradients-sake, no excessive animation, no visual noise.
+
+Set the pace for the situation. A single photograph can fill a page. A list of tools can be dense if names, states and actions remain easy to scan. Give motion a reason, whether it expresses a mood, shows a change or responds to a gesture. Preserve meaning and controls when motion is reduced.
 
 ### 1.4 The Maker's Mark
-A subtle hand-crafted quality should be perceptible. This is not about literal hand-drawn elements everywhere, but about choices that feel considered rather than generated: optical adjustments in spacing, thoughtful type pairing (a variable serif alongside a geometric sans), moments of texture. Inspired by Anthropic's doodle-and-craft aesthetic — the sense that a human shaped this, not a template.
+
+Make one deliberate choice that belongs to the material. Align a caption with the edge of the print, leave a generous margin for annotation or place the reason for a recommendation beside its trade-off. Let the existing type, spacing and color tokens carry the family resemblance. Check the work without the wordmark. What does the composition itself reveal about the person who made it?
 
 ### 1.5 Brazilian Texture
 The design carries the warmth, light, and materiality of Rio de Janeiro without being literal or folkloric. This manifests in the color palette (earth tones, ocean tones, tropical green), in the preference for natural warmth over Scandinavian coolness, and in a certain generosity of space that echoes hospitality. The brand is globally legible but culturally grounded.
@@ -50,7 +54,7 @@ The color system is organized around the brand's central metaphor: **the membran
 ```
 HUMAN REGISTER          THE MEMBRANE          DIGITAL REGISTER
 (warmth, earth,    →    (where they     ←    (technology, depth,
- hands, pedagogy)        translate)            precision, code)
+ hands, texture)         translate)            precision, code)
 
   Terracotta              Warm Cream              Deep Teal
   Amber Gold              Warm Gray               Steel Blue*
@@ -59,7 +63,7 @@ HUMAN REGISTER          THE MEMBRANE          DIGITAL REGISTER
 
 \* Steel Blue exists only as a data color (`--color-chart-5`); it never appears in UI chrome. Earlier versions also listed a "Slate" that was never defined — the digital register's dark anchor is Charcoal.
 
-This is not arbitrary. When a design element relates to the human side of the brand (education, community, ethics), it gravitates toward warm tones. When it relates to the digital side (code, AI, systems), it gravitates toward cool tones. When it bridges both — which is most of the time — it uses the neutral membrane colors with accents from either register.
+Choose accents for what the element communicates. Warmth can draw attention to a personal detail. A cool line can clarify a relationship. A neutral field lets both coexist. A single subject can use all three. Preserve each control’s semantic token and accessible contrast.
 
 ### 2.2 Core Palette
 
