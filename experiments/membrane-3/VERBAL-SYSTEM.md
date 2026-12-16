@@ -61,6 +61,8 @@ Try the pair in silence as well. Keep a caption if it changes what someone notic
 
 ## Editing decisions
 
+- **Carry a thought across sentences.** In a collection introduction, let an observation open a question that the next example can answer. Give the reader one meaningful invitation. If each sentence starts a new task, try reading the passage aloud and finding the connection you would naturally make in conversation. Keep distinct steps where the reader needs to follow a procedure.
+
 - **Start with the reader’s situation.** A familiar task deserves a direct answer. A lesson can begin with an unresolved question. An essay may need a precise observation before the argument.
 - **Give the builder a verb.** Show what the artifact keeps, exposes, compares or lets someone change. Use first-person authorship only when verified. Credit collaborators accurately.
 - **Make the consequence concrete.** Replace “empowering educators through innovation” with a specific capability the reader can verify. Describe intended effects as intentions until there is evidence.

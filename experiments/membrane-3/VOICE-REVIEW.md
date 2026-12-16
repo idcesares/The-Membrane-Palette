@@ -8,9 +8,9 @@
 
 Numa foto, o barco ficou de fora. Na comparação entre duas turmas, ficou de fora a dificuldade das tarefas. Nos dois casos, vale voltar um passo. O que a gente escolheu mostrar?
 
-### B · Três experimentos para mexer
+### B · Até onde vai o enquadramento?
 
-Arraste uma onda para mudar o tempo de exposição. Reorganize os resultados de duas turmas. Escolha dois recortes de uma mesma foto. Em cada experimento, dá para mudar uma coisa, voltar atrás e entender o que fez diferença.
+Ao fotografar uma onda, a gente escolhe quanto tempo cabe na imagem e o que fica de fora do quadro. E se desse para reenquadrar uma comparação entre duas turmas? Experimente separar os resultados por nível de dificuldade e veja se a mesma turma continua na frente.
 
 ### Os três estudos
 
@@ -32,9 +32,9 @@ Escolha um recorte sem pensar muito. Depois procure um detalhe que escapou. Colo
 
 One frame leaves out the boat. A comparison between two classes leaves out the difficulty of the tasks. Both are worth a second look. What did we choose to show?
 
-### B · Three experiments to try
+### B · How far can we take the idea of framing?
 
-Drag a wave to change the exposure time. Regroup the results of two classes. Frame the same photograph twice. In each study, you can change one thing, reverse it and see what made a difference.
+When you photograph a wave, you choose how much time to let into the image and what to leave outside the frame. What happens if you reframe a comparison between two classes? Try grouping the results by task difficulty and see if the same class still comes out ahead.
 
 ### The three studies
 
@@ -62,7 +62,7 @@ The same [fictional dataset](thought.html) in three settings. Read the lines wit
 
 ## Review record
 
-**Editorial recommendation, pending Isaac’s judgment.** Use A for an essay where the reader has space to follow a connection. Use B for a working collection where the reader wants to try something immediately. A depends on a frame that actually omits the boat. Replace that example if the artwork changes. B risks turning the opening into a list of instructions. Try the heading from A with the first three sentences of B.
+**Direction confirmed, wording illustrative.** Isaac recognized both reflection and experimentation in the openings. He wanted a more continuous invitation in B. The revision carries one idea, framing, from the camera into the classroom. Keep A available for an essay. Check that the boat is actually outside the chosen crop before using A. B leaves the outcome open so the reader can discover it.
 
 - Record the phrase Isaac would keep and the phrase he would change. Capture his exact replacement only with permission for public use.
 - Keep feedback scoped to the medium and language reviewed. An English preference does not settle a Portuguese phrasing choice.
