@@ -19,8 +19,9 @@ Thumbs.db
 *.swp
 *.swo
 
-# Claude Code (local session data)
+# Agent local session/index data
 .claude/
+.serena/
 
 # Playwright
 test-results/

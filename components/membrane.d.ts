@@ -450,6 +450,8 @@ export interface MpToastOptions {
   tone?: "info" | "success" | "warning" | "error";
   /** Milliseconds; 0 keeps it until dismissed. Default 6000, errors 0. */
   timeout?: number;
+  /** Accessible label for the dismiss button. Defaults to "Dismiss" (or "Fechar" in Portuguese). */
+  closeLabel?: string;
 }
 
 export interface MembranePaletteApi {

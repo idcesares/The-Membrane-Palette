@@ -35,7 +35,7 @@ const pkg = JSON.parse(await readFile(rel("package.json"), "utf8"));
 
 const REPO = "https://github.com/idcesares/The-Membrane-Palette";
 const DOCS_BASE = `${REPO}/blob/master/`;
-const CDN = "https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2.2.0/";
+const CDN = `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@${pkg.version}/`;
 const SITE = "https://membrane-palette.dcesares.dev/";
 
 /** Display order. A component folder missing from this list fails the build. */
@@ -254,13 +254,17 @@ for (const c of components) {
   }
 }
 
-// Local composition styles obey the same color/token contract as components.
+// Local composition and showcase styles obey the same color/token contract as components.
 const exampleStyles = (await readdir(rel("examples"))).filter((f) => f.endsWith(".css")).sort();
 for (const file of exampleStyles) {
   lintTokenCss(await readFile(rel("examples", file), "utf8"), `examples/${file}`, {
     prefixes: ["--composition-", "--mp-"],
   });
 }
+const showcaseCss = await readFile(rel("showcase", "showcase.css"), "utf8");
+lintTokenCss(showcaseCss, "showcase/showcase.css", {
+  prefixes: ["--showcase-", "--mp-"],
+});
 
 // Pattern pages: the same rules, ids unique per page.
 const examplePages = (await readdir(rel("examples"))).filter((f) => f.endsWith(".html")).sort();
@@ -288,6 +292,7 @@ function lintBreakpoints(css, where) {
 }
 for (const c of components) lintBreakpoints(c.css, `components/${c.slug}/${c.slug}.css`);
 for (const file of exampleStyles) lintBreakpoints(await readFile(rel("examples", file), "utf8"), `examples/${file}`);
+lintBreakpoints(showcaseCss, "showcase/showcase.css");
 for (const file of [...examplePages.map((f) => `examples/${f}`), "showcase/index.html"]) {
   const html = await readFile(rel(file), "utf8");
   for (const [, style] of html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)) lintBreakpoints(style, file);
@@ -724,6 +729,8 @@ export interface MpToastOptions {
   tone?: "info" | "success" | "warning" | "error";
   /** Milliseconds; 0 keeps it until dismissed. Default 6000, errors 0. */
   timeout?: number;
+  /** Accessible label for the dismiss button. Defaults to "Dismiss" (or "Fechar" in Portuguese). */
+  closeLabel?: string;
 }
 
 export interface MembranePaletteApi {

@@ -14,7 +14,7 @@ This order describes the intended experience. It need never appear as three head
 
 This is our working name for a principle. Use computation to make a relationship visible while leaving interpretation and judgment with the person.
 
-In [Time](lab.html), a fraction of a second becomes a decision about the feeling of a photograph. In [Thought](thought.html), a different grouping changes the story told by the same observations. In [Presence](presence.html), a person decides what deserves a second look. Each study gives the reader a choice whose consequence they can inspect.
+In the archived Membrane 3 studies (`archive/membrane-3-studies`), *Time* turned a fraction of a second into a decision about the feeling of a photograph, *Thought* showed how a different grouping changes the story told by the same observations, and *Presence* let a person decide what deserves a second look. Each study gave the reader a choice whose consequence they could inspect.
 
 The word *membrane* helps us ask what passes between two perspectives and what should remain stable. In a research explanation, preserve the evidence as the interpretation shifts. In a working tool, preserve the selected group as a filter changes. In a photograph, preserve the original while the framing changes.
 

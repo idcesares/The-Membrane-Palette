@@ -253,3 +253,24 @@ test("combobox: Escape clears the no-match state and cancels its pending announc
   await page.clock.runFor(500);
   await expect(status).toHaveText("");
 });
+
+test("combobox and toast localize status and close labels for pt-BR", async ({ page }) => {
+  await page.evaluate(() => {
+    document.documentElement.lang = "pt-BR";
+  });
+  const input = page.locator("#combo-topic");
+  const status = input.locator("xpath=..").locator(".mp-combobox__status");
+  await input.fill("");
+  await input.pressSequentially("educacao");
+  await expect(status).toHaveText("1 resultado");
+
+  await input.fill("");
+  await input.pressSequentially("xyz");
+  await expect(status).toHaveText("Nenhum resultado");
+
+  await page.evaluate(() => {
+    window.MembranePalette.toast({ title: "Rascunho salvo", tone: "success" });
+  });
+  const close = page.locator('.mp-toast-region:not([data-placement="inline"]) .mp-toast__close').last();
+  await expect(close).toHaveAttribute("aria-label", "Fechar");
+});

@@ -24,6 +24,9 @@ const showcaseHtml = await readFile(path.join(root, "showcase", "index.html"), "
 const deployedHtml = linkGuides(showcaseHtml.replace(/(href=|src=|url\()"\.\.\//g, '$1"'));
 await writeFile(path.join(dist, "index.html"), deployedHtml);
 
+const showcaseCss = await readFile(path.join(root, "showcase", "showcase.css"), "utf8");
+await writeFile(path.join(dist, "showcase.css"), showcaseCss.replace(/url\("\.\.\//g, 'url("'));
+
 // Served for any missing path, so its links must be root-relative.
 const notFoundHtml = await readFile(path.join(root, "showcase", "404.html"), "utf8");
 await writeFile(path.join(dist, "404.html"), notFoundHtml.replace(/(href|src)="\.\.\//g, '$1="/'));
@@ -36,6 +39,7 @@ for (const dir of ["tokens", "components", "examples", "fonts", "brand"]) {
 for (const directory of ["composition", "patterns", "accessibility", "visual-language"]) {
   await cp(path.join(root, "docs", directory), path.join(dist, "docs", directory), { recursive: true });
 }
+await cp(path.join(root, "docs", "VISION.md"), path.join(dist, "docs", "VISION.md"));
 // Public test sources make the coverage inventory inspectable without bundling snapshots.
 await mkdir(path.join(dist, "tests"), { recursive: true });
 for (const file of (await readdir(path.join(root, "tests"))).filter((file) => file.endsWith(".mjs"))) {

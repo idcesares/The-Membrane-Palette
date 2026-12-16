@@ -29,6 +29,9 @@
   if (window.__membranePalette) return;
   window.__membranePalette = true;
 
+  const isPortuguese = (el) =>
+    /^pt\b/i.test(el?.closest?.("[lang]")?.getAttribute("lang") || document.documentElement.lang || "");
+
   /* Tabs ---------------------------------------------------------- */
 
   function tabsOf(tab) {
@@ -194,7 +197,15 @@
     if (status) {
       comboStatusTimers.set(input, setTimeout(() => {
         comboStatusTimers.delete(input);
-        status.textContent = shown === 0 ? "No results" : shown === 1 ? "1 result" : `${shown} results`;
+        const pt = isPortuguese(status);
+        const emptyLabel = status.dataset.mpEmpty || (pt ? "Nenhum resultado" : "No results");
+        const oneLabel = status.dataset.mpOne || (pt ? "1 resultado" : "1 result");
+        const manyLabel = status.dataset.mpMany || (pt ? "{n} resultados" : "{n} results");
+        status.textContent = shown === 0
+          ? emptyLabel
+          : shown === 1
+            ? oneLabel
+            : manyLabel.replace("{n}", String(shown));
       }, 400));
     }
     return shown;
@@ -279,7 +290,7 @@
     setTimeout(() => el.remove(), seconds * 1000);
   }
 
-  function toast({ title, body, tone = "info", timeout } = {}) {
+  function toast({ title, body, tone = "info", timeout, closeLabel } = {}) {
     if (!title) throw new Error("MembranePalette.toast: a title is required");
     const el = document.createElement("div");
     el.className = "mp-toast";
@@ -300,7 +311,7 @@
     const close = document.createElement("button");
     close.className = "mp-toast__close";
     close.type = "button";
-    close.setAttribute("aria-label", "Dismiss");
+    close.setAttribute("aria-label", closeLabel || (isPortuguese(document.documentElement) ? "Fechar" : "Dismiss"));
     close.textContent = "×";
     el.append(content, close);
 
@@ -378,7 +389,12 @@
 
     const trigger = event.target.closest?.("[data-mp-toast]");
     if (trigger) {
-      toast({ title: trigger.dataset.mpToast, body: trigger.dataset.mpToastBody, tone: trigger.dataset.mpToastTone });
+      toast({
+        title: trigger.dataset.mpToast,
+        body: trigger.dataset.mpToastBody,
+        tone: trigger.dataset.mpToastTone,
+        closeLabel: trigger.dataset.mpToastCloseLabel || (isPortuguese(trigger) ? "Fechar" : undefined),
+      });
     }
   });
 

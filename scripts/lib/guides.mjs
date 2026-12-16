@@ -5,37 +5,75 @@ import { escapeHtml, markdown } from "./markdown.mjs";
 // Keep source links usable in the checkout. The public site also offers HTML
 // editions, while the Markdown originals remain available at the same URLs.
 const guides = new Map([
+  ["PROFILE.md", "profile"],
   ["VOICE.md", "voice"],
   ["BRAND-VOICE.md", "brand-voice"],
+  ["DESIGN-SYSTEM.md", "design-system"],
+  ["CONTRIBUTING.md", "contributing"],
+  ["docs/VISION.md", "vision"],
   ["docs/composition/README.md", "composition"],
   ["docs/composition/creative-latitude.md", "creative-latitude"],
   ["docs/composition/rubric.md", "rubric"],
+  ["docs/visual-language/README.md", "visual-language"],
+  ["docs/patterns/README.md", "patterns"],
+  ["docs/patterns/forms.md", "patterns-forms"],
+  ["docs/patterns/states-and-recovery.md", "patterns-states-and-recovery"],
+  ["docs/patterns/choosing-components.md", "patterns-choosing-components"],
+  ["docs/patterns/adaptive-layouts.md", "patterns-adaptive-layouts"],
+  ["docs/patterns/data-explanations.md", "patterns-data-explanations"],
+  ["docs/patterns/ai-interactions.md", "patterns-ai-interactions"],
+  ["docs/patterns/adoption.md", "patterns-adoption"],
+  ["docs/accessibility/README.md", "accessibility"],
 ]);
 
 function destination(file) {
   return guides.has(file) ? `guides/${guides.get(file)}.html` : file;
 }
 
+function normalizeHash(hash) {
+  if (!hash) return "";
+  return /^#\d/.test(hash) ? `#section-${hash.slice(1)}` : hash;
+}
+
 export function linkGuides(html) {
   return html.replace(/href="(\.\.\/)?([^"#]+\.md)(#[^"]*)?"/g, (original, base, file, hash) =>
-    guides.has(file) ? `href="${base || ""}${destination(file)}${hash || ""}"` : original
+    guides.has(file) ? `href="${base || ""}${destination(file)}${normalizeHash(hash)}"` : original
   );
 }
 
 function renderGuide(source, file) {
   const link = (href) => {
-    if (/^(https?:|#)/.test(href)) return href;
+    if (/^https?:/.test(href)) return href;
+    if (href.startsWith("#")) return normalizeHash(href);
     const [relative, hash] = href.split("#");
     const target = path.posix.join(path.posix.dirname(file), relative);
-    return "../" + destination(target) + (hash ? "#" + hash : "");
+    const suffix = hash ? (guides.has(target) ? normalizeHash("#" + hash) : "#" + hash) : "";
+    return "../" + destination(target) + suffix;
   };
   // The composition guide already links to every preview in its table.
   // Avoid printing the GitHub-only <picture> markup a second time.
   const text = source.replace(/\r\n/g, "\n")
+    .replace(/^<!--[\s\S]*?-->$/gm, "")
     .replace(/^---$/gm, "")
     .replace(/^### [^\n]+\n\n<picture>[\s\S]*?<\/picture>/gm, "");
   const title = escapeHtml(text.split("\n")[0].replace(/^# /, ""));
-  const body = markdown(text, { link }).replace(/id="(?=\d)/g, 'id="section-');
+  const seenIds = new Map();
+  const seenRegions = new Map();
+  const body = markdown(text, { link })
+    .replace(/id="(\d+)-(\d+)(?=-|")/g, 'id="$1$2')
+    .replace(/id="(?=\d)/g, 'id="section-')
+    .replace(/<(h[1-6]) id="([^"]+)">/g, (_, tag, id) => {
+      const count = (seenIds.get(id) || 0) + 1;
+      seenIds.set(id, count);
+      const unique = count === 1 ? id : `${id}-${count}`;
+      return `<${tag} id="${unique}">`;
+    })
+    .replace(/role="region" aria-label="([^"]+)"/g, (_, label) => {
+      const count = (seenRegions.get(label) || 0) + 1;
+      seenRegions.set(label, count);
+      const unique = count === 1 ? label : `${label} (${count})`;
+      return `role="region" aria-label="${unique}"`;
+    });
   const contents = [...body.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)]
     .map(([, id, label]) => `<a class="mp-link" href="#${id}">${label}</a>`).join("\n        ");
   return `<!DOCTYPE html>
