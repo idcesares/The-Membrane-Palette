@@ -4,6 +4,12 @@
 
 Open [Wind](wind.html) from the checkout or [watch the canvas recording](evidence/wind.webm). Sweep the stems on the left one way and the stems on the right the other way. Hold a frame. The arrows turn the whole meadow, and Center clears the local bends. Switch to One print to work at full size, then return to Compare. A held frame lasts until you replace it or reload. Save print and Save pair download the artwork without the controls.
 
+## Technical direction for future studies
+
+On 16 December 2026, Isaac asked that creative freedom and immersion guide Membrane’s technical development. Start with what a person might notice, feel or make. Follow **Curiosity → Connection → Possibility**. Let the choice of technology open up an interaction the person can shape.
+
+In Wind, one brush stroke can bend a few stems while the rest of the meadow keeps moving. A future study might use WebGL, procedural geometry, particles, real-time physics, spatial audio or generative typography. Treat these as possibilities. Prototype the gesture, inspect its consequence and compare it with a still or quiet version. Keep the experience usable when motion or sound is off.
+
 ## One decision you can test
 
 How much of the meadow should a short gesture move? Turn motion off and expand **How far does one stroke travel?** Set reach to 3%, hold that print, then set it to 45%. The test starts from center and covers the same 236 pixels of the 1440-pixel drawing each time. At the wider setting, even the gold flower well to the left of the stroke bends. Return to 3% to check the pose.
