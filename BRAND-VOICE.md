@@ -18,6 +18,8 @@ It is not the source of truth for biography or the general model of how Isaac wr
 
 ## 1. Identity
 
+Membrane gives Isaac D’Césares a way to carry his point of view across whatever he makes. Start with the work and the relationship it opens with someone else. The compact line below is available for bios and introductions. It does not define the subjects he can explore, the sections of a site or the vocabulary of a product.
+
 The compact public identity is:
 
 > **Researcher · Educator · Developer**
@@ -34,15 +36,11 @@ The Membrane Palette can still use language such as *making* or *technical craft
 
 ## 2. Brand premise
 
-The strongest idea in the system remains the **membrane**: a translation zone in which human concerns and digital precision can coexist.
+**The membrane is the passage between what Isaac notices and what someone else can experience for themselves.** It can be as small as the space left around a photograph, as explicit as a reason for recommending a tool or as consequential as the ability to undo a choice.
 
-That metaphor belongs primarily to the design system. Public communication may draw from it when it genuinely helps explain a project, but every post, biography, presentation or interface does not need to perform the metaphor.
+Curiosity → Connection → Possibility is the underlying order. Give the reader a point of interest, let the relationship emerge and leave room for an independent response. In practical communication, a person may already be halfway through that movement. A clear answer can be the whole contribution.
 
-A useful quality check is:
-
-> **Warm without being casual. Precise without being cold.**
-
-The brand should feel intellectually careful without becoming ceremonious, and human without manufacturing intimacy.
+Human warmth and digital precision are resources for expression. Use each where the piece needs it. Keep Computational Humanism as a working lens when technical decisions affect people. A love of an image, a place or an odd little sound needs no technical justification.
 
 ---
 
@@ -76,7 +74,7 @@ Technology is discussed with attention to agency, constraints, trade-offs, learn
 
 ## 4. The Translator as a lens
 
-Translation remains a useful description of one capability: moving between technical systems, educational contexts, research and practical decisions.
+Translation can mean finding the words for a feeling, the image for an argument, the constraint behind a design or the control that makes a choice real.
 
 It is **not** a mandatory archetype or a title. Isaac does not need to sound like “The Translator” in every context, and copy should not force a bridge metaphor where a direct explanation works better.
 
@@ -127,6 +125,14 @@ A button should normally name the concrete action: `Save draft`, `See the work`,
 ---
 
 ## 7. Public applications
+
+### The structure of a collection
+
+Organize around what someone can find. A mixed personal site might offer **Work · Notes · About** or **Projetos · Notas · Sobre**. Give a substantial collection its own name when people would seek it directly. Let an essay, a photograph and a software project sit beside one another when they share a concern. Use an explicit link to show why they belong together. Avoid making every item walk through a biography, a discipline or a sequence of studies.
+
+### Art, objects and curation
+
+Lead with the piece. Give credit, date, medium and context when they matter. In a selection, let the reader see why these particular things belong together. Allow silence after a work. For an accessible image description, describe the visible content relevant to the surrounding text even when the editorial caption is poetic or absent.
 
 ### Portfolio and personal site
 

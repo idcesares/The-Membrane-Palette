@@ -4,6 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Verbal System
 
+Membrane translates Isaac’s point of view across media. Begin with the purpose of this piece, the person receiving it and the particular detail or decision worth preserving. Read the opening of `VOICE.md` before choosing a register. Curiosity → Connection → Possibility guides the work without imposing a page sequence. Keep direct actions direct. Treat professional titles, classroom examples and archived studies as context only. Build in the actual requested surface. Preserve authored wording and never invent a personal experience.
+
 The repo separates personal facts, writing behavior, brand expression and visual/UI rules. Treat them as distinct authorities:
 
 1. `PROFILE.md` — factual identity and current biographical claims.
@@ -73,7 +75,7 @@ Distribution: consumers link `membrane.css` (or the split files) from jsDelivr. 
 
 | Register | Role | Colors |
 |---|---|---|
-| Human | Warm, pedagogical, tactile | Terracotta `#B35530`, Amber, Burgundy |
+| Human | Warm, expressive, tactile | Terracotta `#B35530`, Amber, Burgundy |
 | The Membrane | Translation zone (canvas) | Warm Cream `#FAF6EE`, Warm Gray |
 | Digital | Precision, depth, code | Deep Teal `#1B756D`, Charcoal `#1A1B1F` (Steel Blue exists only as chart color `--color-chart-5`) |
 
