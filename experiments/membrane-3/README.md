@@ -1,6 +1,6 @@
 # Membrane 3 · Studio notebook
 
-**Continuing in Codex?** Read the [creative and engineering handoff](CODEX-HANDOFF.md) and use the [kickoff prompt](CODEX-HANDOFF.md#ready-to-paste-kickoff). The next experiment tests the same idea in a research explanation and an everyday tool.
+**Studies 04 and 05** · Open the [classroom reading](reading.html) or the [task register](register.html). The [decision record](CLASSROOM.md) includes the browser evidence and repeatable checks. The [creative and engineering handoff](CODEX-HANDOFF.md) records the original brief.
 
 Experimental work only. [Download the Lab](./lab.html) and open it in a browser. No build, network or account required. Pins stay in the current browser where local storage is available.
 
@@ -34,7 +34,7 @@ Hold the controls fixed while switching directions. Pin a favorite, then move th
 
 Record what drew attention, when the idea became clear, and what someone would try next. Distinguish observed behavior from taste. Compare an unbranded still, a keyboard-only pass, a narrow screen and a version without artwork. Verify contrast and focus before promotion.
 
-Next, test the same principle in a research abstract and a dense tool. Promote a pattern only where it serves the reader. Keep experimental styles isolated until mapped to semantic tokens. This portable sketch uses a frozen palette and system fonts. Production components, agent contracts, distribution and releases remain unchanged.
+Studies 04 and 05 test the same principle in a research explanation and a dense tool. Promote a pattern only where it serves the reader. Keep experimental styles isolated until mapped to semantic tokens. The original trilogy uses a frozen palette and system fonts. Production components, agent contracts, distribution and releases remain unchanged.
 
 ## Study 02 · Thought
 

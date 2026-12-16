@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task register · Classroom</title>
+  <link rel="stylesheet" href="classroom.css">
+  <script src="classroom.js" defer></script>
+  <script src="register.js" defer></script>
+</head>
+<body class="register">
+  <header>
+    <span>Classroom <i>05</i></span>
+    <nav aria-label="Classroom studies">
+      <a href="reading.html">Reading</a>
+      <a href="register.html" aria-current="page">Register</a>
+    </nav>
+  </header>
+  <main>
+    <div class="lead">
+      <h1>Task register</h1>
+      <p>Simulated data · One task per student</p>
+    </div>
+    <div class="toolbar">
+      <div class="switch" role="group" aria-label="Show difficulty">
+        <button id="all">All levels</button>
+        <button id="introductory">Introductory</button>
+        <button id="advanced">Advanced</button>
+      </div>
+      <button id="clear">Clear filter</button>
+    </div>
+    <table>
+      <caption>Pass rates by method <span>Overall rows include both levels</span></caption>
+      <thead>
+        <tr><th scope="col">Scope</th><th scope="col">Method</th><th scope="col">Tasks</th>
+          <th scope="col">Passed</th><th scope="col">Failed</th><th scope="col">Pass rate</th></tr>
+      </thead>
+    </table>
+    <section class="summary" aria-label="Selected comparison">
+      <div role="status">
+        <h2 id="scope"></h2>
+        <p id="comparison"></p>
+      </div>
+      <button id="copy">Copy comparison</button>
+    </section>
+    <p id="feedback" role="status"></p>
+    <a class="exit" href="reading.html?by=difficulty">Why does the lead change? <span aria-hidden="true">→</span></a>
+  </main>
+</body>
+</html>
