@@ -12,6 +12,9 @@ Baseline reconstructed from the project discussion and the [handoff](CODEX-HANDO
 | 06 | Implemented in the trilogy | Ambient, responsive and explanatory movement were explored in [Time](lab.html), [Thought](thought.html) and [Presence](presence.html). | Transfer to daily work, performance, independent usability evidence |
 | 07 | Proposed | Preserve a person’s reference point as perspective changes. Compare an explanation and a compact tool using the same evidence. | Does this aid understanding in both contexts? |
 | 08 | Proposed editorial interpretation | The bilingual examples in [Identity](IDENTITY.md) explore a stable voice across registers. | Which examples, if any, Isaac endorses as representative |
+| 09 | Direction from Isaac, 2026-12-16 | Use the shared knowledge base to inform the identity and voice work. Keep personal context private and make the resulting guidance usable on its own. | Which choices feel most recognizable across media? |
+| 10 | Editorial proposal, 2026-12-16 | Give the developer practice more visibility through decisions and working artifacts. Preserve the existing public descriptors. See the [voice draft](VERBAL-SYSTEM.md). | Test against a short project introduction, a research explanation and an image-led piece. |
+| 11 | Editorial proposal, 2026-12-16 | Connect art, education and development through a question the visitor can pursue. Keep each surface useful on its own. | Does a suggested next step help, or distract from a complete experience? |
 
 ## Updating the record
 

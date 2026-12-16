@@ -15,6 +15,16 @@ Isaac’s identity informs the system. The system serves many experiences. A dec
 
 A prototype proves what was built. It cannot establish a biographical fact, a user reaction or a production standard. If an experimental proposal conflicts with a root authority, surface the conflict and keep the proposal local until reviewed.
 
+## Connect the work through a shared question
+
+Keep the role of each surface clear. A portfolio introduces a question and the work it led to. A technical project exposes a mechanism, a constraint and a way to reproduce it. An artistic work gives the visitor time to notice something. An educational piece offers a way to try it.
+
+For example, an essay on how framing changes interpretation could lead to [Presence](presence.html). A visitor interested in the implementation could then inspect how two crop selections share one source. A visitor interested in photography could leave with a two-frame exercise. Provide a clear way back. These are proposed routes, not a claim that external sites already implement them.
+
+When working on an institutional commission, use the institution’s required identity and templates. The habit of making consequences clear still transfers. Keep personal positioning and promotional links out of that work unless the brief calls for them.
+
+Keep private context upstream. Translate an authorized insight into an editorial choice with a public example. Leave private notes, third-party details, unpublished claims and internal links out of the repository. Future agents should be able to apply the rule without access to private systems.
+
 ## Working in parallel
 
 - **Isaac** directs taste, identity and approval of public positioning.
