@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { sampleSafety } from "./lib/verbal.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
@@ -117,19 +118,7 @@ const sampleFiles = [
   ...(await listDir("examples", (e) => e.isFile() && e.name.endsWith(".html"))),
   ...(await listDir("docs/figures/src", (e) => e.isFile() && e.name.endsWith(".html"))),
 ];
-const NAME = /\bIsaac\b|D['’]C[ée]sares/;
-const CLAIM = /(?<!\p{L})(?:course|workshop|cohort|syllabus|trained|educators|teachers|learners|students|clients?|curso|oficina|turma|ementa|formados|capacitados|educadores|professores|alunos|estudantes|clientes)(?!\p{L})|\b\d+\s*(?:weeks?|months?|years?|semanas?|meses|m[êe]s|anos?)(?!\p{L})|\b\d{1,3}(?:[.,]\d{3})+\b/iu;
-const REPORTED = /(?<!\p{L})(?:educators|teachers|learners|students|people|educadores|professores|alunos|estudantes|pessoas)\s+(?:trained|taught|reached|formad[oa]s|capacitad[oa]s|alcançad[oa]s)(?!\p{L})|\b(?:\d{1,3}(?:[.,]\d{3})+|\d{3,})\s+(?:educators|teachers|learners|students|educadores|professores|alunos|estudantes)(?!\p{L})/iu;
-for (const file of sampleFiles) {
-  const text = await load(file);
-  const lines = text.split(/\r?\n/);
-  lines.forEach((line, index) => {
-    if (REPORTED.test(line)) errors.push(`${file}:${index + 1}: sample content reports people trained or reached as a record`);
-    if (!NAME.test(line)) return;
-    const window = lines.slice(Math.max(0, index - 3), index + 4).join(" ");
-    if (CLAIM.test(window)) errors.push(`${file}:${index + 1}: Isaac's name sits beside an offering, audience or metric in sample content`);
-  });
-}
+for (const file of sampleFiles) errors.push(...sampleSafety(await load(file), file));
 
 forbid("components/button/README.md", /Builders' Lab/i, "obsolete Builder sample identity remains");
 forbid("components/button/README.md", /write labels as verbs in the brand voice:\s*["“]?Let's co-create/i, "co-create remains privileged as a generic button example");

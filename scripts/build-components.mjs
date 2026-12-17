@@ -28,6 +28,7 @@ import { readFile, writeFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseColor, composite, contrast } from "./lib/contrast.mjs";
+import { stripComments, uniq, tokenRegistry, scanCustomProperties, lintTokenCss as tokenCssRules, markupRegistry, lintMarkup as markupRules } from "./lib/lint.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rel = (...p) => path.join(root, ...p);
@@ -60,74 +61,15 @@ const fail = (where, msg) => errors.push(`${where}: ${msg}`);
  * ------------------------------------------------------------------ */
 
 const tokenJson = JSON.parse(await readFile(rel("tokens", "membrane.tokens.json"), "utf8"));
-const tokens = new Map(); // cssName -> { path, tier, deprecated, description }
-(function walk(node, parts, prefix) {
-  for (const [key, child] of Object.entries(node)) {
-    if (key.startsWith("$") || !child || typeof child !== "object") continue;
-    const p = [...parts, key];
-    if ("$value" in child) {
-      if (node.$extensions?.cssComment) continue; // comment-only (breakpoints)
-      const dotted = p.join(".");
-      const tier = /^color\.(primitive|neutral|tint)\./.test(dotted) ? "primitive" : dotted.startsWith("color.semantic.") ? "semantic" : "scale";
-      tokens.set(prefix + key, { path: dotted, tier, deprecated: child.$deprecated, description: child.$description });
-    } else {
-      walk(child, p, child.$extensions?.cssPrefix ?? prefix);
-    }
-  }
-})(tokenJson, [], null);
+const tokens = tokenRegistry(tokenJson); // cssName -> { path, tier, deprecated, description }
 
 /* ------------------------------------------------------------------ *
  *  Parsing
  * ------------------------------------------------------------------ */
 
-const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");
-const uniq = (arr) => [...new Set(arr)];
-
-// CSS named colors are literals too; currentColor and transparent remain valid.
-const namedColors = `aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood
-cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet
-deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon
-lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy
-oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen`.split(/\s+/);
-const namedColorPattern = new RegExp(`(?<![\\w-])(?:${namedColors.join("|")})(?![\\w-])`, "i");
-
-/** Keep validation and generated API metadata on the same CSS syntax. */
-function scanCustomProperties(src) {
-  const declarations = new Map();
-  for (const match of src.matchAll(/(?:^|[{;])\s*(--[a-z0-9_-]+)\s*:\s*([^;{}]+)(?=[;}])/gi)) {
-    if (!declarations.has(match[1])) declarations.set(match[1], match[2].replace(/\s+/g, " ").trim());
-  }
-  const references = uniq([...src.matchAll(/var\(\s*(--[a-z0-9_-]+)/gi)].map((match) => match[1]));
-  return { declarations, references };
-}
-
-/** Shared color/token contract for library and local composition styles. */
-function lintTokenCss(css, where, { prefixes = ["--mp-"] } = {}) {
-  const src = stripComments(css);
-  const { declarations, references: used } = scanCustomProperties(src);
-  const declared = new Set(declarations.keys());
-  const hex = src.match(/#[0-9a-f]{3,8}\b/gi);
-  if (hex) fail(where, `raw hex color(s) ${uniq(hex).join(", ")} — use a semantic token`);
-  const fn = src.match(/\b(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb|color|device-cmyk)\(/gi);
-  if (fn) fail(where, `raw color function(s) ${uniq(fn).join(", ")} — use a semantic token`);
-  // Inspect declaration values, excluding quoted copy and custom-property names.
-  const named = [...src.matchAll(/(?:^|[;{])\s*[\w-]+\s*:\s*([^;{}]+)(?=[;}])/g)]
-    .map((match) => match[1].replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, ""))
-    .find((value) => namedColorPattern.test(value));
-  if (named) fail(where, `named color in "${named.trim()}" — use a semantic token`);
-  const names = prefixes.map((prefix) => `${prefix}*`).join(" or ");
-  for (const key of declared) {
-    if (!prefixes.some((prefix) => key.startsWith(prefix))) {
-      fail(where, `custom property ${key} must be named ${names} — design tokens are only defined in tokens/membrane.tokens.json`);
-    }
-  }
-  for (const name of used) {
-    if (declared.has(name)) continue;
-    const token = tokens.get(name);
-    if (!token) fail(where, `var(${name}) is neither a design token nor a ${names} knob declared in this file`);
-    else if (token.tier === "primitive") fail(where, `var(${name}) is a Tier 1 primitive — consume a semantic token (--color-action-*, --color-*-text, --color-*-bg…)`);
-    else if (token.deprecated) fail(where, `var(${name}) is deprecated: ${token.deprecated}`);
-  }
+/** Shared color/token contract (scripts/lib/lint.mjs), failing the build. */
+function lintTokenCss(css, where, opts = {}) {
+  errors.push(...tokenCssRules(css, where, { tokens, ...opts }));
 }
 
 function parseCss(slug, css) {
@@ -204,45 +146,17 @@ for (const slug of ORDER.filter((s) => dirs.includes(s))) {
  *  Example lint — docs must only use what the CSS implements
  * ------------------------------------------------------------------ */
 
-const allClasses = new Set(components.flatMap((c) => c.classes));
+const registry = markupRegistry(components);
 const ownerOfRoot = new Map(components.flatMap((c) => c.roots.map((r) => [r, c])));
-const ownerOfClass = new Map(components.flatMap((c) => c.classes.map((k) => [k, c])));
 const seenIds = new Map();
 const demonstrated = new Map(components.map((c) => [c.slug, {}])); // slug -> { attr: Set(values) }
 
-/** Lint one HTML fragment or page against the component CSS. */
+/** Lint one HTML fragment or page against the component CSS (scripts/lib/lint.mjs). */
 function lintMarkup(html, ctx, ids, { record = false, idHint = "" } = {}) {
-  // Components present anywhere in the markup: the context for unclassed
-  // elements such as <td data-align> inside an .mp-table.
-  const present = uniq([...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).map((k) => ownerOfClass.get(k)).filter(Boolean));
-  for (const tag of html.matchAll(/<([a-z][a-z0-9-]*)\b([^>]*)>/gi)) {
-    const [, name, attrStr] = tag;
-    const attrs = Object.fromEntries([...attrStr.matchAll(/([a-z][a-z0-9-:]*)(?:="([^"]*)")?/gi)].map((m) => [m[1], m[2] ?? ""]));
-    const cls = (attrs.class || "").split(/\s+/).filter(Boolean);
-
-    for (const k of cls) if (k.startsWith("mp-") && !allClasses.has(k)) fail(ctx, `class "${k}" is not defined by any component`);
-
-    const own = uniq(cls.map((k) => ownerOfClass.get(k)).filter(Boolean));
-    const owners = own.length ? own : present;
-    for (const [attr, value] of Object.entries(attrs)) {
-      if (!attr.startsWith("data-")) continue;
-      const key = attr.slice(5);
-      if (GLOBAL_DATA_ATTRS.has(key) || key.startsWith("mp-")) continue; // data-mp-* = membrane.js behavior hooks
-      if (owners.length === 0) { fail(ctx, `<${name} ${attr}> has no .mp-* root class that defines it`); continue; }
-      const defs = owners.map((o) => o.dataAttrs[key]).filter(Boolean);
-      if (defs.length === 0) { fail(ctx, `${attr} is not an attribute of ${owners.map((o) => o.slug).join(", ")}`); continue; }
-      const allowed = new Set(defs.flatMap((s) => [...s]));
-      if (allowed.size > 0 && !allowed.has(value)) fail(ctx, `${attr}="${value}" — allowed: ${[...allowed].join(", ")}`);
-      if (record) for (const o of owners) if (o.dataAttrs[key]) (demonstrated.get(o.slug)[key] ??= new Set()).add(value);
-    }
-
-    if ("data-icon-only" in attrs && !attrs["aria-label"]) fail(ctx, "icon-only button needs aria-label");
-    if (name === "img" && !("alt" in attrs)) fail(ctx, "<img> needs alt");
-    if (attrs.id) {
-      if (ids.has(attrs.id)) fail(ctx, `id "${attrs.id}" already used in ${ids.get(attrs.id)}${idHint}`);
-      else ids.set(attrs.id, ctx);
-    }
-  }
+  errors.push(...markupRules(html, ctx, ids, {
+    registry, globalDataAttrs: GLOBAL_DATA_ATTRS, idHint,
+    onAttr: record ? (o, key, value) => (demonstrated.get(o.slug)[key] ??= new Set()).add(value) : undefined,
+  }));
 }
 
 for (const c of components) {
