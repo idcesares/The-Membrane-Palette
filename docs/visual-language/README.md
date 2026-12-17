@@ -96,6 +96,10 @@ Use empty `alt` for decoration. For an illustration carrying necessary meaning, 
 
 In the [motion study](../../examples/visual-language.html#motion-study), choose Gesture or Route to see one line change around four fixed points. The anchors preserve the relationship as the path straightens. Reduced motion switches directly to the selected drawing. The [Skeleton](../../components/skeleton/README.md) uses a slower opacity cycle to indicate waiting. Open its preview in the same study to see the difference in tempo. Inspect both themes, 360px, enlarged text, print and the final exported image. Automated page scans cannot establish screen-reader or participant usability results; keep those distinctions in the [evidence inventory](../accessibility/README.md).
 
+## Liveness through interaction
+
+Follow a feature of the drawing that someone can already see. In the Portfolio’s Field Notes, each annotation responds just as the trace reaches it. Keep the source SVG complete for print, reduced motion and use without scripts. See the [four Portfolio examples and how to adapt them](../composition/generative.md#liveness-through-interaction).
+
 ## Editing and generation
 
 In a consuming project, edit a copy of the downloaded SVG and keep the shared grammar. In this repository, the committed SVGs and catalog are generated: edit `scripts/render-visual-assets.mjs`, then run:

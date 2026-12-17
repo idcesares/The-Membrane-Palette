@@ -72,6 +72,7 @@
   <link rel="stylesheet" href="../examples/motion-study.css">
   <script src="../components/membrane.js" defer></script>
   <script src="../examples/visual-language.js" defer></script>
+  <script type="module" src="assets/artwork-motion.mjs"></script>
 
   <!-- Showcase-only layout. Everything a product would need lives in the
        component library; this stylesheet only arranges the reference page. -->
@@ -150,9 +151,10 @@
             <a tabindex="0" class="mp-link" href="#artwork">Explore artwork and motion</a>
           </div>
         </div>
-        <div class="opening__art">
+        <div class="opening__art trace-canvas">
           <img class="composition-thumbnail__light" src="../brand/visuals/passage-light.svg" width="800" height="600" alt="Passage. A terracotta line loops across a dotted boundary and continues in teal along a grid.">
           <img class="composition-thumbnail__dark" src="../brand/visuals/passage-dark.svg" width="800" height="600" alt="Passage. A terracotta line loops across a dotted boundary and continues in teal along a grid.">
+          <button class="trace-invite" type="button" hidden>Trace the crossing</button>
         </div>
       </div>
       <nav class="routes" aria-label="Guides and tools">
@@ -266,9 +268,36 @@
             <p class="label">Compositions</p>
             <h2 id="compositions-title">Pages, slides and images</h2>
           </div>
-          <p>The same drawing needs room for a title on a slide and room for a question on a phone. <a class="mp-link" href="#artwork">Change its format</a> or go straight to the <a class="mp-link" href="#examples">page examples</a> and <a class="mp-link" href="#social">social graphics</a>.</p>
+          <p>The same drawing needs room for a title on a slide and room for a question on a phone. <a class="mp-link" href="#passage-preview">Change its format</a> or go straight to the <a class="mp-link" href="#examples">page examples</a> and <a class="mp-link" href="#social">social graphics</a>.</p>
         </div>
         <div class="mp-stack showcase-visual-studies" data-gap="10" id="artwork">
+          <section id="liveness" class="trace-study" aria-labelledby="trace-title" hidden>
+            <div class="mp-stack" data-gap="4">
+              <p class="label">Liveness through interaction</p>
+              <h3 class="type-h2" id="trace-title">Follow a line.</h3>
+              <p>Choose a drawing. Move the slider slowly, then take it back. Where does the line change?</p>
+              <fieldset class="trace-choices">
+                <legend class="type-label">Drawing</legend>
+                <label class="mp-choice"><input class="mp-radio" type="radio" name="drawing" value="confluence" checked> Confluence</label>
+                <label class="mp-choice"><input class="mp-radio" type="radio" name="drawing" value="passage"> Passage</label>
+                <label class="mp-choice"><input class="mp-radio" type="radio" name="drawing" value="field-notes"> Field notes</label>
+                <label class="mp-choice"><input class="mp-radio" type="radio" name="drawing" value="learning-loop"> Learning loop</label>
+              </fieldset>
+              <a class="mp-link" href="../docs/composition/generative.md#liveness-through-interaction">How the Portfolio drawings respond</a>
+            </div>
+            <div class="trace-drawing">
+              <div class="trace-canvas">
+                <img class="composition-thumbnail__light" src="../brand/visuals/confluence-light.svg" alt="" width="800" height="600" loading="lazy">
+                <img class="composition-thumbnail__dark" src="../brand/visuals/confluence-dark.svg" alt="" width="800" height="600" loading="lazy">
+                <button type="button" class="trace-invite">Play the trace</button>
+              </div>
+              <label class="trace-control">
+                <span class="type-label">Trace by hand</span>
+                <input id="trace-position" type="range" min="0" max="100" value="0" aria-describedby="trace-reading">
+              </label>
+              <p class="mp-text" id="trace-reading" aria-live="polite" aria-atomic="true"></p>
+            </div>
+          </section>
           <!-- GENERATED:VISUAL-STUDIES -->
           <section class="showcase-visual-study composition-passage" id="passage-preview" aria-labelledby="passage-preview-label">
             <div class="mp-stack" data-gap="4">

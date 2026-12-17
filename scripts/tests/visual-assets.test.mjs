@@ -13,6 +13,7 @@ before(async () => {
   fixture = await mkdtemp(path.join(tmpdir(), "membrane-visuals-"));
   await mkdir(path.join(fixture, "scripts"));
   await mkdir(path.join(fixture, "tokens"));
+  await cp(path.join(root, "showcase/assets/artwork-paths.mjs"), path.join(fixture, "showcase/assets/artwork-paths.mjs"));
   if (existsSync(path.join(root, "scripts/render-visual-assets.mjs"))) await cp(path.join(root, "scripts/render-visual-assets.mjs"), path.join(fixture, "scripts/render-visual-assets.mjs"));
   const tokens = JSON.parse(await readFile(path.join(root, "tokens/tokens.resolved.json"), "utf8"));
   tokens.modes.light["--color-human-text"] = "#123456";
