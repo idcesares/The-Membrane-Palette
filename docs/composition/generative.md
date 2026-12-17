@@ -24,6 +24,25 @@ Write the idea into the document as `<meta name="membrane-idea" content="…">`.
 
 Generate freely where the piece is expressive. Compose from the components wherever someone operates something: they are tested for keyboard access, focus, contrast and reduced motion, and a regenerated control loses all of that.
 
+## Liveness through interaction
+
+**What could someone discover here with one gesture?** Ask this while composing a generated artifact or artwork. Look for a detail already in the piece that can answer. A line can reveal where it leads. Changing one value can show which others depend on it. Let the rest of the composition stay still so the eye can follow the answer.
+
+In Isaac’s Portfolio, the four drawings are complete at rest. On hover, a small pulse follows the drawing’s own geometry. The moment worth watching differs in each one.
+
+| Portfolio artwork | What moves | What becomes easier to see |
+|---|---|---|
+| Passage | A warm pulse follows the curve, turns teal at the seam and continues along the stepped line. | The gesture and the precise route are one continuous path. |
+| Confluence | Three pulses travel different distances and reach the ring together. The ring expands once. | The separate paths share a meeting point. |
+| Field Notes | Two annotation marks respond in sequence as the pulse reaches them. | Each note belongs to a particular place on the curve. |
+| Learning Loop | A pulse follows the return curve once and fades at the open end. | The loop leaves room for another pass. |
+
+The Portfolio gives each response about 1.6 seconds. Take the timing cue from the relationship in your own piece. Let the ring respond when the paths meet, or the annotation appear when the reader reaches its subject. A fresh gesture can invite another response. Holding the pointer still should let the piece settle.
+
+For a generated teaching artifact, imagine a learner changing the angle of a turn. Keep the starting point fixed and let the old path bend into the new one. The learner can follow what changed and see where the line lands. Leave the chosen angle and the resulting shape visible. With reduced motion, show that same result immediately.
+
+Use the existing link or control for keyboard and touch interaction. Keep taps free to activate links and scrolling free to move the page. Decorative artwork needs no extra tab stop. Omit its trace under reduced motion. Reserve loading feedback for real work in progress. If the gesture reveals nothing, keep the piece still.
+
 ## The sandbox contract
 
 A generated piece is one self-contained HTML document:

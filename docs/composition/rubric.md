@@ -12,6 +12,7 @@ Review the rendered page, slide, image or PDF. Passing the build establishes use
 | Evidence | Are methods, sources, uncertainty and limitations near the claims they qualify? Are every sample figure and illustrative scenario visibly identified? |
 | Contrast | Do text and controls meet the specification in both themes, including on tinted surfaces, gradients and interaction states? |
 | Access | Can someone follow the reading order and operate every control with a keyboard? Are focus, labels, touch targets and diagram equivalents present? |
+| [Liveness](generative.md#liveness-through-interaction) | For an interactive piece, try one gesture, then pause. What relationship did the response reveal? Does the piece settle with the result still clear? |
 | Adaptation | Does the page reflow at 360px and with enlarged text? Does reduced motion preserve the complete information and usable state? |
 | Export | Are margins, type, images and page breaks intact in the actual exported file, with no clipping and with sample labels still visible? |
 

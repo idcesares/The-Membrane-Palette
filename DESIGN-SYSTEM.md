@@ -583,6 +583,8 @@ The HTML/CSS implementation is [`components/chart`](components/chart/README.md);
 5. **Small distances.** Movement accompanies a fade and stays within `--space-2` (8px); a lift is `2px`. Nothing slides across the screen.
 6. **Cheap properties.** Animate `opacity`, `transform`/`translate`/`scale`/`rotate`, colors and `box-shadow`. Never `width`, `top`/`left` or `margin` — the one exception is the accordion's `block-size`, which only runs where the browser supports `interpolate-size`.
 
+**Liveness through interaction.** For artwork and generated artifacts, ask what a gesture can reveal. Keep the frame steady while a detail inside it responds, then let the piece settle. The distance limit above applies to interface movement. A pulse inside a drawing can follow the full path it explains. See the [Portfolio examples](docs/composition/generative.md#liveness-through-interaction).
+
 ### 8.2 Duration Scale
 
 | Token | Value | Usage |

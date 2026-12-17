@@ -2,6 +2,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { routes } from "../showcase/assets/artwork-paths.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = path.join(root, "brand/visuals");
@@ -24,8 +25,8 @@ const assets = [
   <rect x="463" y="119" width="239" height="367" rx="22" fill="${c.digitalWash}"/>
   <path d="M420 82C393 172 446 236 420 317C400 384 422 431 415 516" stroke="${c.ink}" stroke-width="2" stroke-dasharray="2 13"/>
   <g stroke="${c.rule}" stroke-width="2"><path d="M487 151h31m-31 0v31m191-31h-31m31 0v31M487 454h31m-31 0v-31m191 31h-31m31 0v-31"/>${compact ? '' : '<path d="M521 190v225M568 190v225M615 190v225" stroke-dasharray="2 10"/>'}</g>
-  <g stroke="${c.human}" stroke-width="8"><path d="M66 364C144 435 230 425 242 337C255 243 141 214 160 298C178 377 315 395 420 302"/><path d="M103 188C209 105 254 189 298 205C341 221 381 214 420 214" stroke-width="4"/><path d="M135 465C270 509 310 383 420 390" stroke-width="4"/></g>
-  <g stroke="${c.digital}" stroke-width="6"><path d="M420 214h229"/><path d="M420 302h123v88h106"/><path d="M420 390h66v-88h163"/></g>
+  <g stroke="${c.human}" stroke-width="8"><path d="${routes.passage[0]}"/><path d="M103 188C209 105 254 189 298 205C341 221 381 214 420 214" stroke-width="4"/><path d="M135 465C270 509 310 383 420 390" stroke-width="4"/></g>
+  <g stroke="${c.digital}" stroke-width="6"><path d="M420 214h229"/><path d="${routes.passage[1]}"/><path d="M420 390h66v-88h163"/></g>
   <g fill="${c.digital}"><circle cx="661" cy="214" r="8"/><circle cx="661" cy="302" r="8"/><rect x="653" y="382" width="16" height="16" rx="2"/></g>
   <circle cx="420" cy="302" r="12" fill="${c.ink}"/>`,
   },
@@ -38,7 +39,7 @@ const assets = [
   <path d="M119 110C242 67 359 147 388 265C417 386 300 512 170 467C49 425 17 171 119 110Z" fill="${c.humanWash}"/>
   <circle cx="397" cy="300" r="113" fill="${c.digitalWash}"/>
   <g stroke="${c.rule}" stroke-width="2"><path d="M498 105h203v390H498" stroke-dasharray="3 12"/><path d="M520 150h160M520 450h160"/></g>
-  <g stroke="${c.human}" stroke-width="7"><path d="M92 147C193 79 196 303 352 300"/><path d="M58 305C175 425 236 189 352 300"/><path d="M116 467C230 534 226 302 352 300"/></g>
+  <g stroke="${c.human}" stroke-width="7"><path d="${routes.confluence[0]}"/><path d="${routes.confluence[1]}"/><path d="${routes.confluence[2]}"/></g>
   <circle cx="397" cy="300" r="45" stroke="${c.ink}" stroke-width="3"/>
   <g stroke="${c.digital}" stroke-width="6"><path d="M442 300h86V168h147"/><path d="M442 300h233"/><path d="M528 300v132h147"/></g>
   <g fill="${c.digital}"><circle cx="687" cy="168" r="8"/><rect x="679" y="292" width="16" height="16" rx="2"/><circle cx="687" cy="432" r="8"/></g>`,
@@ -53,7 +54,7 @@ const assets = [
   <path d="M136 129C218 85 281 143 326 125" stroke="${c.human}" stroke-width="3"/>
   <rect x="280" y="172" width="377" height="318" rx="6" fill="${c.digitalWash}" stroke="${c.digital}" stroke-width="3"/>
   <g stroke="${c.rule}" stroke-width="2" stroke-dasharray="2 11"><path d="M312 252h312M312 331h312M312 410h312M390 205v253M468 205v253M546 205v253"/></g>
-  <path d="M146 377C166 218 321 193 358 305C384 385 464 410 507 315C537 250 591 280 615 226" stroke="${c.human}" stroke-width="7"/>
+  <path d="${routes.fieldNotes[0]}" stroke="${c.human}" stroke-width="7"/>
   <g stroke="${c.ink}" stroke-width="2"><path d="M358 305l-36-74H218M507 315l54 83h140"/><circle cx="358" cy="305" r="10"/><circle cx="507" cy="315" r="10"/></g>
   <g fill="${c.digital}"><rect x="272" y="164" width="16" height="16"/><rect x="649" y="482" width="16" height="16"/></g>`,
   },
@@ -65,7 +66,7 @@ const assets = [
     draw: c => `
   <path d="M152 131C267 54 434 133 421 288C405 465 160 493 92 360C42 262 79 180 152 131Z" fill="${c.humanWash}"/>
   <rect x="392" y="150" width="279" height="307" rx="8" fill="${c.digitalWash}"/>
-  <path d="M164 401C69 341 125 139 262 152C407 165 407 359 274 390C221 402 193 358 209 328" stroke="${c.human}" stroke-width="8"/>
+  <path d="${routes.learningLoop[0]}" stroke="${c.human}" stroke-width="8"/>
   <path d="M392 204h237v198H418v-98h116" stroke="${c.digital}" stroke-width="6"/>
   <g stroke="${c.rule}" stroke-width="2" stroke-dasharray="2 11"><path d="M535 99v99M686 304h-85M392 503v-71"/></g>
   <g stroke="${c.ink}" stroke-width="3"><circle cx="392" cy="204" r="11"/><circle cx="418" cy="402" r="11"/></g>
