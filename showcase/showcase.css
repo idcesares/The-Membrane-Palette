@@ -297,7 +297,17 @@ code { font-family: var(--font-mono); }
   accent-color: var(--color-action-primary);
   cursor: ew-resize;
 }
-#trace-reading { min-block-size: 3lh; color: var(--color-text-secondary); }
+/* Keep the 4:3 canvas and the caption on the spacing grid so the study
+   doesn't shift the gallery below it onto fractional pixels. */
+.trace-drawing .trace-canvas {
+  width: round(down, 100%, var(--space-1));
+  margin-inline: auto;
+}
+#trace-reading {
+  min-block-size: 3lh;
+  min-block-size: round(up, 3lh, var(--space-1));
+  color: var(--color-text-secondary);
+}
 @media (width < 48rem) {
   .trace-study:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   .trace-drawing { width: min(100%, 30rem); margin-inline: auto; }
