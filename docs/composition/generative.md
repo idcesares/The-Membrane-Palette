@@ -28,8 +28,8 @@ Generate freely where the piece is expressive. Compose from the components where
 
 A generated piece is one self-contained HTML document:
 
-- It loads Membrane from the CDN and nothing else: `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2.2.0/membrane.css` (the current release), plus `components/membrane.js` when it uses tabs, menu, combobox or toast. No font links, no other scripts, no images from other hosts. Draw images inline as SVG or embed them as `data:` URIs.
-- It transmits nothing: no `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon`, dynamic `import()` or form that submits elsewhere. Interaction stays in the page.
+- It loads Membrane from the CDN and nothing else: `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2.2.0/membrane.css` (the current release; the checker accepts only the version its rules describe), plus `components/membrane.js` when it uses tabs, menu, combobox or toast. No font links, no other scripts, no module imports or workers from other hosts, no images or `srcset` candidates from other hosts. Draw images inline as SVG or embed them as `data:` URIs. No `<base>`, no `<meta http-equiv="refresh">`, no `javascript:` URLs.
+- It transmits nothing: no `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, `postMessage`, `window.open`, dynamic `import()`, `ping` or form that submits elsewhere. Interaction stays in the page.
 - It declares `lang` on `<html>` and on every phrase in another language.
 - Colors come from semantic tokens everywhere, including SVG: `fill="var(--color-digital-text)"` or `currentColor`, never a hex value or a color name. Local custom properties are named `--piece-*`.
 - Classes and `data-*` values exist in the [component manifest](../../components/manifest.json).

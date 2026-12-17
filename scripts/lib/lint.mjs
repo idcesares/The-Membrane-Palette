@@ -78,6 +78,15 @@ export function lintTokenCss(css, where, { tokens, prefixes = ["--mp-"] }) {
   return errors;
 }
 
+/** Start tags, read quote-aware: a ">" inside a quoted value does not end the tag. */
+export const tagPattern = () => /<([a-z][a-z0-9-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/gi;
+
+/** Attributes of one start tag: double-quoted, single-quoted, unquoted or bare. */
+export function parseAttributes(attrStr) {
+  return Object.fromEntries([...attrStr.matchAll(/([a-z][a-z0-9-:]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/gi)]
+    .map((m) => [m[1].toLowerCase(), m[2] ?? m[3] ?? m[4] ?? ""]));
+}
+
 /**
  * Class and attribute registry for the markup lint.
  * components: [{ slug, classes: string[], dataAttrs: { name: Set(values) } }]
@@ -96,10 +105,9 @@ export function lintMarkup(html, ctx, ids, { registry, globalDataAttrs = new Set
   const { allClasses, ownerOfClass } = registry;
   // Components present anywhere in the markup: the context for unclassed
   // elements such as <td data-align> inside an .mp-table.
-  const present = uniq([...html.matchAll(/class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).map((k) => ownerOfClass.get(k)).filter(Boolean));
-  for (const tag of html.matchAll(/<([a-z][a-z0-9-]*)\b([^>]*)>/gi)) {
-    const [, name, attrStr] = tag;
-    const attrs = Object.fromEntries([...attrStr.matchAll(/([a-z][a-z0-9-:]*)(?:="([^"]*)")?/gi)].map((m) => [m[1], m[2] ?? ""]));
+  const tags = [...html.matchAll(tagPattern())].map(([, name, attrStr]) => [name, parseAttributes(attrStr)]);
+  const present = uniq(tags.flatMap(([, attrs]) => (attrs.class || "").split(/\s+/)).map((k) => ownerOfClass.get(k)).filter(Boolean));
+  for (const [name, attrs] of tags) {
     const cls = (attrs.class || "").split(/\s+/).filter(Boolean);
 
     for (const k of cls) if (k.startsWith("mp-") && !allClasses.has(k)) fail(`class "${k}" is not defined by any component`);
