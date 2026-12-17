@@ -65,6 +65,7 @@
     "build:system": "npm run build:tokens && npm run render:visuals && npm run build:components",
     "build": "node scripts/build-cloudflare-pages.mjs",
     "check:verbal": "node scripts/check-verbal-system.mjs",
+    "check:generated": "node scripts/check-generated.mjs",
     "test:build": "node --test scripts/tests/*.test.mjs",
     "render:social": "node scripts/render-social-image.mjs",
     "render:social-kit": "node scripts/render-social-kit.mjs",

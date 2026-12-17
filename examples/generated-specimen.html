@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="membrane-idea" content="A shadow turns the time of day into a length; the detail worth noticing is the moment it reaches the wall.">
+  <title>When the shadow reaches the wall · Membrane specimen</title>
+
+  <!-- A generated specimen (docs/composition/generative.md): one self-contained piece
+       that passes npm run check:generated. The content is illustrative.
+       In a sandbox, load Membrane from the CDN instead of the relative path:
+       https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2.2.0/membrane.css -->
+  <link rel="stylesheet" href="../membrane.css">
+  <style>
+    .piece__scene { --piece-ground: var(--color-text-secondary); --piece-shade: var(--color-digital-text); margin: 0; }
+    .piece__scene svg { inline-size: 100%; block-size: auto; }
+    .piece__ground { stroke: var(--piece-ground); stroke-width: 2; }
+    .piece__wall { fill: var(--color-bg-tertiary); stroke: var(--piece-ground); stroke-width: 2; }
+    .piece__post { stroke: var(--color-text-primary); stroke-width: 6; stroke-linecap: round; }
+    .piece__sun { fill: var(--color-human-text); transform: translate(-60px, 20px); transition: transform var(--duration-slow) var(--ease-in-out); }
+    .piece__shadow {
+      fill: var(--piece-shade);
+      opacity: 0.55;
+      transform-box: fill-box;
+      transform-origin: left center;
+      transform: scaleX(-0.33);
+      transition: transform var(--duration-slow) var(--ease-in-out), fill var(--duration-slow) var(--ease-in-out);
+    }
+    .piece__reading { display: none; }
+    .piece:has(#time-morning:checked) .piece__morning,
+    .piece:has(#time-midday:checked) .piece__midday,
+    .piece:has(#time-late:checked) .piece__late { display: revert-layer; }
+    .piece:has(#time-midday:checked) .piece__sun { transform: translate(-220px, 0); }
+    .piece:has(#time-midday:checked) .piece__shadow { transform: scaleX(0.1); }
+    .piece:has(#time-late:checked) .piece__sun { transform: translate(-260px, 70px); }
+    .piece:has(#time-late:checked) .piece__shadow { transform: scaleX(1); fill: var(--color-passage-end); }
+    @media (prefers-reduced-motion: reduce) {
+      .piece__sun, .piece__shadow { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="mp-section">
+      <div class="mp-container" data-size="md">
+        <div class="mp-stack piece" data-gap="6">
+          <p class="mp-text" data-tone="muted">Generated specimen · illustrative content</p>
+          <h1 class="type-h1">When the shadow reaches the wall</h1>
+          <p class="mp-text" data-measure>A post in an empty courtyard keeps time without a clock. Its shadow is a length, and the length changes all day. Choose a time and watch where the shadow stops.</p>
+
+          <fieldset class="mp-fieldset">
+            <legend class="mp-fieldset__legend">Time of day</legend>
+            <div class="mp-cluster" data-gap="6">
+              <label class="mp-choice"><input class="mp-radio" type="radio" name="time" id="time-morning" checked> Morning</label>
+              <label class="mp-choice"><input class="mp-radio" type="radio" name="time" id="time-midday"> Midday</label>
+              <label class="mp-choice"><input class="mp-radio" type="radio" name="time" id="time-late"> Late afternoon</label>
+            </div>
+          </fieldset>
+
+          <figure class="piece__scene">
+            <svg viewBox="0 0 400 220" role="img" aria-labelledby="scene-title">
+              <title id="scene-title">A courtyard seen from the side: a post on the left, a wall on the right, the sun above. The post's shadow runs along the ground toward the wall.</title>
+              <line class="piece__ground" x1="16" y1="184" x2="384" y2="184"/>
+              <rect class="piece__wall" x="320" y="64" width="48" height="120"/>
+              <rect class="piece__shadow" x="120" y="180" width="200" height="8" rx="4"/>
+              <line class="piece__post" x1="120" y1="184" x2="120" y2="112"/>
+              <circle class="piece__sun" cx="340" cy="30" r="14"/>
+            </svg>
+          </figure>
+
+          <p class="mp-text piece__reading piece__morning">Morning: the sun rises on the wall side, so the short shadow falls the other way, away from it.</p>
+          <p class="mp-text piece__reading piece__midday">Midday: the shadow almost disappears under the post.</p>
+          <div class="mp-stack piece__reading piece__late" data-gap="3">
+            <div class="mp-cluster"><span class="mp-tag" data-tone="passage">The detail that crosses over</span></div>
+            <p class="mp-text" data-tone="passage">Late afternoon: the shadow touches the wall. From here on, the courtyard tells the time by what is in shade, not by where the sun is.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

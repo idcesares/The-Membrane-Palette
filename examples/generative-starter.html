@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- The idea, in one sentence: what was noticed, for whom, and what crosses over.
+       Write it before anything else. npm run check:generated requires it. -->
+  <meta name="membrane-idea" content="Replace with the idea of this piece in one sentence.">
+  <title>Generated piece · The Membrane Palette</title>
+
+  <!-- Starter for a piece generated on demand (docs/composition/generative.md).
+       In a sandbox (an iframe, a chat artifact), load Membrane from the CDN instead of the relative paths:
+       https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2.2.0/membrane.css
+       https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2.2.0/components/membrane.js (only for tabs, menu, combobox or toast)
+       Load nothing else and transmit nothing. -->
+  <link rel="stylesheet" href="../membrane.css">
+  <style>
+    /* Local knobs are named --piece-*; every color is a semantic token. */
+    .piece__figure { --piece-ink: var(--color-text-primary); margin: 0; }
+    .piece__figure svg { inline-size: 100%; block-size: auto; color: var(--piece-ink); }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="mp-section">
+      <div class="mp-container" data-size="md">
+        <div class="mp-stack" data-gap="6">
+          <p class="mp-text" data-tone="muted">Illustrative piece</p>
+          <h1 class="type-h1">A heading that names what was noticed</h1>
+          <p class="mp-text" data-measure>One or two sentences that bring the receiver to the detail that crosses over.</p>
+
+          <figure class="piece__figure">
+            <svg viewBox="0 0 320 120" role="img" aria-labelledby="piece-figure-title">
+              <title id="piece-figure-title">Replace with a text equivalent of the drawing</title>
+              <path d="M16 96 C 80 24, 160 120, 304 32" fill="none" stroke="var(--color-human-text)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M16 96 L 304 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6"/>
+            </svg>
+          </figure>
+
+          <p class="mp-text" data-tone="subtle">Say what the piece leaves out or what the reader can try next.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

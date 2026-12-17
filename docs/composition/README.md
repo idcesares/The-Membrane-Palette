@@ -19,6 +19,7 @@ For a mixed body of work, start with the [starter page](../../examples/starter.h
 | Give a piece visual character | [Visual language](../../examples/visual-language.html) | Original organic/structural motifs across a website opening, presentation cover and teaching card; editable SVG catalog |
 | Publish an essay | [Article](../../examples/article.html) | Reading measure, progressive explanation, pull quote |
 | Help someone inspect a system | [Dashboard](../../examples/dashboard.html) | Overview, comparisons, detail, action |
+| Generate a piece on demand | [Generating on demand](generative.md) · [Starter](../../examples/generative-starter.html) · [Specimen](../../examples/generated-specimen.html) | State the idea first, choose the form from it, load only Membrane, check the result with `npm run check:generated` |
 
 The composition references contain **ILLUSTRATIVE** content. They are specimens, not an announced workshop, an actual study, a research finding or a portfolio claim. The explorer and form journey demonstrate local interactions and transmit no information. Replace sample copy with verified content before public use. The sample labels belong in screenshots and exports as well as in source. See [complete task patterns](../patterns/README.md) for behavior, adaptation and recovery, and [accessibility evidence](../accessibility/README.md) for coverage and outstanding manual checks.
 

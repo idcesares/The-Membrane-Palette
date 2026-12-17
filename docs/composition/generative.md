@@ -1,0 +1,54 @@
+# Generating on demand
+
+Sometimes a piece is made in the moment: an agent answers a question with a diagram, turns an explanation into something to try, or streams a small interface into a chat sandbox such as CopilotKit's Open Generative UI or a Claude artifact. The piece may never be reviewed by a person before someone sees it. This guide is the contract for that case. Everything in [creative latitude](creative-latitude.md) still applies; this page adds what a generated piece must carry on its own.
+
+## Start from the idea
+
+Before choosing a form, answer three questions in a sentence each:
+
+1. **What was noticed?** The particular detail, relationship or question that makes this piece worth making. A topic is not enough; "the same route keeps different details when drawn and when mapped" is.
+2. **Who receives it?** The person and what they already know. This decides language (see [Language follows the audience](../../BRAND-VOICE.md#language-follows-the-audience)), density and how much explanation the piece carries.
+3. **What crosses over?** The one detail or decision the receiver should be able to experience for themselves. This is the membrane: the passage between what Isaac notices and what someone else can experience for themselves.
+
+Write the idea into the document as `<meta name="membrane-idea" content="…">`. The checker requires it. Then check whether the rendered piece makes that idea the first thing someone sees.
+
+## Choose the form
+
+| The idea is… | Generate | Membrane supplies |
+|---|---|---|
+| A relationship or sequence | A diagram or a short sequence of states | The [visual language](../visual-language/README.md): organic gesture over precise structure, routes, frames |
+| Something to try | An explorer: one control, immediate feedback, a visible result | Choice, switch, tabs and field components; [interaction patterns](../patterns/README.md) |
+| Two readings of one thing | A comparison with the changing detail marked | The Passage register: `data-tone="passage"` on tag, card, text and quote |
+| A task someone completes | An interface built from the existing components | The component library; never redraw a button, field or dialog |
+| A mood or an opening | A scene: type at scale, a restrained gradient, an original drawing | Fraunces, the semantic colors and the system gradients |
+
+Generate freely where the piece is expressive. Compose from the components wherever someone operates something: they are tested for keyboard access, focus, contrast and reduced motion, and a regenerated control loses all of that.
+
+## The sandbox contract
+
+A generated piece is one self-contained HTML document:
+
+- It loads Membrane from the CDN and nothing else: `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2.2.0/membrane.css` (the current release), plus `components/membrane.js` when it uses tabs, menu, combobox or toast. No font links, no other scripts, no images from other hosts. Draw images inline as SVG or embed them as `data:` URIs.
+- It transmits nothing: no `fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon`, dynamic `import()` or form that submits elsewhere. Interaction stays in the page.
+- It declares `lang` on `<html>` and on every phrase in another language.
+- Colors come from semantic tokens everywhere, including SVG: `fill="var(--color-digital-text)"` or `currentColor`, never a hex value or a color name. Local custom properties are named `--piece-*`.
+- Classes and `data-*` values exist in the [component manifest](../../components/manifest.json).
+- Content is labeled as illustrative unless it comes from a verified source. Never put Isaac's name beside an offering, audience or metric that `PROFILE.md` does not support.
+- Motion follows the system: animate opacity, transforms and colors, and remove movement under `prefers-reduced-motion`.
+
+Start from the [starter](../../examples/generative-starter.html). The [specimen](../../examples/generated-specimen.html) is a complete piece that passes.
+
+## Check the piece
+
+```bash
+npm run check:generated -- path/to/piece.html
+```
+
+The checker applies the repository's own lint rules (the token contract, component classes and values, image alternatives, unique ids, sample safety) and the sandbox contract above. It reads the committed manifest and token source, so it works on any file without a build. Fix every reported line; a passing check is the minimum, not the review. Then look at the render and use the [rubric](rubric.md).
+
+## What a generated piece never does
+
+- Invent a personal experience, a result or a credential.
+- Imitate another brand, product or person's work.
+- Ask for personal data, or suggest that something was saved or sent.
+- Replace an existing component with a lookalike.
