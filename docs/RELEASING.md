@@ -25,8 +25,8 @@ The CDN is the only distribution channel (npm publishing isn't set up), and jsDe
 
 ```bash
 git switch master && git pull
-git tag -a v2.2.0 -m "v2.2.0"
-git push origin v2.2.0
+git tag -a v3.0.0 -m "v3.0.0"
+git push origin v3.0.0
 ```
 
 Optionally, create a GitHub release from the tag and paste the changelog section into it.
@@ -37,18 +37,18 @@ jsDelivr resolves tags as semver, so after the first tag these URLs work:
 
 | URL | Serves | Use for |
 |---|---|---|
-| `…/gh/idcesares/The-Membrane-Palette@2.2.0/membrane.css` | exactly that release | **Public install snippets**, and apps that upgrade deliberately |
-| `…/gh/idcesares/The-Membrane-Palette@2/membrane.css` | latest `2.x.y` | Optional. Fixes and additions arrive; breaking changes never do |
+| `…/gh/idcesares/The-Membrane-Palette@3.0.0/membrane.css` | exactly that release | **Public install snippets**, and apps that upgrade deliberately |
+| `…/gh/idcesares/The-Membrane-Palette@3/membrane.css` | latest `3.x.y` | Optional. Fixes and additions arrive; breaking changes never do |
 | `…/gh/idcesares/The-Membrane-Palette/membrane.css` | latest commit on the default branch | Not an install target |
 
-`v2.2.0` is the first identifiable release tag. jsDelivr accepts `@2.2.0` (and `@2`, which currently resolves to that same tag). Public snippets use the exact release so they do not follow the default branch.
+`v2.2.0` was the first identifiable release tag; `v3.0.0` is the current one. jsDelivr accepts `@3.0.0` (and `@3`, which resolves to the latest `3.x.y` tag). Public snippets use the exact release so they do not follow the default branch.
 
 Append `.min.css` / `.min.js` to any file for jsDelivr's minified copy: `membrane.min.css`, `components/membrane.min.js`.
 
 The pins name the tag the release commit is about to receive, so they resolve as soon as the tag is pushed. Between that commit and the push they 404; push the tag right after merging.
 
-- [ ] jsDelivr caches version ranges for up to 7 days. To make `@2` pick up the new tag right away, purge it:
-  `curl https://purge.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2/membrane.css` (repeat for each file you changed).
+- [ ] jsDelivr caches version ranges for up to 7 days. To make `@3` pick up the new tag right away, purge it:
+  `curl https://purge.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3/membrane.css` (repeat for each file you changed).
 
 ## 4. Site
 

@@ -1,6 +1,6 @@
 {
   "$description": "The Membrane Palette — single source of truth. DTCG-flavored token file (hex shorthand for colors, {dot.path} aliases, $extensions.mode.dark for dark values, custom $types: tint, cssValue). Edit THIS file, then run `npm run build:tokens` to regenerate tokens/design-tokens.css and tokens/base.css. Never hand-edit the generated CSS.",
-  "$version": "2.2.0",
+  "$version": "3.0.0",
 
   "color": {
     "primitive": {

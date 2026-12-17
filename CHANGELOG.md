@@ -7,7 +7,9 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 
 ## [Unreleased]
 
-This section will become **3.0.0**, a major release. `package.json` and the CDN pins stay at 2.2.0 until the release commit, which bumps them all to 3.0.0 together right before the tag ([`docs/RELEASING.md`](docs/RELEASING.md)).
+## [3.0.0] — 2026-12-17
+
+A major release. The CDN pins and `package.json` move to 3.0.0 together in this release.
 
 ### Why
 
