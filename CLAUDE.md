@@ -15,6 +15,8 @@ The repo separates personal facts, writing behavior, brand expression and visual
 
 Never infer biography from examples. If a requested personal claim is not supported by `PROFILE.md` or a specific verified project source, omit it or mark it for verification. Writing examples classified as `OBSERVED`, `APPROVED` and `ILLUSTRATIVE` have different evidentiary status; illustrative copy must never be promoted into personal history.
 
+**Language follows the audience.** The authorities are written in English, one source for every agent; do not translate them. Write each piece in its audience's language: Brazilian Portuguese (pt-BR) for a Brazilian audience, English for an international one, both when the piece crosses. Observed writing and approved bios stay in the language Isaac wrote them in; never present a translation as his words. Set `lang` on the page and on every phrase in the other language (`DESIGN-SYSTEM.md` §16.2).
+
 ## Commands
 
 ```bash

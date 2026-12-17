@@ -174,7 +174,7 @@ The table below is **generated** from `tokens/membrane.tokens.json` by `npm run 
 | `--color-human-bg` | `--color-terracotta` @ 10% | `--color-terracotta-light` @ 10% | Human-register wash for tags, avatars, callouts. Pair with human-text. |
 | `--color-digital-text` | `--color-teal-dark` #145C56 | `--color-teal-light` #3AAFA8 | Digital-register text: tech-stack tags, code-adjacent labels. ≥4.5:1 on page, card, and digital-bg surfaces. |
 | `--color-digital-bg` | `--color-teal` @ 10% | `--color-teal-light` @ 10% | Digital-register wash. Pair with digital-text. |
-| `--color-passage-start` | `--color-terracotta-dark` #944425 | #E08A6A | Passage register, where a crossing begins: the warm end of a boundary, stripe or underline. Same values as human-text, so it also holds ≥4.5:1 as text on page and card surfaces. |
+| `--color-passage-start` | `--color-human-text` #944425 | `--color-human-text` #E08A6A | Passage register, where a crossing begins: the warm end of a boundary, stripe or underline. Follows human-text in both modes, so it also holds ≥4.5:1 as text on page and card surfaces. |
 | `--color-passage-end` | `--color-teal-dark` #145C56 | `--color-teal-light` #3AAFA8 | Passage register, where a crossing arrives: the precise end of a boundary, stripe or underline. Same values as digital-text, ≥4.5:1 on page and card surfaces. |
 | `--color-info-text` | `--color-teal-dark` #145C56 | `--color-teal-light` #3AAFA8 | Informational body text (4.5:1 on page, card, and info-bg). |
 | `--color-success-bg` | `--color-sage` @ 10% | `--color-sage-light` @ 10% | Success surface for alerts and badges. Pair with success-text. |
@@ -1178,6 +1178,7 @@ Avoid hype, credential inflation and abstraction without a referent in UI copy. 
 
 ### 16.2 Localization (pt-BR and beyond)
 
+- **Language follows the audience.** A piece takes its language from the person receiving it, not from the system (`BRAND-VOICE.md`). The library is language-ready: the labels `membrane.js` generates (combobox result counts, the toast dismiss button) follow the nearest `lang`, in Portuguese for any `pt` tag and English otherwise, and each accepts an override for another language. The [language-readiness reference](examples/language-ready.html) renders the text-bearing components in pt-BR and is tested at phone width.
 - **Set `lang`.** `<html lang="en">` or `lang="pt-BR"`; mark inline phrases in the other language: `<span lang="pt-BR">Vamos cocriar?</span>` so screen readers switch pronunciation.
 - **Budget for expansion.** Portuguese runs 20–30% longer than English. Components wrap or reflow by design (clusters wrap, grids auto-fit, navbars scroll); keep action labels concise and let longer labels wrap locally when needed; verify the result at enlarged text sizes.
 - **Format with `Intl`, never by hand.** Numbers, dates and percentages differ: `3,214` / `3.214`, `6.2%` / `6,2%`, `2 October 2026` / `2 de outubro de 2026`. Use `Intl.NumberFormat(locale)` and `Intl.DateTimeFormat(locale)`; put machine-readable dates in `<time datetime>`.
@@ -1203,6 +1204,7 @@ Full pages composed from the library live in `examples/` and are linted on every
 | Social kit | [`examples/social-kit.html`](examples/social-kit.html) | Instagram profile crop, three Stories and a feed graphic with downloadable PNGs |
 | Resource explorer | [`examples/resource-explorer.html`](examples/resource-explorer.html) | Bilingual search/filter, adaptive list/detail, loading/cancel and state recovery; local illustrative catalog |
 | Form journey | [`examples/form-journey.html`](examples/form-journey.html) | Bilingual validation, retained answers, review/edit and local failure/retry/confirmation |
+| Language readiness | [`examples/language-ready.html`](examples/language-ready.html) | Text-bearing components in pt-BR: generated labels, `Intl` number and date formats, longer strings at phone width |
 | Visual language | [`examples/visual-language.html`](examples/visual-language.html) | Organic/structural artwork, website opening, presentation cover, teaching card and SVG downloads |
 
 Start new pages by copying the closest pattern.

@@ -14,7 +14,7 @@ This order describes the intended experience. It need never appear as three head
 
 This is our working name for a principle. Use computation to make a relationship visible while leaving interpretation and judgment with the person.
 
-In the archived Membrane 3 studies (`archive/membrane-3-studies`), *Time* turned a fraction of a second into a decision about the feeling of a photograph, *Thought* showed how a different grouping changes the story told by the same observations, and *Presence* let a person decide what deserves a second look. Each study gave the reader a choice whose consequence they could inspect.
+In the Membrane 3 studies (see [Where this came from](#where-this-came-from)), *Time* turned a fraction of a second into a decision about the feeling of a photograph, *Thought* showed how a different grouping changes the story told by the same observations, and *Presence* let a person decide what deserves a second look. Each study gave the reader a choice whose consequence they could inspect.
 
 The word *membrane* helps us ask what passes between two perspectives and what should remain stable. In a research explanation, preserve the evidence as the interpretation shifts. In a working tool, preserve the selected group as a filter changes. In a photograph, preserve the original while the framing changes.
 
@@ -25,6 +25,16 @@ The starting point is a person facing a real choice. Keep enough of the reasonin
 Consider a teacher choosing between two methods. A 78% pass rate can end the discussion too early. Keeping the underlying counts available lets the teacher ask who received the harder tasks. A good explanation makes that question easier to ask. A good tool makes it easy to answer again tomorrow.
 
 This is where making matters. A working comparison, a photograph framed twice or a small experiment can say more about the person behind Membrane than another paragraph of positioning. Let the work carry some of the introduction.
+
+## Where this came from
+
+Seven studies, made in December 2026, tested the principle before it became guidance. They are closed, not maintained, and stay inspectable in the repository history at commit [`113db3b`](https://github.com/idcesares/The-Membrane-Palette/tree/113db3b/experiments/membrane-3) (branch `archive/membrane-3-studies`). Nothing below depends on opening them.
+
+- **Time, Thought and Presence** each gave a reader one choice with a consequence they could inspect: a shutter speed against the feeling of a photograph, a regrouping of the same 200 fictional observations that reverses a comparison, two crops of one image that reveal a point of view.
+- **Reading and Register** tried the same voice in a classroom reading and in a task list. The bilingual lines they produced remain illustrative unless Isaac approves them.
+- **Wind and Bells** joined two pieces through a deliberate pause. A direct way to the second piece had to stay available, so the pause never became compulsory.
+
+What carried forward: the order Curiosity → Connection → Possibility, which Isaac confirmed; Computational Humanism as a working name rather than public copy; a visible crossing between two readings, now the Passage register; and the rule that wording from a study is illustrative until approved. What stayed behind: the studies' frozen palette, system fonts and motion pieces. None of them became a component.
 
 ## What should endure
 

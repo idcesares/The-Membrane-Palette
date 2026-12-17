@@ -14,7 +14,7 @@ The input is a normal `.mp-input`, so it inherits sizes, focus, `aria-invalid` a
 - filters as you type, ignoring case and accents ("educacao" finds "Educação");
 - opens on typing, a click, ↓ or Alt+↓, and closes on Escape, Tab or when focus leaves;
 - keeps `aria-expanded` and `aria-activedescendant` in sync, and marks the active option with `aria-selected="true"`, as the ARIA pattern specifies;
-- writes the match count into the `.mp-combobox__status` live region, in Portuguese when the nearest `lang` starts with `pt` ("Nenhum resultado", "1 resultado", "3 resultados") and in English otherwise. For another language or wording, set `data-mp-empty`, `data-mp-one` and `data-mp-many` on the status element; `{n}` in `data-mp-many` becomes the count;
+- writes the match count into the `.mp-combobox__status` live region, in Portuguese when the nearest `lang` starts with `pt` ("Nenhum resultado", "1 resultado", "3 resultados") and in English otherwise. For another language or wording, set `data-mp-empty`, `data-mp-one` and `data-mp-many` on the status element; every `{n}` in `data-mp-many` becomes the count;
 - fires `input` and `change` on the field when an option is chosen.
 
 Without the script it is a plain text input and the list stays hidden, so nothing breaks.

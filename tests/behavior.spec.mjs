@@ -157,7 +157,10 @@ test("form: required field blocks submit; busy state while submitting", async ({
 });
 
 test("form: repeated Enter while busy produces a single confirmation", async ({ page }) => {
-  await page.clock.install();
+  // An installed clock keeps flowing in real time; pause it so a slow runner
+  // cannot let the 900 ms demo finish between the two key presses.
+  await page.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
+  await page.clock.pauseAt(new Date("2026-01-01T00:00:01Z"));
   const status = page.locator("#specimen-status");
   await status.evaluate((element) => {
     element.dataset.updates = "0";
@@ -267,6 +270,24 @@ test("combobox and toast localize status and close labels for pt-BR", async ({ p
   await input.fill("");
   await input.pressSequentially("xyz");
   await expect(status).toHaveText("Nenhum resultado");
+
+  await page.evaluate(() => {
+    window.MembranePalette.toast({ title: "Rascunho salvo", tone: "success" });
+  });
+  const close = page.locator('.mp-toast-region:not([data-placement="inline"]) .mp-toast__close').last();
+  await expect(close).toHaveAttribute("aria-label", "Fechar");
+});
+
+test("labels treat pt_BR as Portuguese and fill every {n} in a custom count", async ({ page }) => {
+  await page.evaluate(() => {
+    document.documentElement.lang = "pt_BR";
+  });
+  const input = page.locator("#combo-topic");
+  const status = input.locator("xpath=..").locator(".mp-combobox__status");
+  await status.evaluate((el) => { el.dataset.mpMany = "{n} de {n} tópicos"; });
+  await input.fill("");
+  await input.pressSequentially("a");
+  await expect(status).toHaveText(/^(\d+) de \1 tópicos$/);
 
   await page.evaluate(() => {
     window.MembranePalette.toast({ title: "Rascunho salvo", tone: "success" });

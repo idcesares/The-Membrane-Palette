@@ -22,7 +22,7 @@ MembranePalette.toast({ title: 'Draft saved', body: 'Last edit 2 minutes ago.', 
 <button class="mp-button" data-mp-toast="Link copied" data-mp-toast-tone="success">Copy link</button>
 ```
 
-The dismiss button is named "Fechar" when the page (or, for a `data-mp-toast` button, the trigger's nearest `lang`) is Portuguese and "Dismiss" otherwise. For any other language or wording, pass `closeLabel` or set `data-mp-toast-close-label` on the trigger.
+The dismiss button is named "Fechar" when the language is Portuguese (any `pt` tag, such as `pt-BR` or `pt_BR`) and "Dismiss" otherwise. A `toast()` call from script reads the page's `lang`; a `data-mp-toast` button reads its own nearest `lang`, so a trigger inside an English passage of a Portuguese page gets "Dismiss". For any other language or wording, pass `closeLabel` or set `data-mp-toast-close-label` on the trigger.
 
 It creates the `.mp-toast-region` live region on first use. Toasts stay 6 seconds (longer while hovered or focused); **errors stay until dismissed**, so nobody misses them. They enter with `--transition-enter` and leave with the faster `--transition-exit` — `membrane.js` sets the runtime-only `data-leaving` attribute during the exit; never author it.
 

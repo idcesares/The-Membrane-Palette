@@ -66,6 +66,10 @@ State what the evidence supports. Make uncertainty visible when it matters. Do n
 
 Portuguese can be direct, relational and naturally informal where the context allows it. Brazilian grounding can appear through real context and experience; it should not become a folkloric branding device.
 
+### Language follows the audience
+
+The brand has no default language. Write for the person receiving the piece: Brazilian Portuguese for a Brazilian audience, English for an international one, both when the piece crosses. Each language is written, not converted; the register and rhythm in `VOICE.md` apply in both. Observed writing and the bios in `PROFILE.md` keep the language they were written in, and a translation is never presented as Isaac's own words. The rules themselves stay in English, one source for every agent.
+
 ### Human consequences remain visible
 
 Technology is discussed with attention to agency, constraints, trade-offs, learning and the people affected by a system. This does not require every piece of copy to resolve into a moral claim.

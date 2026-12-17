@@ -30,7 +30,7 @@
   window.__membranePalette = true;
 
   const isPortuguese = (el) =>
-    /^pt\b/i.test(el?.closest?.("[lang]")?.getAttribute("lang") || document.documentElement.lang || "");
+    /^pt(?:[-_]|$)/i.test(el?.closest?.("[lang]")?.getAttribute("lang") || document.documentElement.lang || "");
 
   /* Tabs ---------------------------------------------------------- */
 
@@ -205,7 +205,7 @@
           ? emptyLabel
           : shown === 1
             ? oneLabel
-            : manyLabel.replace("{n}", String(shown));
+            : manyLabel.replaceAll("{n}", String(shown));
       }, 400));
     }
     return shown;

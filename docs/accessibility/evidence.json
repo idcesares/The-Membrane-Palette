@@ -240,6 +240,91 @@
         "date": "2026-11-30",
         "evidence": "form-recovery-2026-11-30.json"
       }
+    },
+    {
+      "id": "showcase-opening",
+      "reference": "docs/VISION.md",
+      "automated": {
+        "status": "covered",
+        "tests": [
+          "tests/showcase.spec.mjs",
+          "tests/a11y.spec.mjs"
+        ],
+        "scope": "The drawing-to-map opening: \"Keep on the map\" choices, the polite live region that says what stays only in the drawing, the static sequence without JavaScript, and initial axe scans in both themes.",
+        "lastVerified": null,
+        "result": null,
+        "runEvidence": [],
+        "limitations": "Covered by test code added for Membrane 3; no dated run record yet. Forced-colors checks run only in Chromium, which is the one engine that emulates them."
+      },
+      "manual": {
+        "screenReader": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        },
+        "usability": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        }
+      }
+    },
+    {
+      "id": "passage",
+      "reference": "components/tag/README.md",
+      "automated": {
+        "status": "covered",
+        "tests": [
+          "tests/passage.spec.mjs",
+          "tests/a11y.spec.mjs"
+        ],
+        "scope": "The Passage register on tag, card, text and quote: a visible boundary or underline under forced colors, and contrast of passage-start/passage-end through the token and component gates.",
+        "lastVerified": null,
+        "result": null,
+        "runEvidence": [],
+        "limitations": "Covered by test code added for Membrane 3; no dated run record yet. Forced-colors checks run only in Chromium, which is the one engine that emulates them."
+      },
+      "manual": {
+        "screenReader": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        },
+        "usability": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        }
+      }
+    },
+    {
+      "id": "language-ready",
+      "reference": "examples/language-ready.html",
+      "automated": {
+        "status": "covered",
+        "tests": [
+          "tests/language-ready.spec.mjs",
+          "tests/behavior.spec.mjs",
+          "tests/a11y.spec.mjs"
+        ],
+        "scope": "Text-bearing components on a pt-BR page: Portuguese generated labels (combobox counts, toast dismiss), pt-BR number and date formats, no overflow at 375px, and axe scans in both themes.",
+        "lastVerified": null,
+        "result": null,
+        "runEvidence": [],
+        "limitations": "Covered by test code added for Membrane 3; no dated run record yet. Forced-colors checks run only in Chromium, which is the one engine that emulates them."
+      },
+      "manual": {
+        "screenReader": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        },
+        "usability": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        }
+      }
     }
   ]
 }

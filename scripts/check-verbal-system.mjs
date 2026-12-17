@@ -65,6 +65,9 @@ for (const file of ["AGENTS.md", "CLAUDE.md", "llms.txt"]) {
   requireText(file, "DESIGN-SYSTEM.md");
   requireText(file, "Never infer biography from examples");
 }
+for (const file of ["AGENTS.md", "CLAUDE.md", "BRAND-VOICE.md"]) {
+  requireText(file, "Language follows the audience");
+}
 for (const file of ["AGENTS.md", "CLAUDE.md"]) {
   forbid(file, /builder\/code register/i, "obsolete builder/code register remains");
 }

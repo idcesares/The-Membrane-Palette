@@ -266,7 +266,7 @@
     --color-human-bg:                color-mix(in srgb, light-dark(var(--color-terracotta), var(--color-terracotta-light)) 10%, transparent);
     --color-digital-text:            light-dark(var(--color-teal-dark), var(--color-teal-light));
     --color-digital-bg:              color-mix(in srgb, light-dark(var(--color-teal), var(--color-teal-light)) 10%, transparent);
-    --color-passage-start:           light-dark(var(--color-terracotta-dark), oklch(71.6284% 0.11483 41.071));  /* #E08A6A */
+    --color-passage-start:           var(--color-human-text);
     --color-passage-end:             light-dark(var(--color-teal-dark), var(--color-teal-light));
     --color-info-text:               light-dark(var(--color-teal-dark), var(--color-teal-light));
     --color-success-bg:              color-mix(in srgb, light-dark(var(--color-sage), var(--color-sage-light)) 10%, transparent);

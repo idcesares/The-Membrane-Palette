@@ -477,7 +477,7 @@
     "--color-passage-start": {
       "path": "color.semantic.passage-start",
       "type": "color",
-      "description": "Passage register, where a crossing begins: the warm end of a boundary, stripe or underline. Same values as human-text, so it also holds ≥4.5:1 as text on page and card surfaces."
+      "description": "Passage register, where a crossing begins: the warm end of a boundary, stripe or underline. Follows human-text in both modes, so it also holds ≥4.5:1 as text on page and card surfaces."
     },
     "--color-passage-end": {
       "path": "color.semantic.passage-end",

@@ -9,8 +9,10 @@ The CDN is the only distribution channel (npm publishing isn't set up), and jsDe
 - [ ] CI is green on the commit you are about to tag.
 - [ ] `CHANGELOG.md`: move everything under `[Unreleased]` into a new `## [x.y.z] — YYYY-MM-DD` section. Use the date you tag, not the date you started.
 - [ ] A **breaking** change has a migration note, and the version bumps major. Breaking means a token or component class/attribute is renamed or removed (see `CLAUDE.md`). Deprecations ship in a minor release first.
-- [ ] `package.json` `version` matches. The generated CSS headers, `manifest.json`, `tokens.resolved.json` and the social image read from it.
-- [ ] Update the hand-written version strings: the version badge at the top of `README.md`, the header of `DESIGN-SYSTEM.md` ("Version 2.1 · October 2026") and the showcase footer.
+- [ ] Bump the version and every pin in **one release commit**, before tagging. `npm run test:build` fails when any CDN link differs from `package.json`, and it accepts an untagged version only while `CHANGELOG.md` has its `## [x.y.z]` heading. In that commit:
+  - set `package.json` `version`. The generated CSS headers, `manifest.json`, `tokens.resolved.json`, `llms.txt` and the manifest `install` block read from it (the `CDN` constant in `scripts/build-components.mjs` derives from it), so run `npm run build:system`;
+  - update the hand-written pins (`@x.y.z`): `README.md` (Quick Start), `DESIGN-SYSTEM.md` §6.1 and the brand-file CDN path in §10.3, the install snippet in the `showcase/index.html` hero, and the comments in `examples/*.html`. `npm run test:build` lists any you missed.
+- [ ] Update the hand-written version strings: the version badge at the top of `README.md` and any "in development" note in its installation section, the header line of `DESIGN-SYSTEM.md` (`> **Version x.y · Month YYYY**`) and the "Install vx.y.z" label in the `showcase/index.html` hero.
 - [ ] If the version or anything visual in the card changed: `npm run render:social`, look at `showcase/assets/idcesares-social-design-system-og.png`, and commit it.
 - [ ] Look at the showcase once in a real Safari and a real Firefox. The suite runs their engines headless, which can't judge what a person sees. Things to check:
   - the accordion animates (or snaps cleanly);
@@ -43,12 +45,8 @@ jsDelivr resolves tags as semver, so after the first tag these URLs work:
 
 Append `.min.css` / `.min.js` to any file for jsDelivr's minified copy: `membrane.min.css`, `components/membrane.min.js`.
 
-- [ ] On every release, after the tag exists, bump the exact pin (`@x.y.z`) in a follow-up commit. The tagged files do not need to reference themselves. Update:
-  - `README.md` (Quick Start);
-  - `DESIGN-SYSTEM.md` §6.1 and the brand-file CDN path in §10.3;
-  - the install snippet in the `showcase/index.html` hero;
-  - `llms.txt` and the `install` block of `components/manifest.json`, both generated: change the `CDN` constant in `scripts/build-components.mjs` and rebuild;
-  - the comments in `examples/*.html`.
+The pins name the tag the release commit is about to receive, so they resolve as soon as the tag is pushed. Between that commit and the push they 404; push the tag right after merging.
+
 - [ ] jsDelivr caches version ranges for up to 7 days. To make `@2` pick up the new tag right away, purge it:
   `curl https://purge.jsdelivr.net/gh/idcesares/The-Membrane-Palette@2/membrane.css` (repeat for each file you changed).
 
