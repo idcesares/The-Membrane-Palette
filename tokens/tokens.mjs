@@ -39,6 +39,8 @@ export const tokens = Object.freeze({
   "--color-human-bg": Object.freeze({"css":"var(--color-human-bg)","light":"rgba(179, 85, 48, 0.1)","dark":"rgba(212, 114, 79, 0.1)"}),
   "--color-digital-text": Object.freeze({"css":"var(--color-digital-text)","light":"#145C56","dark":"#3AAFA8"}),
   "--color-digital-bg": Object.freeze({"css":"var(--color-digital-bg)","light":"rgba(27, 117, 109, 0.1)","dark":"rgba(58, 175, 168, 0.1)"}),
+  "--color-passage-start": Object.freeze({"css":"var(--color-passage-start)","light":"#944425","dark":"#E08A6A"}),
+  "--color-passage-end": Object.freeze({"css":"var(--color-passage-end)","light":"#145C56","dark":"#3AAFA8"}),
   "--color-info-text": Object.freeze({"css":"var(--color-info-text)","light":"#145C56","dark":"#3AAFA8"}),
   "--color-success-bg": Object.freeze({"css":"var(--color-success-bg)","light":"rgba(90, 138, 110, 0.1)","dark":"rgba(111, 191, 138, 0.1)"}),
   "--color-warning-bg": Object.freeze({"css":"var(--color-warning-bg)","light":"rgba(212, 154, 58, 0.1)","dark":"rgba(232, 180, 74, 0.1)"}),

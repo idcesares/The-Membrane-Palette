@@ -2,7 +2,7 @@
 name: Text
 category: Layout
 status: stable
-summary: Tone (muted, subtle, human, digital) and reading measure for running copy — combine with the .type-* size classes instead of writing inline color or max-width.
+summary: Tone (muted, subtle, human, digital, passage) and reading measure for running copy — combine with the .type-* size classes instead of writing inline color or max-width.
 ---
 
 # Text
@@ -16,6 +16,9 @@ Size comes from the typography composites in `tokens/base.css` (`.type-body-lg`,
 | `subtle` | `--color-text-tertiary` | metadata, timestamps |
 | `human` | `--color-human-text` | warm emphasis, overlines |
 | `digital` | `--color-digital-text` | technical emphasis |
+| `passage` | `--color-text-primary`, stroke `--color-passage-start` → `--color-passage-end` | an inline detail worth a second look, such as what changes between two readings |
+
+Use `passage` on a short inline span, once in a passage of text. The stroke draws the eye; the words must already carry the meaning.
 
 ## Examples
 
@@ -23,16 +26,17 @@ Size comes from the typography composites in `tokens/base.css` (`.type-body-lg`,
 
 ```html
 <div class="mp-stack" data-gap="2">
-  <p class="mp-text type-label" data-tone="human">Workshop</p>
-  <h3 class="type-h3">AI literacy, from the classroom up</h3>
-  <p class="mp-text type-body-lg" data-tone="muted" data-measure>Six weeks for educators who want to use AI with intention — warm in how we teach, precise in how we build.</p>
+  <p class="mp-text type-label" data-tone="human">Field note</p>
+  <h3 class="type-h3">From a drawing to a map</h3>
+  <p class="mp-text type-body-lg" data-tone="muted" data-measure>Both routes start and end at the same corner. Only the drawing keeps <span class="mp-text" data-tone="passage">the puddle by the first bend</span>.</p>
   <p class="mp-text type-small" data-tone="subtle">Updated 3 days ago · <span class="mp-text" data-tone="digital">v2.1</span></p>
 </div>
 ```
 
 ## Accessibility
 
-- Every tone is a gate-checked text token (≥ 4.5:1 on page and card surfaces in both modes).
+- Every tone is a gate-checked text token (≥ 4.5:1 on page and card surfaces in both modes). Passage text keeps the primary text color; its stroke is gate-checked at ≥ 3:1.
+- In forced-colors mode the passage stroke becomes a plain underline.
 - `data-measure` keeps lines near 65 characters (WCAG 1.4.8 guidance for readable text).
 
 ## API
@@ -50,8 +54,8 @@ _Generated from `text.css` by `npm run build:components` — do not edit this se
 
 | Attribute | Values |
 |---|---|
-| `data-tone` | `muted` · `subtle` · `human` · `digital` |
+| `data-tone` | `muted` · `subtle` · `human` · `digital` · `passage` |
 | `data-measure` | boolean — presence enables it |
 
-**Design tokens consumed** — `--color-digital-text` `--color-human-text` `--color-text-secondary` `--color-text-tertiary` `--measure`
+**Design tokens consumed** — `--border-width-medium` `--color-digital-text` `--color-human-text` `--color-passage-end` `--color-passage-start` `--color-text-primary` `--color-text-secondary` `--color-text-tertiary` `--measure`
 <!-- /GENERATED:API -->

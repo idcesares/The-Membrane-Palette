@@ -155,7 +155,7 @@
       "name": "Text",
       "category": "Layout",
       "status": "stable",
-      "summary": "Tone (muted, subtle, human, digital) and reading measure for running copy — combine with the .type-* size classes instead of writing inline color or max-width.",
+      "summary": "Tone (muted, subtle, human, digital, passage) and reading measure for running copy — combine with the .type-* size classes instead of writing inline color or max-width.",
       "docs": "components/text/README.md",
       "css": "components/text/text.css",
       "classes": {
@@ -169,15 +169,20 @@
           "muted",
           "subtle",
           "human",
-          "digital"
+          "digital",
+          "passage"
         ],
         "data-measure": "boolean"
       },
       "states": [],
       "componentTokens": {},
       "tokensUsed": [
+        "--border-width-medium",
         "--color-digital-text",
         "--color-human-text",
+        "--color-passage-end",
+        "--color-passage-start",
+        "--color-text-primary",
         "--color-text-secondary",
         "--color-text-tertiary",
         "--measure"
@@ -186,7 +191,7 @@
       "examples": [
         {
           "title": "Tones and measure",
-          "html": "<div class=\"mp-stack\" data-gap=\"2\">\n  <p class=\"mp-text type-label\" data-tone=\"human\">Workshop</p>\n  <h3 class=\"type-h3\">AI literacy, from the classroom up</h3>\n  <p class=\"mp-text type-body-lg\" data-tone=\"muted\" data-measure>Six weeks for educators who want to use AI with intention — warm in how we teach, precise in how we build.</p>\n  <p class=\"mp-text type-small\" data-tone=\"subtle\">Updated 3 days ago · <span class=\"mp-text\" data-tone=\"digital\">v2.1</span></p>\n</div>"
+          "html": "<div class=\"mp-stack\" data-gap=\"2\">\n  <p class=\"mp-text type-label\" data-tone=\"human\">Field note</p>\n  <h3 class=\"type-h3\">From a drawing to a map</h3>\n  <p class=\"mp-text type-body-lg\" data-tone=\"muted\" data-measure>Both routes start and end at the same corner. Only the drawing keeps <span class=\"mp-text\" data-tone=\"passage\">the puddle by the first bend</span>.</p>\n  <p class=\"mp-text type-small\" data-tone=\"subtle\">Updated 3 days ago · <span class=\"mp-text\" data-tone=\"digital\">v2.1</span></p>\n</div>"
         }
       ]
     },
@@ -943,7 +948,8 @@
       },
       "attributes": {
         "data-tone": [
-          "digital"
+          "digital",
+          "passage"
         ],
         "data-variant": [
           "featured",
@@ -963,6 +969,7 @@
       },
       "tokensUsed": [
         "--border-default",
+        "--border-width-medium",
         "--border-width-thick",
         "--border-width-thin",
         "--color-action-primary",
@@ -972,6 +979,8 @@
         "--color-border-emphasis",
         "--color-digital-text",
         "--color-human-text",
+        "--color-passage-end",
+        "--color-passage-start",
         "--color-text-primary",
         "--color-text-secondary",
         "--color-text-tertiary",
@@ -1038,7 +1047,11 @@
       "examples": [
         {
           "title": "Standard, featured, digital",
-          "html": "<div class=\"mp-grid\">\n  <article class=\"mp-card\">\n    <p class=\"mp-card__overline\">Essay</p>\n    <h3 class=\"mp-card__title\">Learning platforms with institutional memory</h3>\n    <p class=\"mp-card__body\">What changes when a course remembers every cohort that took it.</p>\n    <div class=\"mp-card__footer\"><span>8 min read</span></div>\n  </article>\n  <article class=\"mp-card\" data-variant=\"featured\">\n    <p class=\"mp-card__overline\">Featured</p>\n    <h3 class=\"mp-card__title\">The membrane between people and systems</h3>\n    <p class=\"mp-card__body\">A field guide to designing where pedagogy meets code.</p>\n  </article>\n  <article class=\"mp-card\" data-variant=\"featured\" data-tone=\"digital\">\n    <p class=\"mp-card__overline\">Open source</p>\n    <h3 class=\"mp-card__title\">Token pipeline</h3>\n    <p class=\"mp-card__body\">DTCG JSON in, gate-checked OKLCH CSS out.</p>\n  </article>\n</div>"
+          "html": "<div class=\"mp-grid\">\n  <article class=\"mp-card\">\n    <p class=\"mp-card__overline\">Essay</p>\n    <h3 class=\"mp-card__title\">A note on reflections</h3>\n    <p class=\"mp-card__body\">Why a shop window can hold the street and the room behind it at once.</p>\n    <div class=\"mp-card__footer\"><span>8 min read</span></div>\n  </article>\n  <article class=\"mp-card\" data-variant=\"featured\">\n    <p class=\"mp-card__overline\">Featured</p>\n    <h3 class=\"mp-card__title\">One line, two readings</h3>\n    <p class=\"mp-card__body\">The same four points drawn as a gesture and as a route.</p>\n  </article>\n  <article class=\"mp-card\" data-variant=\"featured\" data-tone=\"digital\">\n    <p class=\"mp-card__overline\">Open source</p>\n    <h3 class=\"mp-card__title\">Token pipeline</h3>\n    <p class=\"mp-card__body\">DTCG JSON in, gate-checked OKLCH CSS out.</p>\n  </article>\n</div>"
+        },
+        {
+          "title": "Passage",
+          "html": "<div class=\"mp-grid\">\n  <article class=\"mp-card\" data-tone=\"passage\">\n    <p class=\"mp-card__overline\">Drawing to map</p>\n    <h3 class=\"mp-card__title\">What the map leaves out</h3>\n    <p class=\"mp-card__body\">Both versions start and end at the same corner. Only the drawing keeps the puddle by the first bend.</p>\n  </article>\n  <article class=\"mp-card\" data-variant=\"featured\" data-tone=\"passage\">\n    <p class=\"mp-card__overline\">Translation</p>\n    <h3 class=\"mp-card__title\">Inside the glass</h3>\n    <p class=\"mp-card__body\">The same caption in Portuguese and English, and the moment each one lets the street appear.</p>\n  </article>\n</div>"
         },
         {
           "title": "With media",
@@ -1046,7 +1059,7 @@
         },
         {
           "title": "Clickable card",
-          "html": "<article class=\"mp-card\">\n  <p class=\"mp-card__overline\">Sample case</p>\n  <h3 class=\"mp-card__title\"><a class=\"mp-card__link\" href=\"#components\">Teaching AI literacy at scale</a></h3>\n  <p class=\"mp-card__body\">A fictional program for testing collaborative AI-literacy workflows.</p>\n  <div class=\"mp-card__footer\">\n    <span class=\"mp-tag\" data-tone=\"human\">Education</span>\n    <span class=\"mp-tag\" data-tone=\"digital\">LLMs</span>\n  </div>\n</article>"
+          "html": "<article class=\"mp-card\">\n  <p class=\"mp-card__overline\">Sample project</p>\n  <h3 class=\"mp-card__title\"><a class=\"mp-card__link\" href=\"#components\">Finding your way back</a></h3>\n  <p class=\"mp-card__body\">A fictional collection you can narrow, open and return to without losing your choices.</p>\n  <div class=\"mp-card__footer\">\n    <span class=\"mp-tag\" data-tone=\"human\">Collections</span>\n    <span class=\"mp-tag\" data-tone=\"digital\">Search</span>\n  </div>\n</article>"
         }
       ]
     },
@@ -1055,7 +1068,7 @@
       "name": "Tag",
       "category": "Content",
       "status": "stable",
-      "summary": "A pill that names a topic or category, colored by register — human (terracotta), digital (teal) or neutral. Can be a link, a toggle, or removable.",
+      "summary": "A pill that names a topic or category by register — human (terracotta), digital (teal), passage (a terracotta-to-teal boundary) or neutral. Can be a link, a toggle, or removable.",
       "docs": "components/tag/README.md",
       "css": "components/tag/tag.css",
       "classes": {
@@ -1069,7 +1082,8 @@
       "attributes": {
         "data-tone": [
           "human",
-          "digital"
+          "digital",
+          "passage"
         ]
       },
       "states": [
@@ -1085,11 +1099,15 @@
         "--border-width-medium",
         "--border-width-thin",
         "--color-bg-hover",
+        "--color-bg-primary",
         "--color-bg-tertiary",
         "--color-digital-bg",
         "--color-digital-text",
         "--color-human-bg",
         "--color-human-text",
+        "--color-passage-end",
+        "--color-passage-start",
+        "--color-text-primary",
         "--color-text-secondary",
         "--focus-ring",
         "--focus-ring-offset",
@@ -1125,11 +1143,11 @@
       "examples": [
         {
           "title": "Tones",
-          "html": "<div class=\"mp-cluster\" data-gap=\"2\">\n  <span class=\"mp-tag\" data-tone=\"human\">Pedagogy</span>\n  <span class=\"mp-tag\" data-tone=\"human\">Community</span>\n  <span class=\"mp-tag\" data-tone=\"digital\">TypeScript</span>\n  <span class=\"mp-tag\" data-tone=\"digital\">Multi-agent systems</span>\n  <span class=\"mp-tag\">45 min</span>\n</div>"
+          "html": "<div class=\"mp-cluster\" data-gap=\"2\">\n  <span class=\"mp-tag\" data-tone=\"human\">Photography</span>\n  <span class=\"mp-tag\" data-tone=\"human\">Walks</span>\n  <span class=\"mp-tag\" data-tone=\"passage\">Drawing to map</span>\n  <span class=\"mp-tag\" data-tone=\"digital\">TypeScript</span>\n  <span class=\"mp-tag\" data-tone=\"digital\">Search interfaces</span>\n  <span class=\"mp-tag\">45 min</span>\n</div>"
         },
         {
           "title": "Interactive",
-          "html": "<div class=\"mp-cluster\" data-gap=\"2\">\n  <a class=\"mp-tag\" data-tone=\"digital\" href=\"#components\">#design-tokens</a>\n  <button class=\"mp-tag\" type=\"button\" data-tone=\"human\" aria-pressed=\"true\">Educators</button>\n  <button class=\"mp-tag\" type=\"button\" aria-pressed=\"false\">Developers</button>\n  <span class=\"mp-tag\" data-tone=\"digital\">\n    OKLCH\n    <button class=\"mp-tag__remove\" type=\"button\" aria-label=\"Remove OKLCH\">×</button>\n  </span>\n</div>"
+          "html": "<div class=\"mp-cluster\" data-gap=\"2\">\n  <a class=\"mp-tag\" data-tone=\"digital\" href=\"#components\">#design-tokens</a>\n  <button class=\"mp-tag\" type=\"button\" data-tone=\"human\" aria-pressed=\"true\">Essays</button>\n  <button class=\"mp-tag\" type=\"button\" aria-pressed=\"false\">Tools</button>\n  <span class=\"mp-tag\" data-tone=\"digital\">\n    OKLCH\n    <button class=\"mp-tag__remove\" type=\"button\" aria-label=\"Remove OKLCH\">×</button>\n  </span>\n</div>"
         }
       ]
     },
@@ -1265,11 +1283,11 @@
       "examples": [
         {
           "title": "Sizes and tones",
-          "html": "<div class=\"mp-cluster\">\n  <span class=\"mp-avatar\" data-size=\"sm\" role=\"img\" aria-label=\"Ana Lima\">AL</span>\n  <span class=\"mp-avatar\" role=\"img\" aria-label=\"Isaac D'Césares\">ID</span>\n  <span class=\"mp-avatar\" data-size=\"lg\" role=\"img\" aria-label=\"Rafael Costa\">RC</span>\n  <span class=\"mp-avatar\" data-size=\"xl\" data-tone=\"digital\" role=\"img\" aria-label=\"Course assistant (AI)\">AI</span>\n</div>"
+          "html": "<div class=\"mp-cluster\">\n  <span class=\"mp-avatar\" data-size=\"sm\" role=\"img\" aria-label=\"Ana Lima\">AL</span>\n  <span class=\"mp-avatar\" role=\"img\" aria-label=\"Isaac D'Césares\">ID</span>\n  <span class=\"mp-avatar\" data-size=\"lg\" role=\"img\" aria-label=\"Rafael Costa\">RC</span>\n  <span class=\"mp-avatar\" data-size=\"xl\" data-tone=\"digital\" role=\"img\" aria-label=\"Writing assistant (AI)\">AI</span>\n</div>"
         },
         {
           "title": "Group",
-          "html": "<div class=\"mp-avatar-group\" role=\"group\" aria-label=\"Facilitators\">\n  <span class=\"mp-avatar\" role=\"img\" aria-label=\"Ana Lima\">AL</span>\n  <span class=\"mp-avatar\" role=\"img\" aria-label=\"Bruno Reis\">BR</span>\n  <span class=\"mp-avatar\" data-tone=\"digital\" role=\"img\" aria-label=\"Course assistant (AI)\">AI</span>\n</div>"
+          "html": "<div class=\"mp-avatar-group\" role=\"group\" aria-label=\"Facilitators\">\n  <span class=\"mp-avatar\" role=\"img\" aria-label=\"Ana Lima\">AL</span>\n  <span class=\"mp-avatar\" role=\"img\" aria-label=\"Bruno Reis\">BR</span>\n  <span class=\"mp-avatar\" data-tone=\"digital\" role=\"img\" aria-label=\"Writing assistant (AI)\">AI</span>\n</div>"
         }
       ]
     },
@@ -1291,6 +1309,9 @@
         ]
       },
       "attributes": {
+        "data-tone": [
+          "passage"
+        ],
         "data-variant": [
           "pull"
         ]
@@ -1301,6 +1322,8 @@
         "--border-width-thick",
         "--color-action-primary",
         "--color-human-text",
+        "--color-passage-end",
+        "--color-passage-start",
         "--color-text-primary",
         "--color-text-secondary",
         "--container-sm",
@@ -1326,6 +1349,10 @@
         {
           "title": "Blockquote",
           "html": "<figure class=\"mp-quote\">\n  <blockquote class=\"mp-quote__text\">\n    <p>The role of the teacher is to create the conditions for invention rather than provide ready-made knowledge.</p>\n  </blockquote>\n  <figcaption class=\"mp-quote__source\">— <cite>Seymour Papert</cite>, <i>Mindstorms</i></figcaption>\n</figure>"
+        },
+        {
+          "title": "Passage",
+          "html": "<figure class=\"mp-quote\" data-tone=\"passage\">\n  <blockquote class=\"mp-quote__text\">\n    <p lang=\"pt-BR\">Do lado de dentro do vidro, a rua continuava.</p>\n    <p>The street went on inside the glass.</p>\n  </blockquote>\n  <figcaption class=\"mp-quote__source\">An illustrative caption, in Portuguese and English</figcaption>\n</figure>"
         },
         {
           "title": "Pull quote",
@@ -1564,7 +1591,7 @@
       "examples": [
         {
           "title": "Stat row",
-          "html": "<div class=\"mp-grid\" data-min=\"sm\">\n  <div class=\"mp-stat\">\n    <p class=\"mp-stat__label\">Educators trained</p>\n    <p class=\"mp-stat__value\">3,214</p>\n    <p class=\"mp-stat__delta\" data-trend=\"up\" data-sentiment=\"positive\">18% vs. last year</p>\n  </div>\n  <div class=\"mp-stat\">\n    <p class=\"mp-stat__label\">Drop-out rate</p>\n    <p class=\"mp-stat__value\">6.2%</p>\n    <p class=\"mp-stat__delta\" data-trend=\"down\" data-sentiment=\"positive\">2.1 pts since redesign</p>\n  </div>\n  <div class=\"mp-stat\">\n    <p class=\"mp-stat__label\">Median session</p>\n    <p class=\"mp-stat__value\">41 min</p>\n    <p class=\"mp-stat__delta\" data-trend=\"down\" data-sentiment=\"negative\">4 min this term</p>\n  </div>\n</div>"
+          "html": "<div class=\"mp-grid\" data-min=\"sm\">\n  <div class=\"mp-stat\">\n    <p class=\"mp-stat__label\">Items in the sample collection</p>\n    <p class=\"mp-stat__value\">1,284</p>\n    <p class=\"mp-stat__delta\" data-trend=\"up\" data-sentiment=\"positive\">96 added this month</p>\n  </div>\n  <div class=\"mp-stat\">\n    <p class=\"mp-stat__label\">Searches with no result</p>\n    <p class=\"mp-stat__value\">6.2%</p>\n    <p class=\"mp-stat__delta\" data-trend=\"down\" data-sentiment=\"positive\">2.1 pts since adding synonyms</p>\n  </div>\n  <div class=\"mp-stat\">\n    <p class=\"mp-stat__label\">Median visit</p>\n    <p class=\"mp-stat__value\">4 min</p>\n    <p class=\"mp-stat__delta\" data-trend=\"down\" data-sentiment=\"negative\">40 s this month</p>\n  </div>\n</div>"
         }
       ]
     },
@@ -1648,7 +1675,7 @@
         },
         {
           "title": "All six series",
-          "html": "<figure class=\"mp-chart\" aria-labelledby=\"chart-palette-title\">\n  <div class=\"mp-chart__header\">\n    <p class=\"mp-chart__title\" id=\"chart-palette-title\">Learners by region</p>\n    <ul class=\"mp-chart__legend\">\n      <li class=\"mp-chart__key\" data-series=\"1\">Sudeste</li>\n      <li class=\"mp-chart__key\" data-series=\"2\">Nordeste</li>\n      <li class=\"mp-chart__key\" data-series=\"3\">Sul</li>\n      <li class=\"mp-chart__key\" data-series=\"4\">Norte</li>\n      <li class=\"mp-chart__key\" data-series=\"5\">Centro-Oeste</li>\n      <li class=\"mp-chart__key\" data-series=\"6\">Exterior</li>\n    </ul>\n  </div>\n  <ul class=\"mp-chart__bars\">\n    <li class=\"mp-chart__row\"><span class=\"mp-chart__label\">2026</span><span class=\"mp-chart__track\"><span class=\"mp-chart__fill\" data-series=\"1\" style=\"--mp-chart-value: 38%\"></span><span class=\"mp-chart__fill\" data-series=\"2\" style=\"--mp-chart-value: 22%\"></span><span class=\"mp-chart__fill\" data-series=\"3\" style=\"--mp-chart-value: 16%\"></span><span class=\"mp-chart__fill\" data-series=\"4\" style=\"--mp-chart-value: 9%\"></span><span class=\"mp-chart__fill\" data-series=\"5\" style=\"--mp-chart-value: 8%\"></span><span class=\"mp-chart__fill\" data-series=\"6\" style=\"--mp-chart-value: 7%\"></span></span><span class=\"mp-chart__value\">100%</span></li>\n  </ul>\n  <figcaption class=\"mp-chart__caption\">Shares of 3,214 learners. Legend order matches bar order.</figcaption>\n</figure>"
+          "html": "<figure class=\"mp-chart\" aria-labelledby=\"chart-palette-title\">\n  <div class=\"mp-chart__header\">\n    <p class=\"mp-chart__title\" id=\"chart-palette-title\">Sample visitors by region</p>\n    <ul class=\"mp-chart__legend\">\n      <li class=\"mp-chart__key\" data-series=\"1\">Sudeste</li>\n      <li class=\"mp-chart__key\" data-series=\"2\">Nordeste</li>\n      <li class=\"mp-chart__key\" data-series=\"3\">Sul</li>\n      <li class=\"mp-chart__key\" data-series=\"4\">Norte</li>\n      <li class=\"mp-chart__key\" data-series=\"5\">Centro-Oeste</li>\n      <li class=\"mp-chart__key\" data-series=\"6\">Exterior</li>\n    </ul>\n  </div>\n  <ul class=\"mp-chart__bars\">\n    <li class=\"mp-chart__row\"><span class=\"mp-chart__label\">2026</span><span class=\"mp-chart__track\"><span class=\"mp-chart__fill\" data-series=\"1\" style=\"--mp-chart-value: 38%\"></span><span class=\"mp-chart__fill\" data-series=\"2\" style=\"--mp-chart-value: 22%\"></span><span class=\"mp-chart__fill\" data-series=\"3\" style=\"--mp-chart-value: 16%\"></span><span class=\"mp-chart__fill\" data-series=\"4\" style=\"--mp-chart-value: 9%\"></span><span class=\"mp-chart__fill\" data-series=\"5\" style=\"--mp-chart-value: 8%\"></span><span class=\"mp-chart__fill\" data-series=\"6\" style=\"--mp-chart-value: 7%\"></span></span><span class=\"mp-chart__value\">100%</span></li>\n  </ul>\n  <figcaption class=\"mp-chart__caption\">Shares of 1,284 sample visitors. Legend order matches bar order.</figcaption>\n</figure>"
         }
       ]
     },
@@ -1822,7 +1849,7 @@
       "examples": [
         {
           "title": "Tones",
-          "html": "<div class=\"mp-stack\" data-gap=\"3\">\n  <div class=\"mp-alert\">\n    <svg class=\"mp-alert__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5M12 8h.01\"/></svg>\n    <div class=\"mp-alert__content\">\n      <p class=\"mp-alert__title\">Tokens are generated</p>\n      <p>Edit <code class=\"mp-code\">membrane.tokens.json</code>, never the CSS.</p>\n    </div>\n  </div>\n  <div class=\"mp-alert\" data-tone=\"success\">\n    <div class=\"mp-alert__content\">\n      <p class=\"mp-alert__title\">Every contrast check passes</p>\n      <p>Light and dark mode, including hover states.</p>\n    </div>\n  </div>\n  <div class=\"mp-alert\" data-tone=\"warning\">\n    <div class=\"mp-alert__content\">\n      <p class=\"mp-alert__title\">5 tokens are deprecated</p>\n      <p>They keep working until v3.0.0.</p>\n    </div>\n  </div>\n  <div class=\"mp-alert\" data-tone=\"error\" role=\"alert\">\n    <div class=\"mp-alert__content\">\n      <p class=\"mp-alert__title\">We couldn't save your draft</p>\n      <p>Your connection dropped. Nothing was lost — try again in a moment.</p>\n      <div class=\"mp-alert__actions\"><button class=\"mp-button\" type=\"button\" data-size=\"sm\" data-variant=\"secondary\">Try again</button></div>\n    </div>\n  </div>\n  <div class=\"mp-alert\" data-tone=\"human\">\n    <div class=\"mp-alert__content\">\n      <p class=\"mp-alert__title\">A note from the facilitator</p>\n      <p>Bring one real problem from your classroom. We'll build around it.</p>\n    </div>\n  </div>\n</div>"
+          "html": "<div class=\"mp-stack\" data-gap=\"3\">\n  <div class=\"mp-alert\">\n    <svg class=\"mp-alert__icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5M12 8h.01\"/></svg>\n    <div class=\"mp-alert__content\">\n      <p class=\"mp-alert__title\">Tokens are generated</p>\n      <p>Edit <code class=\"mp-code\">membrane.tokens.json</code>, never the CSS.</p>\n    </div>\n  </div>\n  <div class=\"mp-alert\" data-tone=\"success\">\n    <div class=\"mp-alert__content\">\n      <p class=\"mp-alert__title\">Every contrast check passes</p>\n      <p>Light and dark mode, including hover states.</p>\n    </div>\n  </div>\n  <div class=\"mp-alert\" data-tone=\"warning\">\n    <div class=\"mp-alert__content\">\n      <p class=\"mp-alert__title\">2 tokens are deprecated</p>\n      <p>They keep working until the next major version.</p>\n    </div>\n  </div>\n  <div class=\"mp-alert\" data-tone=\"error\" role=\"alert\">\n    <div class=\"mp-alert__content\">\n      <p class=\"mp-alert__title\">We couldn't save your draft</p>\n      <p>Your connection dropped. Nothing was lost — try again in a moment.</p>\n      <div class=\"mp-alert__actions\"><button class=\"mp-button\" type=\"button\" data-size=\"sm\" data-variant=\"secondary\">Try again</button></div>\n    </div>\n  </div>\n  <div class=\"mp-alert\" data-tone=\"human\">\n    <div class=\"mp-alert__content\">\n      <p class=\"mp-alert__title\">A note from the facilitator</p>\n      <p>Bring one real problem from your classroom. We'll build around it.</p>\n    </div>\n  </div>\n</div>"
         }
       ]
     },
@@ -2258,7 +2285,7 @@
       "examples": [
         {
           "title": "Confirmation dialog",
-          "html": "<button class=\"mp-button\" type=\"button\" data-variant=\"secondary\" commandfor=\"dialog-publish\" command=\"show-modal\">Publish workshop…</button>\n\n<dialog class=\"mp-dialog\" id=\"dialog-publish\" data-size=\"sm\" aria-labelledby=\"dialog-publish-title\" closedby=\"any\">\n  <div class=\"mp-dialog__header\">\n    <h2 class=\"mp-dialog__title\" id=\"dialog-publish-title\">Publish this workshop?</h2>\n    <button class=\"mp-button\" type=\"button\" data-variant=\"ghost\" data-size=\"sm\" data-icon-only aria-label=\"Close\" commandfor=\"dialog-publish\" command=\"close\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg>\n    </button>\n  </div>\n  <div class=\"mp-dialog__body\">\n    <p>It becomes visible to all 3,214 educators in the community, and they'll get an email invitation.</p>\n  </div>\n  <div class=\"mp-dialog__footer\">\n    <button class=\"mp-button\" type=\"button\" data-variant=\"ghost\" commandfor=\"dialog-publish\" command=\"close\">Not yet</button>\n    <button class=\"mp-button\" type=\"button\" commandfor=\"dialog-publish\" command=\"close\">Publish</button>\n  </div>\n</dialog>"
+          "html": "<button class=\"mp-button\" type=\"button\" data-variant=\"secondary\" commandfor=\"dialog-publish\" command=\"show-modal\">Publish workshop…</button>\n\n<dialog class=\"mp-dialog\" id=\"dialog-publish\" data-size=\"sm\" aria-labelledby=\"dialog-publish-title\" closedby=\"any\">\n  <div class=\"mp-dialog__header\">\n    <h2 class=\"mp-dialog__title\" id=\"dialog-publish-title\">Publish this workshop?</h2>\n    <button class=\"mp-button\" type=\"button\" data-variant=\"ghost\" data-size=\"sm\" data-icon-only aria-label=\"Close\" commandfor=\"dialog-publish\" command=\"close\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg>\n    </button>\n  </div>\n  <div class=\"mp-dialog__body\">\n    <p>It becomes visible to everyone in this sample community, and they'll get an email invitation.</p>\n  </div>\n  <div class=\"mp-dialog__footer\">\n    <button class=\"mp-button\" type=\"button\" data-variant=\"ghost\" commandfor=\"dialog-publish\" command=\"close\">Not yet</button>\n    <button class=\"mp-button\" type=\"button\" commandfor=\"dialog-publish\" command=\"close\">Publish</button>\n  </div>\n</dialog>"
         },
         {
           "title": "Large reading dialog",

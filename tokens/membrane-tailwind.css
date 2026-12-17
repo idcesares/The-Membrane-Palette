@@ -60,6 +60,8 @@
   --color-mp-human-bg: var(--color-human-bg);
   --color-mp-digital: var(--color-digital-text);
   --color-mp-digital-bg: var(--color-digital-bg);
+  --color-mp-passage-start: var(--color-passage-start);
+  --color-mp-passage-end: var(--color-passage-end);
   --color-mp-success: var(--color-success);
   --color-mp-success-text: var(--color-success-text);
   --color-mp-success-bg: var(--color-success-bg);

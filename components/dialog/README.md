@@ -31,7 +31,7 @@ The native `<dialog>` element opened with `showModal()` traps focus, makes the p
     </button>
   </div>
   <div class="mp-dialog__body">
-    <p>It becomes visible to all 3,214 educators in the community, and they'll get an email invitation.</p>
+    <p>It becomes visible to everyone in this sample community, and they'll get an email invitation.</p>
   </div>
   <div class="mp-dialog__footer">
     <button class="mp-button" type="button" data-variant="ghost" commandfor="dialog-publish" command="close">Not yet</button>

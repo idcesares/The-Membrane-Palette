@@ -72,7 +72,7 @@ The six series colors are a **validated categorical palette**, not picks: each l
 ```html
 <figure class="mp-chart" aria-labelledby="chart-palette-title">
   <div class="mp-chart__header">
-    <p class="mp-chart__title" id="chart-palette-title">Learners by region</p>
+    <p class="mp-chart__title" id="chart-palette-title">Sample visitors by region</p>
     <ul class="mp-chart__legend">
       <li class="mp-chart__key" data-series="1">Sudeste</li>
       <li class="mp-chart__key" data-series="2">Nordeste</li>
@@ -85,7 +85,7 @@ The six series colors are a **validated categorical palette**, not picks: each l
   <ul class="mp-chart__bars">
     <li class="mp-chart__row"><span class="mp-chart__label">2026</span><span class="mp-chart__track"><span class="mp-chart__fill" data-series="1" style="--mp-chart-value: 38%"></span><span class="mp-chart__fill" data-series="2" style="--mp-chart-value: 22%"></span><span class="mp-chart__fill" data-series="3" style="--mp-chart-value: 16%"></span><span class="mp-chart__fill" data-series="4" style="--mp-chart-value: 9%"></span><span class="mp-chart__fill" data-series="5" style="--mp-chart-value: 8%"></span><span class="mp-chart__fill" data-series="6" style="--mp-chart-value: 7%"></span></span><span class="mp-chart__value">100%</span></li>
   </ul>
-  <figcaption class="mp-chart__caption">Shares of 3,214 learners. Legend order matches bar order.</figcaption>
+  <figcaption class="mp-chart__caption">Shares of 1,284 sample visitors. Legend order matches bar order.</figcaption>
 </figure>
 ```
 

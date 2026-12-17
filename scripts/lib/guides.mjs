@@ -26,6 +26,25 @@ const guides = new Map([
   ["docs/accessibility/README.md", "accessibility"],
 ]);
 
+// The guides are English documents that quote Portuguese (observed writing,
+// bilingual examples, pt-BR bios). Mark each Portuguese paragraph, list item
+// or table cell with lang="pt-BR" (WCAG 3.1.2) so screen readers switch
+// pronunciation. Markdown escapes HTML, so the source cannot say it; a
+// block counts as Portuguese when its function words clearly outnumber
+// English ones.
+const PT_WORDS = /(?<!\p{L})(?:não|é|são|uma|para|com|que|como|isso|essa|esse|também|mas|sobre|da|das|dos|na|em|pela|pelo|você|gente|ainda|muito|porque|quando|onde|foi|está|estão|ser|ter|seu|sua|nos|entre|depois|mais|lado|atua|trabalhando|pra|dá|bom|dia|aulas|alguém|ouvir|vale)(?!\p{L})/giu;
+const EN_WORDS = /(?<!\p{L})(?:the|and|of|to|is|in|that|it|for|with|as|on|are|this|be|by|or|an)(?!\p{L})/giu;
+
+export function isPortuguese(html) {
+  const text = html.replace(/<[^>]+>/g, " ").replace(/\[redacted\]/g, " ");
+  const pt = (text.match(PT_WORDS) || []).length;
+  const en = (text.match(EN_WORDS) || []).length;
+  return pt >= 2 && pt > en * 1.5;
+}
+
+const markPortuguese = (html) => html.replace(/<(p|li|td)>([\s\S]*?)<\/\1>/g, (block, tag, inner) =>
+  isPortuguese(inner) ? `<${tag} lang="pt-BR">${inner}</${tag}>` : block);
+
 function destination(file) {
   return guides.has(file) ? `guides/${guides.get(file)}.html` : file;
 }
@@ -41,6 +60,19 @@ export function linkGuides(html) {
   );
 }
 
+// Drop source-only markup (HTML comments, horizontal rules, and the GitHub-only
+// <picture> previews the composition guide already links from its table).
+// Fenced code is left untouched: a comment or `---` there is part of the sample.
+export function prepareGuideSource(source) {
+  return source.replace(/\r\n/g, "\n")
+    .split(/(^```[^\n]*\n[\s\S]*?^```[^\n]*$)/m)
+    .map((part, i) => i % 2 ? part : part
+      .replace(/^<!--[\s\S]*?-->$/gm, "")
+      .replace(/^---$/gm, "")
+      .replace(/^### [^\n]+\n\n<picture>[\s\S]*?<\/picture>/gm, ""))
+    .join("");
+}
+
 function renderGuide(source, file) {
   const link = (href) => {
     if (/^https?:/.test(href)) return href;
@@ -50,16 +82,11 @@ function renderGuide(source, file) {
     const suffix = hash ? (guides.has(target) ? normalizeHash("#" + hash) : "#" + hash) : "";
     return "../" + destination(target) + suffix;
   };
-  // The composition guide already links to every preview in its table.
-  // Avoid printing the GitHub-only <picture> markup a second time.
-  const text = source.replace(/\r\n/g, "\n")
-    .replace(/^<!--[\s\S]*?-->$/gm, "")
-    .replace(/^---$/gm, "")
-    .replace(/^### [^\n]+\n\n<picture>[\s\S]*?<\/picture>/gm, "");
+  const text = prepareGuideSource(source);
   const title = escapeHtml(text.split("\n")[0].replace(/^# /, ""));
   const seenIds = new Map();
   const seenRegions = new Map();
-  const body = markdown(text, { link })
+  const body = markPortuguese(markdown(text, { link }))
     .replace(/id="(\d+)-(\d+)(?=-|")/g, 'id="$1$2')
     .replace(/id="(?=\d)/g, 'id="section-')
     .replace(/<(h[1-6]) id="([^"]+)">/g, (_, tag, id) => {

@@ -133,6 +133,26 @@
   .mp-text[data-tone="human"] { color: var(--color-human-text); }
   .mp-text[data-tone="digital"] { color: var(--color-digital-text); }
 
+  /* Passage: an inline detail worth a second look. The text keeps the
+     primary color; a stroke under it runs from the warm start to the precise
+     end. The words must carry the meaning; the stroke only draws the eye. */
+  .mp-text[data-tone="passage"] {
+    padding-block-end: 0.1em;
+    background-image: linear-gradient(to right, var(--color-passage-start), var(--color-passage-end));
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 100% var(--border-width-medium);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    color: var(--color-text-primary);
+  }
+
+  @media (forced-colors: active) {
+    .mp-text[data-tone="passage"] {
+      text-decoration: underline;
+    }
+  }
+
   /* Cap line length at the reading measure (65ch). */
   .mp-text[data-measure] {
     max-width: var(--measure);
@@ -1135,6 +1155,16 @@
     --mp-card-overline: var(--color-digital-text);
   }
 
+  /* Passage: a piece about what changes between two readings. A dotted
+     boundary in the arriving register; the overline and featured stripe
+     keep the warm start. */
+  .mp-card[data-tone="passage"] {
+    --mp-card-accent: var(--color-passage-start);
+    --mp-card-overline: var(--color-passage-start);
+
+    border: var(--border-width-medium) dotted var(--color-passage-end);
+  }
+
   .mp-card[data-variant="featured"] {
     --mp-card-padding: var(--space-8);
     --mp-card-shadow: var(--elevation-overlay);
@@ -1292,6 +1322,19 @@
     --mp-tag-fg: var(--color-digital-text);
   }
 
+  /* Passage: a topic that crosses registers. The boundary runs from the
+     warm start to the precise end; the label stays neutral. Forced colors
+     drop the gradient and draw the transparent border in CanvasText. */
+  .mp-tag[data-tone="passage"] {
+    --mp-tag-bg: var(--color-bg-primary);
+    --mp-tag-fg: var(--color-text-primary);
+
+    border: var(--border-width-thin) solid transparent;
+    background:
+      linear-gradient(var(--mp-tag-bg), var(--mp-tag-bg)) padding-box,
+      linear-gradient(to right, var(--color-passage-start), var(--color-passage-end)) border-box;
+  }
+
   a.mp-tag,
   button.mp-tag {
     cursor: pointer;
@@ -1444,6 +1487,20 @@
     margin: var(--space-8) 0;
     padding-inline-start: var(--space-6);
     border-inline-start: var(--border-width-thick) solid var(--color-action-primary);
+  }
+
+  /* Passage: a line beside its translation or its earlier version. The
+     rule runs from the warm start to the precise end. Forced colors keep the
+     solid fallback border. */
+  .mp-quote[data-tone="passage"] {
+    border-inline-start-color: var(--color-passage-start);
+    border-image: linear-gradient(to bottom, var(--color-passage-start), var(--color-passage-end)) 1;
+  }
+
+  @media (forced-colors: active) {
+    .mp-quote[data-tone="passage"] {
+      border-image: none;
+    }
   }
 
   .mp-quote__text {

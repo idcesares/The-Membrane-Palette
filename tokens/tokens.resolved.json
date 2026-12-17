@@ -62,6 +62,8 @@
       "--color-human-bg": "rgba(179, 85, 48, 0.1)",
       "--color-digital-text": "#145C56",
       "--color-digital-bg": "rgba(27, 117, 109, 0.1)",
+      "--color-passage-start": "#944425",
+      "--color-passage-end": "#145C56",
       "--color-info-text": "#145C56",
       "--color-success-bg": "rgba(90, 138, 110, 0.1)",
       "--color-warning-bg": "rgba(212, 154, 58, 0.1)",
@@ -155,6 +157,8 @@
       "--color-human-bg": "rgba(212, 114, 79, 0.1)",
       "--color-digital-text": "#3AAFA8",
       "--color-digital-bg": "rgba(58, 175, 168, 0.1)",
+      "--color-passage-start": "#E08A6A",
+      "--color-passage-end": "#3AAFA8",
       "--color-info-text": "#3AAFA8",
       "--color-success-bg": "rgba(111, 191, 138, 0.1)",
       "--color-warning-bg": "rgba(232, 180, 74, 0.1)",
@@ -470,6 +474,16 @@
       "type": "tint",
       "description": "Digital-register wash. Pair with digital-text."
     },
+    "--color-passage-start": {
+      "path": "color.semantic.passage-start",
+      "type": "color",
+      "description": "Passage register, where a crossing begins: the warm end of a boundary, stripe or underline. Same values as human-text, so it also holds ≥4.5:1 as text on page and card surfaces."
+    },
+    "--color-passage-end": {
+      "path": "color.semantic.passage-end",
+      "type": "color",
+      "description": "Passage register, where a crossing arrives: the precise end of a boundary, stripe or underline. Same values as digital-text, ≥4.5:1 on page and card surfaces."
+    },
     "--color-info-text": {
       "path": "color.semantic.info-text",
       "type": "color",
@@ -704,41 +718,6 @@
       "path": "text.code",
       "type": "cssValue",
       "css": "clamp(0.875rem, 0.25vw + 0.8rem, 0.9375rem)"
-    },
-    "--text-sm": {
-      "path": "text.sm",
-      "type": "cssValue",
-      "description": "Compatibility alias.",
-      "deprecated": "Use --text-small. Two names for one size makes generated code inconsistent; removal no earlier than v3.0.0.",
-      "css": "var(--text-small)"
-    },
-    "--text-base": {
-      "path": "text.base",
-      "type": "cssValue",
-      "description": "Compatibility alias.",
-      "deprecated": "Use --text-body. Removal no earlier than v3.0.0.",
-      "css": "var(--text-body)"
-    },
-    "--text-md": {
-      "path": "text.md",
-      "type": "cssValue",
-      "description": "Compatibility alias.",
-      "deprecated": "Use --text-h4. Removal no earlier than v3.0.0.",
-      "css": "var(--text-h4)"
-    },
-    "--text-lg": {
-      "path": "text.lg",
-      "type": "cssValue",
-      "description": "Compatibility alias.",
-      "deprecated": "Use --text-h3. Removal no earlier than v3.0.0.",
-      "css": "var(--text-h3)"
-    },
-    "--text-xl": {
-      "path": "text.xl",
-      "type": "cssValue",
-      "description": "Compatibility alias.",
-      "deprecated": "Use --text-h2. Removal no earlier than v3.0.0.",
-      "css": "var(--text-h2)"
     },
     "--leading-display": {
       "path": "leading.display",

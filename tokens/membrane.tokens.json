@@ -78,6 +78,8 @@
       "human-bg":         { "$type": "tint", "$value": { "light": "{color.primitive.terracotta}", "dark": "{color.primitive.terracotta-light}", "amount": 0.10 }, "$description": "Human-register wash for tags, avatars, callouts. Pair with human-text." },
       "digital-text":     { "$type": "color", "$value": "{color.primitive.teal-dark}", "$extensions": { "mode": { "dark": "{color.primitive.teal-light}" } }, "$description": "Digital-register text: tech-stack tags, code-adjacent labels. ≥4.5:1 on page, card, and digital-bg surfaces." },
       "digital-bg":       { "$type": "tint", "$value": { "light": "{color.primitive.teal}", "dark": "{color.primitive.teal-light}", "amount": 0.10 }, "$description": "Digital-register wash. Pair with digital-text." },
+      "passage-start":    { "$type": "color", "$value": "{color.primitive.terracotta-dark}", "$extensions": { "mode": { "dark": "#E08A6A" } }, "$description": "Passage register, where a crossing begins: the warm end of a boundary, stripe or underline. Same values as human-text, so it also holds ≥4.5:1 as text on page and card surfaces." },
+      "passage-end":      { "$type": "color", "$value": "{color.primitive.teal-dark}", "$extensions": { "mode": { "dark": "{color.primitive.teal-light}" } }, "$description": "Passage register, where a crossing arrives: the precise end of a boundary, stripe or underline. Same values as digital-text, ≥4.5:1 on page and card surfaces." },
       "info-text":        { "$type": "color", "$value": "{color.primitive.teal-dark}", "$extensions": { "mode": { "dark": "{color.primitive.teal-light}" } }, "$description": "Informational body text (4.5:1 on page, card, and info-bg)." },
       "success-bg":       { "$type": "tint", "$value": { "light": "{color.primitive.sage}", "dark": "{color.primitive.sage-light}", "amount": 0.10 }, "$description": "Success surface for alerts and badges. Pair with success-text." },
       "warning-bg":       { "$type": "tint", "$value": { "light": "{color.primitive.amber}", "dark": "{color.primitive.amber-light}", "amount": 0.10 }, "$description": "Warning surface. Pair with warning-text." },
@@ -157,12 +159,7 @@
     "body":    { "$type": "cssValue", "$value": "clamp(1rem, 0.25vw + 0.9rem, 1.0625rem)" },
     "small":   { "$type": "cssValue", "$value": "0.875rem" },
     "xs":      { "$type": "cssValue", "$value": "0.75rem" },
-    "code":    { "$type": "cssValue", "$value": "clamp(0.875rem, 0.25vw + 0.8rem, 0.9375rem)" },
-    "sm":      { "$type": "cssValue", "$value": "{text.small}", "$description": "Compatibility alias.", "$deprecated": "Use --text-small. Two names for one size makes generated code inconsistent; removal no earlier than v3.0.0." },
-    "base":    { "$type": "cssValue", "$value": "{text.body}", "$description": "Compatibility alias.", "$deprecated": "Use --text-body. Removal no earlier than v3.0.0." },
-    "md":      { "$type": "cssValue", "$value": "{text.h4}", "$description": "Compatibility alias.", "$deprecated": "Use --text-h4. Removal no earlier than v3.0.0." },
-    "lg":      { "$type": "cssValue", "$value": "{text.h3}", "$description": "Compatibility alias.", "$deprecated": "Use --text-h3. Removal no earlier than v3.0.0." },
-    "xl":      { "$type": "cssValue", "$value": "{text.h2}", "$description": "Compatibility alias.", "$deprecated": "Use --text-h2. Removal no earlier than v3.0.0." }
+    "code":    { "$type": "cssValue", "$value": "clamp(0.875rem, 0.25vw + 0.8rem, 0.9375rem)" }
   },
 
   "leading": {

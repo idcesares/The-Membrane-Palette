@@ -22,6 +22,20 @@ Quotes are the human register at its most literal: Fraunces italic, terracotta r
 </figure>
 ```
 
+### Passage
+
+```html
+<figure class="mp-quote" data-tone="passage">
+  <blockquote class="mp-quote__text">
+    <p lang="pt-BR">Do lado de dentro do vidro, a rua continuava.</p>
+    <p>The street went on inside the glass.</p>
+  </blockquote>
+  <figcaption class="mp-quote__source">An illustrative caption, in Portuguese and English</figcaption>
+</figure>
+```
+
+The passage tone sets a line beside its translation or an earlier version of itself. The rule runs from terracotta to teal; mark each language with `lang`. The pair above is illustrative.
+
 ### Pull quote
 
 ```html
@@ -52,7 +66,8 @@ _Generated from `quote.css` by `npm run build:components` — do not edit this s
 
 | Attribute | Values |
 |---|---|
+| `data-tone` | `passage` |
 | `data-variant` | `pull` |
 
-**Design tokens consumed** — `--border-width-thick` `--color-action-primary` `--color-human-text` `--color-text-primary` `--color-text-secondary` `--container-sm` `--font-sans` `--font-serif` `--leading-body-lg` `--leading-heading` `--leading-small` `--space-12` `--space-3` `--space-6` `--space-8` `--text-body-lg` `--text-h2` `--text-small` `--tracking-heading` `--weight-medium` `--weight-regular` `--weight-semibold`
+**Design tokens consumed** — `--border-width-thick` `--color-action-primary` `--color-human-text` `--color-passage-end` `--color-passage-start` `--color-text-primary` `--color-text-secondary` `--container-sm` `--font-sans` `--font-serif` `--leading-body-lg` `--leading-heading` `--leading-small` `--space-12` `--space-3` `--space-6` `--space-8` `--text-body-lg` `--text-h2` `--text-small` `--tracking-heading` `--weight-medium` `--weight-regular` `--weight-semibold`
 <!-- /GENERATED:API -->

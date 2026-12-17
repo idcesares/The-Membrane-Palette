@@ -124,9 +124,11 @@
 <h3 id="guide-showing-a-toast">Showing a toast</h3>
 <p><code>components/membrane.js</code> exposes one function and one declarative hook:</p>
 <figure class="mp-code-block" data-theme="dark"><pre tabindex="0"><code>MembranePalette.toast({ title: &#39;Draft saved&#39;, body: &#39;Last edit 2 minutes ago.&#39;, tone: &#39;success&#39; });
-// options: title (required), body, tone: &#39;info&#39; | &#39;success&#39; | &#39;warning&#39; | &#39;error&#39;, timeout (ms; 0 = stays)
+// options: title (required), body, tone: &#39;info&#39; | &#39;success&#39; | &#39;warning&#39; | &#39;error&#39;, timeout (ms; 0 = stays),
+//          closeLabel (accessible name of the × button)
 
 &lt;button class=&quot;mp-button&quot; data-mp-toast=&quot;Link copied&quot; data-mp-toast-tone=&quot;success&quot;&gt;Copy link&lt;/button&gt;</code></pre></figure>
+<p>The dismiss button is named &quot;Fechar&quot; when the page (or, for a <code>data-mp-toast</code> button, the trigger&#39;s nearest <code>lang</code>) is Portuguese and &quot;Dismiss&quot; otherwise. For any other language or wording, pass <code>closeLabel</code> or set <code>data-mp-toast-close-label</code> on the trigger.</p>
 <p>It creates the <code>.mp-toast-region</code> live region on first use. Toasts stay 6 seconds (longer while hovered or focused); <strong>errors stay until dismissed</strong>, so nobody misses them. They enter with <code>--transition-enter</code> and leave with the faster <code>--transition-exit</code> — <code>membrane.js</code> sets the runtime-only <code>data-leaving</code> attribute during the exit; never author it.</p>
 <h3 id="guide-accessibility">Accessibility</h3>
 <ul><li>The region is a polite live region; error toasts use <code>role=&quot;alert&quot;</code>.</li><li>Toasts never take focus. Errors persist until dismissed; others pause their timer while hovered or focused (WCAG 2.2.1).</li><li>The close button needs <code>aria-label=&quot;Dismiss&quot;</code>; it&#39;s 36px, above the 24px minimum.</li><li>Don&#39;t put the only route to an action in a toast — it may be gone before someone reaches it.</li></ul>

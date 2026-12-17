@@ -21,10 +21,10 @@ Never infer biography from examples. If a requested personal claim is not suppor
 
 ```bash
 npm run build:tokens      # Regenerate tokens/design-tokens.css, base.css, membrane-tailwind.css, tokens.resolved.json, fonts/fonts.css and the spec/showcase token tables; runs the WCAG contrast gate (every `GATE` pair × light/dark) and aborts on failure
-npm run build:components  # Lint components + README examples + pattern pages + @media widths against the breakpoint scale, run the component-token contrast gate (COMPONENT_GATE × variants × light/dark), then write components/membrane-components.css, membrane.css, components/manifest.json, components/membrane.d.ts, tokens/tokens.mjs + tokens.d.mts, llms.txt, the README API sections and the showcase gallery; then scripts/build-reference.mjs writes reference/*.html
+npm run build:components  # Lint components + README examples + pattern pages + @media widths against the breakpoint scale, require every data-mp-* hook membrane.js reads to be documented in a README, run the component-token contrast gate (COMPONENT_GATE × variants × light/dark), then write components/membrane-components.css, membrane.css, components/manifest.json, components/membrane.d.ts, tokens/tokens.mjs + tokens.d.mts, llms.txt, the README API sections and the showcase gallery; then scripts/build-reference.mjs writes reference/*.html
 npm run build:system      # Tokens, original visual assets, then components — run after source changes
 npm run build             # Cloudflare build: build:system, then assembles dist/ (adds llms-full.txt)
-npm run check:verbal      # Validate Verbal System v2 authorities, factuality boundaries and obsolete identity semantics
+npm run check:verbal      # Validate Verbal System v2 authorities, the single membrane definition, factuality boundaries and obsolete identity semantics; scans the showcase, every component README, examples and figures for Isaac's name beside an offering or metric
 npm run test:build        # Check color/token, contrast-gate and breakpoint build failures using temporary fixtures, and the CDN surface (every jsDelivr link, url() and export names a git-tracked file — `git add` new generated files before running it)
 npm test                  # Build, html-validate dist/, type-check membrane.d.ts, serve dist/, run Playwright in Chromium/Firefox/WebKit: axe-core on every page in both themes, phone-width overflow, link integrity + self-containment, keyboard/focus/ARIA, motion (full/reduced/touch)
 npm run test:visual       # Pixel baselines of every gallery example, light + dark. Canonical only inside mcr.microsoft.com/playwright:v1.56.1-noble (CI's `visual` job). After an INTENDED visual change, commit the baselines CI uploads as the `visual-baselines` artifact, or record them in that image (command in tests/visual.spec.mjs)
@@ -73,13 +73,14 @@ Distribution: consumers link `membrane.css` (or the split files) from jsDelivr. 
 
 ## Design System Core Concepts
 
-**The Membrane Palette** — the central metaphor organizing all design decisions:
+**The Membrane Palette** — the membrane is the passage between what Isaac notices and what someone else can experience for themselves ([`docs/VISION.md`](docs/VISION.md)). It organizes all design decisions:
 
 | Register | Role | Colors |
 |---|---|---|
 | Human | Warm, expressive, tactile | Terracotta `#B35530`, Amber, Burgundy |
-| The Membrane | Translation zone (canvas) | Warm Cream `#FAF6EE`, Warm Gray |
+| The Membrane | The canvas both registers share | Warm Cream `#FAF6EE`, Warm Gray |
 | Digital | Precision, depth, code | Deep Teal `#1B756D`, Charcoal `#1A1B1F` (Steel Blue exists only as chart color `--color-chart-5`) |
+| Passage | The crossing: where one reading becomes another (`data-tone="passage"` on tag, card, text, quote) | No new hue: a boundary from `--color-passage-start` (terracotta) to `--color-passage-end` (teal), neutral text |
 
 **Typography:** self-hosted (`fonts/`), each with a metric-matched `"<Family> Fallback"` face in the font stack.
 - `Fraunces` (variable serif) = human/heading register
@@ -90,7 +91,7 @@ Distribution: consumers link `membrane.css` (or the split files) from jsDelivr. 
 
 **Shadows:** Warm-tinted in light mode via `light-dark()`, never pure black
 
-**Dark mode:** `light-dark()` on every semantic token, driven by `color-scheme: light dark` on `:root`. Manual override via `[data-theme="dark"|"light"]` attribute (works on any subtree — pair with `.mp-surface`) (the legacy `.theme-dark` class still works but is deprecated: never generate it). Primitives (`--color-terracotta`, etc.) are immutable — never redefine them inside a theme override; only semantic tokens (`--color-action-primary`, `--color-focus`, etc.) theme.
+**Dark mode:** `light-dark()` on every semantic token, driven by `color-scheme: light dark` on `:root`. Manual override via `[data-theme="dark"|"light"]` attribute (works on any subtree — pair with `.mp-surface`) (the legacy `.theme-dark` class was removed in v3.0: never generate it). Primitives (`--color-terracotta`, etc.) are immutable — never redefine them inside a theme override; only semantic tokens (`--color-action-primary`, `--color-focus`, etc.) theme.
 
 **Controls:** `--size-control-sm/md/lg` = 36/44/52px; `--size-touch-target` = 44px. Compact controls grow to 44px on coarse pointers.
 

@@ -11,6 +11,9 @@ const cls: MpClass = "mp-combobox__option";
 const token: MpToken = "--color-text-primary";
 const style: MpStyle = { "--mp-button-bg": "var(--color-action-secondary)" };
 window.MembranePalette?.toast({ title: "Saved", tone: "success" });
+window.MembranePalette?.toast({ title: "Salvo", closeLabel: "Fechar" });
+const passageTag: MpAttrs<"tag"> = { "data-tone": "passage" };
+const passageToken: MpToken = "--color-passage-start";
 
 // @ts-expect-error — "primary" is the default: the CSS has no such value
 const bad: MpAttrs<"button"> = { "data-variant": "primary" };
@@ -18,10 +21,12 @@ const bad: MpAttrs<"button"> = { "data-variant": "primary" };
 const badBool: MpAttrs<"button"> = { "data-icon-only": false };
 // @ts-expect-error — Tier 1 primitives are not public tokens
 const prim: MpToken = "--color-terracotta";
-// @ts-expect-error — deprecated alias
+// @ts-expect-error — text alias removed in 3.0
 const dep: MpToken = "--text-sm";
 // @ts-expect-error — no such class
 const typo: MpClass = "mp-buton";
+// @ts-expect-error — passage is not a status: badges don't accept it
+const passageBadge: MpAttrs<"badge"> = { "data-tone": "passage" };
 // @ts-expect-error — toast tone is a closed set
 window.MembranePalette?.toast({ title: "x", tone: "danger" });
 

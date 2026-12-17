@@ -177,8 +177,8 @@
      Tier 2 semantic tokens via light-dark().
    - Dark mode follows the OS via `color-scheme: light dark`.
      Manual override: set data-theme="dark" | "light" on any
-     element. (.theme-dark still works but is deprecated: removal
-     in v3.0.0; use data-theme="dark".)
+     element. (The legacy .theme-dark class was removed in
+     v3.0.0.)
    - Colors are emitted as OKLCH (round-trip-verified against
      the sRGB source values); derived tints use color-mix().
    - This file is pure custom properties + color-scheme wiring.
@@ -266,6 +266,8 @@
     --color-human-bg:                color-mix(in srgb, light-dark(var(--color-terracotta), var(--color-terracotta-light)) 10%, transparent);
     --color-digital-text:            light-dark(var(--color-teal-dark), var(--color-teal-light));
     --color-digital-bg:              color-mix(in srgb, light-dark(var(--color-teal), var(--color-teal-light)) 10%, transparent);
+    --color-passage-start:           light-dark(var(--color-terracotta-dark), oklch(71.6284% 0.11483 41.071));  /* #E08A6A */
+    --color-passage-end:             light-dark(var(--color-teal-dark), var(--color-teal-light));
     --color-info-text:               light-dark(var(--color-teal-dark), var(--color-teal-light));
     --color-success-bg:              color-mix(in srgb, light-dark(var(--color-sage), var(--color-sage-light)) 10%, transparent);
     --color-warning-bg:              color-mix(in srgb, light-dark(var(--color-amber), var(--color-amber-light)) 10%, transparent);
@@ -341,16 +343,6 @@
     --text-small:    0.875rem;
     --text-xs:       0.75rem;
     --text-code:     clamp(0.875rem, 0.25vw + 0.8rem, 0.9375rem);
-    /* @deprecated --text-sm — Use --text-small. Two names for one size makes generated code inconsistent; removal no earlier than v3.0.0. */
-    --text-sm:       var(--text-small);
-    /* @deprecated --text-base — Use --text-body. Removal no earlier than v3.0.0. */
-    --text-base:     var(--text-body);
-    /* @deprecated --text-md — Use --text-h4. Removal no earlier than v3.0.0. */
-    --text-md:       var(--text-h4);
-    /* @deprecated --text-lg — Use --text-h3. Removal no earlier than v3.0.0. */
-    --text-lg:       var(--text-h3);
-    /* @deprecated --text-xl — Use --text-h2. Removal no earlier than v3.0.0. */
-    --text-xl:       var(--text-h2);
 
     /* --------------------------------------------------------
        10. TYPOGRAPHY — Line Height
@@ -527,8 +519,7 @@
 
   /* Manual theme override — works on :root or any subtree. */
   [data-theme="light"] { color-scheme: light; }
-  [data-theme="dark"],
-  .theme-dark { color-scheme: dark; } /* @deprecated .theme-dark: use [data-theme="dark"]; removal in v3.0.0 */
+  [data-theme="dark"] { color-scheme: dark; }
 
   /* ===========================================================
      REDUCED MOTION — token-level fallbacks (pure custom props;
@@ -656,7 +647,7 @@
      =========================================================== */
 
   @media print {
-    :where(:root, [data-theme], .theme-dark) {
+    :where(:root, [data-theme]) {
       color-scheme: light;
     }
 
@@ -891,6 +882,26 @@
   .mp-text[data-tone="subtle"] { color: var(--color-text-tertiary); }
   .mp-text[data-tone="human"] { color: var(--color-human-text); }
   .mp-text[data-tone="digital"] { color: var(--color-digital-text); }
+
+  /* Passage: an inline detail worth a second look. The text keeps the
+     primary color; a stroke under it runs from the warm start to the precise
+     end. The words must carry the meaning; the stroke only draws the eye. */
+  .mp-text[data-tone="passage"] {
+    padding-block-end: 0.1em;
+    background-image: linear-gradient(to right, var(--color-passage-start), var(--color-passage-end));
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 100% var(--border-width-medium);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    color: var(--color-text-primary);
+  }
+
+  @media (forced-colors: active) {
+    .mp-text[data-tone="passage"] {
+      text-decoration: underline;
+    }
+  }
 
   /* Cap line length at the reading measure (65ch). */
   .mp-text[data-measure] {
@@ -1894,6 +1905,16 @@
     --mp-card-overline: var(--color-digital-text);
   }
 
+  /* Passage: a piece about what changes between two readings. A dotted
+     boundary in the arriving register; the overline and featured stripe
+     keep the warm start. */
+  .mp-card[data-tone="passage"] {
+    --mp-card-accent: var(--color-passage-start);
+    --mp-card-overline: var(--color-passage-start);
+
+    border: var(--border-width-medium) dotted var(--color-passage-end);
+  }
+
   .mp-card[data-variant="featured"] {
     --mp-card-padding: var(--space-8);
     --mp-card-shadow: var(--elevation-overlay);
@@ -2051,6 +2072,19 @@
     --mp-tag-fg: var(--color-digital-text);
   }
 
+  /* Passage: a topic that crosses registers. The boundary runs from the
+     warm start to the precise end; the label stays neutral. Forced colors
+     drop the gradient and draw the transparent border in CanvasText. */
+  .mp-tag[data-tone="passage"] {
+    --mp-tag-bg: var(--color-bg-primary);
+    --mp-tag-fg: var(--color-text-primary);
+
+    border: var(--border-width-thin) solid transparent;
+    background:
+      linear-gradient(var(--mp-tag-bg), var(--mp-tag-bg)) padding-box,
+      linear-gradient(to right, var(--color-passage-start), var(--color-passage-end)) border-box;
+  }
+
   a.mp-tag,
   button.mp-tag {
     cursor: pointer;
@@ -2203,6 +2237,20 @@
     margin: var(--space-8) 0;
     padding-inline-start: var(--space-6);
     border-inline-start: var(--border-width-thick) solid var(--color-action-primary);
+  }
+
+  /* Passage: a line beside its translation or its earlier version. The
+     rule runs from the warm start to the precise end. Forced colors keep the
+     solid fallback border. */
+  .mp-quote[data-tone="passage"] {
+    border-inline-start-color: var(--color-passage-start);
+    border-image: linear-gradient(to bottom, var(--color-passage-start), var(--color-passage-end)) 1;
+  }
+
+  @media (forced-colors: active) {
+    .mp-quote[data-tone="passage"] {
+      border-image: none;
+    }
   }
 
   .mp-quote__text {

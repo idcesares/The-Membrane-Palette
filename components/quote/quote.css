@@ -8,6 +8,20 @@
   border-inline-start: var(--border-width-thick) solid var(--color-action-primary);
 }
 
+/* Passage: a line beside its translation or its earlier version. The
+   rule runs from the warm start to the precise end. Forced colors keep the
+   solid fallback border. */
+.mp-quote[data-tone="passage"] {
+  border-inline-start-color: var(--color-passage-start);
+  border-image: linear-gradient(to bottom, var(--color-passage-start), var(--color-passage-end)) 1;
+}
+
+@media (forced-colors: active) {
+  .mp-quote[data-tone="passage"] {
+    border-image: none;
+  }
+}
+
 .mp-quote__text {
   margin: 0;
   color: var(--color-text-primary);

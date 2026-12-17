@@ -24,7 +24,7 @@ const cases = [
   ["unknown tokens", "color: var(--color-does-not-exist)", /neither a design token/],
   ["whitespace around unknown tokens", "color: var( --color-does-not-exist )", /neither a design token/],
   ["palette primitives", "color: var(--color-terracotta)", /Tier 1 primitive/],
-  ["deprecated tokens", "font-size: var(--text-sm)", /deprecated/],
+  ["text aliases removed in v3", "font-size: var(--text-sm)", /neither a design token/],
   ["token redefinitions", "--color-text-primary: var(--color-text-secondary)", /design tokens are only defined/],
 ];
 
@@ -40,7 +40,7 @@ for (const [name, declaration, diagnostic] of cases) {
 
 test("component build accepts semantic tokens, geometry and declared local knobs", async () => {
   await writeFile(path.join(fixture, "examples", "fixture.css"), `
-    /* Comments may describe #fff, rgb() or deprecated var(--text-sm). */
+    /* Comments may describe #fff, rgb() or the removed var(--text-sm). */
     .composition-fixture {
       --composition-ink: var(--color-text-primary);
       --mp-card-padding: var(--space-6);

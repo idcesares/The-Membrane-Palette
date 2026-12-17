@@ -73,3 +73,36 @@ test("the gallery and reference have direct links to individual components", asy
   await page.locator("#component-button").getByRole("link", { name: "Reference for Button" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Button");
 });
+
+test("the reader decides what the map keeps and the summary follows", async ({ page }) => {
+  const walk = page.locator("#drawings");
+  const summary = page.locator("#walk-summary");
+  const puddleOnMap = walk.locator('.walk__kept[data-detail="puddle"]').first();
+  const puddleLeftOut = walk.locator('.walk__left-out[data-detail="puddle"]');
+  await expect(summary).toHaveAttribute("aria-live", "polite");
+  await expect(puddleOnMap).toBeHidden();
+  await expect(puddleLeftOut).toBeVisible();
+
+  const puddle = walk.getByRole("checkbox", { name: "The puddle by the first bend" });
+  await puddle.focus();
+  await page.keyboard.press("Space");
+  await expect(summary).toHaveText("The map keeps the puddle. The bench and the tree’s shadow stay only in the drawing.");
+  await expect(puddleOnMap).toBeVisible();
+  await expect(puddleLeftOut).toBeHidden();
+
+  await walk.getByRole("checkbox", { name: "The bench halfway" }).check();
+  await walk.getByRole("checkbox", { name: "The tree’s shadow near the end" }).check();
+  await expect(summary).toContainText("The map keeps all three details.");
+
+  await puddle.uncheck();
+  await expect(summary).toHaveText("The map keeps the bench and the tree’s shadow. The puddle stays only in the drawing.");
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the drawing sequence still says what the map leaves out", async ({ page }) => {
+    await expect(page.locator(".walk__keep")).toBeHidden();
+    await expect(page.locator("#walk-summary")).toHaveText("Only the original drawing shows the puddle by the first bend, the bench and the tree’s shadow.");
+  });
+});

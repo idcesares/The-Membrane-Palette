@@ -16,10 +16,13 @@ Toasts confirm an action that already happened ("Draft saved", "Link copied"). T
 
 ```text
 MembranePalette.toast({ title: 'Draft saved', body: 'Last edit 2 minutes ago.', tone: 'success' });
-// options: title (required), body, tone: 'info' | 'success' | 'warning' | 'error', timeout (ms; 0 = stays)
+// options: title (required), body, tone: 'info' | 'success' | 'warning' | 'error', timeout (ms; 0 = stays),
+//          closeLabel (accessible name of the × button)
 
 <button class="mp-button" data-mp-toast="Link copied" data-mp-toast-tone="success">Copy link</button>
 ```
+
+The dismiss button is named "Fechar" when the page (or, for a `data-mp-toast` button, the trigger's nearest `lang`) is Portuguese and "Dismiss" otherwise. For any other language or wording, pass `closeLabel` or set `data-mp-toast-close-label` on the trigger.
 
 It creates the `.mp-toast-region` live region on first use. Toasts stay 6 seconds (longer while hovered or focused); **errors stay until dismissed**, so nobody misses them. They enter with `--transition-enter` and leave with the faster `--transition-exit` — `membrane.js` sets the runtime-only `data-leaving` attribute during the exit; never author it.
 

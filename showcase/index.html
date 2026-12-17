@@ -146,7 +146,7 @@
           <p class="hero__lede">Isaac D’Césares’ design system for writing, images and software.</p>
           <p class="hero__detail">In a drawing of a familiar walk, there’s a puddle by the first bend. Does it make it onto the map?</p>
           <div class="mp-cluster">
-            <a tabindex="0" class="mp-button" href="#drawings">Compare the drawings</a>
+            <a tabindex="0" class="mp-button" href="#drawings">Decide what the map keeps</a>
             <a tabindex="0" class="mp-link" href="#artwork">Explore artwork and motion</a>
           </div>
         </div>
@@ -177,8 +177,16 @@
 
     <section class="mp-container mp-stack walk" data-gap="6" id="drawings" aria-labelledby="walk-title">
       <h2 class="type-h2" id="walk-title">From a drawing to a map</h2>
-      <p class="mp-text" data-measure>In <i>Passage</i>, a freehand line meets a grid. Here’s what happens when the line traces a walk.</p>
-      <!-- The three drawings from examples/social-kit.html#stories, with the comparison in text below. -->
+      <p class="mp-text" data-measure>In <i>Passage</i>, a freehand line meets a grid. Here’s what happens when the line traces a walk. The drawing notices three things along the way. The map keeps only what you choose.</p>
+      <!-- The drawings from examples/social-kit.html#stories, with the bench and the tree added along the walk. The consequence is stated in text below; the SVGs are decorative. -->
+      <fieldset class="walk__keep" hidden>
+        <legend class="type-label">Keep on the map</legend>
+        <div class="mp-cluster" data-gap="6">
+          <label class="mp-choice"><input class="mp-checkbox" type="checkbox" name="walk-keep" value="puddle"> The puddle by the first bend</label>
+          <label class="mp-choice"><input class="mp-checkbox" type="checkbox" name="walk-keep" value="bench"> The bench halfway</label>
+          <label class="mp-choice"><input class="mp-checkbox" type="checkbox" name="walk-keep" value="tree"> The tree’s shadow near the end</label>
+        </div>
+      </fieldset>
       <div class="walk__sequence">
           <figure>
             <figcaption class="type-h3">Draw.</figcaption>
@@ -186,15 +194,26 @@
               <path class="social-wash" d="M14 249C82 128 212 211 322 111S549 19 693 78c116 48 187 156 150 239-41 90-148 23-272 24S442 419 288 394 0 349 14 249Z"/>
               <path class="social-gesture" d="M77 303c74-27 138-115 219-111 63 3 117 81 173 38 47-36 62-94 126-113 52-15 107 18 201 0"/>
               <path class="social-detail" d="M272 116c45-21 90-6 101 22 9 26-42 39-71 34-39-6-74-36-30-56Zm15 22c13-8 26-10 44-7"/>
+              <path class="social-detail" d="M436 300h68M436 312h68M444 312v16M496 312v16"/>
+              <path class="social-detail" d="M700 196v-26"/><circle class="social-detail" cx="700" cy="152" r="20"/><ellipse class="social-detail" cx="728" cy="204" rx="38" ry="9"/>
               <circle class="social-anchor" cx="77" cy="303" r="12"/><circle class="social-anchor" cx="796" cy="117" r="12"/>
             </svg>
           </figure>
           <figure>
             <figcaption class="type-h3">Translate.</figcaption>
             <svg viewBox="0 0 880 410" aria-hidden="true">
+              <defs>
+                <linearGradient id="walk-passage" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" class="walk__passage-start"/>
+                  <stop offset="1" class="walk__passage-end"/>
+                </linearGradient>
+              </defs>
               <path class="social-grid" d="M29 57h822M29 117h822M29 179h822M29 241h822M29 303h822M29 365h822M77 24v362m144-362v362M365 24v362m144-362v362M653 24v362M796 24v362"/>
               <path class="social-route" d="M77 303h144v-62h288V117h287"/>
               <circle class="social-node" cx="221" cy="241" r="9"/><circle class="social-node" cx="509" cy="117" r="9"/>
+              <rect class="walk__kept" data-detail="puddle" x="347" y="99" width="36" height="36"/>
+              <rect class="walk__kept" data-detail="bench" x="491" y="285" width="36" height="36"/>
+              <rect class="walk__kept" data-detail="tree" x="635" y="161" width="36" height="36"/>
               <circle class="social-anchor" cx="77" cy="303" r="12"/><circle class="social-anchor" cx="796" cy="117" r="12"/>
             </svg>
           </figure>
@@ -205,13 +224,23 @@
               <path class="social-route" d="M77 303h144v-62h288V117h287"/>
               <path class="social-gesture" d="M77 303c74-27 138-115 219-111 63 3 117 81 173 38 47-36 62-94 126-113 52-15 107 18 201 0"/>
               <path class="social-detail" d="M272 116c45-21 90-6 101 22 9 26-42 39-71 34-39-6-74-36-30-56Zm15 22c13-8 26-10 44-7"/>
-              <circle class="social-annotation" cx="319" cy="139" r="82"/>
+              <path class="social-detail" d="M436 300h68M436 312h68M444 312v16M496 312v16"/>
+              <path class="social-detail" d="M700 196v-26"/><circle class="social-detail" cx="700" cy="152" r="20"/><ellipse class="social-detail" cx="728" cy="204" rx="38" ry="9"/>
+              <rect class="walk__kept" data-detail="puddle" x="347" y="99" width="36" height="36"/>
+              <rect class="walk__kept" data-detail="bench" x="491" y="285" width="36" height="36"/>
+              <rect class="walk__kept" data-detail="tree" x="635" y="161" width="36" height="36"/>
+              <circle class="social-annotation walk__left-out" data-detail="puddle" cx="319" cy="139" r="82"/>
+              <circle class="social-annotation walk__left-out" data-detail="bench" cx="470" cy="314" r="50"/>
+              <circle class="social-annotation walk__left-out" data-detail="tree" cx="712" cy="180" r="56"/>
               <circle class="social-anchor" cx="77" cy="303" r="12"/><circle class="social-anchor" cx="796" cy="117" r="12"/>
             </svg>
           </figure>
       </div>
-      <p class="mp-text type-body-lg" data-measure>Both routes start and end at the same points. Only the original drawing shows the puddle by the first bend.</p>
-      <div><a class="mp-link" href="../examples/social-kit.html#stories" hreflang="pt-BR">View the three Stories in Portuguese</a></div>
+      <p class="mp-text type-body-lg" data-measure>Both routes start and end at the same points. <span id="walk-summary">Only the original drawing shows the puddle by the first bend, the bench and the tree’s shadow.</span></p>
+      <div class="mp-cluster">
+        <a class="mp-link" href="../docs/VISION.md">Why Membrane leaves the choice to you</a>
+        <a class="mp-link" href="../examples/social-kit.html#stories" hreflang="pt-BR">View the three Stories in Portuguese</a>
+      </div>
     </section>
 
     <section class="band voice" id="voice" aria-labelledby="voice-title">
@@ -666,7 +695,7 @@
             </div>
             <div class="type-row">
               <div class="type-row__meta"><code>.type-code</code><span>--text-code · JetBrains Mono 400</span></div>
-              <div class="type-code">const membrane = bridge("pedagogy", "systems");</div>
+              <div class="type-code">const route = translate(drawing, { keep: ["puddle"] });</div>
             </div>
           </div>
         </article>
@@ -758,14 +787,14 @@
           <article class="specimen specimen--wide">
             <p class="label">Composed Specimen</p>
             <h2 id="specimen-title">One form, nine components, zero custom CSS.</h2>
-            <p id="specimen-description">Try this workshop demo with a sample email such as demo@example.test.</p>
+            <p id="specimen-description">Try this sample sign-up with an email such as demo@example.test. The event is illustrative.</p>
             <form class="mp-stack" data-gap="5" id="specimen-form" aria-labelledby="specimen-title" aria-describedby="specimen-description">
               <div class="mp-cluster" data-justify="between">
                 <div class="mp-cluster" data-gap="3">
-                  <span class="mp-avatar" role="img" aria-label="Isaac D'Césares">ID</span>
+                  <span class="mp-avatar" role="img" aria-label="Sample host">SH</span>
                   <div class="mp-stack" data-gap="0">
-                    <p class="type-small"><strong>AI Literacy for Educators</strong></p>
-                    <p class="type-small mp-text" data-tone="muted">with Isaac D'Césares · 6 weeks</p>
+                    <p class="type-small"><strong>Drawing a familiar walk</strong></p>
+                    <p class="type-small mp-text" data-tone="muted">Sample session · 2 hours</p>
                   </div>
                 </div>
                 <span class="mp-badge" data-tone="info">Demo</span>
@@ -788,7 +817,7 @@
                   <label class="mp-choice"><input class="mp-radio" type="radio" name="specimen-format"> In person</label>
                 </div>
               </fieldset>
-              <label class="mp-choice"><input class="mp-switch" type="checkbox" role="switch" checked> Include a sample reading list</label>
+              <label class="mp-choice"><input class="mp-switch" type="checkbox" role="switch" checked> Send me a blank map to bring</label>
               <div class="mp-cluster">
                 <button class="mp-button" type="submit">Submit demo form</button>
               </div>
@@ -801,29 +830,29 @@
             <h2>Progress, at a glance.</h2>
             <div class="mp-stack" data-gap="5">
               <div class="mp-stat">
-                <p class="mp-stat__label">Educators trained</p>
-                <p class="mp-stat__value">3,214</p>
-                <p class="mp-stat__delta" data-trend="up" data-sentiment="positive">18% vs. last year</p>
+                <p class="mp-stat__label">Places marked in a sample walk</p>
+                <p class="mp-stat__value">12</p>
+                <p class="mp-stat__delta" data-trend="up" data-sentiment="positive">3 since the first draft</p>
               </div>
               <div class="mp-field">
-                <label class="mp-field__label" for="specimen-progress">Cohort completion — 64%</label>
+                <label class="mp-field__label" for="specimen-progress">Route drawn — 64%</label>
                 <progress class="mp-progress" id="specimen-progress" value="64" max="100" data-tone="human">64%</progress>
               </div>
               <div class="mp-alert" data-tone="human">
                 <div class="mp-alert__content">
-                  <p class="mp-alert__title">Bring one real problem</p>
-                  <p>Week one starts from your classroom, not from the tool.</p>
+                  <p class="mp-alert__title">Bring one familiar route</p>
+                  <p>Start from a walk you could take with your eyes closed, not from the map.</p>
                 </div>
               </div>
               <div class="mp-cluster" data-justify="between">
-                <div class="mp-avatar-group" role="group" aria-label="Facilitators">
-                  <span class="mp-avatar" data-size="sm" role="img" aria-label="Isaac D'Césares">ID</span>
+                <div class="mp-avatar-group" role="group" aria-label="Sample participants">
+                  <span class="mp-avatar" data-size="sm" role="img" aria-label="Sample host">SH</span>
                   <span class="mp-avatar" data-size="sm" role="img" aria-label="Ana Lima">AL</span>
-                  <span class="mp-avatar" data-size="sm" data-tone="digital" role="img" aria-label="Course assistant (AI)">AI</span>
+                  <span class="mp-avatar" data-size="sm" data-tone="digital" role="img" aria-label="Map assistant (AI)">AI</span>
                 </div>
                 <div class="mp-cluster" data-gap="2">
-                  <span class="mp-tag" data-tone="human">Pedagogy</span>
-                  <span class="mp-tag" data-tone="digital">LLMs</span>
+                  <span class="mp-tag" data-tone="human">Drawing</span>
+                  <span class="mp-tag" data-tone="passage">Drawing to map</span>
                 </div>
               </div>
             </div>
@@ -1050,15 +1079,15 @@
     </div>
     <a class="mp-link" data-variant="standalone" href="../reference/text.html">Reference<span class="mp-visually-hidden"> for Text</span></a>
   </header>
-  <p class="gallery-item__summary">Tone (muted, subtle, human, digital) and reading measure for running copy — combine with the .type-* size classes instead of writing inline color or max-width.</p>
-  <dl class="gallery-item__api"><div><dt>Classes</dt><dd><code>.mp-text</code></dd></div><div><dt><code>data-tone</code></dt><dd>muted · subtle · human · digital</dd></div><div><dt><code>data-measure</code></dt><dd>boolean</dd></div></dl>
+  <p class="gallery-item__summary">Tone (muted, subtle, human, digital, passage) and reading measure for running copy — combine with the .type-* size classes instead of writing inline color or max-width.</p>
+  <dl class="gallery-item__api"><div><dt>Classes</dt><dd><code>.mp-text</code></dd></div><div><dt><code>data-tone</code></dt><dd>muted · subtle · human · digital · passage</dd></div><div><dt><code>data-measure</code></dt><dd>boolean</dd></div></dl>
 <div class="gallery-example">
   <p class="gallery-example__title">Tones and measure</p>
   <div class="gallery-example__stage">
 <div class="mp-stack" data-gap="2">
-  <p class="mp-text type-label" data-tone="human">Workshop</p>
-  <h3 class="type-h3">AI literacy, from the classroom up</h3>
-  <p class="mp-text type-body-lg" data-tone="muted" data-measure>Six weeks for educators who want to use AI with intention — warm in how we teach, precise in how we build.</p>
+  <p class="mp-text type-label" data-tone="human">Field note</p>
+  <h3 class="type-h3">From a drawing to a map</h3>
+  <p class="mp-text type-body-lg" data-tone="muted" data-measure>Both routes start and end at the same corner. Only the drawing keeps <span class="mp-text" data-tone="passage">the puddle by the first bend</span>.</p>
   <p class="mp-text type-small" data-tone="subtle">Updated 3 days ago · <span class="mp-text" data-tone="digital">v2.1</span></p>
 </div>
   </div>
@@ -1067,9 +1096,9 @@
     <figure class="mp-code-block" data-theme="dark">
       <figcaption class="mp-code-block__header"><span>Text · Tones and measure</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
       <pre tabindex="0"><code>&lt;div class=&quot;mp-stack&quot; data-gap=&quot;2&quot;&gt;
-  &lt;p class=&quot;mp-text type-label&quot; data-tone=&quot;human&quot;&gt;Workshop&lt;/p&gt;
-  &lt;h3 class=&quot;type-h3&quot;&gt;AI literacy, from the classroom up&lt;/h3&gt;
-  &lt;p class=&quot;mp-text type-body-lg&quot; data-tone=&quot;muted&quot; data-measure&gt;Six weeks for educators who want to use AI with intention — warm in how we teach, precise in how we build.&lt;/p&gt;
+  &lt;p class=&quot;mp-text type-label&quot; data-tone=&quot;human&quot;&gt;Field note&lt;/p&gt;
+  &lt;h3 class=&quot;type-h3&quot;&gt;From a drawing to a map&lt;/h3&gt;
+  &lt;p class=&quot;mp-text type-body-lg&quot; data-tone=&quot;muted&quot; data-measure&gt;Both routes start and end at the same corner. Only the drawing keeps &lt;span class=&quot;mp-text&quot; data-tone=&quot;passage&quot;&gt;the puddle by the first bend&lt;/span&gt;.&lt;/p&gt;
   &lt;p class=&quot;mp-text type-small&quot; data-tone=&quot;subtle&quot;&gt;Updated 3 days ago · &lt;span class=&quot;mp-text&quot; data-tone=&quot;digital&quot;&gt;v2.1&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
     </figure>
@@ -1646,21 +1675,21 @@
     <a class="mp-link" data-variant="standalone" href="../reference/card.html">Reference<span class="mp-visually-hidden"> for Card</span></a>
   </header>
   <p class="gallery-item__summary">A contained unit — overline, serif title, body, footer, optional media — with standard, featured and flat variants and an accessible whole-card link.</p>
-  <dl class="gallery-item__api"><div><dt>Classes</dt><dd><code>.mp-card</code></dd></div><div><dt><code>data-tone</code></dt><dd>digital</dd></div><div><dt><code>data-variant</code></dt><dd>featured · flat</dd></div></dl>
+  <dl class="gallery-item__api"><div><dt>Classes</dt><dd><code>.mp-card</code></dd></div><div><dt><code>data-tone</code></dt><dd>digital · passage</dd></div><div><dt><code>data-variant</code></dt><dd>featured · flat</dd></div></dl>
 <div class="gallery-example">
   <p class="gallery-example__title">Standard, featured, digital</p>
   <div class="gallery-example__stage">
 <div class="mp-grid">
   <article class="mp-card">
     <p class="mp-card__overline">Essay</p>
-    <h3 class="mp-card__title">Learning platforms with institutional memory</h3>
-    <p class="mp-card__body">What changes when a course remembers every cohort that took it.</p>
+    <h3 class="mp-card__title">A note on reflections</h3>
+    <p class="mp-card__body">Why a shop window can hold the street and the room behind it at once.</p>
     <div class="mp-card__footer"><span>8 min read</span></div>
   </article>
   <article class="mp-card" data-variant="featured">
     <p class="mp-card__overline">Featured</p>
-    <h3 class="mp-card__title">The membrane between people and systems</h3>
-    <p class="mp-card__body">A field guide to designing where pedagogy meets code.</p>
+    <h3 class="mp-card__title">One line, two readings</h3>
+    <p class="mp-card__body">The same four points drawn as a gesture and as a route.</p>
   </article>
   <article class="mp-card" data-variant="featured" data-tone="digital">
     <p class="mp-card__overline">Open source</p>
@@ -1676,19 +1705,54 @@
       <pre tabindex="0"><code>&lt;div class=&quot;mp-grid&quot;&gt;
   &lt;article class=&quot;mp-card&quot;&gt;
     &lt;p class=&quot;mp-card__overline&quot;&gt;Essay&lt;/p&gt;
-    &lt;h3 class=&quot;mp-card__title&quot;&gt;Learning platforms with institutional memory&lt;/h3&gt;
-    &lt;p class=&quot;mp-card__body&quot;&gt;What changes when a course remembers every cohort that took it.&lt;/p&gt;
+    &lt;h3 class=&quot;mp-card__title&quot;&gt;A note on reflections&lt;/h3&gt;
+    &lt;p class=&quot;mp-card__body&quot;&gt;Why a shop window can hold the street and the room behind it at once.&lt;/p&gt;
     &lt;div class=&quot;mp-card__footer&quot;&gt;&lt;span&gt;8 min read&lt;/span&gt;&lt;/div&gt;
   &lt;/article&gt;
   &lt;article class=&quot;mp-card&quot; data-variant=&quot;featured&quot;&gt;
     &lt;p class=&quot;mp-card__overline&quot;&gt;Featured&lt;/p&gt;
-    &lt;h3 class=&quot;mp-card__title&quot;&gt;The membrane between people and systems&lt;/h3&gt;
-    &lt;p class=&quot;mp-card__body&quot;&gt;A field guide to designing where pedagogy meets code.&lt;/p&gt;
+    &lt;h3 class=&quot;mp-card__title&quot;&gt;One line, two readings&lt;/h3&gt;
+    &lt;p class=&quot;mp-card__body&quot;&gt;The same four points drawn as a gesture and as a route.&lt;/p&gt;
   &lt;/article&gt;
   &lt;article class=&quot;mp-card&quot; data-variant=&quot;featured&quot; data-tone=&quot;digital&quot;&gt;
     &lt;p class=&quot;mp-card__overline&quot;&gt;Open source&lt;/p&gt;
     &lt;h3 class=&quot;mp-card__title&quot;&gt;Token pipeline&lt;/h3&gt;
     &lt;p class=&quot;mp-card__body&quot;&gt;DTCG JSON in, gate-checked OKLCH CSS out.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+    </figure>
+  </details>
+</div>
+<div class="gallery-example">
+  <p class="gallery-example__title">Passage</p>
+  <div class="gallery-example__stage">
+<div class="mp-grid">
+  <article class="mp-card" data-tone="passage">
+    <p class="mp-card__overline">Drawing to map</p>
+    <h3 class="mp-card__title">What the map leaves out</h3>
+    <p class="mp-card__body">Both versions start and end at the same corner. Only the drawing keeps the puddle by the first bend.</p>
+  </article>
+  <article class="mp-card" data-variant="featured" data-tone="passage">
+    <p class="mp-card__overline">Translation</p>
+    <h3 class="mp-card__title">Inside the glass</h3>
+    <p class="mp-card__body">The same caption in Portuguese and English, and the moment each one lets the street appear.</p>
+  </article>
+</div>
+  </div>
+  <details class="gallery-example__code">
+    <summary>View HTML</summary>
+    <figure class="mp-code-block" data-theme="dark">
+      <figcaption class="mp-code-block__header"><span>Card · Passage</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
+      <pre tabindex="0"><code>&lt;div class=&quot;mp-grid&quot;&gt;
+  &lt;article class=&quot;mp-card&quot; data-tone=&quot;passage&quot;&gt;
+    &lt;p class=&quot;mp-card__overline&quot;&gt;Drawing to map&lt;/p&gt;
+    &lt;h3 class=&quot;mp-card__title&quot;&gt;What the map leaves out&lt;/h3&gt;
+    &lt;p class=&quot;mp-card__body&quot;&gt;Both versions start and end at the same corner. Only the drawing keeps the puddle by the first bend.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;article class=&quot;mp-card&quot; data-variant=&quot;featured&quot; data-tone=&quot;passage&quot;&gt;
+    &lt;p class=&quot;mp-card__overline&quot;&gt;Translation&lt;/p&gt;
+    &lt;h3 class=&quot;mp-card__title&quot;&gt;Inside the glass&lt;/h3&gt;
+    &lt;p class=&quot;mp-card__body&quot;&gt;The same caption in Portuguese and English, and the moment each one lets the street appear.&lt;/p&gt;
   &lt;/article&gt;
 &lt;/div&gt;</code></pre>
     </figure>
@@ -1725,12 +1789,12 @@
   <p class="gallery-example__title">Clickable card</p>
   <div class="gallery-example__stage">
 <article class="mp-card">
-  <p class="mp-card__overline">Sample case</p>
-  <h3 class="mp-card__title"><a class="mp-card__link" href="#components">Teaching AI literacy at scale</a></h3>
-  <p class="mp-card__body">A fictional program for testing collaborative AI-literacy workflows.</p>
+  <p class="mp-card__overline">Sample project</p>
+  <h3 class="mp-card__title"><a class="mp-card__link" href="#components">Finding your way back</a></h3>
+  <p class="mp-card__body">A fictional collection you can narrow, open and return to without losing your choices.</p>
   <div class="mp-card__footer">
-    <span class="mp-tag" data-tone="human">Education</span>
-    <span class="mp-tag" data-tone="digital">LLMs</span>
+    <span class="mp-tag" data-tone="human">Collections</span>
+    <span class="mp-tag" data-tone="digital">Search</span>
   </div>
 </article>
   </div>
@@ -1739,12 +1803,12 @@
     <figure class="mp-code-block" data-theme="dark">
       <figcaption class="mp-code-block__header"><span>Card · Clickable card</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
       <pre tabindex="0"><code>&lt;article class=&quot;mp-card&quot;&gt;
-  &lt;p class=&quot;mp-card__overline&quot;&gt;Sample case&lt;/p&gt;
-  &lt;h3 class=&quot;mp-card__title&quot;&gt;&lt;a class=&quot;mp-card__link&quot; href=&quot;#components&quot;&gt;Teaching AI literacy at scale&lt;/a&gt;&lt;/h3&gt;
-  &lt;p class=&quot;mp-card__body&quot;&gt;A fictional program for testing collaborative AI-literacy workflows.&lt;/p&gt;
+  &lt;p class=&quot;mp-card__overline&quot;&gt;Sample project&lt;/p&gt;
+  &lt;h3 class=&quot;mp-card__title&quot;&gt;&lt;a class=&quot;mp-card__link&quot; href=&quot;#components&quot;&gt;Finding your way back&lt;/a&gt;&lt;/h3&gt;
+  &lt;p class=&quot;mp-card__body&quot;&gt;A fictional collection you can narrow, open and return to without losing your choices.&lt;/p&gt;
   &lt;div class=&quot;mp-card__footer&quot;&gt;
-    &lt;span class=&quot;mp-tag&quot; data-tone=&quot;human&quot;&gt;Education&lt;/span&gt;
-    &lt;span class=&quot;mp-tag&quot; data-tone=&quot;digital&quot;&gt;LLMs&lt;/span&gt;
+    &lt;span class=&quot;mp-tag&quot; data-tone=&quot;human&quot;&gt;Collections&lt;/span&gt;
+    &lt;span class=&quot;mp-tag&quot; data-tone=&quot;digital&quot;&gt;Search&lt;/span&gt;
   &lt;/div&gt;
 &lt;/article&gt;</code></pre>
     </figure>
@@ -1759,16 +1823,17 @@
     </div>
     <a class="mp-link" data-variant="standalone" href="../reference/tag.html">Reference<span class="mp-visually-hidden"> for Tag</span></a>
   </header>
-  <p class="gallery-item__summary">A pill that names a topic or category, colored by register — human (terracotta), digital (teal) or neutral. Can be a link, a toggle, or removable.</p>
-  <dl class="gallery-item__api"><div><dt>Classes</dt><dd><code>.mp-tag</code></dd></div><div><dt><code>data-tone</code></dt><dd>human · digital</dd></div></dl>
+  <p class="gallery-item__summary">A pill that names a topic or category by register — human (terracotta), digital (teal), passage (a terracotta-to-teal boundary) or neutral. Can be a link, a toggle, or removable.</p>
+  <dl class="gallery-item__api"><div><dt>Classes</dt><dd><code>.mp-tag</code></dd></div><div><dt><code>data-tone</code></dt><dd>human · digital · passage</dd></div></dl>
 <div class="gallery-example">
   <p class="gallery-example__title">Tones</p>
   <div class="gallery-example__stage">
 <div class="mp-cluster" data-gap="2">
-  <span class="mp-tag" data-tone="human">Pedagogy</span>
-  <span class="mp-tag" data-tone="human">Community</span>
+  <span class="mp-tag" data-tone="human">Photography</span>
+  <span class="mp-tag" data-tone="human">Walks</span>
+  <span class="mp-tag" data-tone="passage">Drawing to map</span>
   <span class="mp-tag" data-tone="digital">TypeScript</span>
-  <span class="mp-tag" data-tone="digital">Multi-agent systems</span>
+  <span class="mp-tag" data-tone="digital">Search interfaces</span>
   <span class="mp-tag">45 min</span>
 </div>
   </div>
@@ -1777,10 +1842,11 @@
     <figure class="mp-code-block" data-theme="dark">
       <figcaption class="mp-code-block__header"><span>Tag · Tones</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
       <pre tabindex="0"><code>&lt;div class=&quot;mp-cluster&quot; data-gap=&quot;2&quot;&gt;
-  &lt;span class=&quot;mp-tag&quot; data-tone=&quot;human&quot;&gt;Pedagogy&lt;/span&gt;
-  &lt;span class=&quot;mp-tag&quot; data-tone=&quot;human&quot;&gt;Community&lt;/span&gt;
+  &lt;span class=&quot;mp-tag&quot; data-tone=&quot;human&quot;&gt;Photography&lt;/span&gt;
+  &lt;span class=&quot;mp-tag&quot; data-tone=&quot;human&quot;&gt;Walks&lt;/span&gt;
+  &lt;span class=&quot;mp-tag&quot; data-tone=&quot;passage&quot;&gt;Drawing to map&lt;/span&gt;
   &lt;span class=&quot;mp-tag&quot; data-tone=&quot;digital&quot;&gt;TypeScript&lt;/span&gt;
-  &lt;span class=&quot;mp-tag&quot; data-tone=&quot;digital&quot;&gt;Multi-agent systems&lt;/span&gt;
+  &lt;span class=&quot;mp-tag&quot; data-tone=&quot;digital&quot;&gt;Search interfaces&lt;/span&gt;
   &lt;span class=&quot;mp-tag&quot;&gt;45 min&lt;/span&gt;
 &lt;/div&gt;</code></pre>
     </figure>
@@ -1791,8 +1857,8 @@
   <div class="gallery-example__stage">
 <div class="mp-cluster" data-gap="2">
   <a class="mp-tag" data-tone="digital" href="#components">#design-tokens</a>
-  <button class="mp-tag" type="button" data-tone="human" aria-pressed="true">Educators</button>
-  <button class="mp-tag" type="button" aria-pressed="false">Developers</button>
+  <button class="mp-tag" type="button" data-tone="human" aria-pressed="true">Essays</button>
+  <button class="mp-tag" type="button" aria-pressed="false">Tools</button>
   <span class="mp-tag" data-tone="digital">
     OKLCH
     <button class="mp-tag__remove" type="button" aria-label="Remove OKLCH">×</button>
@@ -1805,8 +1871,8 @@
       <figcaption class="mp-code-block__header"><span>Tag · Interactive</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
       <pre tabindex="0"><code>&lt;div class=&quot;mp-cluster&quot; data-gap=&quot;2&quot;&gt;
   &lt;a class=&quot;mp-tag&quot; data-tone=&quot;digital&quot; href=&quot;#components&quot;&gt;#design-tokens&lt;/a&gt;
-  &lt;button class=&quot;mp-tag&quot; type=&quot;button&quot; data-tone=&quot;human&quot; aria-pressed=&quot;true&quot;&gt;Educators&lt;/button&gt;
-  &lt;button class=&quot;mp-tag&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Developers&lt;/button&gt;
+  &lt;button class=&quot;mp-tag&quot; type=&quot;button&quot; data-tone=&quot;human&quot; aria-pressed=&quot;true&quot;&gt;Essays&lt;/button&gt;
+  &lt;button class=&quot;mp-tag&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Tools&lt;/button&gt;
   &lt;span class=&quot;mp-tag&quot; data-tone=&quot;digital&quot;&gt;
     OKLCH
     &lt;button class=&quot;mp-tag__remove&quot; type=&quot;button&quot; aria-label=&quot;Remove OKLCH&quot;&gt;×&lt;/button&gt;
@@ -1894,7 +1960,7 @@
   <span class="mp-avatar" data-size="sm" role="img" aria-label="Ana Lima">AL</span>
   <span class="mp-avatar" role="img" aria-label="Isaac D'Césares">ID</span>
   <span class="mp-avatar" data-size="lg" role="img" aria-label="Rafael Costa">RC</span>
-  <span class="mp-avatar" data-size="xl" data-tone="digital" role="img" aria-label="Course assistant (AI)">AI</span>
+  <span class="mp-avatar" data-size="xl" data-tone="digital" role="img" aria-label="Writing assistant (AI)">AI</span>
 </div>
   </div>
   <details class="gallery-example__code">
@@ -1905,7 +1971,7 @@
   &lt;span class=&quot;mp-avatar&quot; data-size=&quot;sm&quot; role=&quot;img&quot; aria-label=&quot;Ana Lima&quot;&gt;AL&lt;/span&gt;
   &lt;span class=&quot;mp-avatar&quot; role=&quot;img&quot; aria-label=&quot;Isaac D&#39;Césares&quot;&gt;ID&lt;/span&gt;
   &lt;span class=&quot;mp-avatar&quot; data-size=&quot;lg&quot; role=&quot;img&quot; aria-label=&quot;Rafael Costa&quot;&gt;RC&lt;/span&gt;
-  &lt;span class=&quot;mp-avatar&quot; data-size=&quot;xl&quot; data-tone=&quot;digital&quot; role=&quot;img&quot; aria-label=&quot;Course assistant (AI)&quot;&gt;AI&lt;/span&gt;
+  &lt;span class=&quot;mp-avatar&quot; data-size=&quot;xl&quot; data-tone=&quot;digital&quot; role=&quot;img&quot; aria-label=&quot;Writing assistant (AI)&quot;&gt;AI&lt;/span&gt;
 &lt;/div&gt;</code></pre>
     </figure>
   </details>
@@ -1916,7 +1982,7 @@
 <div class="mp-avatar-group" role="group" aria-label="Facilitators">
   <span class="mp-avatar" role="img" aria-label="Ana Lima">AL</span>
   <span class="mp-avatar" role="img" aria-label="Bruno Reis">BR</span>
-  <span class="mp-avatar" data-tone="digital" role="img" aria-label="Course assistant (AI)">AI</span>
+  <span class="mp-avatar" data-tone="digital" role="img" aria-label="Writing assistant (AI)">AI</span>
 </div>
   </div>
   <details class="gallery-example__code">
@@ -1926,7 +1992,7 @@
       <pre tabindex="0"><code>&lt;div class=&quot;mp-avatar-group&quot; role=&quot;group&quot; aria-label=&quot;Facilitators&quot;&gt;
   &lt;span class=&quot;mp-avatar&quot; role=&quot;img&quot; aria-label=&quot;Ana Lima&quot;&gt;AL&lt;/span&gt;
   &lt;span class=&quot;mp-avatar&quot; role=&quot;img&quot; aria-label=&quot;Bruno Reis&quot;&gt;BR&lt;/span&gt;
-  &lt;span class=&quot;mp-avatar&quot; data-tone=&quot;digital&quot; role=&quot;img&quot; aria-label=&quot;Course assistant (AI)&quot;&gt;AI&lt;/span&gt;
+  &lt;span class=&quot;mp-avatar&quot; data-tone=&quot;digital&quot; role=&quot;img&quot; aria-label=&quot;Writing assistant (AI)&quot;&gt;AI&lt;/span&gt;
 &lt;/div&gt;</code></pre>
     </figure>
   </details>
@@ -1941,7 +2007,7 @@
     <a class="mp-link" data-variant="standalone" href="../reference/quote.html">Reference<span class="mp-visually-hidden"> for Quote</span></a>
   </header>
   <p class="gallery-item__summary">Blockquote with attribution in Fraunces italic; the pull variant renders the brand&#39;s signature phrases large and centered.</p>
-  <dl class="gallery-item__api"><div><dt>Classes</dt><dd><code>.mp-quote</code></dd></div><div><dt><code>data-variant</code></dt><dd>pull</dd></div></dl>
+  <dl class="gallery-item__api"><div><dt>Classes</dt><dd><code>.mp-quote</code></dd></div><div><dt><code>data-tone</code></dt><dd>passage</dd></div><div><dt><code>data-variant</code></dt><dd>pull</dd></div></dl>
 <div class="gallery-example">
   <p class="gallery-example__title">Blockquote</p>
   <div class="gallery-example__stage">
@@ -1961,6 +2027,31 @@
     &lt;p&gt;The role of the teacher is to create the conditions for invention rather than provide ready-made knowledge.&lt;/p&gt;
   &lt;/blockquote&gt;
   &lt;figcaption class=&quot;mp-quote__source&quot;&gt;— &lt;cite&gt;Seymour Papert&lt;/cite&gt;, &lt;i&gt;Mindstorms&lt;/i&gt;&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+    </figure>
+  </details>
+</div>
+<div class="gallery-example">
+  <p class="gallery-example__title">Passage</p>
+  <div class="gallery-example__stage">
+<figure class="mp-quote" data-tone="passage">
+  <blockquote class="mp-quote__text">
+    <p lang="pt-BR">Do lado de dentro do vidro, a rua continuava.</p>
+    <p>The street went on inside the glass.</p>
+  </blockquote>
+  <figcaption class="mp-quote__source">An illustrative caption, in Portuguese and English</figcaption>
+</figure>
+  </div>
+  <details class="gallery-example__code">
+    <summary>View HTML</summary>
+    <figure class="mp-code-block" data-theme="dark">
+      <figcaption class="mp-code-block__header"><span>Quote · Passage</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
+      <pre tabindex="0"><code>&lt;figure class=&quot;mp-quote&quot; data-tone=&quot;passage&quot;&gt;
+  &lt;blockquote class=&quot;mp-quote__text&quot;&gt;
+    &lt;p lang=&quot;pt-BR&quot;&gt;Do lado de dentro do vidro, a rua continuava.&lt;/p&gt;
+    &lt;p&gt;The street went on inside the glass.&lt;/p&gt;
+  &lt;/blockquote&gt;
+  &lt;figcaption class=&quot;mp-quote__source&quot;&gt;An illustrative caption, in Portuguese and English&lt;/figcaption&gt;
 &lt;/figure&gt;</code></pre>
     </figure>
   </details>
@@ -2172,19 +2263,19 @@
   <div class="gallery-example__stage">
 <div class="mp-grid" data-min="sm">
   <div class="mp-stat">
-    <p class="mp-stat__label">Educators trained</p>
-    <p class="mp-stat__value">3,214</p>
-    <p class="mp-stat__delta" data-trend="up" data-sentiment="positive">18% vs. last year</p>
+    <p class="mp-stat__label">Items in the sample collection</p>
+    <p class="mp-stat__value">1,284</p>
+    <p class="mp-stat__delta" data-trend="up" data-sentiment="positive">96 added this month</p>
   </div>
   <div class="mp-stat">
-    <p class="mp-stat__label">Drop-out rate</p>
+    <p class="mp-stat__label">Searches with no result</p>
     <p class="mp-stat__value">6.2%</p>
-    <p class="mp-stat__delta" data-trend="down" data-sentiment="positive">2.1 pts since redesign</p>
+    <p class="mp-stat__delta" data-trend="down" data-sentiment="positive">2.1 pts since adding synonyms</p>
   </div>
   <div class="mp-stat">
-    <p class="mp-stat__label">Median session</p>
-    <p class="mp-stat__value">41 min</p>
-    <p class="mp-stat__delta" data-trend="down" data-sentiment="negative">4 min this term</p>
+    <p class="mp-stat__label">Median visit</p>
+    <p class="mp-stat__value">4 min</p>
+    <p class="mp-stat__delta" data-trend="down" data-sentiment="negative">40 s this month</p>
   </div>
 </div>
   </div>
@@ -2194,19 +2285,19 @@
       <figcaption class="mp-code-block__header"><span>Stat · Stat row</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
       <pre tabindex="0"><code>&lt;div class=&quot;mp-grid&quot; data-min=&quot;sm&quot;&gt;
   &lt;div class=&quot;mp-stat&quot;&gt;
-    &lt;p class=&quot;mp-stat__label&quot;&gt;Educators trained&lt;/p&gt;
-    &lt;p class=&quot;mp-stat__value&quot;&gt;3,214&lt;/p&gt;
-    &lt;p class=&quot;mp-stat__delta&quot; data-trend=&quot;up&quot; data-sentiment=&quot;positive&quot;&gt;18% vs. last year&lt;/p&gt;
+    &lt;p class=&quot;mp-stat__label&quot;&gt;Items in the sample collection&lt;/p&gt;
+    &lt;p class=&quot;mp-stat__value&quot;&gt;1,284&lt;/p&gt;
+    &lt;p class=&quot;mp-stat__delta&quot; data-trend=&quot;up&quot; data-sentiment=&quot;positive&quot;&gt;96 added this month&lt;/p&gt;
   &lt;/div&gt;
   &lt;div class=&quot;mp-stat&quot;&gt;
-    &lt;p class=&quot;mp-stat__label&quot;&gt;Drop-out rate&lt;/p&gt;
+    &lt;p class=&quot;mp-stat__label&quot;&gt;Searches with no result&lt;/p&gt;
     &lt;p class=&quot;mp-stat__value&quot;&gt;6.2%&lt;/p&gt;
-    &lt;p class=&quot;mp-stat__delta&quot; data-trend=&quot;down&quot; data-sentiment=&quot;positive&quot;&gt;2.1 pts since redesign&lt;/p&gt;
+    &lt;p class=&quot;mp-stat__delta&quot; data-trend=&quot;down&quot; data-sentiment=&quot;positive&quot;&gt;2.1 pts since adding synonyms&lt;/p&gt;
   &lt;/div&gt;
   &lt;div class=&quot;mp-stat&quot;&gt;
-    &lt;p class=&quot;mp-stat__label&quot;&gt;Median session&lt;/p&gt;
-    &lt;p class=&quot;mp-stat__value&quot;&gt;41 min&lt;/p&gt;
-    &lt;p class=&quot;mp-stat__delta&quot; data-trend=&quot;down&quot; data-sentiment=&quot;negative&quot;&gt;4 min this term&lt;/p&gt;
+    &lt;p class=&quot;mp-stat__label&quot;&gt;Median visit&lt;/p&gt;
+    &lt;p class=&quot;mp-stat__value&quot;&gt;4 min&lt;/p&gt;
+    &lt;p class=&quot;mp-stat__delta&quot; data-trend=&quot;down&quot; data-sentiment=&quot;negative&quot;&gt;40 s this month&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
     </figure>
@@ -2302,7 +2393,7 @@
   <div class="gallery-example__stage">
 <figure class="mp-chart" aria-labelledby="chart-palette-title">
   <div class="mp-chart__header">
-    <p class="mp-chart__title" id="chart-palette-title">Learners by region</p>
+    <p class="mp-chart__title" id="chart-palette-title">Sample visitors by region</p>
     <ul class="mp-chart__legend">
       <li class="mp-chart__key" data-series="1">Sudeste</li>
       <li class="mp-chart__key" data-series="2">Nordeste</li>
@@ -2315,7 +2406,7 @@
   <ul class="mp-chart__bars">
     <li class="mp-chart__row"><span class="mp-chart__label">2026</span><span class="mp-chart__track"><span class="mp-chart__fill" data-series="1" style="--mp-chart-value: 38%"></span><span class="mp-chart__fill" data-series="2" style="--mp-chart-value: 22%"></span><span class="mp-chart__fill" data-series="3" style="--mp-chart-value: 16%"></span><span class="mp-chart__fill" data-series="4" style="--mp-chart-value: 9%"></span><span class="mp-chart__fill" data-series="5" style="--mp-chart-value: 8%"></span><span class="mp-chart__fill" data-series="6" style="--mp-chart-value: 7%"></span></span><span class="mp-chart__value">100%</span></li>
   </ul>
-  <figcaption class="mp-chart__caption">Shares of 3,214 learners. Legend order matches bar order.</figcaption>
+  <figcaption class="mp-chart__caption">Shares of 1,284 sample visitors. Legend order matches bar order.</figcaption>
 </figure>
   </div>
   <details class="gallery-example__code">
@@ -2324,7 +2415,7 @@
       <figcaption class="mp-code-block__header"><span>Chart · All six series</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
       <pre tabindex="0"><code>&lt;figure class=&quot;mp-chart&quot; aria-labelledby=&quot;chart-palette-title&quot;&gt;
   &lt;div class=&quot;mp-chart__header&quot;&gt;
-    &lt;p class=&quot;mp-chart__title&quot; id=&quot;chart-palette-title&quot;&gt;Learners by region&lt;/p&gt;
+    &lt;p class=&quot;mp-chart__title&quot; id=&quot;chart-palette-title&quot;&gt;Sample visitors by region&lt;/p&gt;
     &lt;ul class=&quot;mp-chart__legend&quot;&gt;
       &lt;li class=&quot;mp-chart__key&quot; data-series=&quot;1&quot;&gt;Sudeste&lt;/li&gt;
       &lt;li class=&quot;mp-chart__key&quot; data-series=&quot;2&quot;&gt;Nordeste&lt;/li&gt;
@@ -2337,7 +2428,7 @@
   &lt;ul class=&quot;mp-chart__bars&quot;&gt;
     &lt;li class=&quot;mp-chart__row&quot;&gt;&lt;span class=&quot;mp-chart__label&quot;&gt;2026&lt;/span&gt;&lt;span class=&quot;mp-chart__track&quot;&gt;&lt;span class=&quot;mp-chart__fill&quot; data-series=&quot;1&quot; style=&quot;--mp-chart-value: 38%&quot;&gt;&lt;/span&gt;&lt;span class=&quot;mp-chart__fill&quot; data-series=&quot;2&quot; style=&quot;--mp-chart-value: 22%&quot;&gt;&lt;/span&gt;&lt;span class=&quot;mp-chart__fill&quot; data-series=&quot;3&quot; style=&quot;--mp-chart-value: 16%&quot;&gt;&lt;/span&gt;&lt;span class=&quot;mp-chart__fill&quot; data-series=&quot;4&quot; style=&quot;--mp-chart-value: 9%&quot;&gt;&lt;/span&gt;&lt;span class=&quot;mp-chart__fill&quot; data-series=&quot;5&quot; style=&quot;--mp-chart-value: 8%&quot;&gt;&lt;/span&gt;&lt;span class=&quot;mp-chart__fill&quot; data-series=&quot;6&quot; style=&quot;--mp-chart-value: 7%&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;mp-chart__value&quot;&gt;100%&lt;/span&gt;&lt;/li&gt;
   &lt;/ul&gt;
-  &lt;figcaption class=&quot;mp-chart__caption&quot;&gt;Shares of 3,214 learners. Legend order matches bar order.&lt;/figcaption&gt;
+  &lt;figcaption class=&quot;mp-chart__caption&quot;&gt;Shares of 1,284 sample visitors. Legend order matches bar order.&lt;/figcaption&gt;
 &lt;/figure&gt;</code></pre>
     </figure>
   </details>
@@ -2412,8 +2503,8 @@
   </div>
   <div class="mp-alert" data-tone="warning">
     <div class="mp-alert__content">
-      <p class="mp-alert__title">5 tokens are deprecated</p>
-      <p>They keep working until v3.0.0.</p>
+      <p class="mp-alert__title">2 tokens are deprecated</p>
+      <p>They keep working until the next major version.</p>
     </div>
   </div>
   <div class="mp-alert" data-tone="error" role="alert">
@@ -2451,8 +2542,8 @@
   &lt;/div&gt;
   &lt;div class=&quot;mp-alert&quot; data-tone=&quot;warning&quot;&gt;
     &lt;div class=&quot;mp-alert__content&quot;&gt;
-      &lt;p class=&quot;mp-alert__title&quot;&gt;5 tokens are deprecated&lt;/p&gt;
-      &lt;p&gt;They keep working until v3.0.0.&lt;/p&gt;
+      &lt;p class=&quot;mp-alert__title&quot;&gt;2 tokens are deprecated&lt;/p&gt;
+      &lt;p&gt;They keep working until the next major version.&lt;/p&gt;
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;div class=&quot;mp-alert&quot; data-tone=&quot;error&quot; role=&quot;alert&quot;&gt;
@@ -2805,7 +2896,7 @@
     </button>
   </div>
   <div class="mp-dialog__body">
-    <p>It becomes visible to all 3,214 educators in the community, and they'll get an email invitation.</p>
+    <p>It becomes visible to everyone in this sample community, and they'll get an email invitation.</p>
   </div>
   <div class="mp-dialog__footer">
     <button class="mp-button" type="button" data-variant="ghost" commandfor="dialog-publish" command="close">Not yet</button>
@@ -2827,7 +2918,7 @@
     &lt;/button&gt;
   &lt;/div&gt;
   &lt;div class=&quot;mp-dialog__body&quot;&gt;
-    &lt;p&gt;It becomes visible to all 3,214 educators in the community, and they&#39;ll get an email invitation.&lt;/p&gt;
+    &lt;p&gt;It becomes visible to everyone in this sample community, and they&#39;ll get an email invitation.&lt;/p&gt;
   &lt;/div&gt;
   &lt;div class=&quot;mp-dialog__footer&quot;&gt;
     &lt;button class=&quot;mp-button&quot; type=&quot;button&quot; data-variant=&quot;ghost&quot; commandfor=&quot;dialog-publish&quot; command=&quot;close&quot;&gt;Not yet&lt;/button&gt;
@@ -3826,6 +3917,18 @@
                   <td>Color / Semantic</td>
                   <td>Scrims and image-readability layers. Intentionally identical in both modes.</td>
                 </tr>
+                <tr data-search="--color-passage-end color / semantic passage register, where a crossing arrives: the precise end of a boundary, stripe or underline. same values as digital-text, ≥4.5:1 on page and card surfaces.">
+                  <td class="token-table__preview"><span class="token-swatch" style="background: var(--color-passage-end);" aria-hidden="true"></span></td>
+                  <td><code>--color-passage-end</code></td>
+                  <td>Color / Semantic</td>
+                  <td>Passage register, where a crossing arrives: the precise end of a boundary, stripe or underline. Same values as digital-text, ≥4.5:1 on page and card surfaces.</td>
+                </tr>
+                <tr data-search="--color-passage-start color / semantic passage register, where a crossing begins: the warm end of a boundary, stripe or underline. same values as human-text, so it also holds ≥4.5:1 as text on page and card surfaces.">
+                  <td class="token-table__preview"><span class="token-swatch" style="background: var(--color-passage-start);" aria-hidden="true"></span></td>
+                  <td><code>--color-passage-start</code></td>
+                  <td>Color / Semantic</td>
+                  <td>Passage register, where a crossing begins: the warm end of a boundary, stripe or underline. Same values as human-text, so it also holds ≥4.5:1 as text on page and card surfaces.</td>
+                </tr>
                 <tr data-search="--color-sage color / primitive growth. fill/icon use; use semantic success-text for text on light surfaces.">
                   <td class="token-table__preview"><span class="token-swatch" style="background: var(--color-sage);" aria-hidden="true"></span></td>
                   <td><code>--color-sage</code></td>
@@ -4480,12 +4583,6 @@
                   <td>State</td>
                   <td></td>
                 </tr>
-                <tr data-search="--text-base text compatibility alias.">
-                  <td class="token-table__preview"></td>
-                  <td><code>--text-base</code> <span class="mp-badge" data-tone="warning">deprecated</span></td>
-                  <td>Text</td>
-                  <td>Compatibility alias.</td>
-                </tr>
                 <tr data-search="--text-body text ">
                   <td class="token-table__preview"></td>
                   <td><code>--text-body</code></td>
@@ -4534,35 +4631,11 @@
                   <td>Text</td>
                   <td></td>
                 </tr>
-                <tr data-search="--text-lg text compatibility alias.">
-                  <td class="token-table__preview"></td>
-                  <td><code>--text-lg</code> <span class="mp-badge" data-tone="warning">deprecated</span></td>
-                  <td>Text</td>
-                  <td>Compatibility alias.</td>
-                </tr>
-                <tr data-search="--text-md text compatibility alias.">
-                  <td class="token-table__preview"></td>
-                  <td><code>--text-md</code> <span class="mp-badge" data-tone="warning">deprecated</span></td>
-                  <td>Text</td>
-                  <td>Compatibility alias.</td>
-                </tr>
-                <tr data-search="--text-sm text compatibility alias.">
-                  <td class="token-table__preview"></td>
-                  <td><code>--text-sm</code> <span class="mp-badge" data-tone="warning">deprecated</span></td>
-                  <td>Text</td>
-                  <td>Compatibility alias.</td>
-                </tr>
                 <tr data-search="--text-small text ">
                   <td class="token-table__preview"></td>
                   <td><code>--text-small</code></td>
                   <td>Text</td>
                   <td></td>
-                </tr>
-                <tr data-search="--text-xl text compatibility alias.">
-                  <td class="token-table__preview"></td>
-                  <td><code>--text-xl</code> <span class="mp-badge" data-tone="warning">deprecated</span></td>
-                  <td>Text</td>
-                  <td>Compatibility alias.</td>
                 </tr>
                 <tr data-search="--text-xs text ">
                   <td class="token-table__preview"></td>
@@ -5041,6 +5114,38 @@
                   <td><code>--color-digital-bg</code></td>
                   <td data-align="end">5.76:1</td>
                   <td data-align="end">4.5:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <td>light</td>
+                  <td><code>--color-passage-start</code></td>
+                  <td><code>--color-bg-primary</code></td>
+                  <td data-align="end">6.26:1</td>
+                  <td data-align="end">4.5:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <td>light</td>
+                  <td><code>--color-passage-start</code></td>
+                  <td><code>--color-bg-secondary</code></td>
+                  <td data-align="end">5.68:1</td>
+                  <td data-align="end">4.5:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <td>light</td>
+                  <td><code>--color-passage-end</code></td>
+                  <td><code>--color-bg-primary</code></td>
+                  <td data-align="end">7.23:1</td>
+                  <td data-align="end">3.0:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <td>light</td>
+                  <td><code>--color-passage-end</code></td>
+                  <td><code>--color-bg-secondary</code></td>
+                  <td data-align="end">6.56:1</td>
+                  <td data-align="end">3.0:1</td>
                   <td><span class="mp-badge" data-tone="success">Pass</span></td>
                 </tr>
                 <tr>
@@ -5689,6 +5794,38 @@
                   <td><code>--color-digital-bg</code></td>
                   <td data-align="end">4.95:1</td>
                   <td data-align="end">4.5:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <td>dark</td>
+                  <td><code>--color-passage-start</code></td>
+                  <td><code>--color-bg-primary</code></td>
+                  <td data-align="end">6.57:1</td>
+                  <td data-align="end">4.5:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <td>dark</td>
+                  <td><code>--color-passage-start</code></td>
+                  <td><code>--color-bg-secondary</code></td>
+                  <td data-align="end">5.89:1</td>
+                  <td data-align="end">4.5:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <td>dark</td>
+                  <td><code>--color-passage-end</code></td>
+                  <td><code>--color-bg-primary</code></td>
+                  <td data-align="end">6.45:1</td>
+                  <td data-align="end">3.0:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <td>dark</td>
+                  <td><code>--color-passage-end</code></td>
+                  <td><code>--color-bg-secondary</code></td>
+                  <td data-align="end">5.79:1</td>
+                  <td data-align="end">3.0:1</td>
                   <td><span class="mp-badge" data-tone="success">Pass</span></td>
                 </tr>
                 <tr>
@@ -6532,6 +6669,42 @@
         index.open = false;
         index.querySelector('summary').focus();
       });
+    })();
+
+    (function initWalk() {
+      // One assumption to change: which details the map keeps. The drawing
+      // never changes; the map gains a marker; the summary says what stays
+      // only in the drawing. Without this script the static sequence and
+      // its sentence still hold.
+      const walk = document.querySelector('.walk');
+      const controls = walk?.querySelector('.walk__keep');
+      const summary = document.getElementById('walk-summary');
+      if (!walk || !controls || !summary) return;
+      const names = { puddle: 'the puddle', bench: 'the bench', tree: 'the tree’s shadow' };
+      const list = (items) => items.length < 2 ? items.join('')
+        : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+      const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+      const update = () => {
+        const boxes = [...controls.querySelectorAll('input[name="walk-keep"]')];
+        const kept = boxes.filter((box) => box.checked).map((box) => box.value);
+        const left = boxes.filter((box) => !box.checked).map((box) => box.value);
+        for (const box of boxes) walk.toggleAttribute(`data-keep-${box.value}`, box.checked);
+        if (kept.length === 0) {
+          summary.textContent = `The map keeps none of the three details. ${capitalize(list(left.map((k) => names[k])))} stay only in the drawing.`;
+        } else if (left.length === 0) {
+          summary.textContent = 'The map keeps all three details. Only the drawing still keeps the shape of the walk between them.';
+        } else {
+          const rest = left.map((k) => names[k]);
+          summary.textContent = `The map keeps ${list(kept.map((k) => names[k]))}. ${capitalize(list(rest))} ${rest.length === 1 ? 'stays' : 'stay'} only in the drawing.`;
+        }
+      };
+      summary.setAttribute('aria-live', 'polite');
+      controls.hidden = false;
+      controls.addEventListener('change', update);
+      // Browsers can restore checked boxes on reload or back/forward.
+      const sync = () => { if (controls.querySelector('input:checked')) update(); };
+      sync();
+      window.addEventListener('pageshow', sync);
     })();
 
     (function initThemeToggle() {

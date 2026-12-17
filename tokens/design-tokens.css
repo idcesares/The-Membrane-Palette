@@ -11,8 +11,8 @@
      Tier 2 semantic tokens via light-dark().
    - Dark mode follows the OS via `color-scheme: light dark`.
      Manual override: set data-theme="dark" | "light" on any
-     element. (.theme-dark still works but is deprecated: removal
-     in v3.0.0; use data-theme="dark".)
+     element. (The legacy .theme-dark class was removed in
+     v3.0.0.)
    - Colors are emitted as OKLCH (round-trip-verified against
      the sRGB source values); derived tints use color-mix().
    - This file is pure custom properties + color-scheme wiring.
@@ -100,6 +100,8 @@
     --color-human-bg:                color-mix(in srgb, light-dark(var(--color-terracotta), var(--color-terracotta-light)) 10%, transparent);
     --color-digital-text:            light-dark(var(--color-teal-dark), var(--color-teal-light));
     --color-digital-bg:              color-mix(in srgb, light-dark(var(--color-teal), var(--color-teal-light)) 10%, transparent);
+    --color-passage-start:           light-dark(var(--color-terracotta-dark), oklch(71.6284% 0.11483 41.071));  /* #E08A6A */
+    --color-passage-end:             light-dark(var(--color-teal-dark), var(--color-teal-light));
     --color-info-text:               light-dark(var(--color-teal-dark), var(--color-teal-light));
     --color-success-bg:              color-mix(in srgb, light-dark(var(--color-sage), var(--color-sage-light)) 10%, transparent);
     --color-warning-bg:              color-mix(in srgb, light-dark(var(--color-amber), var(--color-amber-light)) 10%, transparent);
@@ -175,16 +177,6 @@
     --text-small:    0.875rem;
     --text-xs:       0.75rem;
     --text-code:     clamp(0.875rem, 0.25vw + 0.8rem, 0.9375rem);
-    /* @deprecated --text-sm — Use --text-small. Two names for one size makes generated code inconsistent; removal no earlier than v3.0.0. */
-    --text-sm:       var(--text-small);
-    /* @deprecated --text-base — Use --text-body. Removal no earlier than v3.0.0. */
-    --text-base:     var(--text-body);
-    /* @deprecated --text-md — Use --text-h4. Removal no earlier than v3.0.0. */
-    --text-md:       var(--text-h4);
-    /* @deprecated --text-lg — Use --text-h3. Removal no earlier than v3.0.0. */
-    --text-lg:       var(--text-h3);
-    /* @deprecated --text-xl — Use --text-h2. Removal no earlier than v3.0.0. */
-    --text-xl:       var(--text-h2);
 
     /* --------------------------------------------------------
        10. TYPOGRAPHY — Line Height
@@ -361,8 +353,7 @@
 
   /* Manual theme override — works on :root or any subtree. */
   [data-theme="light"] { color-scheme: light; }
-  [data-theme="dark"],
-  .theme-dark { color-scheme: dark; } /* @deprecated .theme-dark: use [data-theme="dark"]; removal in v3.0.0 */
+  [data-theme="dark"] { color-scheme: dark; }
 
   /* ===========================================================
      REDUCED MOTION — token-level fallbacks (pure custom props;

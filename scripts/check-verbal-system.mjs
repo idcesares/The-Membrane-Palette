@@ -84,6 +84,50 @@ forbid("tokens/membrane.tokens.json", /Builder energy/i, "obsolete Builder energ
 for (const file of ["components/card/README.md", "examples/article.html"]) {
   forbid(file, /How 3,000 educators co-designed their own assistant\./i, "unsupported portfolio-like metric remains in sample content");
 }
+// One definition of the membrane, reachable from every entry point.
+const MEMBRANE = "passage between what Isaac notices and what someone else can experience for themselves";
+for (const file of ["BRAND-VOICE.md", "DESIGN-SYSTEM.md", "AGENTS.md", "CLAUDE.md", "llms.txt"]) requireText(file, MEMBRANE);
+for (const file of ["AGENTS.md", "CLAUDE.md", "llms.txt"]) requireText(file, "docs/VISION.md");
+for (const file of ["AGENTS.md", "CLAUDE.md", "DESIGN-SYSTEM.md"]) {
+  forbid(file, /translation zone/i, "obsolete membrane definition (translation zone) remains");
+}
+
+// Sample content is illustrative. Every surface that renders it publicly is
+// scanned: the showcase, every component README (the gallery and reference
+// pages are generated from them), the example pages and the report figures.
+// Isaac's name must not sit beside an offering, audience or metric, and no
+// sample may report people trained or taught as if it were a record.
+const { readdir } = await import("node:fs/promises");
+const listDir = async (dir, test) => {
+  try {
+    return (await readdir(path.join(root, dir), { withFileTypes: true }))
+      .filter((entry) => test(entry))
+      .map((entry) => `${dir}/${entry.name}`);
+  } catch (error) {
+    if (error?.code === "ENOENT") return [];
+    throw error;
+  }
+};
+const sampleFiles = [
+  "showcase/index.html",
+  ...(await listDir("components", (e) => e.isDirectory())).map((dir) => `${dir}/README.md`),
+  ...(await listDir("examples", (e) => e.isFile() && e.name.endsWith(".html"))),
+  ...(await listDir("docs/figures/src", (e) => e.isFile() && e.name.endsWith(".html"))),
+];
+const NAME = /\bIsaac\b|D['’]C[ée]sares/;
+const CLAIM = /(?<!\p{L})(?:course|workshop|cohort|syllabus|trained|educators|teachers|learners|students|clients?|curso|oficina|turma|ementa|formados|capacitados|educadores|professores|alunos|estudantes|clientes)(?!\p{L})|\b\d+\s*(?:weeks?|months?|years?|semanas?|meses|m[êe]s|anos?)(?!\p{L})|\b\d{1,3}(?:[.,]\d{3})+\b/iu;
+const REPORTED = /(?<!\p{L})(?:educators|teachers|learners|students|people|educadores|professores|alunos|estudantes|pessoas)\s+(?:trained|taught|reached|formad[oa]s|capacitad[oa]s|alcançad[oa]s)(?!\p{L})|\b(?:\d{1,3}(?:[.,]\d{3})+|\d{3,})\s+(?:educators|teachers|learners|students|educadores|professores|alunos|estudantes)(?!\p{L})/iu;
+for (const file of sampleFiles) {
+  const text = await load(file);
+  const lines = text.split(/\r?\n/);
+  lines.forEach((line, index) => {
+    if (REPORTED.test(line)) errors.push(`${file}:${index + 1}: sample content reports people trained or reached as a record`);
+    if (!NAME.test(line)) return;
+    const window = lines.slice(Math.max(0, index - 3), index + 4).join(" ");
+    if (CLAIM.test(window)) errors.push(`${file}:${index + 1}: Isaac's name sits beside an offering, audience or metric in sample content`);
+  });
+}
+
 forbid("components/button/README.md", /Builders' Lab/i, "obsolete Builder sample identity remains");
 forbid("components/button/README.md", /write labels as verbs in the brand voice:\s*["“]?Let's co-create/i, "co-create remains privileged as a generic button example");
 

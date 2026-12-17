@@ -10,6 +10,26 @@
 .mp-text[data-tone="human"] { color: var(--color-human-text); }
 .mp-text[data-tone="digital"] { color: var(--color-digital-text); }
 
+/* Passage: an inline detail worth a second look. The text keeps the
+   primary color; a stroke under it runs from the warm start to the precise
+   end. The words must carry the meaning; the stroke only draws the eye. */
+.mp-text[data-tone="passage"] {
+  padding-block-end: 0.1em;
+  background-image: linear-gradient(to right, var(--color-passage-start), var(--color-passage-end));
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% var(--border-width-medium);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: var(--color-text-primary);
+}
+
+@media (forced-colors: active) {
+  .mp-text[data-tone="passage"] {
+    text-decoration: underline;
+  }
+}
+
 /* Cap line length at the reading measure (65ch). */
 .mp-text[data-measure] {
   max-width: var(--measure);

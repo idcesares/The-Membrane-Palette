@@ -78,10 +78,10 @@ export interface MpLayoutAttributes {
   "data-tone"?: "secondary" | "elevated";
 }
 
-/** Text — Tone (muted, subtle, human, digital) and reading measure for running copy — combine with the .type-* size classes instead of writing inline color or max-width.
+/** Text — Tone (muted, subtle, human, digital, passage) and reading measure for running copy — combine with the .type-* size classes instead of writing inline color or max-width.
  *  Docs: components/text/README.md */
 export interface MpTextAttributes {
-  "data-tone"?: "muted" | "subtle" | "human" | "digital";
+  "data-tone"?: "muted" | "subtle" | "human" | "digital" | "passage";
   "data-measure"?: true | "";
 }
 
@@ -139,14 +139,14 @@ export interface MpSwitchAttributes {
 /** Card — A contained unit — overline, serif title, body, footer, optional media — with standard, featured and flat variants and an accessible whole-card link.
  *  Docs: components/card/README.md */
 export interface MpCardAttributes {
-  "data-tone"?: "digital";
+  "data-tone"?: "digital" | "passage";
   "data-variant"?: "featured" | "flat";
 }
 
-/** Tag — A pill that names a topic or category, colored by register — human (terracotta), digital (teal) or neutral. Can be a link, a toggle, or removable.
+/** Tag — A pill that names a topic or category by register — human (terracotta), digital (teal), passage (a terracotta-to-teal boundary) or neutral. Can be a link, a toggle, or removable.
  *  Docs: components/tag/README.md */
 export interface MpTagAttributes {
-  "data-tone"?: "human" | "digital";
+  "data-tone"?: "human" | "digital" | "passage";
 }
 
 /** Badge — A compact, uppercase, non-interactive label for status and metadata — info, success, warning, error, or a register tone.
@@ -166,6 +166,7 @@ export interface MpAvatarAttributes {
 /** Quote — Blockquote with attribution in Fraunces italic; the pull variant renders the brand's signature phrases large and centered.
  *  Docs: components/quote/README.md */
 export interface MpQuoteAttributes {
+  "data-tone"?: "passage";
   "data-variant"?: "pull";
 }
 
@@ -357,56 +358,56 @@ export type MpToken =
   | "--color-text-inverse" | "--color-bg-hover" | "--color-bg-active"
   | "--color-border-input" | "--color-action-primary-hover" | "--color-action-secondary-hover"
   | "--color-error-hover" | "--color-human-text" | "--color-human-bg"
-  | "--color-digital-text" | "--color-digital-bg" | "--color-info-text"
-  | "--color-success-bg" | "--color-warning-bg" | "--color-error-bg"
-  | "--color-info-bg" | "--color-chart-1" | "--color-chart-2"
-  | "--color-chart-3" | "--color-chart-4" | "--color-chart-5"
-  | "--color-chart-6" | "--gradient-membrane" | "--gradient-warmth"
-  | "--gradient-depth" | "--gradient-divider" | "--gradient-subtle"
-  | "--bg-glow-terracotta" | "--bg-glow-teal" | "--bg-glow-sage"
-  | "--bg-glow-focal" | "--bg-glow-focal-loaded" | "--code-bg"
-  | "--code-text" | "--code-border" | "--code-keyword"
-  | "--code-string" | "--code-function" | "--code-comment"
-  | "--code-number" | "--font-serif" | "--font-sans"
-  | "--font-mono" | "--text-display" | "--text-h1"
-  | "--text-h2" | "--text-h3" | "--text-h4"
-  | "--text-body-lg" | "--text-body" | "--text-small"
-  | "--text-xs" | "--text-code" | "--leading-display"
-  | "--leading-heading" | "--leading-subheading" | "--leading-body"
-  | "--leading-body-lg" | "--leading-small" | "--leading-code"
-  | "--leading-label" | "--tracking-display" | "--tracking-heading"
-  | "--tracking-subheading" | "--tracking-body" | "--tracking-small"
-  | "--tracking-label" | "--weight-regular" | "--weight-medium"
-  | "--weight-semibold" | "--weight-bold" | "--space-1"
-  | "--space-2" | "--space-3" | "--space-4"
-  | "--space-5" | "--space-6" | "--space-8"
-  | "--space-10" | "--space-12" | "--space-16"
-  | "--space-20" | "--space-24" | "--space-32"
-  | "--size-icon-sm" | "--size-icon-md" | "--size-icon-lg"
-  | "--size-icon-xl" | "--size-touch-target" | "--size-control-sm"
-  | "--size-control-md" | "--size-control-lg" | "--size-nav"
-  | "--size-nav-mobile" | "--container-sm" | "--container-md"
-  | "--container-lg" | "--container-xl" | "--container-full"
-  | "--site-margin" | "--measure" | "--radius-sm"
-  | "--radius-md" | "--radius-lg" | "--radius-xl"
-  | "--radius-full" | "--border-width-thin" | "--border-width-medium"
-  | "--border-width-thick" | "--border-default" | "--border-emphasis"
-  | "--border-accent" | "--shadow-sm" | "--shadow-md"
-  | "--shadow-lg" | "--shadow-glow-warm" | "--shadow-glow-teal"
-  | "--elevation-raised" | "--elevation-overlay" | "--elevation-modal"
-  | "--duration-fast" | "--duration-normal" | "--duration-slow"
-  | "--duration-slower" | "--duration-loop" | "--ease-default"
-  | "--ease-out" | "--ease-in" | "--ease-in-out"
-  | "--ease-spring" | "--transition-fast" | "--transition-default"
-  | "--transition-slow" | "--transition-enter" | "--transition-exit"
-  | "--transition-state" | "--opacity-subtle" | "--opacity-light"
-  | "--opacity-medium" | "--opacity-overlay" | "--opacity-heavy"
-  | "--state-disabled-opacity" | "--z-base" | "--z-dropdown"
-  | "--z-sticky" | "--z-nav" | "--z-overlay"
-  | "--z-modal" | "--z-toast" | "--z-tooltip"
-  | "--focus-ring" | "--focus-ring-offset" | "--blur-backdrop"
-  | "--photo-warmth" | "--photo-border-radius" | "--photo-shadow"
-  | "--photo-dim-dark";
+  | "--color-digital-text" | "--color-digital-bg" | "--color-passage-start"
+  | "--color-passage-end" | "--color-info-text" | "--color-success-bg"
+  | "--color-warning-bg" | "--color-error-bg" | "--color-info-bg"
+  | "--color-chart-1" | "--color-chart-2" | "--color-chart-3"
+  | "--color-chart-4" | "--color-chart-5" | "--color-chart-6"
+  | "--gradient-membrane" | "--gradient-warmth" | "--gradient-depth"
+  | "--gradient-divider" | "--gradient-subtle" | "--bg-glow-terracotta"
+  | "--bg-glow-teal" | "--bg-glow-sage" | "--bg-glow-focal"
+  | "--bg-glow-focal-loaded" | "--code-bg" | "--code-text"
+  | "--code-border" | "--code-keyword" | "--code-string"
+  | "--code-function" | "--code-comment" | "--code-number"
+  | "--font-serif" | "--font-sans" | "--font-mono"
+  | "--text-display" | "--text-h1" | "--text-h2"
+  | "--text-h3" | "--text-h4" | "--text-body-lg"
+  | "--text-body" | "--text-small" | "--text-xs"
+  | "--text-code" | "--leading-display" | "--leading-heading"
+  | "--leading-subheading" | "--leading-body" | "--leading-body-lg"
+  | "--leading-small" | "--leading-code" | "--leading-label"
+  | "--tracking-display" | "--tracking-heading" | "--tracking-subheading"
+  | "--tracking-body" | "--tracking-small" | "--tracking-label"
+  | "--weight-regular" | "--weight-medium" | "--weight-semibold"
+  | "--weight-bold" | "--space-1" | "--space-2"
+  | "--space-3" | "--space-4" | "--space-5"
+  | "--space-6" | "--space-8" | "--space-10"
+  | "--space-12" | "--space-16" | "--space-20"
+  | "--space-24" | "--space-32" | "--size-icon-sm"
+  | "--size-icon-md" | "--size-icon-lg" | "--size-icon-xl"
+  | "--size-touch-target" | "--size-control-sm" | "--size-control-md"
+  | "--size-control-lg" | "--size-nav" | "--size-nav-mobile"
+  | "--container-sm" | "--container-md" | "--container-lg"
+  | "--container-xl" | "--container-full" | "--site-margin"
+  | "--measure" | "--radius-sm" | "--radius-md"
+  | "--radius-lg" | "--radius-xl" | "--radius-full"
+  | "--border-width-thin" | "--border-width-medium" | "--border-width-thick"
+  | "--border-default" | "--border-emphasis" | "--border-accent"
+  | "--shadow-sm" | "--shadow-md" | "--shadow-lg"
+  | "--shadow-glow-warm" | "--shadow-glow-teal" | "--elevation-raised"
+  | "--elevation-overlay" | "--elevation-modal" | "--duration-fast"
+  | "--duration-normal" | "--duration-slow" | "--duration-slower"
+  | "--duration-loop" | "--ease-default" | "--ease-out"
+  | "--ease-in" | "--ease-in-out" | "--ease-spring"
+  | "--transition-fast" | "--transition-default" | "--transition-slow"
+  | "--transition-enter" | "--transition-exit" | "--transition-state"
+  | "--opacity-subtle" | "--opacity-light" | "--opacity-medium"
+  | "--opacity-overlay" | "--opacity-heavy" | "--state-disabled-opacity"
+  | "--z-base" | "--z-dropdown" | "--z-sticky"
+  | "--z-nav" | "--z-overlay" | "--z-modal"
+  | "--z-toast" | "--z-tooltip" | "--focus-ring"
+  | "--focus-ring-offset" | "--blur-backdrop" | "--photo-warmth"
+  | "--photo-border-radius" | "--photo-shadow" | "--photo-dim-dark";
 
 /** Tier 3 component knobs, each declared on its component's root. */
 export type MpKnob =

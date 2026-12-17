@@ -18,7 +18,7 @@ Photos get the brand's `--photo-warmth` filter automatically. Without a photo, i
   <span class="mp-avatar" data-size="sm" role="img" aria-label="Ana Lima">AL</span>
   <span class="mp-avatar" role="img" aria-label="Isaac D'Césares">ID</span>
   <span class="mp-avatar" data-size="lg" role="img" aria-label="Rafael Costa">RC</span>
-  <span class="mp-avatar" data-size="xl" data-tone="digital" role="img" aria-label="Course assistant (AI)">AI</span>
+  <span class="mp-avatar" data-size="xl" data-tone="digital" role="img" aria-label="Writing assistant (AI)">AI</span>
 </div>
 ```
 
@@ -28,7 +28,7 @@ Photos get the brand's `--photo-warmth` filter automatically. Without a photo, i
 <div class="mp-avatar-group" role="group" aria-label="Facilitators">
   <span class="mp-avatar" role="img" aria-label="Ana Lima">AL</span>
   <span class="mp-avatar" role="img" aria-label="Bruno Reis">BR</span>
-  <span class="mp-avatar" data-tone="digital" role="img" aria-label="Course assistant (AI)">AI</span>
+  <span class="mp-avatar" data-tone="digital" role="img" aria-label="Writing assistant (AI)">AI</span>
 </div>
 ```
 

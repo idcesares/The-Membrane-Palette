@@ -32,6 +32,16 @@
   --mp-card-overline: var(--color-digital-text);
 }
 
+/* Passage: a piece about what changes between two readings. A dotted
+   boundary in the arriving register; the overline and featured stripe
+   keep the warm start. */
+.mp-card[data-tone="passage"] {
+  --mp-card-accent: var(--color-passage-start);
+  --mp-card-overline: var(--color-passage-start);
+
+  border: var(--border-width-medium) dotted var(--color-passage-end);
+}
+
 .mp-card[data-variant="featured"] {
   --mp-card-padding: var(--space-8);
   --mp-card-shadow: var(--elevation-overlay);

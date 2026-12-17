@@ -267,6 +267,22 @@ code { font-family: var(--font-mono); }
 .walk__sequence .social-node { fill: var(--color-digital-text); }
 .walk__sequence .social-anchor { fill: var(--color-bg-primary); stroke: var(--color-text-primary); stroke-width: 5; }
 .walk__sequence .social-annotation { fill: none; stroke: var(--color-text-primary); stroke-width: 4; }
+/* What the map keeps: a passage marker (terracotta to teal) at the grid point
+   nearest each kept detail. What it leaves out stays circled in Compare. */
+.walk__keep { margin: 0; padding: 0; border: 0; }
+.walk__keep legend { margin-block-end: var(--space-3); padding: 0; }
+.walk__passage-start { stop-color: var(--color-passage-start); }
+.walk__passage-end { stop-color: var(--color-passage-end); }
+.walk__sequence .walk__kept { display: none; fill: var(--color-bg-primary); stroke: url(#walk-passage); stroke-width: 7; }
+.walk[data-keep-puddle] .walk__kept[data-detail="puddle"],
+.walk[data-keep-bench] .walk__kept[data-detail="bench"],
+.walk[data-keep-tree] .walk__kept[data-detail="tree"] { display: inline; }
+.walk[data-keep-puddle] .walk__left-out[data-detail="puddle"],
+.walk[data-keep-bench] .walk__left-out[data-detail="bench"],
+.walk[data-keep-tree] .walk__left-out[data-detail="tree"] { display: none; }
+@media (forced-colors: active) {
+  .walk__sequence .walk__kept { stroke: CanvasText; }
+}
 @media (width < 48rem) {
   .walk__sequence { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
   .walk__sequence figure { display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: var(--space-2); }

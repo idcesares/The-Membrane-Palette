@@ -76,7 +76,7 @@
      =========================================================== */
 
   @media print {
-    :where(:root, [data-theme], .theme-dark) {
+    :where(:root, [data-theme]) {
       color-scheme: light;
     }
 

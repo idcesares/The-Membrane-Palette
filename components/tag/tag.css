@@ -34,6 +34,19 @@
   --mp-tag-fg: var(--color-digital-text);
 }
 
+/* Passage: a topic that crosses registers. The boundary runs from the
+   warm start to the precise end; the label stays neutral. Forced colors
+   drop the gradient and draw the transparent border in CanvasText. */
+.mp-tag[data-tone="passage"] {
+  --mp-tag-bg: var(--color-bg-primary);
+  --mp-tag-fg: var(--color-text-primary);
+
+  border: var(--border-width-thin) solid transparent;
+  background:
+    linear-gradient(var(--mp-tag-bg), var(--mp-tag-bg)) padding-box,
+    linear-gradient(to right, var(--color-passage-start), var(--color-passage-end)) border-box;
+}
+
 a.mp-tag,
 button.mp-tag {
   cursor: pointer;

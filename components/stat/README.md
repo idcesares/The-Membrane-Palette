@@ -16,19 +16,19 @@ For KPIs and impact numbers. The value is set in Fraunces with tabular lining fi
 ```html
 <div class="mp-grid" data-min="sm">
   <div class="mp-stat">
-    <p class="mp-stat__label">Educators trained</p>
-    <p class="mp-stat__value">3,214</p>
-    <p class="mp-stat__delta" data-trend="up" data-sentiment="positive">18% vs. last year</p>
+    <p class="mp-stat__label">Items in the sample collection</p>
+    <p class="mp-stat__value">1,284</p>
+    <p class="mp-stat__delta" data-trend="up" data-sentiment="positive">96 added this month</p>
   </div>
   <div class="mp-stat">
-    <p class="mp-stat__label">Drop-out rate</p>
+    <p class="mp-stat__label">Searches with no result</p>
     <p class="mp-stat__value">6.2%</p>
-    <p class="mp-stat__delta" data-trend="down" data-sentiment="positive">2.1 pts since redesign</p>
+    <p class="mp-stat__delta" data-trend="down" data-sentiment="positive">2.1 pts since adding synonyms</p>
   </div>
   <div class="mp-stat">
-    <p class="mp-stat__label">Median session</p>
-    <p class="mp-stat__value">41 min</p>
-    <p class="mp-stat__delta" data-trend="down" data-sentiment="negative">4 min this term</p>
+    <p class="mp-stat__label">Median visit</p>
+    <p class="mp-stat__value">4 min</p>
+    <p class="mp-stat__delta" data-trend="down" data-sentiment="negative">40 s this month</p>
   </div>
 </div>
 ```

@@ -39,8 +39,8 @@ Alerts explain what happened and what to do next. Every tone uses a gate-checked
   </div>
   <div class="mp-alert" data-tone="warning">
     <div class="mp-alert__content">
-      <p class="mp-alert__title">5 tokens are deprecated</p>
-      <p>They keep working until v3.0.0.</p>
+      <p class="mp-alert__title">2 tokens are deprecated</p>
+      <p>They keep working until the next major version.</p>
     </div>
   </div>
   <div class="mp-alert" data-tone="error" role="alert">

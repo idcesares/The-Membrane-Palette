@@ -39,7 +39,8 @@
   <a href="#components">Components</a> &nbsp;•&nbsp;
   <a href="#for-ai-agents">For AI Agents</a> &nbsp;•&nbsp;
   <a href="#token-architecture">Architecture</a> &nbsp;•&nbsp;
-  <a href="docs/AUDIT-2026-10.md">Assessment report</a> &nbsp;•&nbsp;
+  <a href="docs/VISION.md">Vision</a> &nbsp;•&nbsp;
+  <a href="docs/AUDIT-2026-10.md">2.1 assessment</a> &nbsp;•&nbsp;
   <a href="#deployment">Deployment</a> &nbsp;•&nbsp;
   <a href="#contributing">Contributing</a>
 </p>
@@ -54,7 +55,9 @@
 
 Membrane translates Isaac D’Césares’ way of looking at things into what he makes. A photographer chooses what stays in the frame. A writer chooses which detail changes the reading. A developer chooses what a person can change, keep or undo. The common ground is the judgment behind those choices.
 
-**Curiosity → Connection → Possibility.** Follow what catches your attention, find the relationship worth sharing and leave someone room to make something of it. Sometimes a single sentence or an image is enough.
+**The membrane is the passage between what Isaac notices and what someone else can experience for themselves.** It can be the space left around a photograph, the reason given for a recommendation or a control that lets someone change one assumption and inspect what follows.
+
+**Curiosity → Connection → Possibility.** Follow what catches your attention, find the relationship worth sharing and leave someone room to make something of it. Sometimes a single sentence or an image is enough. [Why Membrane exists](docs/VISION.md) explains the principle behind it.
 
 ## Find what you need
 
@@ -67,16 +70,16 @@ Membrane translates Isaac D’Césares’ way of looking at things into what he 
 
 The [profile](PROFILE.md) supplies factual claims. The [design system](DESIGN-SYSTEM.md) governs visual decisions and interface behavior.
 
-Membrane 3.0 is in development on this branch. The installation links below use the published library, **2.2.0**.
+Membrane 3.0 is in development on this branch. It is a major release: it removes the text-size aliases and the `.theme-dark` class deprecated in 2.1 ([migration](CHANGELOG.md#unreleased)). The installation links below use the published library, **2.2.0**.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/idcesares-figure-membrane-dark.png">
-  <img src="docs/figures/idcesares-figure-membrane-light.png" alt="Three columns. Human register: warm, pedagogical, tactile; Fraunces; terracotta, amber, burgundy. The membrane: the canvas; Instrument Sans; warm cream and warm gray. Digital register: precise, deep, code; JetBrains Mono; deep teal and charcoal. Below, a row of real components: a terracotta primary button, a human tag, a digital tag and a teal secondary button.">
+  <img src="docs/figures/idcesares-figure-membrane-light.png" alt="Three columns. Human register: warm, expressive, tactile; Fraunces; terracotta, amber, burgundy. The membrane: the canvas both share; Instrument Sans; warm cream and warm gray. Digital register: precise, deep, code; JetBrains Mono; deep teal and charcoal. Below, a row of real components: a terracotta primary button, a human tag, a passage tag with a terracotta-to-teal border, a digital tag and a teal secondary button.">
 </picture>
 
 Steel Blue exists only as a data color (`--color-chart-5`); it never appears in UI chrome.
 
-Choose a register by the work a detail does. Warm accents can bring a gesture forward. Cooler accents can clarify relationships and fine distinctions. The neutral canvas gives either room to breathe. Keep the semantic colors for actions and status consistent across subjects.
+Choose a register by the work a detail does. Warm accents can bring a gesture forward. Cooler accents can clarify relationships and fine distinctions. The neutral canvas gives either room to breathe. Where one reading becomes another, the **passage** register (`data-tone="passage"`) marks the crossing with a boundary that runs from terracotta to teal. Keep the semantic colors for actions and status consistent across subjects.
 
 <br>
 
@@ -439,10 +442,9 @@ Fully automatic via `color-scheme: light dark` and `light-dark()` on every seman
 /* Automatic — follows OS */
 :root { color-scheme: light dark; }
 
-/* Manual — attribute or class */
+/* Manual — attribute */
 [data-theme="dark"]  { color-scheme: dark; }
 [data-theme="light"] { color-scheme: light; }
-.theme-dark          { color-scheme: dark; }   /* deprecated: removal in v3.0.0 */
 ```
 
 Accent colors are paired per-token (primitives stay immutable; only semantic tokens theme). Shadows, glow effects, gradient endpoints, and derived tints all adapt automatically.

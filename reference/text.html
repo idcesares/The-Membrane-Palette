@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Text · Component reference · The Membrane Palette</title>
-  <meta name="description" content="Tone (muted, subtle, human, digital) and reading measure for running copy — combine with the .type-* size classes instead of writing inline color or max-width.">
+  <meta name="description" content="Tone (muted, subtle, human, digital, passage) and reading measure for running copy — combine with the .type-* size classes instead of writing inline color or max-width.">
   <meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1A1B1F" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../brand/idcesares-icon-monogram-light.svg" type="image/svg+xml">
@@ -42,7 +42,7 @@
 <header class="mp-stack" data-gap="3">
   <div class="mp-cluster" data-gap="2"><span class="mp-badge">Layout</span><span class="mp-badge" data-tone="success">stable</span></div>
   <h1 class="type-h1">Text</h1>
-  <p class="mp-text type-body-lg" data-tone="muted" data-measure>Tone (muted, subtle, human, digital) and reading measure for running copy — combine with the .type-* size classes instead of writing inline color or max-width.</p>
+  <p class="mp-text type-body-lg" data-tone="muted" data-measure>Tone (muted, subtle, human, digital, passage) and reading measure for running copy — combine with the .type-* size classes instead of writing inline color or max-width.</p>
   <nav class="mp-cluster" data-gap="4" aria-label="On this page">
     <a class="mp-link" href="#examples">Examples</a>
     <a class="mp-link" href="#guidance">Guidance</a>
@@ -56,9 +56,9 @@
   <h3 class="type-h4" id="example-1">Tones and measure</h3>
   <div class="mp-card" data-variant="flat">
 <div class="mp-stack" data-gap="2">
-  <p class="mp-text type-label" data-tone="human">Workshop</p>
-  <h3 class="type-h3">AI literacy, from the classroom up</h3>
-  <p class="mp-text type-body-lg" data-tone="muted" data-measure>Six weeks for educators who want to use AI with intention — warm in how we teach, precise in how we build.</p>
+  <p class="mp-text type-label" data-tone="human">Field note</p>
+  <h3 class="type-h3">From a drawing to a map</h3>
+  <p class="mp-text type-body-lg" data-tone="muted" data-measure>Both routes start and end at the same corner. Only the drawing keeps <span class="mp-text" data-tone="passage">the puddle by the first bend</span>.</p>
   <p class="mp-text type-small" data-tone="subtle">Updated 3 days ago · <span class="mp-text" data-tone="digital">v2.1</span></p>
 </div>
   </div>
@@ -66,9 +66,9 @@
     <summary class="mp-text" data-tone="muted">HTML for “Tones and measure”</summary>
     <figure class="mp-code-block" data-theme="dark">
 <pre tabindex="0"><code>&lt;div class=&quot;mp-stack&quot; data-gap=&quot;2&quot;&gt;
-  &lt;p class=&quot;mp-text type-label&quot; data-tone=&quot;human&quot;&gt;Workshop&lt;/p&gt;
-  &lt;h3 class=&quot;type-h3&quot;&gt;AI literacy, from the classroom up&lt;/h3&gt;
-  &lt;p class=&quot;mp-text type-body-lg&quot; data-tone=&quot;muted&quot; data-measure&gt;Six weeks for educators who want to use AI with intention — warm in how we teach, precise in how we build.&lt;/p&gt;
+  &lt;p class=&quot;mp-text type-label&quot; data-tone=&quot;human&quot;&gt;Field note&lt;/p&gt;
+  &lt;h3 class=&quot;type-h3&quot;&gt;From a drawing to a map&lt;/h3&gt;
+  &lt;p class=&quot;mp-text type-body-lg&quot; data-tone=&quot;muted&quot; data-measure&gt;Both routes start and end at the same corner. Only the drawing keeps &lt;span class=&quot;mp-text&quot; data-tone=&quot;passage&quot;&gt;the puddle by the first bend&lt;/span&gt;.&lt;/p&gt;
   &lt;p class=&quot;mp-text type-small&quot; data-tone=&quot;subtle&quot;&gt;Updated 3 days ago · &lt;span class=&quot;mp-text&quot; data-tone=&quot;digital&quot;&gt;v2.1&lt;/span&gt;&lt;/p&gt;
 &lt;/div&gt;</code></pre>
     </figure>
@@ -79,9 +79,10 @@
   <h2 class="type-h2" id="guidance">Guidance</h2>
   <div class="mp-prose">
 <p>Size comes from the typography composites in <code>tokens/base.css</code> (<code>.type-body-lg</code>, <code>.type-small</code>, …); <code>.mp-text</code> adds the two things pages otherwise hand-code: <strong>which text color</strong> and <strong>how wide a line may run</strong>. It also removes the default paragraph margin, because spacing belongs to the surrounding <a href="layout.html">Stack</a>.</p>
-<div class="mp-table-wrap" tabindex="0" role="region" aria-label="Tone, Token, Use"><table class="mp-table"><thead><tr><th scope="col">Tone</th><th scope="col">Token</th><th scope="col">Use</th></tr></thead><tbody><tr><td><em>(none)</em></td><td>inherits</td><td>body copy</td></tr><tr><td><code>muted</code></td><td><code>--color-text-secondary</code></td><td>ledes, descriptions</td></tr><tr><td><code>subtle</code></td><td><code>--color-text-tertiary</code></td><td>metadata, timestamps</td></tr><tr><td><code>human</code></td><td><code>--color-human-text</code></td><td>warm emphasis, overlines</td></tr><tr><td><code>digital</code></td><td><code>--color-digital-text</code></td><td>technical emphasis</td></tr></tbody></table></div>
+<div class="mp-table-wrap" tabindex="0" role="region" aria-label="Tone, Token, Use"><table class="mp-table"><thead><tr><th scope="col">Tone</th><th scope="col">Token</th><th scope="col">Use</th></tr></thead><tbody><tr><td><em>(none)</em></td><td>inherits</td><td>body copy</td></tr><tr><td><code>muted</code></td><td><code>--color-text-secondary</code></td><td>ledes, descriptions</td></tr><tr><td><code>subtle</code></td><td><code>--color-text-tertiary</code></td><td>metadata, timestamps</td></tr><tr><td><code>human</code></td><td><code>--color-human-text</code></td><td>warm emphasis, overlines</td></tr><tr><td><code>digital</code></td><td><code>--color-digital-text</code></td><td>technical emphasis</td></tr><tr><td><code>passage</code></td><td><code>--color-text-primary</code>, stroke <code>--color-passage-start</code> → <code>--color-passage-end</code></td><td>an inline detail worth a second look, such as what changes between two readings</td></tr></tbody></table></div>
+<p>Use <code>passage</code> on a short inline span, once in a passage of text. The stroke draws the eye; the words must already carry the meaning.</p>
 <h3 id="guide-accessibility">Accessibility</h3>
-<ul><li>Every tone is a gate-checked text token (≥ 4.5:1 on page and card surfaces in both modes).</li><li><code>data-measure</code> keeps lines near 65 characters (WCAG 1.4.8 guidance for readable text).</li></ul>
+<ul><li>Every tone is a gate-checked text token (≥ 4.5:1 on page and card surfaces in both modes). Passage text keeps the primary text color; its stroke is gate-checked at ≥ 3:1.</li><li>In forced-colors mode the passage stroke becomes a plain underline.</li><li><code>data-measure</code> keeps lines near 65 characters (WCAG 1.4.8 guidance for readable text).</li></ul>
   </div>
 </section>
 <section class="mp-stack" data-gap="6" aria-labelledby="api">
@@ -100,14 +101,14 @@
     <caption id="table-text-attributes">Text attributes</caption>
     <thead><tr><th scope="col">Attribute</th><th scope="col">Values</th></tr></thead>
     <tbody>
-      <tr><th scope="row"><code>data-tone</code></th><td><code>muted</code> · <code>subtle</code> · <code>human</code> · <code>digital</code></td></tr>
+      <tr><th scope="row"><code>data-tone</code></th><td><code>muted</code> · <code>subtle</code> · <code>human</code> · <code>digital</code> · <code>passage</code></td></tr>
       <tr><th scope="row"><code>data-measure</code></th><td>boolean — presence enables it</td></tr>
     </tbody>
   </table>
 </div>
 
   <p class="mp-text" data-tone="muted">No component tokens: Text reads the semantic tokens directly.</p>
-  <p class="mp-text"><strong>Design tokens consumed:</strong> <code>--color-digital-text</code> <code>--color-human-text</code> <code>--color-text-secondary</code> <code>--color-text-tertiary</code> <code>--measure</code></p>
+  <p class="mp-text"><strong>Design tokens consumed:</strong> <code>--border-width-medium</code> <code>--color-digital-text</code> <code>--color-human-text</code> <code>--color-passage-end</code> <code>--color-passage-start</code> <code>--color-text-primary</code> <code>--color-text-secondary</code> <code>--color-text-tertiary</code> <code>--measure</code></p>
 </section>
 <section class="mp-stack" data-gap="4" aria-labelledby="source">
   <h2 class="type-h2" id="source">Source</h2>

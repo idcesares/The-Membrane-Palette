@@ -1,5 +1,5 @@
 # Isaac D'Césares — Brand Design System
-> **Version 2.2 · October 2026**
+> **Version 3.0, in development · December 2026** (published library: 2.2.0)
 > *The visual translation of the brand essence into a coherent, reproducible system.*
 
 ---
@@ -14,7 +14,7 @@ This design system is the **visual and interactive authority** for the Isaac D'C
 
 **For AI agents:** Start from `llms.txt` and `components/manifest.json` for the UI API. Read `PROFILE.md` before making claims about Isaac, `VOICE.md` for writing behavior and register adaptation, and `BRAND-VOICE.md` for public-facing brand expression. Use this document as the visual/UI constraint: validate output against Section 1 (Principles), Section 2 (Color), Section 3 (Typography) and Section 6 (Components) at minimum, and §11.4 for a ready-made constraint block.
 
-**The test for visual output:** Is the chosen register meaningful for the content? When human and digital concerns meet, does the interface hold them coherently? Is it warm without being casual and precise without being cold? For factual and verbal output, use the authority hierarchy above rather than inferring from visual principles.
+**The test for visual output:** Is the chosen register meaningful for the content? Where something changes between two readings, does the passage make that change easy to see? Is it warm without being casual and precise without being cold? For factual and verbal output, use the authority hierarchy above rather than inferring from visual principles.
 
 **For complete compositions:** Start at [Composing with Membrane](docs/composition/README.md) for intent routes, register selection, format guidance and rendered references. [Creative latitude](docs/composition/creative-latitude.md) separates fixed principles from adaptable layout and density defaults. Inspect finished output with the [visual rubric](docs/composition/rubric.md).
 
@@ -49,21 +49,26 @@ The design carries the warmth, light, and materiality of Rio de Janeiro without 
 
 ### 2.1 The Membrane Palette — Concept
 
-The color system is organized around the brand's central metaphor: **the membrane between the human and the digital**. Colors are classified into three registers that mirror the brand's semantic field:
+**The membrane is the passage between what Isaac notices and what someone else can experience for themselves.** The color system gives that passage a canvas, two registers to work with and a way to mark the crossing itself:
 
 ```
-HUMAN REGISTER          THE MEMBRANE          DIGITAL REGISTER
-(warmth, earth,    →    (where they     ←    (technology, depth,
- hands, texture)         translate)            precision, code)
+HUMAN REGISTER        THE MEMBRANE        DIGITAL REGISTER
+(warmth, gesture,     (the canvas         (structure, depth,
+ hands, texture)       both share)         precision, code)
 
-  Terracotta              Warm Cream              Deep Teal
-  Amber Gold              Warm Gray               Steel Blue*
-  Burgundy                                        Charcoal
+  Terracotta            Warm Cream            Deep Teal
+  Amber Gold            Warm Gray             Steel Blue*
+  Burgundy                                    Charcoal
+
+                 PASSAGE (the crossing)
+     terracotta where it begins → teal where it arrives
 ```
 
 \* Steel Blue exists only as a data color (`--color-chart-5`); it never appears in UI chrome. Earlier versions also listed a "Slate" that was never defined — the digital register's dark anchor is Charcoal.
 
 Choose accents for what the element communicates. Warmth can draw attention to a personal detail. A cool line can clarify a relationship. A neutral field lets both coexist. A single subject can use all three. Preserve each control’s semantic token and accessible contrast.
+
+**Passage** is the third register, for the place where one reading becomes another: the detail the map leaves out, a line beside its translation, the change between two versions. It adds no hue. It draws a boundary, stripe or underline that starts in the warm register and arrives in the precise one (`--color-passage-start` → `--color-passage-end`), and keeps the text itself neutral. Tag, card, text and quote accept `data-tone="passage"`. Status components do not: a crossing is not a status. Use it for the one change you want someone to inspect, not as a general accent.
 
 ### 2.2 Core Palette
 
@@ -169,6 +174,8 @@ The table below is **generated** from `tokens/membrane.tokens.json` by `npm run 
 | `--color-human-bg` | `--color-terracotta` @ 10% | `--color-terracotta-light` @ 10% | Human-register wash for tags, avatars, callouts. Pair with human-text. |
 | `--color-digital-text` | `--color-teal-dark` #145C56 | `--color-teal-light` #3AAFA8 | Digital-register text: tech-stack tags, code-adjacent labels. ≥4.5:1 on page, card, and digital-bg surfaces. |
 | `--color-digital-bg` | `--color-teal` @ 10% | `--color-teal-light` @ 10% | Digital-register wash. Pair with digital-text. |
+| `--color-passage-start` | `--color-terracotta-dark` #944425 | #E08A6A | Passage register, where a crossing begins: the warm end of a boundary, stripe or underline. Same values as human-text, so it also holds ≥4.5:1 as text on page and card surfaces. |
+| `--color-passage-end` | `--color-teal-dark` #145C56 | `--color-teal-light` #3AAFA8 | Passage register, where a crossing arrives: the precise end of a boundary, stripe or underline. Same values as digital-text, ≥4.5:1 on page and card surfaces. |
 | `--color-info-text` | `--color-teal-dark` #145C56 | `--color-teal-light` #3AAFA8 | Informational body text (4.5:1 on page, card, and info-bg). |
 | `--color-success-bg` | `--color-sage` @ 10% | `--color-sage-light` @ 10% | Success surface for alerts and badges. Pair with success-text. |
 | `--color-warning-bg` | `--color-amber` @ 10% | `--color-amber-light` @ 10% | Warning surface. Pair with warning-text. |
@@ -194,7 +201,7 @@ The table below is **generated** from `tokens/membrane.tokens.json` by `npm run 
 
 ### 2.5 Gradients
 
-Gradients are used intentionally to represent the "membrane" — the translation zone between registers.
+Gradients are used intentionally to represent the membrane: the passage between what Isaac notices and what someone else can experience for themselves. The passage register (§2.1) uses the same warm-to-precise direction at the scale of a single detail.
 
 | Token | Value | Usage |
 |-------|-------|-------|
@@ -284,17 +291,9 @@ The scale uses a **variable ratio** — approximately 1.20 between small steps, 
 | `--text-xs` | 0.75rem | — | 0.75rem | 500 | Instrument Sans | Labels, badges, overlines |
 | `--text-code` | 0.875rem | — | 0.9375rem | 400 | JetBrains Mono | Inline code, code blocks |
 
-#### Website Compatibility Aliases (deprecated in v2.1)
+#### Removed compatibility aliases (v3.0)
 
-These aliases resolve to the canonical scale. Two names for one size made generated code inconsistent, so they are **deprecated** — they still work, the build flags them, and they will not be removed before v3.0.0. Use the canonical name.
-
-| Alias | Resolves to |
-|-------|-------------|
-| `--text-sm` | `--text-small` |
-| `--text-base` | `--text-body` |
-| `--text-md` | `--text-h4` |
-| `--text-lg` | `--text-h3` |
-| `--text-xl` | `--text-h2` |
+`--text-sm`, `--text-base`, `--text-md`, `--text-lg` and `--text-xl` were deprecated in v2.1 and removed in v3.0. Use `--text-small`, `--text-body`, `--text-h4`, `--text-h3` and `--text-h2`. The migration note is in `CHANGELOG.md`.
 
 ### 3.4 Line Height & Letter Spacing
 
@@ -883,7 +882,7 @@ Dark mode is implemented entirely via `light-dark()` on each semantic token — 
 
 ```css
 :root { color-scheme: light dark; }
-[data-theme="dark"],  .theme-dark { color-scheme: dark; }
+[data-theme="dark"]  { color-scheme: dark; }
 [data-theme="light"] { color-scheme: light; }
 ```
 
@@ -921,7 +920,7 @@ Primitives are immutable in both modes. **Never redefine a primitive inside a th
 2. **Shadows deepen** in dark mode — each `--shadow-*` token carries its own darker, higher-opacity value via `light-dark()` (see §5.2). Cards do **not** swap to a border-only treatment in dark mode: `--border-default` is already present on cards in both modes (Card README), so no separate dark-only mechanism is needed. *(v1.1 described a border-instead-of-shadow swap here; it was never implemented and was redundant with the always-on card border, so the claim has been retired rather than built.)*
 3. **The membrane gradient remains the same direction** (terracotta → teal) but both endpoints lighten via `light-dark()` on `--gradient-membrane`.
 4. **Ambient glow stop-colors shift brighter** so background texture remains perceptible on dark surfaces.
-5. **Manual toggles use `[data-theme="dark"|"light"]`.** The legacy `.theme-dark` class still works but is **deprecated** (removal in v3.0.0): two switches for one state make generated code inconsistent. Either simply sets `color-scheme: dark`; every semantic token's `light-dark()` pair does the rest.
+5. **Manual toggles use `[data-theme="dark"|"light"]`.** The legacy `.theme-dark` class was removed in v3.0: two switches for one state made generated code inconsistent. The attribute simply sets `color-scheme`; every semantic token's `light-dark()` pair does the rest.
 6. **Photos may receive a subtle `brightness(0.92)` filter** in dark mode to prevent them from blowing out against dark surfaces. The factor is available as `--photo-dim-dark` (a plain number, e.g. `filter: brightness(var(--photo-dim-dark))`); it is not applied automatically since photo treatment is author-controlled per image, not a global rule.
 
 ---
@@ -984,6 +983,10 @@ Every pair below is verified by the build in both modes; a translucent backgroun
 | `--color-digital-text` | `--color-bg-secondary` | 6.56 | 5.79 | 4.5 | digital-register text on cards |
 | `--color-digital-text` | `--color-digital-bg` | 6.32 | 5.54 | 4.5 | digital tag / callout |
 | `--color-digital-text` | `--color-digital-bg` | 5.76 | 4.95 | 4.5 | digital tag on a card |
+| `--color-passage-start` | `--color-bg-primary` | 6.26 | 6.57 | 4.5 | passage overline, boundary start |
+| `--color-passage-start` | `--color-bg-secondary` | 5.68 | 5.89 | 4.5 | passage overline on cards |
+| `--color-passage-end` | `--color-bg-primary` | 7.23 | 6.45 | 3.0 | passage boundary end, underline |
+| `--color-passage-end` | `--color-bg-secondary` | 6.56 | 5.79 | 3.0 | passage boundary end on cards |
 | `--color-success` | `--color-bg-primary` | 3.68 | 7.78 | 3.0 | success icon/fill |
 | `--color-success-text` | `--color-bg-primary` | 5.68 | 7.78 | 4.5 | success text |
 | `--color-success-text` | `--color-bg-secondary` | 5.15 | 6.98 | 4.5 | success text on cards |

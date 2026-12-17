@@ -17,15 +17,15 @@ export type MpColorToken =
   | "--color-bg-hover" | "--color-bg-active" | "--color-border-input"
   | "--color-action-primary-hover" | "--color-action-secondary-hover" | "--color-error-hover"
   | "--color-human-text" | "--color-human-bg" | "--color-digital-text"
-  | "--color-digital-bg" | "--color-info-text" | "--color-success-bg"
-  | "--color-warning-bg" | "--color-error-bg" | "--color-info-bg"
-  | "--color-chart-1" | "--color-chart-2" | "--color-chart-3"
-  | "--color-chart-4" | "--color-chart-5" | "--color-chart-6"
-  | "--bg-glow-terracotta" | "--bg-glow-teal" | "--bg-glow-sage"
-  | "--bg-glow-focal" | "--bg-glow-focal-loaded" | "--code-bg"
-  | "--code-text" | "--code-border" | "--code-keyword"
-  | "--code-string" | "--code-function" | "--code-comment"
-  | "--code-number";
+  | "--color-digital-bg" | "--color-passage-start" | "--color-passage-end"
+  | "--color-info-text" | "--color-success-bg" | "--color-warning-bg"
+  | "--color-error-bg" | "--color-info-bg" | "--color-chart-1"
+  | "--color-chart-2" | "--color-chart-3" | "--color-chart-4"
+  | "--color-chart-5" | "--color-chart-6" | "--bg-glow-terracotta"
+  | "--bg-glow-teal" | "--bg-glow-sage" | "--bg-glow-focal"
+  | "--bg-glow-focal-loaded" | "--code-bg" | "--code-text"
+  | "--code-border" | "--code-keyword" | "--code-string"
+  | "--code-function" | "--code-comment" | "--code-number";
 
 export type MpScheme = "light" | "dark";
 export interface MpColorTokenEntry { readonly css: `var(${MpColorToken})`; readonly light: string; readonly dark: string }

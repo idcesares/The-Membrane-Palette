@@ -494,6 +494,21 @@ for (const c of components) {
 }
 for (const slug of Object.keys(COMPONENT_GATE)) if (!ORDER.includes(slug)) fail("scripts/build-components.mjs", `COMPONENT_GATE names unknown component "${slug}"`);
 
+// Behavior hooks: the CSS coverage lint can't see attributes only
+// membrane.js reads, so every data-mp-* hook it reads must be named in some
+// component README, where people and the manifest examples find it.
+{
+  const js = await readFile(rel("components", "membrane.js"), "utf8");
+  const hooks = new Set([
+    ...[...js.matchAll(/dataset\.mp([A-Z][A-Za-z]*)/g)].map(([, name]) => "data-mp-" + name.replace(/[A-Z]/g, (ch) => "-" + ch.toLowerCase()).slice(1)),
+    ...[...js.matchAll(/["'\[](data-mp-[a-z-]+)/g)].map(([, name]) => name),
+  ]);
+  const docs = components.map((c) => c.md).join("\n");
+  for (const hook of [...hooks].sort()) {
+    if (!new RegExp(`${hook}(?![a-z-])`).test(docs)) fail("components/membrane.js", `${hook} is read by membrane.js but no component README documents it`);
+  }
+}
+
 if (errors.length > 0) {
   console.error(`\nCOMPONENT BUILD FAILED — ${errors.length} problem(s):`);
   for (const e of errors) console.error("  ✗ " + e);
@@ -812,7 +827,7 @@ await writeFile(rel("tokens", "tokens.d.mts"), tokensDts);
 
 const llms = `# The Membrane Palette
 
-> Membrane translates Isaac D’Césares’ point of view across subjects and media. Start with what caught his attention, who will receive the piece and which detail or decision to preserve. Curiosity → Connection → Possibility can happen in one image. Give a familiar task a direct route.
+> Membrane translates Isaac D’Césares’ point of view across subjects and media. Start with what caught his attention, who will receive the piece and which detail or decision to preserve. Curiosity → Connection → Possibility can happen in one image. Give a familiar task a direct route. The membrane is the passage between what Isaac notices and what someone else can experience for themselves; [Why Membrane exists](docs/VISION.md) explains the principle.
 
 For writing, start with [Voice](VOICE.md). For a collection, read [Brand voice](BRAND-VOICE.md) and see the [starter](examples/starter.html). For images, slides and pages, use the [composition guide](docs/composition/README.md). The CSS library includes self-hosted type, semantic tokens, automatic dark mode and build-time contrast checks.
 
@@ -828,6 +843,7 @@ Rules for generating UI with this system:
 - Options are \`data-*\` attributes (\`data-variant="secondary"\`); only the values listed in the manifest exist.
 - States come from semantic HTML/ARIA (\`disabled\`, \`aria-invalid="true"\`, \`aria-current="page"\`, \`aria-selected\`, \`aria-busy\`), never from extra classes.
 - In custom CSS use semantic tokens only (\`--color-text-primary\`, \`--color-bg-secondary\`, \`--color-action-primary\`, \`--space-6\`, \`--text-h2\`). Never hex values, never Tier 1 primitives like \`--color-terracotta\`.
+- Registers: \`data-tone="human"\` (warm), \`"digital"\` (precise), neutral by default, and \`"passage"\` (tag, card, text, quote) for the one place where a reading changes, such as a detail a map leaves out or a line beside its translation. Passage adds no hue; it is not a status or a general accent.
 - At most one primary (terracotta) button per view. Cream not white, charcoal not black.
 - Charts use \`--color-chart-1\`…\`-6\` in order (never cycled); status meaning uses status tokens with a label.
 - Custom motion uses the composites: \`--transition-enter\` on the open state, \`--transition-exit\` on the closed one, \`--transition-state\` for toggles. Animate opacity, transforms, colors and box-shadow (never layout properties), put hover effects inside \`@media (hover: hover)\`, and remove movement under \`prefers-reduced-motion\`.
@@ -839,6 +855,7 @@ Rules for generating UI with this system:
 - [TypeScript types](components/membrane.d.ts): the same API as types (MpAttrs<"button">, MpClass, MpToken) for framework code
 - [Token values module](tokens/tokens.mjs): ES module with every public token's CSS reference and light/dark color values, plus tokenValue() and chartColors(); typed by tokens/tokens.d.mts
 - [Brand marks](DESIGN-SYSTEM.md#103-files): outlined SVG wordmark and \`dc\` monogram in brand/ — use the files, never retype the name in Fraunces
+- [Vision](docs/VISION.md): why Membrane exists, Computational Humanism and the review question every piece answers
 - [Profile](PROFILE.md): factual identity and current biographical claims — authority for what is true about Isaac
 - [Voice](VOICE.md): observed writing behavior, evidence classes and register adaptation
 - [Brand voice](BRAND-VOICE.md): public-facing brand application

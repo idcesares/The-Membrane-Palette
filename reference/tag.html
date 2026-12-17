@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tag · Component reference · The Membrane Palette</title>
-  <meta name="description" content="A pill that names a topic or category, colored by register — human (terracotta), digital (teal) or neutral. Can be a link, a toggle, or removable.">
+  <meta name="description" content="A pill that names a topic or category by register — human (terracotta), digital (teal), passage (a terracotta-to-teal boundary) or neutral. Can be a link, a toggle, or removable.">
   <meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1A1B1F" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../brand/idcesares-icon-monogram-light.svg" type="image/svg+xml">
@@ -42,7 +42,7 @@
 <header class="mp-stack" data-gap="3">
   <div class="mp-cluster" data-gap="2"><span class="mp-badge">Content</span><span class="mp-badge" data-tone="success">stable</span></div>
   <h1 class="type-h1">Tag</h1>
-  <p class="mp-text type-body-lg" data-tone="muted" data-measure>A pill that names a topic or category, colored by register — human (terracotta), digital (teal) or neutral. Can be a link, a toggle, or removable.</p>
+  <p class="mp-text type-body-lg" data-tone="muted" data-measure>A pill that names a topic or category by register — human (terracotta), digital (teal), passage (a terracotta-to-teal boundary) or neutral. Can be a link, a toggle, or removable.</p>
   <nav class="mp-cluster" data-gap="4" aria-label="On this page">
     <a class="mp-link" href="#examples">Examples</a>
     <a class="mp-link" href="#guidance">Guidance</a>
@@ -56,10 +56,11 @@
   <h3 class="type-h4" id="example-1">Tones</h3>
   <div class="mp-card" data-variant="flat">
 <div class="mp-cluster" data-gap="2">
-  <span class="mp-tag" data-tone="human">Pedagogy</span>
-  <span class="mp-tag" data-tone="human">Community</span>
+  <span class="mp-tag" data-tone="human">Photography</span>
+  <span class="mp-tag" data-tone="human">Walks</span>
+  <span class="mp-tag" data-tone="passage">Drawing to map</span>
   <span class="mp-tag" data-tone="digital">TypeScript</span>
-  <span class="mp-tag" data-tone="digital">Multi-agent systems</span>
+  <span class="mp-tag" data-tone="digital">Search interfaces</span>
   <span class="mp-tag">45 min</span>
 </div>
   </div>
@@ -67,10 +68,11 @@
     <summary class="mp-text" data-tone="muted">HTML for “Tones”</summary>
     <figure class="mp-code-block" data-theme="dark">
 <pre tabindex="0"><code>&lt;div class=&quot;mp-cluster&quot; data-gap=&quot;2&quot;&gt;
-  &lt;span class=&quot;mp-tag&quot; data-tone=&quot;human&quot;&gt;Pedagogy&lt;/span&gt;
-  &lt;span class=&quot;mp-tag&quot; data-tone=&quot;human&quot;&gt;Community&lt;/span&gt;
+  &lt;span class=&quot;mp-tag&quot; data-tone=&quot;human&quot;&gt;Photography&lt;/span&gt;
+  &lt;span class=&quot;mp-tag&quot; data-tone=&quot;human&quot;&gt;Walks&lt;/span&gt;
+  &lt;span class=&quot;mp-tag&quot; data-tone=&quot;passage&quot;&gt;Drawing to map&lt;/span&gt;
   &lt;span class=&quot;mp-tag&quot; data-tone=&quot;digital&quot;&gt;TypeScript&lt;/span&gt;
-  &lt;span class=&quot;mp-tag&quot; data-tone=&quot;digital&quot;&gt;Multi-agent systems&lt;/span&gt;
+  &lt;span class=&quot;mp-tag&quot; data-tone=&quot;digital&quot;&gt;Search interfaces&lt;/span&gt;
   &lt;span class=&quot;mp-tag&quot;&gt;45 min&lt;/span&gt;
 &lt;/div&gt;</code></pre>
     </figure>
@@ -81,8 +83,8 @@
   <div class="mp-card" data-variant="flat">
 <div class="mp-cluster" data-gap="2">
   <a class="mp-tag" data-tone="digital" href="#components">#design-tokens</a>
-  <button class="mp-tag" type="button" data-tone="human" aria-pressed="true">Educators</button>
-  <button class="mp-tag" type="button" aria-pressed="false">Developers</button>
+  <button class="mp-tag" type="button" data-tone="human" aria-pressed="true">Essays</button>
+  <button class="mp-tag" type="button" aria-pressed="false">Tools</button>
   <span class="mp-tag" data-tone="digital">
     OKLCH
     <button class="mp-tag__remove" type="button" aria-label="Remove OKLCH">×</button>
@@ -94,8 +96,8 @@
     <figure class="mp-code-block" data-theme="dark">
 <pre tabindex="0"><code>&lt;div class=&quot;mp-cluster&quot; data-gap=&quot;2&quot;&gt;
   &lt;a class=&quot;mp-tag&quot; data-tone=&quot;digital&quot; href=&quot;#components&quot;&gt;#design-tokens&lt;/a&gt;
-  &lt;button class=&quot;mp-tag&quot; type=&quot;button&quot; data-tone=&quot;human&quot; aria-pressed=&quot;true&quot;&gt;Educators&lt;/button&gt;
-  &lt;button class=&quot;mp-tag&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Developers&lt;/button&gt;
+  &lt;button class=&quot;mp-tag&quot; type=&quot;button&quot; data-tone=&quot;human&quot; aria-pressed=&quot;true&quot;&gt;Essays&lt;/button&gt;
+  &lt;button class=&quot;mp-tag&quot; type=&quot;button&quot; aria-pressed=&quot;false&quot;&gt;Tools&lt;/button&gt;
   &lt;span class=&quot;mp-tag&quot; data-tone=&quot;digital&quot;&gt;
     OKLCH
     &lt;button class=&quot;mp-tag__remove&quot; type=&quot;button&quot; aria-label=&quot;Remove OKLCH&quot;&gt;×&lt;/button&gt;
@@ -108,10 +110,10 @@
 <section class="mp-stack" data-gap="4" aria-labelledby="guidance">
   <h2 class="type-h2" id="guidance">Guidance</h2>
   <div class="mp-prose">
-<p>Tags classify. The tone encodes the membrane metaphor: <strong>human</strong> for education, community and ethics topics; <strong>digital</strong> for tech stack and systems; <strong>neutral</strong> (default) for everything else, like durations or formats.</p>
+<p>Tags classify. The tone names the register a topic belongs to: <strong>human</strong> for gesture, texture and personal subjects such as photography or a walk; <strong>digital</strong> for tools, systems and code; <strong>passage</strong> for a topic about what changes between two readings, such as a drawing turned into a map or a text and its translation; <strong>neutral</strong> (default) for everything else, like durations or formats. Passage keeps the label neutral and draws the crossing in its border, so use it for one topic at a time.</p>
 <p>Tag vs. <a href="badge.html">Badge</a>: a tag is a <em>topic</em> (sentence case, pill, can be interactive); a badge is a <em>status</em> (uppercase, compact, never interactive).</p>
 <h3 id="guide-accessibility">Accessibility</h3>
-<ul><li>Filter tags are <code>&lt;button aria-pressed&gt;</code>; the pressed state shows a ring, not just a color change.</li><li>The remove button needs a specific label (&quot;Remove OKLCH&quot;), not just &quot;×&quot;. It&#39;s 24×24px (WCAG 2.5.8).</li><li>Tag text on its tint is gate-checked at ≥4.5:1 for every tone in both modes.</li></ul>
+<ul><li>Filter tags are <code>&lt;button aria-pressed&gt;</code>; the pressed state shows a ring, not just a color change.</li><li>The remove button needs a specific label (&quot;Remove OKLCH&quot;), not just &quot;×&quot;. It&#39;s 24×24px (WCAG 2.5.8).</li><li>Tag text on its tint is gate-checked at ≥4.5:1 for every tone in both modes.</li><li>The passage border is decoration: the label must name the crossing. In forced-colors mode the gradient disappears and the border is drawn in the system text color.</li></ul>
   </div>
 </section>
 <section class="mp-stack" data-gap="6" aria-labelledby="api">
@@ -131,7 +133,7 @@
     <caption id="table-tag-attributes">Tag attributes</caption>
     <thead><tr><th scope="col">Attribute</th><th scope="col">Values</th></tr></thead>
     <tbody>
-      <tr><th scope="row"><code>data-tone</code></th><td><code>human</code> · <code>digital</code></td></tr>
+      <tr><th scope="row"><code>data-tone</code></th><td><code>human</code> · <code>digital</code> · <code>passage</code></td></tr>
     </tbody>
   </table>
 </div>
@@ -146,7 +148,7 @@
     </tbody>
   </table>
 </div>
-  <p class="mp-text"><strong>Design tokens consumed:</strong> <code>--border-width-medium</code> <code>--border-width-thin</code> <code>--color-bg-hover</code> <code>--color-bg-tertiary</code> <code>--color-digital-bg</code> <code>--color-digital-text</code> <code>--color-human-bg</code> <code>--color-human-text</code> <code>--color-text-secondary</code> <code>--focus-ring</code> <code>--focus-ring-offset</code> <code>--font-sans</code> <code>--leading-label</code> <code>--radius-full</code> <code>--space-1</code> <code>--space-2</code> <code>--space-3</code> <code>--text-small</code> <code>--text-xs</code> <code>--transition-fast</code> <code>--weight-medium</code></p>
+  <p class="mp-text"><strong>Design tokens consumed:</strong> <code>--border-width-medium</code> <code>--border-width-thin</code> <code>--color-bg-hover</code> <code>--color-bg-primary</code> <code>--color-bg-tertiary</code> <code>--color-digital-bg</code> <code>--color-digital-text</code> <code>--color-human-bg</code> <code>--color-human-text</code> <code>--color-passage-end</code> <code>--color-passage-start</code> <code>--color-text-primary</code> <code>--color-text-secondary</code> <code>--focus-ring</code> <code>--focus-ring-offset</code> <code>--font-sans</code> <code>--leading-label</code> <code>--radius-full</code> <code>--space-1</code> <code>--space-2</code> <code>--space-3</code> <code>--text-small</code> <code>--text-xs</code> <code>--transition-fast</code> <code>--weight-medium</code></p>
 </section>
 <section class="mp-stack" data-gap="4" aria-labelledby="contrast">
   <h2 class="type-h2" id="contrast">Verified contrast</h2>

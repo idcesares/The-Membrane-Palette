@@ -222,6 +222,10 @@ const GATE = [
   [S + "digital-text", S + "bg-secondary", 4.5, "digital-register text on cards"],
   [S + "digital-text", S + "digital-bg", 4.5, "digital tag / callout"],
   [S + "digital-text", S + "digital-bg", 4.5, "digital tag on a card", ON_CARD],
+  [S + "passage-start", S + "bg-primary", 4.5, "passage overline, boundary start"],
+  [S + "passage-start", S + "bg-secondary", 4.5, "passage overline on cards"],
+  [S + "passage-end", S + "bg-primary", 3.0, "passage boundary end, underline"],
+  [S + "passage-end", S + "bg-secondary", 3.0, "passage boundary end on cards"],
   // Status
   [S + "success", S + "bg-primary", 3.0, "success icon/fill"],
   [S + "success-text", S + "bg-primary", 4.5, "success text"],
@@ -411,8 +415,8 @@ const header = `/* ============================================================
      Tier 2 semantic tokens via light-dark().
    - Dark mode follows the OS via \`color-scheme: light dark\`.
      Manual override: set data-theme="dark" | "light" on any
-     element. (.theme-dark still works but is deprecated: removal
-     in v3.0.0; use data-theme="dark".)
+     element. (The legacy .theme-dark class was removed in
+     v3.0.0.)
    - Colors are emitted as OKLCH (round-trip-verified against
      the sRGB source values); derived tints use color-mix().
    - This file is pure custom properties + color-scheme wiring.
@@ -435,8 +439,7 @@ ${lines.join("\n").replace(/^\n/, "")}
 
   /* Manual theme override — works on :root or any subtree. */
   [data-theme="light"] { color-scheme: light; }
-  [data-theme="dark"],
-  .theme-dark { color-scheme: dark; } /* @deprecated .theme-dark: use [data-theme="dark"]; removal in v3.0.0 */
+  [data-theme="dark"] { color-scheme: dark; }
 
   /* ===========================================================
      REDUCED MOTION — token-level fallbacks (pure custom props;
@@ -565,7 +568,7 @@ const baseCss = `/* ============================================================
      =========================================================== */
 
   @media print {
-    :where(:root, [data-theme], .theme-dark) {
+    :where(:root, [data-theme]) {
       color-scheme: light;
     }
 
@@ -873,6 +876,7 @@ const TW = {
     border: "color.semantic.border-default", "border-strong": "color.semantic.border-emphasis", "border-input": "color.semantic.border-input",
     focus: "color.semantic.focus",
     human: "color.semantic.human-text", "human-bg": "color.semantic.human-bg", digital: "color.semantic.digital-text", "digital-bg": "color.semantic.digital-bg",
+    "passage-start": "color.semantic.passage-start", "passage-end": "color.semantic.passage-end",
     success: "color.semantic.success", "success-text": "color.semantic.success-text", "success-bg": "color.semantic.success-bg",
     warning: "color.semantic.warning", "warning-text": "color.semantic.warning-text", "warning-bg": "color.semantic.warning-bg",
     error: "color.semantic.error", "error-text": "color.semantic.error-text", "error-bg": "color.semantic.error-bg", "error-hover": "color.semantic.error-hover",
