@@ -8,7 +8,12 @@ test("the opening crosses once, rests and can be replayed", async ({ page }) => 
   const button = page.getByRole("button", { name: "Trace the crossing" });
   const trace = page.locator(".opening__art svg");
   await expect(trace).toHaveCSS("opacity", "0");
-  await button.hover();
+  // Headless Firefox on Linux reports no hover-capable pointer.
+  if (await page.evaluate(() => matchMedia("(hover: hover)").matches)) {
+    await button.hover();
+  } else {
+    await button.click();
+  }
   await page.clock.runFor(600);
   await expect(trace).toHaveCSS("opacity", "1");
   const warm = await trace.evaluate(el => getComputedStyle(el).color);
