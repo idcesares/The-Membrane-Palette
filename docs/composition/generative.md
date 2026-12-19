@@ -2,6 +2,10 @@
 
 Sometimes a piece is made in the moment: an agent answers a question with a diagram, turns an explanation into something to try, or streams a small interface into a chat sandbox such as CopilotKit's Open Generative UI or a Claude artifact. The piece may never be reviewed by a person before someone sees it. This guide is the contract for that case. Everything in [creative latitude](creative-latitude.md) still applies; this page adds what a generated piece must carry on its own.
 
+For time, interaction and series that evolve, use [Living Membrane](living.md). Preserve the discovery when the piece is still.
+
+For a finished social image, cover or printed object, follow [art direction](art-direction.md). The sandbox contract below applies to generated HTML. Check each exported image or print proof in its own medium.
+
 ## Start from the idea
 
 Before choosing a form, answer three questions in a sentence each:
@@ -47,7 +51,7 @@ Use the existing link or control for keyboard and touch interaction. Keep taps f
 
 A generated piece is one self-contained HTML document:
 
-- It loads Membrane from the CDN and nothing else: `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3.0.0/membrane.css` (the current release; the checker accepts only the version its rules describe), plus `components/membrane.js` when it uses tabs, menu, combobox or toast. No font links, no other scripts, no module imports or workers from other hosts, no images or `srcset` candidates from other hosts. Draw images inline as SVG or embed them as `data:` URIs. No `<base>`, no `<meta http-equiv="refresh">`, no `javascript:` URLs.
+- It loads Membrane from the CDN and nothing else: `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3.1.0/membrane.css` (the current release; the checker accepts only the version its rules describe), plus `components/membrane.js` when it uses tabs, menu, combobox or toast. No font links, no other scripts, no module imports or workers from other hosts, no images or `srcset` candidates from other hosts. Draw images inline as SVG or embed them as `data:` URIs. No `<base>`, no `<meta http-equiv="refresh">`, no `javascript:` URLs.
 - It transmits nothing: no `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, `postMessage`, `window.open`, dynamic `import()`, `ping` or form that submits elsewhere. Interaction stays in the page.
 - It declares `lang` on `<html>` and on every phrase in another language.
 - Colors come from semantic tokens everywhere, including SVG: `fill="var(--color-digital-text)"` or `currentColor`, never a hex value or a color name. Local custom properties are named `--piece-*`.

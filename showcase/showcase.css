@@ -1190,3 +1190,90 @@ code { font-family: var(--font-mono); }
   .social-gallery { grid-template-columns: minmax(0, 1fr); }
   .social-gallery .mp-card > img { max-inline-size: 16rem; }
 }
+
+/* Hold the frame still while the visitor changes the assignment. */
+.direction-study {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 30rem);
+  align-items: center;
+  gap: var(--space-12);
+  margin: var(--space-4) 0 0;
+}
+.direction-study img { width: 100%; height: auto; outline: var(--border-default); }
+.direction-study h4 { margin: 0 0 var(--space-4); font: 550 var(--text-h2)/1.05 var(--font-serif); }
+.direction-study p { margin: 0; color: var(--color-text-secondary); }
+@media (max-width: 48rem) {
+  .direction-study { grid-template-columns: minmax(0, 26rem); gap: var(--space-5); }
+}
+#art-direction .section-heading { margin-block-end: 0; }
+#art-direction .section-heading h3 {
+  margin: 0;
+  font: var(--weight-semibold) var(--text-h2)/var(--leading-heading) var(--font-serif);
+  line-height: round(up, calc(var(--leading-heading) * 1em), 1px);
+}
+#art-direction .label { line-height: var(--leading-small); }
+#art-direction .mp-cluster a { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
+
+#living .section-heading, #films .section-heading { margin-block-end: 0; }
+#impression { width: 100%; height: auto; }
+#impression-controls:not([hidden]) {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+#impression-controls fieldset { min-inline-size: 0; }
+#impression-controls > label { flex: 1 1 13rem; }
+#phase {
+  display: block;
+  inline-size: 100%;
+  margin: 0;
+  min-block-size: var(--size-touch-target);
+  accent-color: var(--color-passage-end);
+}
+#living .mp-link { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
+#living .section-heading .mp-link { display: inline; }
+#films h3 { margin: 0; }
+#breathe[hidden] { display: none; }
+
+/* Passage opens at the exact point where freehand meets the grid. */
+@media (prefers-reduced-motion: no-preference) {
+  .opening__art::after {
+    content: "";
+    position: absolute;
+    inset: 50.33% auto auto 52.5%;
+    width: 21%;
+    aspect-ratio: 1;
+    pointer-events: none;
+    border: var(--border-width-medium) solid var(--color-passage-start);
+    border-radius: 50%;
+    opacity: 0;
+    animation: crossing calc(2 * var(--duration-loop)) var(--ease-in-out) 1;
+  }
+  .opening__art:focus-within::after { animation: none; }
+  @media (hover: hover) {
+    .opening__art:hover::after { animation: none; }
+  }
+}
+@keyframes crossing {
+  0% { transform: translate(-50%,-50%) scale(.2); opacity: 0; }
+  28% { opacity: .68; }
+  63% { transform: translate(-50%,-50%) scale(1); border-color: var(--color-passage-end); opacity: .32; }
+  100% { transform: translate(-50%,-50%) scale(.25); opacity: 0; }
+}
+
+/* Keep each film and its line boxes on whole pixels, as in the still studies.
+   25 units across give 9:16 and 1:1 frames the same 36rem height at full size. */
+#films .film-pair { max-inline-size: calc(36rem * 25 / 16 + var(--space-8)); }
+#films video { border: 0; box-shadow: 0 0 0 var(--border-width-thin) var(--color-border-default); }
+#films .label { line-height: var(--leading-small); }
+#films h3 { line-height: round(up, calc(var(--leading-heading) * 1em), 1px); }
+#films figcaption { line-height: round(up, calc(var(--leading-body) * 1em), 1px); }
+#living .section-heading > p { line-height: round(up, calc(var(--leading-body-lg) * 1em), 1px); }
+#impression-controls .mp-choice { min-height: var(--size-touch-target); }
+
+.hero .hero__edition {
+  margin: 0 0 var(--space-3);
+  color: var(--color-human-text);
+  line-height: var(--leading-small);
+}

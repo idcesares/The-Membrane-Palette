@@ -1,0 +1,49 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="../../fonts/fonts.css"><title>pause</title>
+<canvas width="1080" height="1080"></canvas>
+<script>
+const c = document.querySelector('canvas').getContext('2d', { alpha: false, willReadFrequently: true });
+const sat = x => Math.max(0, Math.min(1, x)), E = x => x * x * x * (10 + x * (-15 + 6 * x)), e = (a, b, t) => E(sat((t - a) / (b - a)));
+const paper = '#FAF6EE', rust = '#B35530', ink = '#2A2622', warm = '#944425';
+function render(t) {
+    const end = e(2.72, 4.71, t), quiet = e(5.3, 6.8, t);
+    c.fillStyle = paper;
+    c.fillRect(0, 0, 1080, 1080);
+    const type = (color) => {
+        c.fillStyle = color;
+        c.font = '500 66px "Instrument Sans"';
+        c.letterSpacing = '-1.7px';
+        c.fillText('Antes de responder,', 85, 497 - 333 * end);
+    };
+    type(ink);
+    c.save();
+    const bottom = 1080 - (1080 * (e(3.08, 4.53, t)));
+    c.beginPath();
+    c.rect(0, 0, 1080, bottom);
+    c.clip();
+    c.fillStyle = rust;
+    c.fillRect(0, 0, 1080, 1080);
+    c.fillStyle = paper;
+    c.font = '740 175px "Instrument Sans"';
+    c.letterSpacing = '-9px';
+    const msg = 'responder ', w = c.measureText(msg).width;
+    for (let i = 0; i < 7; i++) {
+        const top = i < 3, y = 74 + i * 148 + (top ? 0 : 140);
+        const speed = [216, -137, 325, -270, 190, -154, 256][i];
+        const a = (t - 1.7) * speed, retreat = e(2.1 + .085 * (top ? i : 6 - i), 3.82 + .06 * (top ? i : 6 - i), t);
+        const x = [-240, -598, -120, -459, -147, -510, -88][i] + a - (top ? 1 : -1) * retreat * 113;
+        c.fillText(msg.repeat(6), x - 2 * w, y + (top ? -490 : 642) * retreat);
+    }
+    type(paper);
+    c.restore();
+    c.save();
+    c.globalAlpha = quiet;
+    c.fillStyle = warm;
+    c.font = 'italic 470 147px Fraunces';
+    c.letterSpacing = '-5px';
+    c.textAlign = 'right';
+    c.fillText('escute.', 988, 968 - 17 * quiet);
+    c.restore();
+    return c.canvas.toDataURL('image/jpeg', .96).split(',')[1];
+}
+</script>
+</html>

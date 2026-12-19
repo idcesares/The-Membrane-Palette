@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Isaac D’Césares’ design system for writing, images and software. Read the voice and composition guides, explore the artwork or use the CSS components.">
+  <meta name="description" content="Isaac D’Césares’ design system for writing, images and software. Explore the guides, try an interactive print, watch the films or build with the CSS library.">
   <meta name="author" content="Isaac D'Césares">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)">
@@ -14,17 +14,17 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="The Membrane Palette · Isaac D’Césares">
   <meta property="og:title" content="The Membrane Palette · Isaac D’Césares">
-  <meta property="og:description" content="Isaac D’Césares’ design system for writing, images and software. Read the voice and composition guides, explore the artwork or use the CSS components.">
+  <meta property="og:description" content="Isaac D’Césares’ design system for writing, images and software. Explore the guides, try an interactive print, watch the films or build with the CSS library.">
   <meta property="og:url" content="https://membrane-palette.dcesares.dev/">
   <meta property="og:image" content="https://membrane-palette.dcesares.dev/assets/idcesares-social-design-system-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Membrane Palette — tokens and a framework-free CSS component library, with its seven brand colors.">
+  <meta property="og:image:alt" content="The Membrane Palette. A design system for writing, images and software, with a strip of six brand colors.">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://membrane-palette.dcesares.dev/assets/idcesares-social-design-system-og.png">
   <meta name="twitter:title" content="The Membrane Palette · Isaac D’Césares">
-  <meta name="twitter:description" content="Isaac D’Césares’ design system for writing, images and software. Read the voice and composition guides, explore the artwork or use the CSS components.">
+  <meta name="twitter:description" content="Isaac D’Césares’ design system for writing, images and software. Explore the guides, try an interactive print, watch the films or build with the CSS library.">
 
   <title>Membrane · Isaac D’Césares</title>
   <link rel="icon" href="../brand/idcesares-icon-monogram-light.svg" type="image/svg+xml">
@@ -38,7 +38,7 @@
       "name": "Isaac D'Césares Design System",
       "alternateName": "The Membrane Palette",
       "url": "https://membrane-palette.dcesares.dev/",
-      "description": "Isaac D’Césares’ design system for writing, images and software. Read the voice and composition guides, explore the artwork or use the CSS components.",
+      "description": "Isaac D’Césares’ design system for writing, images and software. Explore the guides, try an interactive print, watch the films or build with the CSS library.",
       "creator": {
         "@type": "Person",
         "name": "Isaac D'Césares",
@@ -70,9 +70,12 @@
   <link rel="stylesheet" href="../components/membrane-components.css">
   <link rel="stylesheet" href="../examples/passage-preview.css">
   <link rel="stylesheet" href="../examples/motion-study.css">
+  <link rel="stylesheet" href="../examples/living.css">
   <script src="../components/membrane.js" defer></script>
   <script src="../examples/visual-language.js" defer></script>
   <script type="module" src="assets/artwork-motion.mjs"></script>
+  <script type="module" src="assets/living.mjs"></script>
+  <script src="../examples/films.js" defer></script>
 
   <!-- Showcase-only layout. Everything a product would need lives in the
        component library; this stylesheet only arranges the reference page. -->
@@ -96,8 +99,8 @@
       <nav class="mp-navbar__nav" aria-label="Showcase sections">
         <ul class="mp-navbar__links">
           <li><a tabindex="0" class="mp-navbar__link" href="#voice">Writing</a></li>
-          <li><a tabindex="0" class="mp-navbar__link" href="#compositions">Compositions</a></li>
-          <li><a tabindex="0" class="mp-navbar__link" href="#gallery">Gallery</a></li>
+          <li><a tabindex="0" class="mp-navbar__link" href="../docs/README.md">Guides</a></li>
+          <li><a tabindex="0" class="mp-navbar__link" href="#gallery">Components</a></li>
           <li><a tabindex="0" class="mp-navbar__link" href="#token-table-heading">Tokens</a></li>
         </ul>
       </nav>
@@ -110,11 +113,14 @@
             <a tabindex="0" class="mp-navbar__link" href="../BRAND-VOICE.md">Brand voice</a>
             <a tabindex="0" class="mp-navbar__link" href="../docs/composition/README.md">Composition</a>
             <a tabindex="0" class="mp-navbar__link" href="#compositions">Examples</a>
-            <a tabindex="0" class="mp-navbar__link" href="#social">Social graphics</a>
+            <a tabindex="0" class="mp-navbar__link" href="#art-direction">Social and print</a>
+            <a tabindex="0" class="mp-navbar__link" href="../docs/README.md">All guides</a>
           </div>
           <div>
             <p class="label">Visual language</p>
+            <a tabindex="0" class="mp-navbar__link" href="#living">Living Membrane</a>
             <a tabindex="0" class="mp-navbar__link" href="#artwork">Artwork and motion</a>
+            <a tabindex="0" class="mp-navbar__link" href="#films">Films</a>
             <a tabindex="0" class="mp-navbar__link" href="#palette">Palette</a>
             <a tabindex="0" class="mp-navbar__link" href="#type">Typography</a>
             <a tabindex="0" class="mp-navbar__link" href="#rhythm">Rhythm</a>
@@ -127,6 +133,7 @@
             <a tabindex="0" class="mp-navbar__link" href="#gallery">Gallery</a>
             <a tabindex="0" class="mp-navbar__link" href="#reference">Tokens and contrast</a>
             <a tabindex="0" class="mp-navbar__link" href="../DESIGN-SYSTEM.md">Specification</a>
+            <a tabindex="0" class="mp-navbar__link" href="../docs/README.md#brief-an-agent">For agents</a>
           </div>
         </nav>
       </details>
@@ -143,11 +150,13 @@
     <section class="mp-container hero" id="top">
       <div class="opening">
         <div>
+          <p class="label hero__edition">The Membrane Palette · v3.1.0</p>
           <h1>Membrane</h1>
           <p class="hero__lede">Isaac D’Césares’ design system for writing, images and software.</p>
-          <p class="hero__detail">In a drawing of a familiar walk, there’s a puddle by the first bend. Does it make it onto the map?</p>
+          <p class="hero__detail">Which details of a walk belong on a map? Make your choices and see how they shape a print.</p>
           <div class="mp-cluster">
-            <a tabindex="0" class="mp-button" href="#drawings">Decide what the map keeps</a>
+            <a tabindex="0" class="mp-button" href="#drawings">Try the walk</a>
+            <a tabindex="0" class="mp-link" href="../docs/README.md">Read the overview</a>
             <a tabindex="0" class="mp-link" href="#artwork">Explore artwork and motion</a>
           </div>
         </div>
@@ -160,19 +169,19 @@
       <nav class="routes" aria-label="Guides and tools">
         <div>
           <a tabindex="0" href="../VOICE.md" aria-describedby="voice-description">Voice guide</a>
-          <span id="voice-description">Writing in English and Portuguese</span>
+          <span id="voice-description">Write a caption, essay or collection</span>
         </div>
         <div>
           <a tabindex="0" href="../docs/composition/README.md" aria-describedby="composition-description">Composition guide</a>
-          <span id="composition-description">Pages, images and presentations</span>
+          <span id="composition-description">Design pages, posts and presentations</span>
         </div>
         <div>
           <a tabindex="0" href="../reference/index.html" aria-describedby="component-description">Component reference</a>
-          <span id="component-description">Live examples, HTML and API</span>
+          <span id="component-description">Explore live examples, HTML and API</span>
         </div>
         <div>
           <a tabindex="0" href="#install" aria-describedby="install-description">Install</a>
-          <span id="install-description">Copy the CSS and JavaScript links</span>
+          <span id="install-description">Use the CSS and JavaScript</span>
         </div>
       </nav>
     </section>
@@ -245,6 +254,61 @@
       </div>
     </section>
 
+    <section class="band" id="living" aria-labelledby="living-heading">
+      <div class="mp-container mp-stack" data-gap="6">
+        <div class="section-heading">
+          <div>
+            <p class="label">Living Membrane</p>
+            <h2 id="living-heading">After the walk</h2>
+          </div>
+          <p>Every page in the examples collection leaves a line here. The folds remember what you kept on <a class="mp-link" href="#drawings">the map</a>. A puddle deepens the first bend. A bench gives the lines a place to rest. A shadow lifts the last fold.</p>
+        </div>
+        <svg id="impression" role="img" aria-labelledby="impression-title" width="1584" height="396" viewBox="0 0 1584 396" xmlns="http://www.w3.org/2000/svg">
+          <title id="impression-title">After the walk. Terracotta and teal lines fan out, cross and gather again between two fixed points.</title>
+          <rect width="1584" height="396" fill="var(--color-bg-primary)"/>
+          <g transform="translate(0 24)" fill="none" stroke-width="3">
+          <!-- GENERATED:EDITION -->
+          <path data-source="art-direction.html" data-position="0.12394909770227969" stroke="var(--color-passage-start)" d="M-20 289 C 140 307.1 125.7 70.5 375 174.5 S 434.7 306.7 649 142.2 C 742 49.2 782 -4.2 846 125.8 S 1056.1 423.5 1124 238.9 S 1197.2 31.4 1406 139.4 Q 1480 198.4 1604 147"/>
+          <path data-source="article.html" data-position="0.64900803565979" stroke="var(--color-passage-end)" d="M-20 289 C 140 358.6 293.7 168.1 375 272.1 S 560.8 265.7 649 207.5 C 742 114.5 782 96.6 846 226.6 S 1005.7 336.9 1124 183.2 S 1337.9 119 1406 227 Q 1480 286 1604 147"/>
+          <path data-source="dashboard.html" data-position="0.4247177434153855" stroke="var(--color-passage-start)" d="M-20 289 C 140 336.6 221.9 137.8 375 241.8 S 506.9 278.4 649 173.7 C 742 80.7 782 53.5 846 183.5 S 1027.2 373.9 1124 207 S 1277.8 90.9 1406 198.9 Q 1480 257.9 1604 147"/>
+          <path data-source="form-journey.html" data-position="0.6818527143914253" stroke="var(--color-passage-end)" d="M-20 289 C 140 361.8 304.2 171 375 275 S 568.6 264.5 649 213.3 C 742 120.3 782 102.9 846 232.9 S 1002.5 331.5 1124 179.7 S 1346.7 121.9 1406 229.9 Q 1480 288.9 1604 147"/>
+          <path data-source="generated-specimen.html" data-position="0.35890800738707185" stroke="var(--color-passage-start)" d="M-20 289 C 140 330.2 200.9 125.5 375 229.5 S 491.1 283.6 649 165.5 C 742 72.5 782 40.9 846 170.9 S 1033.5 384.8 1124 214 S 1260.2 79.9 1406 187.9 Q 1480 246.9 1604 147"/>
+          <path data-source="generative-starter.html" data-position="0.3130616322159767" stroke="var(--color-passage-start)" d="M-20 289 C 140 325.7 186.2 116.1 375 220.1 S 480.1 287.6 649 160.3 C 742 67.3 782 32.1 846 162.1 S 1037.9 392.3 1124 218.8 S 1247.9 71.5 1406 179.5 Q 1480 238.5 1604 147"/>
+          <path data-source="language-ready.html" data-position="0.8091278038918972" stroke="var(--color-passage-end)" d="M-20 289 C 140 374.3 344.9 179.2 375 283.2 S 599.2 261 649 237.1 C 742 144.1 782 127.4 846 257.4 S 990.3 310.5 1124 166.2 S 1380.8 130.6 1406 238.6 Q 1480 297.6 1604 147"/>
+          <path data-source="presentation.html" data-position="0.8006652146577835" stroke="var(--color-passage-end)" d="M-20 289 C 140 373.5 342.2 178.8 375 282.8 S 597.2 261.2 649 235.4 C 742 142.4 782 125.7 846 255.7 S 991.1 311.9 1124 167.1 S 1378.6 130.1 1406 238.1 Q 1480 297.1 1604 147"/>
+          <path data-source="research-explainer.html" data-position="0.01776935439556837" stroke="var(--color-passage-start)" d="M-20 289 C 140 296.7 91.7 41.5 375 145.5 S 409.3 318.9 649 133.8 C 742 40.8 782 -24.6 846 105.4 S 1066.3 441.1 1124 250.1 S 1168.8 6.1 1406 114.1 Q 1480 173.1 1604 147"/>
+          <path data-source="resource-explorer.html" data-position="0.6351249474100769" stroke="var(--color-passage-end)" d="M-20 289 C 140 357.2 289.2 166.7 375 270.7 S 557.4 266.3 649 205.2 C 742 112.2 782 93.9 846 223.9 S 1007 339.2 1124 184.7 S 1334.2 117.7 1406 225.7 Q 1480 284.7 1604 147"/>
+          <path data-source="social-kit.html" data-position="0.15191741986200213" stroke="var(--color-passage-start)" d="M-20 289 C 140 309.9 134.6 77.8 375 181.8 S 441.5 303.6 649 144.6 C 742 51.6 782 1.2 846 131.2 S 1053.4 418.9 1124 235.9 S 1204.7 37.8 1406 145.8 Q 1480 204.8 1604 147"/>
+          <path data-source="starter.html" data-position="0.5242570161353797" stroke="var(--color-passage-end)" d="M-20 289 C 140 346.4 253.8 153.5 375 257.5 S 530.8 271.9 649 187.5 C 742 94.5 782 72.7 846 202.7 S 1017.7 357.5 1124 196.4 S 1304.5 105.2 1406 213.2 Q 1480 272.2 1604 147"/>
+          <path data-source="visual-language.html" data-position="0.2105281159747392" stroke="var(--color-passage-start)" d="M-20 289 C 140 315.6 153.4 92.6 375 196.6 S 455.5 297.4 649 149.9 C 742 56.9 782 12.4 846 142.4 S 1047.8 409.3 1124 229.7 S 1220.4 50.7 1406 158.7 Q 1480 217.7 1604 147"/>
+          <path data-source="workshop.html" data-position="0.25407004985027015" stroke="var(--color-passage-start)" d="M-20 289 C 140 319.9 167.3 102.9 375 206.9 S 466 293.1 649 154.1 C 742 61.1 782 20.8 846 150.8 S 1043.6 402.1 1124 225.1 S 1232.1 59.9 1406 167.9 Q 1480 226.9 1604 147"/>
+          <!-- /GENERATED:EDITION -->
+          </g>
+        </svg>
+        <div id="impression-controls" hidden>
+          <fieldset class="mp-fieldset">
+            <legend class="mp-fieldset__legend">Keep on the map and in the print</legend>
+            <div class="mp-cluster">
+              <label class="mp-choice"><input type="checkbox" class="mp-checkbox" value="puddle"> Puddle</label>
+              <label class="mp-choice"><input type="checkbox" class="mp-checkbox" value="bench"> Bench</label>
+              <label class="mp-choice"><input type="checkbox" class="mp-checkbox" value="tree"> Shadow</label>
+            </div>
+          </fieldset>
+          <label class="type-label">Shape the folds
+            <input id="phase" type="range" min="0" max="100" value="25">
+          </label>
+          <div class="mp-cluster">
+            <button class="mp-button" type="button" data-variant="secondary" id="breathe">One breath</button>
+            <button class="mp-button" type="button" id="keep-print">Save this frame · SVG</button>
+          </div>
+        </div>
+        <div class="mp-cluster">
+          <a class="mp-link" href="#films">Watch two motion studies</a>
+          <a class="mp-link" href="../docs/composition/living.md">How to design for time</a>
+        </div>
+      </div>
+    </section>
+
     <section class="band voice" id="voice" aria-labelledby="voice-title">
       <div class="mp-container mp-stack" data-gap="8">
         <h2 class="label" id="voice-title">Writing · An illustrative caption</h2>
@@ -268,7 +332,7 @@
             <p class="label">Compositions</p>
             <h2 id="compositions-title">Pages, slides and images</h2>
           </div>
-          <p>The same drawing needs room for a title on a slide and room for a question on a phone. <a class="mp-link" href="#passage-preview">Change its format</a> or go straight to the <a class="mp-link" href="#examples">page examples</a> and <a class="mp-link" href="#social">social graphics</a>.</p>
+          <p>The same drawing needs room for a title on a slide and room for a question on a phone. <a class="mp-link" href="#passage-preview">Change its format</a> or go straight to the <a class="mp-link" href="#examples">page examples</a>, <a class="mp-link" href="#art-direction">art direction studies</a> and <a class="mp-link" href="#social">social graphics</a>.</p>
         </div>
         <div class="mp-stack showcase-visual-studies" data-gap="10" id="artwork">
           <section id="liveness" class="trace-study" aria-labelledby="trace-title" hidden>
@@ -471,6 +535,81 @@
           </article>
         </div>
 
+        <section class="mp-stack" data-gap="6" id="films" aria-labelledby="films-heading">
+          <div class="section-heading">
+            <div>
+              <p class="label">Living Membrane · Motion studies</p>
+              <h3 class="type-h2" id="films-heading">How long is a comma?</h3>
+            </div>
+            <p>Give a drawing fourteen seconds and the weather can change. Give a sentence eight and you can hear the pause. <a class="mp-link" href="../examples/art-direction.html#carrossel" hreflang="pt-BR">Compare their still frames</a>.</p>
+          </div>
+          <div class="film-pair">
+          <figure>
+            <video controls playsinline preload="none" width="1080" height="1920" aria-label="One arc, two forecasts" aria-describedby="arc-description" poster="../brand/motion/arc.jpg" src="../brand/motion/Membrane-Arco.mp4">
+              <track kind="captions" src="../brand/motion/arc.pt.vtt" srclang="pt-BR" label="Português">
+              <track kind="captions" src="../brand/motion/arc.en.vtt" srclang="en" label="English">
+            </video>
+            <figcaption>
+              <strong>One arc, two forecasts</strong>
+              <p id="arc-description">“What do you see?” Waves turn the arc into a sun. Rain turns it into an umbrella. The arc stays for you to finish. Sound follows the weather.</p>
+              <a class="mp-link" download href="../brand/motion/Membrane-Arco.mp4">Download Story · 14 s · MP4</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" width="1080" height="1080" aria-label="Before answering, listen." aria-describedby="pause-description" poster="../brand/motion/pause.jpg" src="../brand/motion/Membrane-Pausa.mp4">
+              <track kind="captions" src="../brand/motion/pause.pt.vtt" srclang="pt-BR" label="Português">
+              <track kind="captions" src="../brand/motion/pause.en.vtt" srclang="en" label="English">
+            </video>
+            <figcaption>
+              <strong>Before answering, listen.</strong>
+              <p id="pause-description">The word “answer” fills the frame. The comma makes room for “listen”. This square study is silent.</p>
+              <a class="mp-link" download href="../brand/motion/Membrane-Pausa.mp4">Download square post · 8 s · MP4</a>
+            </figcaption>
+          </figure>
+          </div>
+        </section>
+
+        <section class="mp-stack" data-gap="6" id="art-direction" aria-labelledby="art-title">
+          <div class="section-heading">
+            <div>
+              <p class="label">Art direction · Social and print</p>
+              <h3 id="art-title">How low is the camera?</h3>
+            </div>
+            <p>Two street photographs, three ways to share them. Change the invitation and see what happens to the composition.</p>
+          </div>
+          <div class="mp-tabs">
+            <div class="mp-tabs__list" role="tablist" aria-label="What should the viewer do?">
+              <button type="button" class="mp-tabs__tab" role="tab" id="art-see" aria-controls="art-diptych" aria-selected="true">Compare</button>
+              <button type="button" class="mp-tabs__tab" role="tab" id="art-see-alone" aria-controls="art-diary" aria-selected="false" tabindex="-1">Look</button>
+              <button type="button" class="mp-tabs__tab" role="tab" id="art-try" aria-controls="art-poster" aria-selected="false" tabindex="-1">Try it</button>
+            </div>
+            <div class="mp-tabs__panel" role="tabpanel" id="art-diptych" aria-labelledby="art-see" tabindex="0">
+              <figure class="direction-study">
+                <img loading="lazy" src="../brand/art-direction/pair.jpg" alt="From awning to ground. Two staggered photographs lead from a striped awning to paving stones." width="1080" height="1350">
+                <figcaption><h4>Bring the street closer.</h4><p>The first photograph holds your eye at the far end of the street. In the second, the nearest stone takes up almost as much room as a car. The step down between frames follows the movement of the camera.</p></figcaption>
+              </figure>
+            </div>
+            <div class="mp-tabs__panel" role="tabpanel" id="art-diary" aria-labelledby="art-see-alone" tabindex="0" hidden>
+              <figure class="direction-study">
+                <img loading="lazy" src="../brand/art-direction/diary.jpg" alt="A striped awning between a web of wires and a cobbled street, with the photograph intact between cream margins." width="1080" height="1350">
+                <figcaption><h4>Leave the wires in.</h4><p>For a photo diary, the top of the frame matters. The wires lead down to the awning. The side margins let the photograph keep its height inside a shorter post.</p></figcaption>
+              </figure>
+            </div>
+            <div class="mp-tabs__panel" role="tabpanel" id="art-poster" aria-labelledby="art-try" tabindex="0" hidden>
+              <figure class="direction-study">
+                <img loading="lazy" src="../brand/art-direction/challenge.png" alt="Lines meet at a vanishing point beneath a question in Portuguese. What if you lowered the camera? Try photographing close to the ground." width="1080" height="1350">
+                <figcaption><h4>Save the answer for later.</h4><p>For a class, start with a vanishing point and a question. Show the photographs after everyone has tried a shot close to the ground. That gives the group something of their own to compare.</p></figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="mp-cluster">
+            <a class="mp-link" href="../examples/art-direction.html" hreflang="pt-BR">Explore the studies in Portuguese</a>
+            <a class="mp-link" href="../examples/art-direction.html#pedido" hreflang="pt-BR">Prepare a brief for an agent</a>
+            <a class="mp-link" href="../docs/composition/art-direction.md">Art direction guide</a>
+          </div>
+          <p class="mp-text type-small" data-tone="muted">The studies continue with a drawing that changes across four slides, two typographic posters, LinkedIn covers and a business card you can write on. All copy is illustrative.</p>
+        </section>
+
         <section class="mp-stack" data-gap="6" id="social" aria-labelledby="social-title">
           <div class="section-heading">
             <div>
@@ -523,15 +662,15 @@
         </div>
         <figure class="mp-code-block hero__install" data-theme="dark">
           <figcaption class="mp-code-block__header">
-            <span>Install v3.0.0</span>
+            <span>Install v3.1.0</span>
             <button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm" aria-live="polite">Copy install snippet</button>
           </figcaption>
           <pre tabindex="0"><code>&lt;<span class="mp-syntax-keyword">link</span> <span class="mp-syntax-function">rel</span>=<span class="mp-syntax-string">"stylesheet"</span>
-  <span class="mp-syntax-function">href</span>=<span class="mp-syntax-string">"https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3.0.0/membrane.css"</span>&gt;
+  <span class="mp-syntax-function">href</span>=<span class="mp-syntax-string">"https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3.1.0/membrane.css"</span>&gt;
 
 <span class="mp-syntax-comment">&lt;!-- Required for Tabs, Menu, Combobox, and Toast --&gt;</span>
 &lt;<span class="mp-syntax-keyword">script</span>
-  <span class="mp-syntax-function">src</span>=<span class="mp-syntax-string">"https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3.0.0/components/membrane.js"</span>
+  <span class="mp-syntax-function">src</span>=<span class="mp-syntax-string">"https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3.1.0/components/membrane.js"</span>
   <span class="mp-syntax-function">defer</span>&gt;&lt;/<span class="mp-syntax-keyword">script</span>&gt;</code></pre>
         </figure>
       </div>
@@ -3481,6 +3620,7 @@
                 <li><a class="mp-link" href="../tokens/tokens.mjs">tokens.mjs</a> — typed token values and the chart palette for canvas, charts and native code</li>
                 <li><a class="mp-link" href="../llms.txt">llms.txt</a> — the index and the house rules</li>
                 <li><a class="mp-link" href="../examples/starter.html">Starter</a>, <a class="mp-link" href="../examples/article.html">article</a> and <a class="mp-link" href="../examples/dashboard.html">dashboard</a> — full pages to copy, linted against the library</li>
+                <li><a class="mp-link" href="../docs/composition/art-direction.md">Art direction for agents</a> — briefs, screen exports and print proofs</li>
                 <li><a class="mp-link" href="../docs/composition/README.md">Composition guide</a> — intent routes, creative freedom and a visual review rubric</li>
                 <li><a class="mp-link" href="../examples/workshop.html">Workshop</a>, <a class="mp-link" href="../examples/research-explainer.html">research explainer</a> and <a class="mp-link" href="../examples/presentation.html">presentation</a> — three rendered compositions with illustrative content</li>
                 <li><a class="mp-link" href="../tokens/membrane-tailwind.css">Tailwind v4 theme</a> — only on-brand <code>mp-</code> utilities compile</li>

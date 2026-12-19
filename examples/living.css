@@ -1,0 +1,59 @@
+/* Reader time. Keep the page still. A thin thread measures the reading distance. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: 3px;
+      z-index: var(--z-overlay);
+      pointer-events: none;
+      background: linear-gradient(to right, var(--color-passage-start), var(--color-passage-end));
+      transform-origin: left;
+      animation: thread linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  /* The same wordmark holds its place through a guide or reference change. */
+  @view-transition { navigation: auto; }
+  body > header :is(.mp-navbar__brand, .composition-brand) { view-transition-name: signature; }
+  ::view-transition-group(*) { animation-duration: var(--duration-normal); }
+  ::view-transition-group(signature) { animation-timing-function: var(--ease-out); }
+
+  /* Let a reader see which heading the link just found. */
+  :is(.guide article, .direction, .band, .mp-container) :is(h2,h3):target,
+  .direction section:target .section-lead h2, .band:target > .mp-container > .section-heading h2 {
+    animation: found var(--duration-slower) var(--ease-out);
+  }
+}
+
+@keyframes thread {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes found {
+  from { color: var(--color-human-text); transform: translateY(4px); }
+}
+.film-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 9fr) minmax(0, 16fr);
+  gap: var(--space-8);
+  max-inline-size: 58rem;
+  margin-inline: auto;
+}
+.film-pair figure { margin: 0; min-width: 0; }
+.film-pair video {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  background-color: var(--color-bg-secondary);
+  border: var(--border-default);
+}
+.film-pair figcaption { display: grid; gap: var(--space-2); margin-block-start: var(--space-4); }
+.film-pair figcaption p { max-inline-size: 44ch; margin: 0; }
+.film-pair .mp-link { display: inline-flex; align-items: center; min-height: var(--size-touch-target); justify-self: start; }
+@media (width < 48rem) {
+  .film-pair { grid-template-columns: minmax(0, 1fr); }
+  .film-pair video[width="1080"][height="1920"] { max-inline-size: min(24rem, 38svh); margin-inline: auto; }
+}

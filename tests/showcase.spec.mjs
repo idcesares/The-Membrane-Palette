@@ -106,3 +106,20 @@ test.describe("without JavaScript", () => {
     await expect(page.locator("#walk-summary")).toHaveText("Only the original drawing shows the puddle by the first bend, the bench and the tree’s shadow.");
   });
 });
+
+test("the overview connects an introduction to the creative brief and component reference", async ({ page }) => {
+  await page.getByRole("link", { name: "Read the overview" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Membrane at a glance");
+  await expect(page.locator(".arc-sequence img")).toHaveCount(3);
+  const toc = page.getByRole("navigation", { name: "On this page" });
+  await toc.locator("summary").click();
+  await toc.getByRole("link", { name: "Brief an agent" }).click();
+  await expect(page.locator("#brief-an-agent")).toBeInViewport();
+  await page.getByRole("link", { name: "Prepare a brief in Portuguese" }).click();
+  await expect(page.locator("#idea")).toBeVisible();
+  await page.goto("/reference/index.html");
+  await page.getByRole("link", { name: "System overview" }).click();
+  await expect(page.getByRole("link", { name: "Overview", exact: true })).toHaveAttribute("aria-current", "page");
+  await page.getByRole("link", { name: "Read the Markdown source" }).click();
+  await expect(page).toHaveURL(/docs\/README\.md$/);
+});
