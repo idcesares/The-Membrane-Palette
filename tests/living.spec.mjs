@@ -35,8 +35,34 @@ test("the print follows the map, responds in both directions and saves its curre
   await page.locator("#keep-print").click();
   const xml = readFileSync(await (await download).path(), "utf8");
   expect(xml).toContain(initial);
-  expect(xml).not.toContain("var(--");
+  expect(xml).not.toMatch(/var\(--|oklch\(/);
+  expect(xml).toContain('fill="rgb(26, 27, 31)"');
   expect(xml).toContain('viewBox="0 0 1584 396"');
+});
+
+test("the print leaves space above and below all eight maps", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#living");
+  const bounds = await page.locator("#impression").evaluate(async svg => {
+    const { stroke } = await import("/assets/edition.mjs");
+    const line = svg.querySelector("path");
+    const offset = line.parentNode.transform.baseVal.consolidate().matrix.f;
+    let top = Infinity;
+    let bottom = -Infinity;
+    for (let mask = 0; mask < 8; mask++) {
+      for (let u = 0; u <= 1; u += .125) {
+        for (let tide = 0; tide < 1; tide += .125) {
+          line.setAttribute("d", stroke(u, tide, [mask & 1, (mask >> 1) & 1, mask >> 2]));
+          const box = line.getBBox();
+          top = Math.min(top, box.y + offset);
+          bottom = Math.max(bottom, box.y + box.height + offset);
+        }
+      }
+    }
+    return { top, bottom };
+  });
+  expect(bounds.top).toBeGreaterThan(3);
+  expect(bounds.bottom).toBeLessThan(393);
 });
 
 test("a single breath settles and respects a preference change mid-gesture", async ({ page }) => {

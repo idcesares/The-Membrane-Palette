@@ -55,10 +55,25 @@ controls.querySelector("#keep-print").addEventListener("click", () => {
   const copy = plate.cloneNode(true);
   copy.removeAttribute("id");
   copy.removeAttribute("aria-labelledby");
+  // Some SVG editors still ignore light-dark() and OKLCH. Sample our opaque
+  // paper and ink tokens as sRGB so a saved print opens with the same colors.
+  const pixel = document.createElement("canvas");
+  pixel.width = pixel.height = 1;
+  const ctx = pixel.getContext("2d", { willReadFrequently: true });
+  const paints = new Map([["none", "none"]]);
+  function paint(value) {
+    if (!paints.has(value)) {
+      ctx.fillStyle = value;
+      ctx.fillRect(0, 0, 1, 1);
+      const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+      paints.set(value, `rgb(${r}, ${g}, ${b})`);
+    }
+    return paints.get(value);
+  }
   const colors = [...plate.querySelectorAll("rect, path")].map(el => getComputedStyle(el));
   copy.querySelectorAll("rect, path").forEach((node, i) => {
-    node.setAttribute("fill", colors[i].fill);
-    node.setAttribute("stroke", colors[i].stroke);
+    node.setAttribute("fill", paint(colors[i].fill));
+    node.setAttribute("stroke", paint(colors[i].stroke));
   });
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], { type: "image/svg+xml" }));
   const link = document.createElement("a");
