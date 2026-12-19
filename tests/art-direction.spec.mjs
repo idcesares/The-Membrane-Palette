@@ -46,34 +46,36 @@ test("profile simulation is reversible and the original covers stay available", 
   await expect(photos).toHaveCount(0);
 });
 
-test("all art direction exports have their intended dimensions without scripts", async ({ browser, request, baseURL }) => {
-  const page = await browser.newPage({ baseURL, javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
-  try {
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } });
+  test("the studies and all downloads remain available", async ({ page }) => {
     await page.goto(path);
     await expect(page.locator(".request-builder")).toBeHidden();
-    const downloads = page.locator("a[download]");
-    await expect(downloads).toHaveCount(15);
-    for (const link of await downloads.all()) {
-      const href = await link.getAttribute("href");
-      const url = new URL(href, page.url()).href;
-      if (href.endsWith(".pdf")) {
-        const pdf = await (await request.get(url)).body();
-        expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
-        expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)).toHaveLength(2);
-      } else {
-        const size = await page.evaluate(async src => {
-          const image = new Image();
-          image.src = src;
-          await image.decode();
-          return [image.naturalWidth, image.naturalHeight];
-        }, url);
-        const expected = /\/(un)?signed\./.test(href) ? [1584, 396]
-          : /\/(chorus|rest)\./.test(href) ? [1080, 1080]
-          : /\/(look|lower|ask)\./.test(href) ? [1080, 1920] : [1080, 1350];
-        expect(size, href).toEqual(expected);
-      }
-    }
-  } finally {
-    await page.close();
+    await expect(page.locator(".overlay-check")).toBeHidden();
+    await expect(page.locator("a[download]:visible")).toHaveCount(15);
+    await expect(page.locator("#rain")).toBeVisible();
+  });
+});
+
+test("check each rendered export at native size", async ({ page, request }) => {
+  await page.goto(path);
+  const sizes = await page.locator('a[download]:not([href$=".pdf"])').evaluateAll(links =>
+    Promise.all(links.map(async link => {
+      const image = new Image();
+      image.src = link.href;
+      await image.decode();
+      return [link.href, image.naturalWidth, image.naturalHeight];
+    }))
+  );
+  expect(sizes).toHaveLength(14);
+  for (const [href, width, height] of sizes) {
+    const expected = /\/(un)?signed\./.test(href) ? [1584, 396]
+      : /\/(chorus|rest)\./.test(href) ? [1080, 1080]
+      : /\/(look|lower|ask)\./.test(href) ? [1080, 1920] : [1080, 1350];
+    expect([width, height], href).toEqual(expected);
   }
+  const href = await page.locator('a[download][href$=".pdf"]').getAttribute("href");
+  const pdf = await (await request.get(new URL(href, page.url()).href)).body();
+  expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
+  expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)).toHaveLength(2);
 });
