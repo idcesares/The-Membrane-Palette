@@ -1271,3 +1271,9 @@ code { font-family: var(--font-mono); }
 #films figcaption { line-height: round(up, calc(var(--leading-body) * 1em), 1px); }
 #living .section-heading > p { line-height: round(up, calc(var(--leading-body-lg) * 1em), 1px); }
 #impression-controls .mp-choice { min-height: var(--size-touch-target); }
+
+.hero .hero__edition {
+  margin: 0 0 var(--space-3);
+  color: var(--color-human-text);
+  line-height: var(--leading-small);
+}

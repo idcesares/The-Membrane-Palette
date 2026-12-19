@@ -2,6 +2,8 @@
 
 > Membrane translates Isaac D’Césares’ point of view across subjects and media. Start with what caught his attention, who will receive the piece and which detail or decision to preserve. Curiosity → Connection → Possibility can happen in one image. Give a familiar task a direct route. The membrane is the passage between what Isaac notices and what someone else can experience for themselves; [Why Membrane exists](docs/VISION.md) explains the principle.
 
+The [overview](docs/README.md) pairs each kind of work with an example and its reference. [Brief an agent](docs/README.md#brief-an-agent) for a new piece.
+
 For writing, start with [Voice](VOICE.md). For a collection, read [Brand voice](BRAND-VOICE.md) and see the [starter](examples/starter.html). For images, slides and pages, use the [composition guide](docs/composition/README.md). The CSS library includes self-hosted type, semantic tokens, automatic dark mode and build-time contrast checks.
 
 Rules for generating UI with this system:

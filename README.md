@@ -1,63 +1,40 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.0.0-B35530?style=flat-square" alt="Version 3.0.0">
-  <img src="https://img.shields.io/badge/components-35-1B756D?style=flat-square" alt="35 components">
-  <img src="https://img.shields.io/badge/tokens-DTCG_JSON_→_CSS-1B756D?style=flat-square" alt="DTCG JSON">
-  <img src="https://img.shields.io/badge/colors-OKLCH-5A8A6E?style=flat-square" alt="OKLCH">
-  <img src="https://img.shields.io/badge/WCAG-AA_gated_+_axe_tested-5A8A6E?style=flat-square" alt="WCAG AA gated and axe tested">
-  <img src="https://img.shields.io/badge/dark_mode-light--dark()_native-D49A3A?style=flat-square" alt="light-dark()">
-  <img src="https://img.shields.io/badge/license-MIT-7A3345?style=flat-square" alt="MIT License">
+  <img src="brand/idcesares-logo-monogram-primary.svg" width="64" alt="dc monogram">
 </p>
 
-<br>
+<h1 align="center">The Membrane Palette</h1>
+
+<p align="center">Isaac D’Césares’ design system for writing, images and software.</p>
 
 <p align="center">
-  <img src="brand/idcesares-logo-monogram-primary.svg" width="72" alt="dc monogram">
-</p>
-
-<h1 align="center">
-  <strong>The Membrane Palette</strong>
-</h1>
-
-<p align="center">
-  <em>Isaac D’Césares’ design system for writing, images and software.</em>
-</p>
-
-<br>
-
-<p align="center">
-  <code>#B35530</code> Terracotta &nbsp;&bull;&nbsp;
-  <code>#1B756D</code> Deep Teal &nbsp;&bull;&nbsp;
-  <code>#FAF6EE</code> Warm Cream &nbsp;&bull;&nbsp;
-  <code>#1A1B1F</code> Rich Charcoal
+  <a href="https://membrane-palette.dcesares.dev/"><strong>Live showcase</strong></a> ·
+  <a href="docs/README.md"><strong>Start here</strong></a> ·
+  <a href="#quick-start">Install</a> ·
+  <a href="https://membrane-palette.dcesares.dev/reference/">Components</a> ·
+  <a href="#for-ai-agents">For agents</a>
 </p>
 
 <p align="center">
-  <a href="https://membrane-palette.dcesares.dev/"><strong>Live Showcase</strong></a> &nbsp;•&nbsp;
-  <a href="VOICE.md">Voice</a> &nbsp;•&nbsp;
-  <a href="docs/composition/README.md">Composition</a> &nbsp;•&nbsp;
-  <a href="#quick-start">Install</a> &nbsp;•&nbsp;
-  <a href="#components">Components</a> &nbsp;•&nbsp;
-  <a href="#for-ai-agents">For AI Agents</a> &nbsp;•&nbsp;
-  <a href="#token-architecture">Architecture</a> &nbsp;•&nbsp;
-  <a href="docs/VISION.md">Vision</a> &nbsp;•&nbsp;
-  <a href="docs/AUDIT-2026-10.md">2.1 assessment</a> &nbsp;•&nbsp;
-  <a href="#deployment">Deployment</a> &nbsp;•&nbsp;
-  <a href="#contributing">Contributing</a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-3.0.0-B35530?style=flat-square" alt="Version 3.0.0"></a>
+  <a href="#components"><img src="https://img.shields.io/badge/components-35-1B756D?style=flat-square" alt="35 components"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7A3345?style=flat-square" alt="MIT License"></a>
 </p>
-
-<br>
-
----
-
-<br>
 
 ## The Concept
 
-Membrane translates Isaac D’Césares’ way of looking at things into what he makes. A photographer chooses what stays in the frame. A writer chooses which detail changes the reading. A developer chooses what a person can change, keep or undo. The common ground is the judgment behind those choices.
+**The membrane is the passage between what Isaac notices and what someone else can experience for themselves.**
 
-**The membrane is the passage between what Isaac notices and what someone else can experience for themselves.** It can be the space left around a photograph, the reason given for a recommendation or a control that lets someone change one assumption and inspect what follows.
+<p align="center">
+  <a href="https://membrane-palette.dcesares.dev/examples/art-direction#carrossel"><img width="23%" src="brand/art-direction/begin.png" alt="An open arc asks what you see."></a>
+  <a href="https://membrane-palette.dcesares.dev/examples/art-direction#carrossel"><img width="23%" src="brand/art-direction/sun.png" alt="Waves turn the arc into a sunset."></a>
+  <a href="https://membrane-palette.dcesares.dev/#films"><img width="23%" src="brand/art-direction/rain.png" alt="Rain turns the same arc into an umbrella."></a>
+</p>
 
-**Curiosity → Connection → Possibility.** Follow what catches your attention, find the relationship worth sharing and leave someone room to make something of it. Sometimes a single sentence or an image is enough. [Why Membrane exists](docs/VISION.md) explains the principle behind it.
+The same arc becomes a sunset or an umbrella. Compare the [carousel](https://membrane-palette.dcesares.dev/examples/art-direction#carrossel) with the [14-second film](https://membrane-palette.dcesares.dev/#films). In one, the reader controls when the weather changes. In the other, you hear the rain arrive.
+
+[Take a walk through the showcase](https://membrane-palette.dcesares.dev/#drawings). Choose which details of a sketch belong on the map. Those decisions shape a print you can take away. A photograph, an essay and an interface can each give someone that same freedom to notice and decide.
+
+[Curiosity → Connection → Possibility](docs/VISION.md) describes the experience. The [overview](docs/README.md) connects each principle to examples, production guidance and technical references.
 
 ## Find what you need
 
@@ -72,7 +49,7 @@ Membrane translates Isaac D’Césares’ way of looking at things into what he 
 
 The [profile](PROFILE.md) supplies factual claims. The [design system](DESIGN-SYSTEM.md) governs visual decisions and interface behavior.
 
-Membrane 3.0 is a major release: it removes the text-size aliases and the `.theme-dark` class deprecated in 2.1 ([migration](CHANGELOG.md#300--2026-12-17)).
+Upgrading from 2.x? See the [3.0 migration notes](CHANGELOG.md#300--2026-12-17) for the removed text-size aliases and theme class.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/idcesares-figure-membrane-dark.png">
@@ -163,7 +140,11 @@ npm distribution isn't set up for now — the CDN link above is the supported in
 
 ## What This Is
 
-A **design system with a framework-free CSS component library**. Link one stylesheet, write semantic HTML, and you get the brand: tokens, typography, dark mode, page defaults, self-hosted fonts and 35 components with automated contrast and accessibility checks — or use the same tokens from Tailwind, TypeScript, a charting library or a native app.
+The toolkit includes a framework-free CSS library, self-hosted fonts, accessible interaction patterns and design tokens for web and native applications.
+
+<details>
+<summary>Source files and generated outputs</summary>
+
 
 | File | Purpose |
 |------|---------|
@@ -193,6 +174,8 @@ A **design system with a framework-free CSS component library**. Link one styles
 | [`docs/accessibility/`](docs/accessibility/README.md) | **Inspectable evidence.** Automated coverage and outstanding manual screen-reader/usability checks, recorded separately from API maturity. |
 | [`tests/`](tests/) | **Tests** — in Chromium, Firefox and WebKit: axe-core in both themes, overflow, link integrity, keyboard and motion behavior; visual baselines of every component gallery example, recorded in the Playwright container; a TypeScript check of the generated types (`npm test`, after an html-validate pass). |
 | [`llms.txt`](llms.txt) | **Agent index** ([llmstxt.org](https://llmstxt.org)) with the house rules. |
+
+</details>
 
 <br>
 
@@ -232,7 +215,7 @@ Every component lives in `@layer components`, so any CSS you write wins without 
 
 ## For AI Agents
 
-This repo is written to be machine-consumable, not just human-readable. If you're an agent generating UI with this system:
+For a new piece, start with the [agent brief](docs/README.md#brief-an-agent). For social, print or motion, pair [art direction](docs/composition/art-direction.md) with [Living Membrane](docs/composition/living.md). For software, use the contract and examples below.
 
 | Read this | For |
 |---|---|

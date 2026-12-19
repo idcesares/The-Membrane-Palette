@@ -39,7 +39,7 @@ const html = `<!DOCTYPE html>
   <div>
     <p class="kicker">Design system · v${pkg.version}</p>
     <h1>The Membrane <span>Palette</span></h1>
-    <p class="lede">Tokens and a framework-free CSS component library where human warmth meets digital precision.</p>
+    <p class="lede">Isaac D’Césares’ design system for writing, images and software.</p>
   </div>
   <div class="foot">
     <div class="swatches">${swatches.map((v) => `<i style="background: var(${v})"></i>`).join("")}</div>

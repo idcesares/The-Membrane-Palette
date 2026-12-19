@@ -7,6 +7,10 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 
 ## [Unreleased]
 
+### Changed
+
+- [Membrane at a glance](docs/README.md) connects the showcase, guides, examples, agent brief and component reference. The revised README and social preview introduce the system across media.
+
 ### Added
 
 - [Living Membrane](docs/composition/living.md) gives agents a way to choose timing across media. The showcase connects a walk to an evolving, downloadable print. Two captioned films, editable sources and timing choices in the brief extend the art direction studies.

@@ -39,7 +39,9 @@ for (const dir of ["tokens", "components", "examples", "fonts", "brand"]) {
 for (const directory of ["composition", "patterns", "accessibility", "visual-language"]) {
   await cp(path.join(root, "docs", directory), path.join(dist, "docs", directory), { recursive: true });
 }
-await cp(path.join(root, "docs", "VISION.md"), path.join(dist, "docs", "VISION.md"));
+for (const file of ["README.md", "VISION.md"]) {
+  await cp(path.join(root, "docs", file), path.join(dist, "docs", file));
+}
 // Public test sources make the coverage inventory inspectable without bundling snapshots.
 await mkdir(path.join(dist, "tests"), { recursive: true });
 for (const file of (await readdir(path.join(root, "tests"))).filter((file) => file.endsWith(".mjs"))) {
@@ -58,6 +60,7 @@ const manifest = JSON.parse(await readFile(path.join(root, "components", "manife
 const ordered = manifest.components.map((c) => c.slug).filter((s) => componentDirs.includes(s));
 const sections = [
   await readFile(path.join(root, "llms.txt"), "utf8"),
+  await readFile(path.join(root, "docs", "README.md"), "utf8"),
   await readFile(path.join(root, "PROFILE.md"), "utf8"),
   await readFile(path.join(root, "VOICE.md"), "utf8"),
   await readFile(path.join(root, "BRAND-VOICE.md"), "utf8"),

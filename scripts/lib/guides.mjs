@@ -5,6 +5,7 @@ import { escapeHtml, markdown } from "./markdown.mjs";
 // Keep source links usable in the checkout. The public site also offers HTML
 // editions, while the Markdown originals remain available at the same URLs.
 const guides = new Map([
+  ["docs/README.md", "overview"],
   ["PROFILE.md", "profile"],
   ["VOICE.md", "voice"],
   ["BRAND-VOICE.md", "brand-voice"],
@@ -126,6 +127,36 @@ function renderGuide(source, file) {
     .guide summary:focus-visible { outline: var(--focus-ring); }
     header.mp-container, footer.mp-container { padding-block: var(--space-6); }
     header.mp-container { border-bottom: var(--border-default); margin-block-end: var(--space-8); }
+    .guide-header nav {
+      gap: 0 var(--space-5);
+      font-size: var(--text-small);
+    }
+    .guide-header nav a:not([aria-current]) { color: var(--color-text-primary); text-decoration: none; }
+    .guide-header nav a:focus-visible { outline: var(--focus-ring); }
+    @media (hover: hover) {
+      .guide-header nav a:hover { text-decoration: underline; }
+    }
+    .guide nav details > div { border-inline-start: var(--border-default); padding-inline-start: var(--space-4); }
+    .guide nav summary { color: var(--color-text-secondary); }
+    .guide nav a { text-decoration: none; }
+    @media (hover: hover) {
+      .guide nav a:hover { text-decoration: underline; }
+    }
+    @media (width < 48rem) {
+      header.guide-header { gap: 0; padding-block: var(--space-3); margin-block-end: var(--space-3); }
+      .guide-header nav { gap: 0 var(--space-4); }
+      .guide { gap: var(--space-4); }
+      .guide nav summary { min-height: var(--size-touch-target); }
+    }
+    .guide .arc-sequence {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-2);
+      margin-block: var(--space-6);
+      margin-inline: 0;
+    }
+    .guide .arc-sequence img { width: 100%; height: auto; min-width: 0; margin: 0; border: var(--border-default); }
+    .guide .arc-sequence figcaption { grid-column: 1 / -1; font-size: var(--text-small); color: var(--color-text-secondary); }
     .guide-header nav a[aria-current] { color: var(--color-human-text); font-weight: var(--weight-semibold); }
     .guide-header nav a { min-height: var(--size-touch-target); display: inline-flex; align-items: center; }
     .guide .mp-table-wrap { margin-block-end: var(--space-6); }
@@ -144,29 +175,38 @@ function renderGuide(source, file) {
   <header class="mp-container mp-cluster guide-header" data-size="lg" data-justify="between">
     <a class="mp-navbar__brand" href="../index.html">Membrane</a>
     <nav class="mp-cluster" aria-label="Guides and tools">
+      <a class="mp-link" href="overview.html"${file === "docs/README.md" ? ' aria-current="page"' : ""}>Overview</a>
       <a class="mp-link" href="voice.html"${file === "VOICE.md" ? ' aria-current="page"' : ""}>Voice</a>
       <a class="mp-link" href="composition.html"${file === "docs/composition/README.md" ? ' aria-current="page"' : ""}>Composition</a>
+      <a class="mp-link" href="art-direction.html"${file === "docs/composition/art-direction.md" ? ' aria-current="page"' : ""}>Art direction</a>
+      <a class="mp-link" href="living.html"${file === "docs/composition/living.md" ? ' aria-current="page"' : ""}>Motion</a>
       <a class="mp-link" href="../reference/index.html">Components</a>
       <a class="mp-link" href="../index.html#install">Install</a>
     </nav>
   </header>
   <main class="guide mp-container" data-size="lg">
-    <nav aria-label="On this page">
-      ${contents ? `<details open>
+    ${contents ? `<nav aria-label="On this page">
+      <details open>
         <summary>On this page</summary>
         <div class="mp-stack" data-gap="1">
         ${contents}
         </div>
       </details>
       <script>if (matchMedia("(width < 64rem)").matches) document.querySelector("details").open = false;</script>
-      ` : ""}<a class="mp-link" href="../${file}">Read the Markdown source</a>
-    </nav>
+    </nav>` : '<a class="mp-link" href="overview.html">Browse the guides</a>'}
     <article id="main" class="mp-prose" tabindex="-1">
-${body}
+${file === "docs/README.md" ? body.replace("</p>", `</p>
+<figure class="arc-sequence">
+  <img width="1080" height="1350" src="../brand/art-direction/begin.png" alt="An open arc above a question in Portuguese. What do you see?">
+  <img width="1080" height="1350" src="../brand/art-direction/sun.png" alt="The arc becomes a setting sun over teal waves.">
+  <img width="1080" height="1350" src="../brand/art-direction/rain.png" alt="In the rain, the same arc becomes an umbrella.">
+  <figcaption>One line, two forecasts. Compare the <a href="../examples/art-direction.html#carrossel" hreflang="pt-BR">carousel</a> with the <a href="../index.html#films">14-second film</a>.</figcaption>
+</figure>`) : body}
     </article>
   </main>
   <footer class="mp-container mp-cluster" data-size="lg" data-justify="between">
     <a class="mp-link" href="../index.html">Back to Membrane</a>
+    <a class="mp-link" href="../${file}">Read the Markdown source</a>
     <a class="mp-link" href="#main">Back to the text</a>
   </footer>
 </body>
