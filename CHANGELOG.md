@@ -7,6 +7,10 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 
 ## [Unreleased]
 
+## [3.1.0] — 2026-12-19
+
+**Living Membrane.** Explore one idea across a film, an interface and a print. Existing 3.0 integrations can update their version pins without changing component markup.
+
 ### Changed
 
 - [Membrane at a glance](docs/README.md) connects the showcase, guides, examples, agent brief and component reference. The revised README and social preview introduce the system across media.

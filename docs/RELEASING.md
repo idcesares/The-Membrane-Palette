@@ -38,11 +38,11 @@ jsDelivr resolves tags as semver, so after the first tag these URLs work:
 
 | URL | Serves | Use for |
 |---|---|---|
-| `…/gh/idcesares/The-Membrane-Palette@3.0.0/membrane.css` | exactly that release | **Public install snippets**, and apps that upgrade deliberately |
+| `…/gh/idcesares/The-Membrane-Palette@3.1.0/membrane.css` | exactly that release | **Public install snippets**, and apps that upgrade deliberately |
 | `…/gh/idcesares/The-Membrane-Palette@3/membrane.css` | latest `3.x.y` | Optional. Fixes and additions arrive; breaking changes never do |
 | `…/gh/idcesares/The-Membrane-Palette/membrane.css` | latest commit on the default branch | Not an install target |
 
-`v2.2.0` was the first identifiable release tag; `v3.0.0` is the current one. jsDelivr accepts `@3.0.0` (and `@3`, which resolves to the latest `3.x.y` tag). Public snippets use the exact release so they do not follow the default branch.
+`v2.2.0` was the first identifiable release tag; `v3.1.0` is the current one. jsDelivr accepts `@3.1.0` (and `@3`, which resolves to the latest `3.x.y` tag). Public snippets use the exact release so they do not follow the default branch.
 
 Append `.min.css` / `.min.js` to any file for jsDelivr's minified copy: `membrane.min.css`, `components/membrane.min.js`.
 
