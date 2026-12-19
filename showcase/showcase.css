@@ -1205,3 +1205,11 @@ code { font-family: var(--font-mono); }
 @media (max-width: 48rem) {
   .direction-study { grid-template-columns: minmax(0, 26rem); gap: var(--space-5); }
 }
+#art-direction .section-heading { margin-block-end: 0; }
+#art-direction .section-heading h3 {
+  margin: 0;
+  font: var(--weight-semibold) var(--text-h2)/var(--leading-heading) var(--font-serif);
+  line-height: round(up, calc(var(--leading-heading) * 1em), 1px);
+}
+#art-direction .label { line-height: var(--leading-small); }
+#art-direction .mp-cluster a { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
