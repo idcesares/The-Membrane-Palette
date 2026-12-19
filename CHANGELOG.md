@@ -9,6 +9,8 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 
 ### Added
 
+- [Art direction for social and print](docs/composition/art-direction.md) connects the agent brief to [Portuguese studies](examples/art-direction.html), a local brief composer, downloadable artwork and a two-sided card proof. The showcase lets visitors change the purpose of a photo post.
+
 - To let visitors discover how a drawing works at their own pace, the showcase now lets them trace Passage, Confluence, Field Notes and Learning Loop forward or backward. The [generation guide](docs/composition/generative.md#liveness-through-interaction) draws on the Portfolio examples to explain how a gesture can reveal a relationship. Reduced motion keeps the study usable with static markers.
 
 ## [3.0.0] — 2026-12-17

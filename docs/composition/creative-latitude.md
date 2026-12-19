@@ -39,6 +39,8 @@ State the idea in one line before drawing. After rendering, check whether that i
 
 ## Personal photography and social graphics
 
+For a new request, see [art direction](art-direction.md) and the [comparative studies](../../examples/art-direction.html).
+
 Ask **“What does this piece need Membrane to do?”** Let the answer determine how visible the system becomes. The same author can publish a quiet photograph and an expressive teaching sequence. Use these examples as starting points.
 
 | Brief | One possible composition | Why it works |

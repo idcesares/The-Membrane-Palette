@@ -1190,3 +1190,18 @@ code { font-family: var(--font-mono); }
   .social-gallery { grid-template-columns: minmax(0, 1fr); }
   .social-gallery .mp-card > img { max-inline-size: 16rem; }
 }
+
+/* Hold the frame still while the visitor changes the assignment. */
+.direction-study {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 30rem);
+  align-items: center;
+  gap: var(--space-12);
+  margin: var(--space-4) 0 0;
+}
+.direction-study img { width: 100%; height: auto; outline: var(--border-default); }
+.direction-study h4 { margin: 0 0 var(--space-4); font: 550 var(--text-h2)/1.05 var(--font-serif); }
+.direction-study p { margin: 0; color: var(--color-text-secondary); }
+@media (max-width: 48rem) {
+  .direction-study { grid-template-columns: minmax(0, 26rem); gap: var(--space-5); }
+}

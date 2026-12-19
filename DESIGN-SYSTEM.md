@@ -801,17 +801,11 @@ Minimum clear space around any brand mark = the height of the lowercase `d` in t
 
 ### 11.2 Social Media
 
-**LinkedIn / Professional:**
-- Cards/carousels: Cream background, charcoal text, terracotta accent.
-- Pull quotes in Fraunces italic over cream or soft terracotta wash.
-- Profile banner: Subtle membrane gradient or textured cream with wordmark.
-- Tone: More formal Fraunces, restrained palette.
+**Photography, social and print.** Start with [art direction](docs/composition/art-direction.md). The [studies](examples/art-direction.html) show alternatives. Treat channel treatments as options. Preserve the identity rules in §10, semantic roles, evidence, legibility and the source material. Choose the composition, density, signature and degree of intervention for each request.
 
-**Instagram / Visual:**
-- Square cards (1080×1080): Cream or charcoal backgrounds with centered type.
-- Photo posts: Apply `--photo-warmth` filter for consistency.
-- Carousel covers: Fraunces display heading, terracotta accent, minimal.
-- Story accents: Terracotta and teal pill-shaped text containers.
+- **Instagram.** Give a photograph room to keep its edges. Use §7.1 warmth when appropriate to the source. A centered square, an offset pair, a typographic poster or a frame without text can all work. Let a Story use time and a carousel use the turn between frames. Check real overlays.
+- **LinkedIn.** Review the cover alongside the portrait and name. An independent piece may need a wordmark. A profile can let the artwork carry the idea. Adapt the register to the audience.
+- **Print.** Design at physical size. A handwritten reverse needs writable stock. Confirm the selected printer’s template, finish and preflight requirements before calling an export press-ready.
 
 **GitHub / Developer:**
 - Monospace-forward. JetBrains Mono for key information.
@@ -1203,6 +1197,7 @@ Full pages composed from the library live in `examples/` and are linted on every
 | Workshop | [`examples/workshop.html`](examples/workshop.html) | Human opening, ordered learning journey and preparation; illustrative workshop |
 | Research explainer | [`examples/research-explainer.html`](examples/research-explainer.html) | Human/membrane/digital relationship diagram, proposed method and limitation; no study or findings |
 | Presentation | [`examples/presentation.html`](examples/presentation.html) | Six distinct illustrative layouts, responsive reading view and a downloadable landscape PDF |
+| Art direction | [Comparative studies](examples/art-direction.html) | Three feed directions, Stories, a carousel, typographic posters, personal covers, a two-sided card and a brief composer |
 | Social kit | [`examples/social-kit.html`](examples/social-kit.html) | Instagram profile crop, three Stories and a feed graphic with downloadable PNGs |
 | Resource explorer | [`examples/resource-explorer.html`](examples/resource-explorer.html) | Bilingual search/filter, adaptive list/detail, loading/cancel and state recovery; local illustrative catalog |
 | Form journey | [`examples/form-journey.html`](examples/form-journey.html) | Bilingual validation, retained answers, review/edit and local failure/retry/confirmation |

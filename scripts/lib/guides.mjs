@@ -13,6 +13,7 @@ const guides = new Map([
   ["docs/VISION.md", "vision"],
   ["docs/composition/README.md", "composition"],
   ["docs/composition/creative-latitude.md", "creative-latitude"],
+  ["docs/composition/art-direction.md", "art-direction"],
   ["docs/composition/rubric.md", "rubric"],
   ["docs/composition/generative.md", "generative"],
   ["docs/visual-language/README.md", "visual-language"],
