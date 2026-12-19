@@ -1,0 +1,146 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><link rel="stylesheet" href="../../fonts/fonts.css"><title>arc</title>
+<canvas width="1080" height="1920"></canvas>
+
+<script>
+const cv = document.querySelector('canvas'), c = cv.getContext('2d', { alpha: false });
+const W = 400, H = 6400 / 9, pi = Math.PI, tau = 2 * pi;
+const sat = x => Math.max(0, Math.min(1, x)), ease = x => x * x * x * (x * (6 * x - 15) + 10), mix = (a, b, x) => a + (b - a) * x;
+const col = (a, b, f) => 'rgb(' + [0, 2, 4].map(i => Math.round(mix(parseInt(a.substr(i, 2), 16), parseInt(b.substr(i, 2), 16), f))).join(',') + ')';
+let seed = 432765, random = () => ((seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296);
+const curve = u => { let q = 1 - u; return [64 * q ** 3 + 237 * q * q * u + 951 * q * u * u + 336 * u ** 3, 276 * q ** 3 + 261 * q * q * u + 240 * q * u * u + 276 * u ** 3]; };
+const arc = new Path2D('M64 276C79 87 317 80 336 276');
+const handle = new Path2D('M200 132V401C200 453 126 453 126 401');
+const edge = new Path2D('M64 276Q109 224 155 276Q200 224 245 276Q290 224 336 276');
+const shift = 54, drift = .31;
+const screenX = u => curve(u)[0] + drift * curve(u)[1];
+const drops = Array.from({ length: 810 }, (_, i) => {
+    let s = random(), v = 315 + 350 * s, x = 25 + random() * 650, start = 5.58 + i * .0057, hit = null;
+    if (x >= screenX(.08) && x < screenX(1)) {
+        let a = .08, b = 1;
+        for (let k = 0; k < 14; k++) {
+            const m = (a + b) / 2;
+            if (screenX(m) < x)
+                a = m;
+            else
+                b = m;
+        }
+        hit = curve((a + b) * .5);
+    }
+    return { x, v, start, hit, weight: 1.55 + s * 1.8, len: 7 + s * 19, alpha: .3 + .68 * s };
+});
+const line = (p, w, ink, amt = 1, L = 0) => {
+    if (amt < .001)
+        return;
+    c.save();
+    c.strokeStyle = ink;
+    c.lineWidth = w;
+    if (amt < 1)
+        c.setLineDash([amt * L, 2 * L]);
+    c.stroke(p);
+    c.restore();
+};
+function render(t) {
+    const ramp = (a, b) => ease(sat((t - a) / (b - a))), during = (a, b, d, e) => ramp(a, b) * (1 - ramp(d, e));
+    const dark = during(4.9, 6.35, 10.36, 11.55);
+    const paper = col('FAF6EE', '1A1B1F', dark), rust = col('B35530', 'D4724F', dark), sea = col('1B756D', '3AAFA8', dark), ink = col('2A2622', 'F0EBE1', dark);
+    c.setTransform(2.7, 0, 0, 2.7, 0, 0);
+    c.globalAlpha = 1;
+    c.fillStyle = paper;
+    c.fillRect(0, 0, W, H);
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.translate(0, shift);
+    const title = (a, b, y, size, opacity, accent) => {
+        if (opacity <= 0)
+            return;
+        c.save();
+        c.globalAlpha = opacity;
+        c.fillStyle = ink;
+        c.letterSpacing = '-1.9px';
+        c.font = '550 ' + size + 'px Fraunces';
+        c.fillText(a, 38, y + 5 * (1 - opacity));
+        if (b) {
+            let x = 38 + c.measureText(a).width + size * .23;
+            if (!accent)
+                x = 38;
+            c.fillStyle = col('944425', 'E08A6A', dark);
+            c.font = 'italic 450 ' + size + 'px Fraunces';
+            c.fillText(b, x, y + (accent ? 0 : size) + 7 * (1 - opacity));
+        }
+        c.restore();
+    };
+    title('O que', '', 389, 57, during(.06, .62, 1.87, 2.35));
+    title('você', 'vê?', 445, 57, during(.38, .91, 1.87, 2.35), true);
+    const fill = during(2.06, 3.24, 4.73, 5.82);
+    if (fill > 0) {
+        c.save();
+        c.clip(arc);
+        c.fillStyle = rust;
+        c.beginPath();
+        c.moveTo(0, 300);
+        for (let x = 0; x <= 400; x += 2)
+            c.lineTo(x, 290 - 163 * fill + 2.8 * Math.sin(x * .042 - 3 * t));
+        c.lineTo(400, 300);
+        c.fill();
+        c.restore();
+    }
+    const canopy = during(5.45, 6.55, 9.84, 10.82);
+    line(handle, 9, ink, during(5.83, 6.85, 9.59, 10.51), 412);
+    line(edge, 8.6, rust, canopy, 340);
+    line(arc, 13, rust, .28 + .72 * ramp(-.04, 1.17), 454);
+    const water = during(1.89, 2.96, 5.05, 6.04);
+    if (water > 0) {
+        const level = 690 - (420 + 3 * Math.sin(3.3 * t)) * water;
+        for (let i = 0; i < 29; i++) {
+            let p = new Path2D();
+            for (let x = -5; x <= 405; x += 2) {
+                const d = i * .13, y = level + i * 16.7 + (7 + 1.8 * Math.sin(t * 2.5 - d)) * Math.sin(tau * x / 218 - 2.2 * t + d) + 2.7 * Math.sin(.045 * x + 1.65 * t - d * .6);
+                if (x === -5)
+                    p.moveTo(x, y);
+                else
+                    p.lineTo(x, y);
+            }
+            if (!i) {
+                const mask = new Path2D(p);
+                mask.lineTo(420, 720);
+                mask.lineTo(-10, 720);
+                c.fillStyle = paper;
+                c.fill(mask);
+            }
+            line(p, 5.4, sea);
+        }
+    }
+    if (t > 5.5 && t < 11.9) {
+        c.save();
+        c.globalAlpha = during(5.52, 6.31, 10.08, 11.04);
+        const alpha = c.globalAlpha;
+        for (const { x, v, start, hit, weight, len, alpha: opacity } of drops) {
+            const y = (t - start) * v - 84;
+            if (y < -55 || y > 760)
+                continue;
+            const elapsed = hit ? (y - hit[1]) / v : -1;
+            c.globalAlpha = alpha * opacity;
+            if (elapsed < 0) {
+                let p = new Path2D();
+                p.moveTo(x - y * drift, y);
+                p.lineTo(x - (y - len) * drift, y - len);
+                line(p, weight, sea);
+            }
+            else if (elapsed < .235 && weight > 2.6) {
+                c.globalAlpha *= 1 - elapsed / .235;
+                for (let side of [-1, 1]) {
+                    const dx = (side * 46 - 29) * elapsed, dy = -6 - 124 * elapsed + 550 * elapsed * elapsed;
+                    c.beginPath();
+                    c.arc(hit[0] + dx, hit[1] + dy, weight * .6, 0, tau);
+                    c.fillStyle = sea;
+                    c.fill();
+                }
+            }
+        }
+        c.restore();
+    }
+    title('Continue', 'o desenho.', 396, 51, ramp(11.1, 11.8), false);
+    return cv.toDataURL('image/jpeg', .97).split(',')[1];
+}
+</script>
+</html>

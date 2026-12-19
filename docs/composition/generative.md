@@ -2,6 +2,8 @@
 
 Sometimes a piece is made in the moment: an agent answers a question with a diagram, turns an explanation into something to try, or streams a small interface into a chat sandbox such as CopilotKit's Open Generative UI or a Claude artifact. The piece may never be reviewed by a person before someone sees it. This guide is the contract for that case. Everything in [creative latitude](creative-latitude.md) still applies; this page adds what a generated piece must carry on its own.
 
+For time, interaction and series that evolve, use [Living Membrane](living.md). Preserve the discovery when the piece is still.
+
 For a finished social image, cover or printed object, follow [art direction](art-direction.md). The sandbox contract below applies to generated HTML. Check each exported image or print proof in its own medium.
 
 ## Start from the idea

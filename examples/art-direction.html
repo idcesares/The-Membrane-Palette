@@ -8,7 +8,9 @@
   <link rel="stylesheet" href="../membrane.css">
   <link rel="stylesheet" href="composition.css">
   <link rel="stylesheet" href="art-direction.css">
+  <link rel="stylesheet" href="living.css">
   <script src="art-direction.js" defer></script>
+  <script src="films.js" defer></script>
 </head>
 <body class="composition-page">
   <a class="mp-skip-link" href="#main">Ir para o conteúdo</a>
@@ -58,6 +60,7 @@
           <a class="mp-link" href="#stories">Stories</a>
           <a class="mp-link" href="#carrossel">Carrossel</a>
           <a class="mp-link" href="#pausa">Tipografia</a>
+          <a class="mp-link" href="#filmes">Filmes</a>
           <a class="mp-link" href="#capa">LinkedIn</a>
           <a class="mp-link" href="#cartao">Cartão</a>
         </nav>
@@ -200,6 +203,36 @@
         </figure>
       </div>
     </section>
+    <section id="filmes" aria-labelledby="film-title">
+      <div class="section-lead">
+        <div><p class="composition-kicker">Estudos em movimento</p><h2 id="film-title">Quanto tempo<br>dura uma <em>vírgula?</em></h2></div>
+        <p>No carrossel, você decide quando começa a chover. No filme, dá para ouvir a mudança. E se a pausa entre duas palavras também fizesse parte do desenho?</p>
+      </div>
+      <div class="film-pair">
+          <figure>
+            <video controls playsinline preload="none" width="1080" height="1920" aria-label="Um traço, duas previsões" aria-describedby="arc-description" poster="../brand/motion/arc.jpg" src="../brand/motion/Membrane-Arco.mp4">
+              <track kind="captions" src="../brand/motion/arc.pt.vtt" srclang="pt-BR" label="Português">
+              <track kind="captions" src="../brand/motion/arc.en.vtt" srclang="en" label="English">
+            </video>
+            <figcaption>
+              <strong>Um traço, duas previsões</strong>
+              <p id="arc-description">“O que você vê?” As ondas fazem do arco um sol. Quando chove, ele vira guarda-chuva. No fim, sobra o convite “Continue o desenho”.</p>
+              <a class="mp-link" download href="../brand/motion/Membrane-Arco.mp4">Baixar Story · 14 s · MP4</a>
+            </figcaption>
+          </figure>
+          <figure>
+            <video controls playsinline preload="none" width="1080" height="1080" aria-label="Antes de responder, escute." aria-describedby="pause-description" poster="../brand/motion/pause.jpg" src="../brand/motion/Membrane-Pausa.mp4">
+              <track kind="captions" src="../brand/motion/pause.pt.vtt" srclang="pt-BR" label="Português">
+              <track kind="captions" src="../brand/motion/pause.en.vtt" srclang="en" label="English">
+            </video>
+            <figcaption>
+              <strong>Antes de responder, escute.</strong>
+              <p id="pause-description">A palavra “responder” ocupa o quadro inteiro. A vírgula abre espaço e, no silêncio, chega “escute”.</p>
+              <a class="mp-link" download href="../brand/motion/Membrane-Pausa.mp4">Baixar post · 8 s · MP4</a>
+            </figcaption>
+          </figure>
+      </div>
+    </section>
     <section id="capa" aria-labelledby="cover-title">
       <div class="section-lead">
         <div><p class="composition-kicker">04 / LinkedIn · Perfil pessoal</p><h2 id="cover-title">Onde assinar?</h2></div>
@@ -275,6 +308,15 @@
             <label class="mp-choice"><input class="mp-checkbox" type="checkbox" value="cover"> Capa do LinkedIn</label>
             <label class="mp-choice"><input class="mp-checkbox" type="checkbox" value="card"> Cartão de visita</label>
           </fieldset>
+          <div class="mp-field">
+            <label class="mp-field__label" for="tempo">Como o tempo entra na peça?</label>
+            <select class="mp-input" id="tempo">
+              <option value="open">Deixar a decisão com o agente</option>
+              <option value="still">Imagem estática</option>
+              <option value="motion">Animação com duração definida</option>
+              <option value="reader">No ritmo de quem lê ou interage</option>
+            </select>
+          </div>
           <div class="mp-field">
             <label class="mp-field__label" for="preserve">O que precisa ficar intacto? (opcional)</label>
             <textarea id="preserve" class="mp-input" rows="2" placeholder="Por exemplo, as bordas da fotografia"></textarea>

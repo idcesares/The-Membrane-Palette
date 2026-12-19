@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+Across websites, illustrations, series, film and print, use [Living Membrane](docs/composition/living.md). Decide what stays recognizable, what can change, what causes it, who sets the pace and where the piece rests. Preserve creative freedom, including stillness. For requested animation deliver playable motion, a still and an accessible account of the idea. Keep interactive outcomes available with reduced motion.
+
 For photography, social posts, Stories, carousels, profile covers and print, use [art direction](docs/composition/art-direction.md). Infer the brief from the request. Preserve source material, facts and identity. Choose the composition for the intended experience, adapt each surface and inspect the exported file. The [studies](examples/art-direction.html) are examples, never a menu of required layouts.
 
 ## Verbal System
@@ -30,6 +32,7 @@ npm run check:verbal      # Validate Verbal System v2 authorities, the single me
 npm run test:build        # Check color/token, contrast-gate and breakpoint build failures using temporary fixtures, and the CDN surface (every jsDelivr link, url() and export names a git-tracked file — `git add` new generated files before running it)
 npm test                  # Build, html-validate dist/, type-check membrane.d.ts, serve dist/, run Playwright in Chromium/Firefox/WebKit: axe-core on every page in both themes, phone-width overflow, link integrity + self-containment, keyboard/focus/ARIA, motion (full/reduced/touch)
 npm run test:visual       # Pixel baselines of every gallery example, light + dark. Canonical only inside mcr.microsoft.com/playwright:v1.56.1-noble (CI's `visual` job). After an INTENDED visual change, commit the baselines CI uploads as the `visual-baselines` artifact, or record them in that image (command in tests/visual.spec.mjs)
+npm run render:motion      # Manually rebuild both films and posters. See docs/composition/living.md for dependencies.
 npm run render:art-direction # Rebuild screen exports and the two-page card proof from examples/art-direction.html (manual)
 npm run render:social     # Re-render the og:image and apple-touch icon in showcase/assets/ (manual; commit the PNGs)
 npm run render:figures    # Re-render the report figures (docs/figures/src/*.html → PNG, light + dark) after a visual change (manual; commit the PNGs)

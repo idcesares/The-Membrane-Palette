@@ -24,6 +24,7 @@
  * Run after build-tokens.mjs (membrane.css embeds the generated token CSS).
  */
 
+import { position, stroke } from "../showcase/assets/edition.mjs";
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -752,6 +753,7 @@ Rules for generating UI with this system:
 - Don't add a Google Fonts (or any other font) link: \`membrane.css\` already declares self-hosted Fraunces, Instrument Sans and JetBrains Mono.
 - Compose from components (\`.mp-button\`, \`.mp-card\`, \`.mp-field\`…) and layout primitives (\`.mp-container\`, \`.mp-stack\`, \`.mp-cluster\`, \`.mp-grid\`) before writing CSS.
 - For complete pages, decks and artwork, start from [composition guidance](docs/composition/README.md). Separate [fixed principles from adaptable defaults](docs/composition/creative-latitude.md) and inspect the actual render with the [visual rubric](docs/composition/rubric.md). Example copy is illustrative, never evidence of personal achievements or research findings.
+- Across websites, illustrations, series, film and print, use [Living Membrane](docs/composition/living.md). Decide what stays recognizable, what can change, what causes it, who sets the pace and where the piece rests. Preserve creative freedom, including stillness. For requested animation deliver playable motion, a still and an accessible account of the idea. Keep interactive outcomes available with reduced motion.
 - For photography, social posts, Stories, carousels, profile covers and print, use [art direction](docs/composition/art-direction.md). Infer the brief from the request. Preserve source material, facts and identity. Choose the composition for the intended experience, adapt each surface and inspect the exported file. The [studies](examples/art-direction.html) are examples, never a menu of required layouts.
 - For a piece generated on demand (a widget streamed into a chat sandbox, an artifact, an answer drawn as a diagram), follow [generating on demand](docs/composition/generative.md): state the idea in \`<meta name="membrane-idea" content="…">\`, load only Membrane, transmit nothing, color SVG with tokens, then run \`npm run check:generated -- <file>\`.
 - For complete tasks, use [experience patterns](docs/patterns/README.md): forms, states/recovery, component choices, adaptive layout, data explanations and optional AI interactions. [Accessibility evidence](docs/accessibility/README.md) distinguishes automated coverage from unperformed manual checks.
@@ -912,6 +914,15 @@ html = html.replace(contrastRe, (_, a, b) => `${a}\n${renderComponentContrast()}
 const studiesRe = /(<!-- GENERATED:VISUAL-STUDIES -->)[\s\S]*?(<!-- \/GENERATED:VISUAL-STUDIES -->)/;
 if (!studiesRe.test(html)) throw new Error("Marker GENERATED:VISUAL-STUDIES not found in showcase/index.html");
 html = html.replace(studiesRe, (_, a, b) => `${a}\n${pad(visualStudies, 10)}\n          ${b}`);
+// The first impression is complete without script. New sources leave existing strokes intact.
+const strokes = examplePages.map(file => {
+  const u = position(file);
+  const ink = u < .5 ? "start" : "end";
+  return `          <path data-source="${escapeHtml(file)}" data-position="${u}" stroke="var(--color-passage-${ink})" d="${stroke(u, .25, [0, 0, 0])}"/>`;
+});
+const editionRe = /<!-- GENERATED:EDITION -->[\s\S]*?<!-- \/GENERATED:EDITION -->/;
+if (!editionRe.test(html)) throw new Error("Missing edition in showcase/index.html");
+html = html.replace(editionRe, () => `<!-- GENERATED:EDITION -->\n${strokes.join("\n")}\n          <!-- /GENERATED:EDITION -->`);
 await writeFile(SHOWCASE, html);
 
 const exampleCount = components.reduce((n, c) => n + c.examples.length, 0);

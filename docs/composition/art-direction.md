@@ -4,9 +4,13 @@
 
 Use this with a natural-language request. The agent fills in the brief. Isaac can supply a sentence, an image, an exact specification or any combination. A request for research ends with a recommendation. A request for artwork ends with the artwork and the checks appropriate to its destination.
 
+## Time and movement
+
+Use [Living Membrane](living.md) when choosing a static, animated or reader-controlled expression. Compare the [films](../../examples/art-direction.html#filmes) with the drawings above them. For a mixed request, plan the movement, holds and still compositions separately.
+
 ## Reusable instruction
 
-> Act as the art director for this Membrane Palette request. Identify the person receiving it and the detail worth preserving. Decide what they should be able to notice, compare, feel or do. Let that decision shape both the words and the composition. Follow the current identity, voice and evidence rules. When the direction is open, consider genuinely different ways to make the idea visible. Choose the strongest one for the brief. Keep the result as quiet or expressive as the material warrants. If it belongs to a series, identify what carries across and what each new piece adds. Make the requested deliverable, review it at encounter size and report any material uncertainty. Keep drafts private unless publication was requested.
+> Act as the art director for this Membrane Palette request. Identify the person receiving it and the detail worth preserving. Decide what they should be able to notice, compare, feel or do. Let that decision shape both the words and the composition. Follow the current identity, voice and evidence rules. When the direction is open, consider genuinely different ways to make the idea visible. Choose the strongest one for the brief. Keep the result as quiet or expressive as the material warrants. If it belongs to a series, identify what carries across and what each new piece adds. Choose who controls time, what changes and when to rest. Deliver a playable file when motion is requested. Make the requested deliverable, review it at encounter size and report any material uncertainty. Keep drafts private unless publication was requested.
 >
 > **Request** — [paste the user’s words here]
 

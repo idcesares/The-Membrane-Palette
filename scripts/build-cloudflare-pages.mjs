@@ -61,7 +61,7 @@ const sections = [
   await readFile(path.join(root, "PROFILE.md"), "utf8"),
   await readFile(path.join(root, "VOICE.md"), "utf8"),
   await readFile(path.join(root, "BRAND-VOICE.md"), "utf8"),
-  ...(await Promise.all(["README.md", "creative-latitude.md", "art-direction.md", "rubric.md", "generative.md"].map((file) => readFile(path.join(root, "docs", "composition", file), "utf8")))),
+  ...(await Promise.all(["README.md", "creative-latitude.md", "art-direction.md", "living.md", "rubric.md", "generative.md"].map((file) => readFile(path.join(root, "docs", "composition", file), "utf8")))),
   ...(await Promise.all((await readdir(path.join(root, "docs", "patterns"))).filter((file) => file.endsWith(".md")).sort().map((file) => readFile(path.join(root, "docs", "patterns", file), "utf8")))),
   await readFile(path.join(root, "docs", "accessibility", "README.md"), "utf8"),
   await readFile(path.join(root, "docs", "visual-language", "README.md"), "utf8"),
@@ -77,6 +77,9 @@ await writeFile(
 const examplePages = (await readdir(path.join(root, "examples"))).filter((f) => f.endsWith(".html")).sort();
 // Source examples point to showcase/index.html; deployment lifts it to /index.html.
 const liftShowcasePaths = (html) => html.replace(/(href|src)="\.\.\/showcase\//g, '$1="../');
+// Keep downloaded standalones independent. Connect the hosted reading experience.
+const reading = html => html.includes('href="living.css"') ? html :
+  html.replace("</head>", '  <link rel="stylesheet" href="../examples/living.css">\n</head>');
 for (const file of examplePages) {
   const html = await readFile(path.join(root, "examples", file), "utf8");
   // Standalone examples follow the OS. The hosted copies also honor the showcase preference.
@@ -84,14 +87,14 @@ for (const file of examplePages) {
     '  <link rel="stylesheet" href="../membrane.css">',
     '  <script src="../assets/theme-preference.js"></script>\n  <link rel="stylesheet" href="../membrane.css">',
   );
-  await writeFile(path.join(dist, "examples", file), deployedExample);
+  await writeFile(path.join(dist, "examples", file), reading(deployedExample));
 }
 // Component reference pages: same lift as the examples.
 const referencePages = (await readdir(path.join(root, "reference"))).filter((f) => f.endsWith(".html")).sort();
 await mkdir(path.join(dist, "reference"), { recursive: true });
 for (const file of referencePages) {
   const html = await readFile(path.join(root, "reference", file), "utf8");
-  await writeFile(path.join(dist, "reference", file), linkGuides(liftShowcasePaths(html)));
+  await writeFile(path.join(dist, "reference", file), reading(linkGuides(liftShowcasePaths(html))));
 }
 const guidePages = await buildGuides(root, dist);
 const urls = [siteUrl, ...guidePages.map((file) => siteUrl + file), ...examplePages.map((f) => `${siteUrl}examples/${f}`), ...referencePages.map((f) => `${siteUrl}reference/${f}`)];

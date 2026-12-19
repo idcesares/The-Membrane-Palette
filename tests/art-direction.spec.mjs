@@ -52,14 +52,14 @@ test.describe("without JavaScript", () => {
     await page.goto(path);
     await expect(page.locator(".request-builder")).toBeHidden();
     await expect(page.locator(".overlay-check")).toBeHidden();
-    await expect(page.locator("a[download]:visible")).toHaveCount(15);
+    await expect(page.locator("a[download]:visible")).toHaveCount(17);
     await expect(page.locator("#rain")).toBeVisible();
   });
 });
 
 test("check each rendered export at native size", async ({ page, request }) => {
   await page.goto(path);
-  const sizes = await page.locator('a[download]:not([href$=".pdf"])').evaluateAll(links =>
+  const sizes = await page.locator('a[download]:is([href$=".png"], [href$=".jpg"])').evaluateAll(links =>
     Promise.all(links.map(async link => {
       const image = new Image();
       image.src = link.href;

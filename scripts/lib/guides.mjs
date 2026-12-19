@@ -13,6 +13,7 @@ const guides = new Map([
   ["docs/VISION.md", "vision"],
   ["docs/composition/README.md", "composition"],
   ["docs/composition/creative-latitude.md", "creative-latitude"],
+  ["docs/composition/living.md", "living"],
   ["docs/composition/art-direction.md", "art-direction"],
   ["docs/composition/rubric.md", "rubric"],
   ["docs/composition/generative.md", "generative"],
@@ -48,6 +49,7 @@ const markPortuguese = (html) => html.replace(/<(p|li|td)>([\s\S]*?)<\/\1>/g, (b
   isPortuguese(inner) ? `<${tag} lang="pt-BR">${inner}</${tag}>` : block);
 
 function destination(file) {
+  if (file === "showcase/index.html") return "index.html";
   return guides.has(file) ? `guides/${guides.get(file)}.html` : file;
 }
 
@@ -114,6 +116,7 @@ function renderGuide(source, file) {
   <link rel="icon" href="../brand/idcesares-icon-monogram-light.svg" type="image/svg+xml">
   <script src="../assets/theme-preference.js"></script>
   <link rel="stylesheet" href="../membrane.css">
+  <link rel="stylesheet" href="../examples/living.css">
   <style>
     .guide { display: grid; gap: var(--space-8); align-items: start; }
     .guide article { min-width: 0; }

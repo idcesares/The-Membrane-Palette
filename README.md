@@ -65,6 +65,7 @@ Membrane translates Isaac D’Césares’ way of looking at things into what he 
 |---|---|---|
 | A sentence or a caption | [Voice](VOICE.md) | [The same thought in Portuguese and English](VOICE.md#one-voice-at-different-distances) |
 | A collection | [Brand voice](BRAND-VOICE.md#the-structure-of-a-collection) | [A drawing, an essay and a tool](examples/starter.html) |
+| Motion, generative artwork and stillness | [Living Membrane](docs/composition/living.md) | [Make a print](https://membrane-palette.dcesares.dev/#living) · [Watch the films](https://membrane-palette.dcesares.dev/#films) |
 | Social graphics, covers or a business card | [Art direction for agents](docs/composition/art-direction.md) | [Compare the studies](examples/art-direction.html) · [Prepare a brief](https://membrane-palette.dcesares.dev/examples/art-direction.html#pedido) |
 | A photograph, a page or a talk | [Composition](docs/composition/README.md) | [Framing a photograph](docs/composition/creative-latitude.md#personal-photography-and-social-graphics) · [Slides](examples/presentation.html) |
 | A working interface | [Install](#quick-start) · [Component reference](reference/index.html) | [Search and return to a result](examples/resource-explorer.html) · [Review and correct an answer](examples/form-journey.html) |

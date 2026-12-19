@@ -13,6 +13,7 @@ For a mixed body of work, start with the [starter page](../../examples/starter.h
 | Invite someone to learn | [Workshop](../../examples/workshop.html) | Human opening, a visible learning journey, practical preparation |
 | Explain a research question | [Research explainer](../../examples/research-explainer.html) | Question, relationship diagram, method, limitation |
 | Present an argument | [Presentation](../../examples/presentation.html) · [PDF](previews/keep-the-question-in-view.pdf) | Illustrated cover, paired trace and interpretations, translation diagram, method, qualification and discussion |
+| Give a piece a life in time | [Living Membrane](living.md) · [Films](../../examples/art-direction.html#filmes) | Choose a rhythm for a Story, a reader interaction or a still impression |
 | Direct a post, series, cover or card | [Art direction](art-direction.md) · [Studies](../../examples/art-direction.html) | Change the assignment and compare what stays, what disappears and what the viewer can do |
 | Adapt an exercise for social | [Social kit](../../examples/social-kit.html) | Square profile crop, three vertical Stories and a 4:5 feed post |
 | Find and inspect a resource | [Resource explorer](../../examples/resource-explorer.html) | Search/filter, adaptive list/detail, bilingual content and recoverable sample states |

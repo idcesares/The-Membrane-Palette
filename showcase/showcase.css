@@ -1213,3 +1213,51 @@ code { font-family: var(--font-mono); }
 }
 #art-direction .label { line-height: var(--leading-small); }
 #art-direction .mp-cluster a { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
+
+#living .section-heading, #films .section-heading { margin-block-end: 0; }
+#impression { width: 100%; height: auto; }
+#impression-controls:not([hidden]) {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+#impression-controls fieldset { min-inline-size: 0; }
+#impression-controls > label { flex: 1 1 13rem; }
+#phase {
+  display: block;
+  inline-size: 100%;
+  margin: 0;
+  min-block-size: var(--size-touch-target);
+  accent-color: var(--color-passage-end);
+}
+#living .mp-link { display: inline-flex; align-items: center; min-height: var(--size-touch-target); }
+#living .section-heading .mp-link { display: inline; }
+#films h3 { margin: 0; }
+#breathe[hidden] { display: none; }
+
+/* Passage opens at the exact point where freehand meets the grid. */
+@media (prefers-reduced-motion: no-preference) {
+  .opening__art::after {
+    content: "";
+    position: absolute;
+    inset: 50.33% auto auto 52.5%;
+    width: 21%;
+    aspect-ratio: 1;
+    pointer-events: none;
+    border: var(--border-width-medium) solid var(--color-passage-start);
+    border-radius: 50%;
+    opacity: 0;
+    animation: crossing calc(2 * var(--duration-loop)) var(--ease-in-out) 1;
+  }
+  .opening__art:focus-within::after { animation: none; }
+  @media (hover: hover) {
+    .opening__art:hover::after { animation: none; }
+  }
+}
+@keyframes crossing {
+  0% { transform: translate(-50%,-50%) scale(.2); opacity: 0; }
+  28% { opacity: .68; }
+  63% { transform: translate(-50%,-50%) scale(1); border-color: var(--color-passage-end); opacity: .32; }
+  100% { transform: translate(-50%,-50%) scale(.25); opacity: 0; }
+}
