@@ -1261,3 +1261,13 @@ code { font-family: var(--font-mono); }
   63% { transform: translate(-50%,-50%) scale(1); border-color: var(--color-passage-end); opacity: .32; }
   100% { transform: translate(-50%,-50%) scale(.25); opacity: 0; }
 }
+
+/* Keep each film and its line boxes on whole pixels, as in the still studies.
+   25 units across give 9:16 and 1:1 frames the same 36rem height at full size. */
+#films .film-pair { max-inline-size: calc(36rem * 25 / 16 + var(--space-8)); }
+#films video { border: 0; box-shadow: 0 0 0 var(--border-width-thin) var(--color-border-default); }
+#films .label { line-height: var(--leading-small); }
+#films h3 { line-height: round(up, calc(var(--leading-heading) * 1em), 1px); }
+#films figcaption { line-height: round(up, calc(var(--leading-body) * 1em), 1px); }
+#living .section-heading > p { line-height: round(up, calc(var(--leading-body-lg) * 1em), 1px); }
+#impression-controls .mp-choice { min-height: var(--size-touch-target); }
