@@ -27,6 +27,8 @@ The [visual language](../visual-language/README.md) supplies an original family 
 
 ## Use restraint as judgment
 
+Try the [layout defaults](../../components/layout/README.md) with real content before adjusting them. A cluster can already wrap a row of choices on a phone. Two photographs that need a shared horizon may deserve a custom grid. Spend that effort where it helps the reader see the relationship.
+
 The calm-slide 30-word limit is a useful default for a spoken presentation, where the speaker carries the detail. A method slide, an accessible stand-alone deck or a comparison may need more words. Keep the hierarchy clear and the type readable, and record the reason in the exemplar's notes. Do not remove necessary qualifications to meet an arbitrary count.
 
 Likewise, whitespace has a purpose. Leave room around the main idea; do not apply a fixed empty-area percentage to a reference table or dashboard. A heading needs to be the first read, but a universal heading/body ratio would erase differences between a poster and a technical report.
