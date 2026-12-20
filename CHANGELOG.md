@@ -7,6 +7,10 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 
 ## [Unreleased]
 
+## [3.1.2] — 2026-12-20
+
+Component samples now come from the same walk as the rest of Membrane, the reference pages share the showcase header, and two sliders say what their value means. Existing 3.1 integrations need no markup changes.
+
 ### Changed
 
 - **Component samples follow the walk, not the classroom.** Since 3.0 the Tag, Card and Text examples used walks, drawings, photographs and collections, but 22 other component READMEs still sampled courses, cohorts and syllabi. Those READMEs feed the gallery, the reference pages and `llms.txt`, so agents copied the classroom back into new pieces. They now share one sample world, and `npm run check:verbal` fails when a component sample describes a course offering. The workshop, research and dashboard compositions keep their own subjects. Markup and classes are unchanged; only sample text and example ids moved (`#combo-start`, `#menu-collection`, `#dialog-notes`, `#progress-route`).
