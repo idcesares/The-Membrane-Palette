@@ -38,10 +38,15 @@ for (const width of [360, 1280]) {
         await expect(late).toBeChecked();
         await expect(late).toBeFocused();
         await page.evaluate(() => document.querySelector("fieldset").after(window.pendingScene));
-        await expect.poll(() => page.evaluate(() => Math.abs(
-          document.querySelector(".piece__wall").getBoundingClientRect().left -
-          document.querySelector(".piece__shadow").getBoundingClientRect().right
-        ))).toBeLessThan(1);
+        // Compare the endpoint with the wall's centerline in SVG units.
+        // A screen bounding box can include the wall's painted stroke.
+        await expect.poll(() => page.evaluate(() => {
+          const wall = document.querySelector(".piece__wall");
+          const shadow = document.querySelector(".piece__shadow");
+          const relative = wall.getScreenCTM().inverse().multiply(shadow.getScreenCTM());
+          const end = new DOMPoint(shadow.x.baseVal.value + shadow.width.baseVal.value, shadow.y.baseVal.value).matrixTransform(relative);
+          return Math.abs(wall.x.baseVal.value - end.x);
+        })).toBeLessThan(0.01);
         await expect(late).toBeChecked();
         await expect(late).toBeFocused();
         await expect(page.locator(".piece__late")).toBeVisible();
