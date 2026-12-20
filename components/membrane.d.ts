@@ -1,6 +1,6 @@
 /* ============================================================
    The Membrane Palette — TypeScript types
-   Version 3.1.0
+   Version 3.1.1
 
    GENERATED FILE — do not edit by hand.
    Source:          components/manifest.json (from the component CSS)

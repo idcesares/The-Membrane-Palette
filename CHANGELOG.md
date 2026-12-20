@@ -7,6 +7,13 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 
 ## [Unreleased]
 
+## [3.1.1] — 2026-12-20
+
+### Changed
+
+- The [generation guide](docs/composition/generative.md#choose-the-form) uses one courtyard to show when a sentence, a comparison or an interactive drawing helps the reader. The same guidance now reaches agents through `llms.txt`.
+- The [review rubric](docs/composition/rubric.md) asks what a control adds, how the layout defaults handle real content and whether choices and focus survive a delayed result. Existing 3.1.0 integrations need no markup changes.
+
 ## [3.1.0] — 2026-12-19
 
 **Living Membrane.** Explore one idea across a film, an interface and a print. Existing 3.0 integrations can update their version pins without changing component markup.
