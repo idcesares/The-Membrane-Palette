@@ -14,11 +14,17 @@ Before choosing a form, answer three questions in a sentence each:
 2. **Who receives it?** The person and what they already know. This decides language (see [Language follows the audience](../../BRAND-VOICE.md#language-follows-the-audience)), density and how much explanation the piece carries.
 3. **What crosses over?** The one detail or decision the receiver should be able to experience for themselves. This is the membrane: the passage between what Isaac notices and what someone else can experience for themselves.
 
-Write the idea into the document as `<meta name="membrane-idea" content="…">`. The checker requires it. Then check whether the rendered piece makes that idea the first thing someone sees.
+For generated HTML, write the idea into the document as `<meta name="membrane-idea" content="…">`. The checker requires it. Then check whether the rendered piece makes that idea the first thing someone sees.
 
 ## Choose the form
 
-| The idea is… | Generate | Membrane supplies |
+What does the person want to do with the answer? When the format is open, a sentence may be enough. Consider three questions about the [same courtyard](../../examples/generated-specimen.html).
+
+- **When does the shadow reach the wall?** In this illustration, it reaches the wall in late afternoon. The answer can end here.
+- **How do morning and late afternoon differ?** Show both shadows together. Keep the post, wall and scale fixed so the change in direction is easy to see.
+- **Can I try different times of day?** Let the reader choose a time. Show where the shadow ends and describe it in words.
+
+| The idea is… | Possible form | Membrane supplies |
 |---|---|---|
 | A relationship or sequence | A diagram or a short sequence of states | The [visual language](../visual-language/README.md): organic gesture over precise structure, routes, frames |
 | Something to try | An explorer: one control, immediate feedback, a visible result | Choice, switch, tabs and field components; [interaction patterns](../patterns/README.md) |
@@ -26,7 +32,9 @@ Write the idea into the document as `<meta name="membrane-idea" content="…">`.
 | A task someone completes | An interface built from the existing components | The component library; never redraw a button, field or dialog |
 | A mood or an opening | A scene: type at scale, a restrained gradient, an original drawing | Fraunces, the semantic colors and the system gradients |
 
-Generate freely where the piece is expressive. Compose from the components wherever someone operates something: they are tested for keyboard access, focus, contrast and reduced motion, and a regenerated control loses all of that.
+Draw the scene freely. Use existing controls for the reader’s choices so keyboard access, focus, contrast and reduced motion carry through.
+
+If parts arrive at different times, make the first useful part stand on its own. In the courtyard, the selected time and its description can work while the drawing loads. When it appears, show the reader’s current choice and leave focus in place. [Mark partial results](../patterns/states-and-recovery.md) when missing information could change the answer.
 
 ## Liveness through interaction
 

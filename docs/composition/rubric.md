@@ -7,12 +7,13 @@ Review the rendered page, slide, image or PDF. Passing the build establishes use
 | Purpose | Within a few seconds, can someone identify the subject and the main idea or next action? |
 | Hierarchy | Is the first read obvious, followed by a clear supporting element? Do headings, labels and body copy have distinct roles? |
 | Register | Do the human/digital choices match the meaning? Would labels and structure still explain the relationship without color? |
-| Composition | Do alignment, spacing and changes of pace guide reading? Does the structure suit the content rather than repeat a generic card grid? |
+| Composition | Does the arrangement reveal what the reader came to see? Check alignment, spacing and rhythm with the defaults. What does each adjustment make clearer? |
 | Density | At the intended viewing size, is every label and qualification readable? Was copy edited or content split before type was shrunk? |
 | Evidence | Are methods, sources, uncertainty and limitations near the claims they qualify? Are every sample figure and illustrative scenario visibly identified? |
 | Contrast | Do text and controls meet the specification in both themes, including on tinted surfaces, gradients and interaction states? |
 | Access | Can someone follow the reading order and operate every control with a keyboard? Are focus, labels, touch targets and diagram equivalents present? |
-| [Liveness](generative.md#liveness-through-interaction) | For an interactive piece, try one gesture, then pause. What relationship did the response reveal? Does the piece settle with the result still clear? |
+| [Liveness](generative.md#liveness-through-interaction) | What would the reader lose if the control disappeared? Try one gesture, then pause. Is the result still clear? |
+| Progressive usefulness | Delay a drawing or result. What can someone already read or do? Are gaps clear? Check that choices and focus survive when the rest arrives. |
 | Adaptation | Does the page reflow at 360px and with enlarged text? Does reduced motion preserve the complete information and usable state? |
 | Export | Are margins, type, images and page breaks intact in the actual exported file, with no clipping and with sample labels still visible? |
 
