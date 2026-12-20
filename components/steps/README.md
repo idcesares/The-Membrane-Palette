@@ -2,30 +2,30 @@
 name: Steps
 category: Navigation
 status: stable
-summary: Progress through an ordered sequence — course modules, onboarding, a multi-page form — vertical or horizontal, with complete, current and upcoming steps.
+summary: Progress through an ordered sequence — a route, onboarding, a multi-page form — vertical or horizontal, with complete, current and upcoming steps.
 ---
 
 # Steps
 
-The learning journey made visible. Completed steps turn teal with a check, the current step gets a terracotta ring (where the person is — the human register), upcoming steps stay neutral. Vertical by default, which fits module lists with descriptions; `data-orientation="horizontal"` for short checkout-style flows.
+A sequence made visible. Completed steps turn teal with a check, the current step gets a terracotta ring (where the person is — the human register), upcoming steps stay neutral. Vertical by default, which fits step lists with descriptions; `data-orientation="horizontal"` for short checkout-style flows.
 
 ## Examples
 
-### Course modules
+### Drawing a walk
 
 ```html
-<ol class="mp-steps" aria-label="Course progress">
+<ol class="mp-steps" aria-label="Drawing a walk">
   <li class="mp-steps__item" data-status="complete">
-    <p class="mp-steps__label">Start from the classroom<span class="mp-visually-hidden"> (completed)</span></p>
-    <p class="mp-steps__description">Map one real problem before touching a tool.</p>
+    <p class="mp-steps__label">Draw it from memory<span class="mp-visually-hidden"> (completed)</span></p>
+    <p class="mp-steps__description">Start from a route you could walk with your eyes closed.</p>
   </li>
   <li class="mp-steps__item" aria-current="step">
-    <p class="mp-steps__label">How models actually work</p>
-    <p class="mp-steps__description">Tokens, context, and why confident answers can be wrong.</p>
+    <p class="mp-steps__label">Translate it to a grid</p>
+    <p class="mp-steps__description">Keep the turns. Decide which details the map can hold.</p>
   </li>
   <li class="mp-steps__item">
-    <p class="mp-steps__label">Design the assistant</p>
-    <p class="mp-steps__description">Co-create the prompts with your students.</p>
+    <p class="mp-steps__label">Compare the two</p>
+    <p class="mp-steps__description">Notice what only the drawing remembers.</p>
   </li>
 </ol>
 ```
@@ -33,9 +33,9 @@ The learning journey made visible. Completed steps turn teal with a check, the c
 ### Horizontal
 
 ```html
-<ol class="mp-steps" data-orientation="horizontal" aria-label="Enrollment">
-  <li class="mp-steps__item" data-status="complete"><p class="mp-steps__label">Account<span class="mp-visually-hidden"> (completed)</span></p></li>
-  <li class="mp-steps__item" data-status="complete"><p class="mp-steps__label">Cohort<span class="mp-visually-hidden"> (completed)</span></p></li>
+<ol class="mp-steps" data-orientation="horizontal" aria-label="Print order">
+  <li class="mp-steps__item" data-status="complete"><p class="mp-steps__label">Format<span class="mp-visually-hidden"> (completed)</span></p></li>
+  <li class="mp-steps__item" data-status="complete"><p class="mp-steps__label">Paper<span class="mp-visually-hidden"> (completed)</span></p></li>
   <li class="mp-steps__item" aria-current="step"><p class="mp-steps__label">Payment</p></li>
   <li class="mp-steps__item"><p class="mp-steps__label">Done</p></li>
 </ol>

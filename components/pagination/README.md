@@ -7,7 +7,7 @@ summary: Numbered page links with previous/next; aria-current marks the current 
 
 # Pagination
 
-For long lists split across pages (essays, cohorts, search results). The current page is a teal pill — navigation is the digital register — and the component responds to its own width: below 28rem only previous, current and next remain.
+For long lists split across pages (essays, photographs, search results). The current page is a teal pill — navigation is the digital register — and the component responds to its own width: below 28rem only previous, current and next remain.
 
 ## When not to use
 
@@ -35,7 +35,7 @@ For long lists split across pages (essays, cohorts, search results). The current
 ### First page
 
 ```html
-<nav class="mp-pagination" aria-label="Cohort pages">
+<nav class="mp-pagination" aria-label="Photograph pages">
   <ul class="mp-pagination__list">
     <li class="mp-pagination__item"><a class="mp-pagination__link" aria-disabled="true">← Previous</a></li>
     <li class="mp-pagination__item"><a class="mp-pagination__link" href="#components" aria-current="page">1</a></li>

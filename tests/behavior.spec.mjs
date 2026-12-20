@@ -57,18 +57,18 @@ test("tooltip: shows on keyboard focus, Escape dismisses", async ({ page }) => {
 });
 
 test("menu: focus on open, arrow keys, Escape returns focus, aria-expanded syncs", async ({ page }) => {
-  const trigger = page.locator('[popovertarget="menu-workshop"]');
+  const trigger = page.locator('[popovertarget="menu-collection"]');
   await trigger.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
   expect(await active(page)).toBe("Duplicate");
   await page.keyboard.press("ArrowDown");
-  expect(await active(page)).toBe("Export syllabus");
+  expect(await active(page)).toBe("Export captions");
   await page.keyboard.press("End");
-  expect(await active(page)).toBe("Archive workshop");
+  expect(await active(page)).toBe("Archive collection");
   await page.keyboard.press("ArrowDown");
   expect(await active(page)).toBe("Duplicate");
   await page.keyboard.press("Escape");
-  await expect(page.locator("#menu-workshop")).toBeHidden();
+  await expect(page.locator("#menu-collection")).toBeHidden();
   await expect(trigger).toBeFocused();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
 });
@@ -132,6 +132,21 @@ test("saved theme follows the component reference and live examples", async ({ p
   }
 });
 
+test("reference pages share the showcase header: the way home, Install and the theme switch", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/reference/button.html");
+  const header = page.getByRole("banner");
+  const toggle = header.getByRole("button", { name: "Dark mode" });
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(header.getByRole("link", { name: "Install" })).toHaveAttribute("href", /#install$/);
+  await header.getByRole("link", { name: "Isaac D’Césares · Membrane home" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Membrane");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
 test("component reference is reachable from the mobile hero", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   const reference = page.locator("#top").getByRole("link", { name: "Component reference" });
@@ -191,9 +206,9 @@ test("combobox: filters ignoring accents, arrows + Enter choose, Escape closes, 
   await expect(list).toBeHidden();
 
   await input.fill("");
-  await input.pressSequentially("educacao");
+  await input.pressSequentially("calcadas");
   await expect(input).toHaveAttribute("aria-expanded", "true");
-  await expect(list.locator('[role="option"]:visible')).toHaveText(["Educação e tecnologia"]);
+  await expect(list.locator('[role="option"]:visible')).toHaveText(["Calçadas e esquinas"]);
   await expect(page.locator("#combo-topic").locator("xpath=..").locator(".mp-combobox__status")).toHaveText("1 result");
 
   await page.keyboard.press("ArrowDown");
@@ -201,7 +216,7 @@ test("combobox: filters ignoring accents, arrows + Enter choose, Escape closes, 
   await expect(page.locator("#combo-topic-3")).toHaveAttribute("aria-selected", "true");
   await expect(input).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(input).toHaveValue("Educação e tecnologia");
+  await expect(input).toHaveValue("Calçadas e esquinas");
   await expect(list).toBeHidden();
   await expect(input).toHaveAttribute("aria-expanded", "false");
 
@@ -215,25 +230,25 @@ test("combobox: filters ignoring accents, arrows + Enter choose, Escape closes, 
 });
 
 test("combobox: no matches shows the message; disabled options are skipped; data-mp-value submits", async ({ page }) => {
-  const input = page.locator("#combo-cohort");
+  const input = page.locator("#combo-start");
   await input.pressSequentially("xyz");
-  await expect(page.locator("#combo-cohort-list")).toBeHidden();
+  await expect(page.locator("#combo-start-list")).toBeHidden();
   await expect(input.locator("xpath=..").locator(".mp-combobox__empty")).toBeVisible();
 
   await input.fill("");
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("ArrowDown");
-  // Rio → São Paulo → (Belo Horizonte is unavailable) → Online
-  await expect(input).toHaveAttribute("aria-activedescendant", "combo-cohort-4");
+  // Praça XV → Arpoador → (Jardim Botânico is unavailable) → your own street
+  await expect(input).toHaveAttribute("aria-activedescendant", "combo-start-4");
   await page.keyboard.press("Enter");
-  await expect(input).toHaveValue("Online");
+  await expect(input).toHaveValue("Your own street");
 
   // Clicking an option chooses it and keeps focus in the field.
   await input.fill("");
   await input.click();
-  await page.locator("#combo-cohort-2").click();
-  await expect(input).toHaveValue("São Paulo");
+  await page.locator("#combo-start-2").click();
+  await expect(input).toHaveValue("Arpoador");
   await expect(input).toBeFocused();
 });
 
@@ -264,7 +279,7 @@ test("combobox and toast localize status and close labels for pt-BR", async ({ p
   const input = page.locator("#combo-topic");
   const status = input.locator("xpath=..").locator(".mp-combobox__status");
   await input.fill("");
-  await input.pressSequentially("educacao");
+  await input.pressSequentially("calcadas");
   await expect(status).toHaveText("1 resultado");
 
   await input.fill("");

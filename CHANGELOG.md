@@ -7,6 +7,19 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 
 ## [Unreleased]
 
+### Changed
+
+- **Component samples follow the walk, not the classroom.** Since 3.0 the Tag, Card and Text examples used walks, drawings, photographs and collections, but 22 other component READMEs still sampled courses, cohorts and syllabi. Those READMEs feed the gallery, the reference pages and `llms.txt`, so agents copied the classroom back into new pieces. They now share one sample world, and `npm run check:verbal` fails when a component sample describes a course offering. The workshop, research and dashboard compositions keep their own subjects. Markup and classes are unchanged; only sample text and example ids moved (`#combo-start`, `#menu-collection`, `#dialog-notes`, `#progress-route`).
+- **The reference pages share the showcase header.** They now carry the dc monogram, Isaac's name as the way home and the dark mode switch, so a reader who arrives from the showcase recognizes where they are and can go back.
+- [Accessibility evidence](docs/accessibility/README.md) lists the 3.1 additions (the print after the walk, the tracing study and the art direction studies) with their automated coverage and their manual scenarios, still `not-tested`.
+- Showcase prose uses fewer em dashes, following `VOICE.md`.
+
+### Fixed
+
+- **The two sliders say what their value means.** "Shape the folds" and "Trace by hand" announced only a number. They now set `aria-valuetext` ("25 of 100 through one swell of the folds", "64% of the line traced").
+- **The phone overflow check ignored the vertical scrollbar.** It compared the page width with `window.innerWidth`, which includes a classic scrollbar, so a page could scroll sideways by the scrollbar's width and still pass. It now compares with the document's client width.
+- **3.0.0 entry.** The CDN line said the snippets pinned to 2.2.0, and the entry had two Fixed sections. Both are corrected below.
+
 ## [3.1.1] — 2026-12-20
 
 ### Changed
@@ -88,20 +101,18 @@ Pages pinned to `@2.2.0` or `@2` keep working unchanged.
 - **One definition of the membrane.** README, DESIGN-SYSTEM §2.1 and §2.5, AGENTS, CLAUDE, `llms.txt` and the membrane figure now use the definition from BRAND-VOICE. The "translation zone" wording and the "pedagogical" human register are gone; the register table gains the passage row. The README and `llms.txt` link to [`docs/VISION.md`](docs/VISION.md), which was built into the site but linked from nowhere.
 - **Sample content follows the new direction.** Tag, Card and Text examples use photographs, walks, drawings and collections instead of pedagogy and AI-literacy courses. The showcase type specimen's code line and its composed specimen no longer describe a course.
 
-### Fixed
-
-- **Fictional claims attached to Isaac's name.** The showcase specimen presented "AI Literacy for Educators · with Isaac D'Césares · 6 weeks" beside "Educators trained 3,214". The Stat, Chart and Dialog examples repeated the 3,214 figure, and the article example carried Isaac's byline on an illustrative essay. `PROFILE.md` forbids illustrative metrics and offerings presented as his record. The samples now use a sample host, a sample author and a sample collection, and the extended verbal guard keeps it that way.
-
 - Skeletons breathe in place over a 3.2-second opacity cycle. Reduced motion narrows the change in opacity.
 
 - Browser CI uses Ubuntu 24.04, which is supported by the pinned Playwright release; the moving `ubuntu-latest` label now selects an unsupported Ubuntu 26.04 host.
 - Action labels now prioritize a concise, clear verb phrase over a universal three-word limit; translation and enlarged-text readability determine when additional words are necessary.
 - Presentation printing uses a named landscape page and deck-scoped navigation rules. Workshop and research pages keep the reader's paper settings and their header/footer.
 - The 30-word slide limit is now an editorial starting point. Evidence canvases can retain necessary method, source and limitation text when hierarchy and readable type are preserved.
-- Public CDN install snippets pin to release `2.2.0` (git tag `v2.2.0`) instead of the default branch. `@2` remains the optional compatible range. See [`docs/RELEASING.md`](docs/RELEASING.md).
+- Public CDN install snippets pin to the release tag instead of the default branch (`@3.0.0` from this release). `@3` remains the optional compatible range. See [`docs/RELEASING.md`](docs/RELEASING.md).
 - Published OBSERVED examples in `VOICE.md` keep their sentence shape and replace names, internal systems, and non-public operational detail with `[redacted]`.
 
 ### Fixed
+
+- **Fictional claims attached to Isaac's name.** The showcase specimen presented "AI Literacy for Educators · with Isaac D'Césares · 6 weeks" beside "Educators trained 3,214". The Stat, Chart and Dialog examples repeated the 3,214 figure, and the article example carried Isaac's byline on an illustrative essay. `PROFILE.md` forbids illustrative metrics and offerings presented as his record. The samples now use a sample host, a sample author and a sample collection, and the extended verbal guard keeps it that way.
 
 - **Success-tone progress bar** measured 2.91:1 against its track in light mode (WCAG 1.4.11 needs 3:1 for the value of a progress bar). It now uses `--color-success-text` (4.49:1); dark mode is unchanged.
 - **Warning alert icon** used `--color-warning` (2.1:1 on the light wash), which the spec already forbids on light surfaces. The icon now uses `--color-warning-text` through the new `--mp-alert-icon` knob; the amber accent stripe stays, as decoration that repeats the title and icon.

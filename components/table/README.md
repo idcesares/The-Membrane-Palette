@@ -14,16 +14,16 @@ For genuinely tabular data. Numbers use tabular figures so columns line up; nume
 ### Table in a scrolling frame
 
 ```html
-<div class="mp-table-wrap" tabindex="0" role="region" aria-labelledby="table-cohorts-caption">
+<div class="mp-table-wrap" tabindex="0" role="region" aria-labelledby="table-collections-caption">
   <table class="mp-table" data-variant="interactive">
-    <caption id="table-cohorts-caption">Cohorts, 2026</caption>
+    <caption id="table-collections-caption">Sample collections</caption>
     <thead>
-      <tr><th scope="col">Cohort</th><th scope="col">Format</th><th scope="col" data-align="end">Learners</th><th scope="col">Status</th></tr>
+      <tr><th scope="col">Collection</th><th scope="col">Medium</th><th scope="col" data-align="end">Pieces</th><th scope="col">Status</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row">AI Literacy I</th><td>Online</td><td data-align="end">1,240</td><td><span class="mp-badge" data-tone="success">Live</span></td></tr>
-      <tr><th scope="row">Prompting for Teachers</th><td>Hybrid</td><td data-align="end">318</td><td><span class="mp-badge" data-tone="info">Enrolling</span></td></tr>
-      <tr><th scope="row">Developers' Lab</th><td>In person</td><td data-align="end">42</td><td><span class="mp-badge">Draft</span></td></tr>
+      <tr><th scope="row">Shop windows</th><td>Photographs</td><td data-align="end">124</td><td><span class="mp-badge" data-tone="success">Live</span></td></tr>
+      <tr><th scope="row">Puddles after rain</th><td>Drawings</td><td data-align="end">31</td><td><span class="mp-badge" data-tone="info">In progress</span></td></tr>
+      <tr><th scope="row">Shadows at noon</th><td>Essays</td><td data-align="end">4</td><td><span class="mp-badge">Draft</span></td></tr>
     </tbody>
   </table>
 </div>

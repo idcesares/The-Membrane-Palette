@@ -325,6 +325,90 @@
           "results": []
         }
       }
+    },
+    {
+      "id": "living-print",
+      "reference": "docs/composition/living.md",
+      "automated": {
+        "status": "covered",
+        "tests": [
+          "tests/living.spec.mjs",
+          "tests/a11y.spec.mjs"
+        ],
+        "scope": "The \"After the walk\" print: choices synchronized with the map in both directions, the \"Shape the folds\" slider and its aria-valuetext, a single breath that respects reduced motion, the themed SVG download, and the two opt-in films with bilingual captions.",
+        "lastVerified": null,
+        "result": null,
+        "runEvidence": [],
+        "limitations": "Covered by test code added for Membrane 3.1; no dated run record yet. The a11y suite scans these sections on initial load only; their dynamic states are checked by the dedicated tests."
+      },
+      "manual": {
+        "screenReader": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        },
+        "usability": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        }
+      }
+    },
+    {
+      "id": "artwork-tracing",
+      "reference": "docs/composition/generative.md",
+      "automated": {
+        "status": "covered",
+        "tests": [
+          "tests/artwork-motion.spec.mjs",
+          "tests/a11y.spec.mjs"
+        ],
+        "scope": "The opening crossing and the \"Follow a line\" study: replay, tracing by hand forward and backward with the position in aria-valuetext, the reading that changes with each drawing, and a tap that shows the trace without autoplay under reduced motion.",
+        "lastVerified": null,
+        "result": null,
+        "runEvidence": [],
+        "limitations": "Covered by test code added for Membrane 3.1; no dated run record yet. The a11y suite scans these sections on initial load only; their dynamic states are checked by the dedicated tests."
+      },
+      "manual": {
+        "screenReader": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        },
+        "usability": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        }
+      }
+    },
+    {
+      "id": "art-direction",
+      "reference": "docs/composition/art-direction.md",
+      "automated": {
+        "status": "covered",
+        "tests": [
+          "tests/art-direction.spec.mjs",
+          "tests/a11y.spec.mjs"
+        ],
+        "scope": "The art direction studies: changing the invitation without losing the original studies, the brief composer that keeps authored words and offers manual copy, the reversible profile simulation, downloads without JavaScript and exports checked at native size.",
+        "lastVerified": null,
+        "result": null,
+        "runEvidence": [],
+        "limitations": "Covered by test code added for Membrane 3.1; no dated run record yet. The a11y suite scans these sections on initial load only; their dynamic states are checked by the dedicated tests."
+      },
+      "manual": {
+        "screenReader": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        },
+        "usability": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        }
+      }
     }
   ]
 }

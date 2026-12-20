@@ -22,7 +22,7 @@ A field is the unit of a form: **label → control → hint or error**. The wrap
 <div class="mp-field">
   <label class="mp-field__label" for="field-email">Email<span class="mp-field__required" aria-hidden="true">*</span></label>
   <input class="mp-input" id="field-email" type="email" autocomplete="email" required aria-describedby="field-email-hint">
-  <p class="mp-field__hint" id="field-email-hint">We'll only use it to send the workshop materials.</p>
+  <p class="mp-field__hint" id="field-email-hint">We'll only use it to send the printed map.</p>
 </div>
 ```
 

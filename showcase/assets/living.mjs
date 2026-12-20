@@ -21,8 +21,14 @@ const breath = gesture(plate, progress => {
     details.map((value, i) => previous[i] + (value - previous[i]) * ease));
 }, 2400);
 
+// A screen reader hears what the number does, not only the number.
+function describe() {
+  phase.setAttribute("aria-valuetext", `${phase.value} of 100 through one swell of the folds`);
+}
+
 function sync() {
   breath.finish();
+  describe();
   previous = details;
   details = walk.map((item, i) => {
     choices[i].checked = item.checked;

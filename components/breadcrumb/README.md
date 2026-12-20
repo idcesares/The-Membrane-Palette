@@ -15,8 +15,8 @@ summary: The path from site root to the current page, as an ordered list with de
 <nav class="mp-breadcrumb" aria-label="Breadcrumb">
   <ol class="mp-breadcrumb__list">
     <li class="mp-breadcrumb__item"><a class="mp-breadcrumb__link" href="#components">Home</a></li>
-    <li class="mp-breadcrumb__item"><a class="mp-breadcrumb__link" href="#components">Workshops</a></li>
-    <li class="mp-breadcrumb__item"><a class="mp-breadcrumb__link" href="#components" aria-current="page">AI Literacy I</a></li>
+    <li class="mp-breadcrumb__item"><a class="mp-breadcrumb__link" href="#components">Collections</a></li>
+    <li class="mp-breadcrumb__item"><a class="mp-breadcrumb__link" href="#components" aria-current="page">Shop windows</a></li>
   </ol>
 </nav>
 ```

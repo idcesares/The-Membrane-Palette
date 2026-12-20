@@ -27,7 +27,7 @@ Checked controls use the teal **digital** register (`--color-action-secondary`),
   <label class="mp-choice"><input class="mp-checkbox" type="checkbox" checked> New essays</label>
   <label class="mp-choice">
     <input class="mp-checkbox" type="checkbox">
-    <span>Workshop dates<span class="mp-choice__description">About once a month, never more.</span></span>
+    <span>Walk invitations<span class="mp-choice__description">About once a month, never more.</span></span>
   </label>
   <label class="mp-choice"><input class="mp-checkbox" type="checkbox" disabled> Product updates (paused)</label>
 </fieldset>
@@ -38,7 +38,7 @@ Checked controls use the teal **digital** register (`--color-action-secondary`),
 ```html
 <fieldset class="mp-fieldset">
   <legend class="mp-fieldset__legend">Audience</legend>
-  <label class="mp-choice"><input class="mp-radio" type="radio" name="choice-audience" checked> Educators</label>
+  <label class="mp-choice"><input class="mp-radio" type="radio" name="choice-audience" checked> Readers</label>
   <label class="mp-choice"><input class="mp-radio" type="radio" name="choice-audience"> Developers</label>
   <label class="mp-choice"><input class="mp-radio" type="radio" name="choice-audience"> Researchers</label>
 </fieldset>

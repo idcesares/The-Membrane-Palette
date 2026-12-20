@@ -21,11 +21,11 @@ The native `<dialog>` element opened with `showModal()` traps focus, makes the p
 ### Confirmation dialog
 
 ```html
-<button class="mp-button" type="button" data-variant="secondary" commandfor="dialog-publish" command="show-modal">Publish workshop…</button>
+<button class="mp-button" type="button" data-variant="secondary" commandfor="dialog-publish" command="show-modal">Publish collection…</button>
 
 <dialog class="mp-dialog" id="dialog-publish" data-size="sm" aria-labelledby="dialog-publish-title" closedby="any">
   <div class="mp-dialog__header">
-    <h2 class="mp-dialog__title" id="dialog-publish-title">Publish this workshop?</h2>
+    <h2 class="mp-dialog__title" id="dialog-publish-title">Publish this collection?</h2>
     <button class="mp-button" type="button" data-variant="ghost" data-size="sm" data-icon-only aria-label="Close" commandfor="dialog-publish" command="close">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -43,23 +43,23 @@ The native `<dialog>` element opened with `showModal()` traps focus, makes the p
 ### Large reading dialog
 
 ```html
-<button class="mp-button" type="button" data-variant="ghost" commandfor="dialog-syllabus" command="show-modal">Read the syllabus</button>
+<button class="mp-button" type="button" data-variant="ghost" commandfor="dialog-notes" command="show-modal">Read the field notes</button>
 
-<dialog class="mp-dialog" id="dialog-syllabus" data-size="lg" aria-labelledby="dialog-syllabus-title" closedby="any">
+<dialog class="mp-dialog" id="dialog-notes" data-size="lg" aria-labelledby="dialog-notes-title" closedby="any">
   <div class="mp-dialog__header">
-    <h2 class="mp-dialog__title" id="dialog-syllabus-title">AI Literacy I — syllabus</h2>
-    <button class="mp-button" type="button" data-variant="ghost" data-size="sm" data-icon-only aria-label="Close" commandfor="dialog-syllabus" command="close">
+    <h2 class="mp-dialog__title" id="dialog-notes-title">Field notes from one walk</h2>
+    <button class="mp-button" type="button" data-variant="ghost" data-size="sm" data-icon-only aria-label="Close" commandfor="dialog-notes" command="close">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
   <div class="mp-dialog__body mp-prose">
-    <h3>Week 1 — Start from the classroom</h3>
-    <p>Bring one real problem. We map it before we touch a tool.</p>
-    <h3>Week 2 — How models actually work</h3>
-    <p>Tokens, context, and why a confident answer can still be wrong.</p>
+    <h3>The first bend</h3>
+    <p>A puddle after last night's rain. The drawing keeps it; the map has no square for it.</p>
+    <h3>The bench halfway</h3>
+    <p>Nobody sat on it today, but it changed how fast the route felt.</p>
   </div>
   <div class="mp-dialog__footer">
-    <button class="mp-button" type="button" commandfor="dialog-syllabus" command="close">Done</button>
+    <button class="mp-button" type="button" commandfor="dialog-notes" command="close">Done</button>
   </div>
 </dialog>
 ```

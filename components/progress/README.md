@@ -7,7 +7,7 @@ summary: Native <progress> bars (determinate or indeterminate, three sizes, regi
 
 # Progress
 
-Uses the native `<progress>` element, so value, max and the indeterminate state are announced by assistive tech without extra ARIA. Default value color is teal (digital: systems at work); `data-tone="human"` for learner progress.
+Uses the native `<progress>` element, so value, max and the indeterminate state are announced by assistive tech without extra ARIA. Default value color is teal (digital: systems at work); `data-tone="human"` for progress a person makes themselves.
 
 ## Examples
 
@@ -16,15 +16,15 @@ Uses the native `<progress>` element, so value, max and the indeterminate state 
 ```html
 <div class="mp-stack">
   <div class="mp-field">
-    <label class="mp-field__label" for="progress-course">Course completion — 64%</label>
-    <progress class="mp-progress" id="progress-course" value="64" max="100" data-tone="human">64%</progress>
+    <label class="mp-field__label" for="progress-route">Route drawn, 64%</label>
+    <progress class="mp-progress" id="progress-route" value="64" max="100" data-tone="human">64%</progress>
   </div>
   <div class="mp-field">
     <label class="mp-field__label" for="progress-upload">Uploading materials</label>
     <progress class="mp-progress" id="progress-upload" data-size="sm"></progress>
   </div>
   <div class="mp-field">
-    <label class="mp-field__label" for="progress-gate">Modules completed — 8 of 8</label>
+    <label class="mp-field__label" for="progress-gate">Captions written, 8 of 8</label>
     <progress class="mp-progress" id="progress-gate" value="8" max="8" data-tone="success" data-size="lg">8 of 8</progress>
   </div>
 </div>

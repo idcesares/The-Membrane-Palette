@@ -38,11 +38,11 @@ Six small primitives cover almost every arrangement on a page. Gaps are always a
 
 ```html
 <div class="mp-stack" data-gap="3">
-  <p class="mp-card__overline">Workshop</p>
+  <p class="mp-card__overline">Walk</p>
   <h3 class="type-h3">Designing with the membrane</h3>
   <div class="mp-cluster" data-gap="2">
-    <span class="mp-tag" data-tone="human">Pedagogy</span>
-    <span class="mp-tag" data-tone="digital">AI systems</span>
+    <span class="mp-tag" data-tone="human">Drawing</span>
+    <span class="mp-tag" data-tone="digital">Maps</span>
     <span class="mp-tag">90 min</span>
   </div>
 </div>
@@ -63,8 +63,8 @@ Six small primitives cover almost every arrangement on a page. Gaps are always a
 ```html
 <div class="mp-stack" data-gap="3">
   <div class="mp-cluster" data-justify="between" data-align="baseline">
-    <h3 class="type-h3">Workshops</h3>
-    <a class="mp-link" data-variant="standalone" href="#components">See all<span class="mp-visually-hidden"> workshops</span></a>
+    <h3 class="type-h3">Collections</h3>
+    <a class="mp-link" data-variant="standalone" href="#components">See all<span class="mp-visually-hidden"> collections</span></a>
   </div>
   <div class="mp-cluster" data-justify="center">
     <span class="mp-tag">centered</span>

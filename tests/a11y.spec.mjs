@@ -43,7 +43,9 @@ for (const path of PAGES) {
   test(`no horizontal overflow on a phone: ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 780 });
     await page.goto(path);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    // clientWidth leaves out a classic vertical scrollbar; innerWidth includes it
+    // and would let a page scroll sideways by the scrollbar's width.
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);
   });
 }

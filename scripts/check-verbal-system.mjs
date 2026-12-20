@@ -120,6 +120,18 @@ const sampleFiles = [
 ];
 for (const file of sampleFiles) errors.push(...sampleSafety(await load(file), file));
 
+// Component READMEs feed the gallery, the reference pages and llms.txt, so
+// agents copy their samples. Since 3.0 those samples come from walks,
+// drawings, photographs and collections; a course offering here pulls every
+// generated piece back toward the classroom. Composition pages such as the
+// workshop example keep their own subject.
+const COURSE_SAMPLE = /(?<!\p{L})(?:AI literacy|syllabus|cohorts?|workshops?|course modules?|letramento em IA|ementa|turmas?|oficinas?)(?!\p{L})/iu;
+for (const file of sampleFiles.filter((name) => name.startsWith("components/"))) {
+  (await load(file)).split(/\r?\n/).forEach((line, index) => {
+    if (COURSE_SAMPLE.test(line)) errors.push(`${file}:${index + 1}: component sample describes a course offering; use the walk, drawing, photograph or collection samples`);
+  });
+}
+
 forbid("components/button/README.md", /Builders' Lab/i, "obsolete Builder sample identity remains");
 forbid("components/button/README.md", /write labels as verbs in the brand voice:\s*["“]?Let's co-create/i, "co-create remains privileged as a generic button example");
 

@@ -27,7 +27,9 @@ test("the print follows the map, responds in both directions and saves its curre
   await expect(page.locator('#drawings [value="puddle"]')).not.toBeChecked();
   await expect(line).toHaveAttribute("d", initial);
   const phase = page.locator("#phase");
+  await expect(phase).toHaveAttribute("aria-valuetext", "25 of 100 through one swell of the folds");
   await phase.press("ArrowRight");
+  await expect(phase).toHaveAttribute("aria-valuetext", "26 of 100 through one swell of the folds");
   await expect(line).not.toHaveAttribute("d", initial);
   await phase.press("ArrowLeft");
   await expect(line).toHaveAttribute("d", initial);

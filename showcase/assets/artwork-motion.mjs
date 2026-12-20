@@ -47,7 +47,10 @@ function trace(canvas, slider) {
     frame = null;
     held = false;
     svg.style.opacity = 0;
-    if (slider) slider.value = 0;
+    if (slider) {
+      slider.value = 0;
+      slider.setAttribute("aria-valuetext", "Not traced yet");
+    }
     button.textContent = reduce.matches ? "Show the trace" : title;
   }
 
@@ -77,6 +80,8 @@ function trace(canvas, slider) {
     const crossed = drawing === drawings.passage && position >= drawing.marks[0][0];
     svg.style.color = crossed ? "var(--color-passage-end)" : "var(--color-passage-start)";
     svg.style.opacity = opacity;
+    // A screen reader hears how much of the line is drawn, not only the number.
+    slider?.setAttribute("aria-valuetext", `${Math.round(position * 100)}% of the line traced`);
     for (const { line, length, dot } of lines) {
       const distance = progress * length;
       const point = line.getPointAtLength(distance);

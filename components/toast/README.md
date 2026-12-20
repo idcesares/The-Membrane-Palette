@@ -37,7 +37,7 @@ It creates the `.mp-toast-region` live region on first use. Toasts stay 6 second
     <button class="mp-toast__close" type="button" aria-label="Dismiss">×</button>
   </div>
   <div class="mp-toast">
-    <div class="mp-toast__content"><p class="mp-toast__title">Workshop shared</p><p>Ana can now edit the syllabus.</p></div>
+    <div class="mp-toast__content"><p class="mp-toast__title">Collection shared</p><p>Ana can now edit the captions.</p></div>
     <button class="mp-toast__close" type="button" aria-label="Dismiss">×</button>
   </div>
   <div class="mp-toast" data-tone="warning">
@@ -45,7 +45,7 @@ It creates the `.mp-toast-region` live region on first use. Toasts stay 6 second
     <button class="mp-toast__close" type="button" aria-label="Dismiss">×</button>
   </div>
   <div class="mp-toast" data-tone="error" role="alert">
-    <div class="mp-toast__content"><p class="mp-toast__title">Couldn't publish</p><p>The cohort is full. Nothing was lost.</p></div>
+    <div class="mp-toast__content"><p class="mp-toast__title">Couldn't publish</p><p>The collection is archived. Nothing was lost.</p></div>
     <button class="mp-toast__close" type="button" aria-label="Dismiss">×</button>
   </div>
 </div>

@@ -36,6 +36,7 @@ test("tracing by hand is reversible and holds the chosen position", async ({ pag
   await expect(dots).toHaveCount(3);
   await slider.focus();
   await slider.press("End");
+  await expect(slider).toHaveAttribute("aria-valuetext", "100% of the line traced");
   const meeting = () => dots.evaluateAll(nodes => nodes.map(el => Math.round(el.cx.baseVal.value)));
   expect(await meeting()).toEqual([352, 352, 352]);
   await slider.press("Home");

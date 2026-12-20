@@ -20,7 +20,7 @@ Badges report state: "Draft", "Live", "Deprecated", "Pass". They are small and q
   <span class="mp-badge" data-tone="success">Live</span>
   <span class="mp-badge" data-tone="warning">Deprecated</span>
   <span class="mp-badge" data-tone="error">Failing</span>
-  <span class="mp-badge" data-tone="human">Workshop</span>
+  <span class="mp-badge" data-tone="human">Essay</span>
   <span class="mp-badge" data-tone="digital">API</span>
 </div>
 ```

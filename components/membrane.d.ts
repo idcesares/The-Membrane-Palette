@@ -287,7 +287,7 @@ export interface MpPaginationAttributes {
   // No options: this component is styled by class and native state only.
 }
 
-/** Steps — Progress through an ordered sequence — course modules, onboarding, a multi-page form — vertical or horizontal, with complete, current and upcoming steps.
+/** Steps — Progress through an ordered sequence — a route, onboarding, a multi-page form — vertical or horizontal, with complete, current and upcoming steps.
  *  Docs: components/steps/README.md */
 export interface MpStepsAttributes {
   "data-status"?: "complete";

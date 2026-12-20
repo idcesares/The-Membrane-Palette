@@ -23,7 +23,7 @@ A switch is a checkbox that announces itself as on/off and **applies immediately
 
 ```html
 <div class="mp-stack" data-gap="0">
-  <label class="mp-choice"><input class="mp-switch" type="checkbox" role="switch" checked> Email me when a workshop opens</label>
+  <label class="mp-choice"><input class="mp-switch" type="checkbox" role="switch" checked> Email me when a new collection opens</label>
   <label class="mp-choice"><input class="mp-switch" type="checkbox" role="switch"> Show code samples in TypeScript</label>
   <label class="mp-choice"><input class="mp-switch" type="checkbox" role="switch" disabled> Beta features (invite only)</label>
 </div>
