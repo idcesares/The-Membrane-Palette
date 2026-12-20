@@ -52,8 +52,8 @@ Alerts explain what happened and what to do next. Every tone uses a gate-checked
   </div>
   <div class="mp-alert" data-tone="human">
     <div class="mp-alert__content">
-      <p class="mp-alert__title">A note from the facilitator</p>
-      <p>Bring one real problem from your classroom. We'll build around it.</p>
+      <p class="mp-alert__title">A note before the walk</p>
+      <p>Bring a route you could walk with your eyes closed. We'll draw it before we map it.</p>
     </div>
   </div>
 </div>

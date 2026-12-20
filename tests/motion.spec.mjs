@@ -26,8 +26,8 @@ test.describe("full motion", () => {
   });
 
   test("menu enters with ease-out", async ({ page }) => {
-    await page.click('[popovertarget="menu-workshop"]');
-    expect(await style(page.locator("#menu-workshop"), "transition-timing-function")).toContain(EASE_OUT);
+    await page.click('[popovertarget="menu-collection"]');
+    expect(await style(page.locator("#menu-collection"), "transition-timing-function")).toContain(EASE_OUT);
   });
 
   test("loaders loop on the --duration-loop token", async ({ page }) => {

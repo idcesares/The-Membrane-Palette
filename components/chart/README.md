@@ -7,7 +7,7 @@ summary: A figure shell (title, legend, caption) and a CSS bar list — single, 
 
 # Chart
 
-Most numbers in an education product are "one value per category": completion by cohort, enrollment by format. `.mp-chart` renders those as horizontal bars from plain HTML — no library, no canvas, readable by screen readers as a list — and gives any richer chart (from a charting library) the same frame: title, legend and caption.
+Most numbers in a collection are "one value per category": captions per collection, pieces by medium. `.mp-chart` renders those as horizontal bars from plain HTML — no library, no canvas, readable by screen readers as a list — and gives any richer chart (from a charting library) the same frame: title, legend and caption.
 
 ## Color rules
 
@@ -36,14 +36,14 @@ The six series colors are a **validated categorical palette**, not picks: each l
 ```html
 <figure class="mp-chart" aria-labelledby="chart-completion-title">
   <div class="mp-chart__header">
-    <p class="mp-chart__title" id="chart-completion-title">Course completion by cohort</p>
+    <p class="mp-chart__title" id="chart-completion-title">Sample photographs with a caption, by collection</p>
   </div>
   <ul class="mp-chart__bars">
-    <li class="mp-chart__row"><span class="mp-chart__label">AI Literacy I</span><span class="mp-chart__track"><span class="mp-chart__fill" style="--mp-chart-value: 82%"></span></span><span class="mp-chart__value">82%</span></li>
-    <li class="mp-chart__row"><span class="mp-chart__label">Prompting for Teachers</span><span class="mp-chart__track"><span class="mp-chart__fill" style="--mp-chart-value: 64%"></span></span><span class="mp-chart__value">64%</span></li>
-    <li class="mp-chart__row"><span class="mp-chart__label">Developers' Lab</span><span class="mp-chart__track"><span class="mp-chart__fill" style="--mp-chart-value: 47%"></span></span><span class="mp-chart__value">47%</span></li>
+    <li class="mp-chart__row"><span class="mp-chart__label">Shop windows</span><span class="mp-chart__track"><span class="mp-chart__fill" style="--mp-chart-value: 82%"></span></span><span class="mp-chart__value">82%</span></li>
+    <li class="mp-chart__row"><span class="mp-chart__label">Puddles after rain</span><span class="mp-chart__track"><span class="mp-chart__fill" style="--mp-chart-value: 64%"></span></span><span class="mp-chart__value">64%</span></li>
+    <li class="mp-chart__row"><span class="mp-chart__label">Shadows at noon</span><span class="mp-chart__track"><span class="mp-chart__fill" style="--mp-chart-value: 47%"></span></span><span class="mp-chart__value">47%</span></li>
   </ul>
-  <figcaption class="mp-chart__caption">Learners who finished every module, 2026.</figcaption>
+  <figcaption class="mp-chart__caption">Illustrative sample collections.</figcaption>
 </figure>
 ```
 
@@ -52,11 +52,11 @@ The six series colors are a **validated categorical palette**, not picks: each l
 ```html
 <figure class="mp-chart" aria-labelledby="chart-format-title">
   <div class="mp-chart__header">
-    <p class="mp-chart__title" id="chart-format-title">Enrollment by format</p>
+    <p class="mp-chart__title" id="chart-format-title">Sample pieces by medium</p>
     <ul class="mp-chart__legend">
-      <li class="mp-chart__key" data-series="1">Online</li>
-      <li class="mp-chart__key" data-series="2">Hybrid</li>
-      <li class="mp-chart__key" data-series="3">In person</li>
+      <li class="mp-chart__key" data-series="1">Photographs</li>
+      <li class="mp-chart__key" data-series="2">Drawings</li>
+      <li class="mp-chart__key" data-series="3">Essays</li>
     </ul>
   </div>
   <ul class="mp-chart__bars">

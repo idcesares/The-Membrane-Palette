@@ -24,8 +24,8 @@ The border uses `--color-border-input`, which is gate-checked at ≥3:1 against 
   <div class="mp-field">
     <label class="mp-field__label" for="input-topic">Topic</label>
     <select class="mp-input" id="input-topic">
-      <option>AI in education</option>
-      <option>Learning design</option>
+      <option>Photography</option>
+      <option>Drawing</option>
       <option>Developer tooling</option>
     </select>
   </div>

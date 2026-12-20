@@ -77,7 +77,7 @@ Rules for generating UI with this system:
 - [Tabs](components/tabs/README.md): WAI-ARIA tabs — underline or pill (segmented) style; aria-selected drives the visuals, membrane.js adds click and arrow-key behavior.
 - [Accordion](components/accordion/README.md): Expandable sections on native <details>/<summary> — no script, keyboard-ready, exclusive with a shared name, animated where supported.
 - [Pagination](components/pagination/README.md): Numbered page links with previous/next; aria-current marks the current page (teal pill), and narrow containers collapse to previous · current · next.
-- [Steps](components/steps/README.md): Progress through an ordered sequence — course modules, onboarding, a multi-page form — vertical or horizontal, with complete, current and upcoming steps.
+- [Steps](components/steps/README.md): Progress through an ordered sequence — a route, onboarding, a multi-page form — vertical or horizontal, with complete, current and upcoming steps.
 - [Menu](components/menu/README.md): A list of actions in a native popover — opened by a popovertarget button, light-dismissed by the browser, arrow-key navigable with membrane.js.
 
 ## Optional

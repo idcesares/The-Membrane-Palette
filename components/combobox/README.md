@@ -7,7 +7,7 @@ summary: A text input that suggests options as you type — accent-insensitive f
 
 # Combobox
 
-For choosing one value from a list too long to scan: a country, a course, a topic out of fifty. Typing filters the list, ↑/↓ move through the matches and Enter picks one. The person can still type a value that isn't in the list, so it behaves like a text field with help rather than a closed `<select>`.
+For choosing one value from a list too long to scan: a country, a collection, a topic out of fifty. Typing filters the list, ↑/↓ move through the matches and Enter picks one. The person can still type a value that isn't in the list, so it behaves like a text field with help rather than a closed `<select>`.
 
 The input is a normal `.mp-input`, so it inherits sizes, focus, `aria-invalid` and `disabled`. `components/membrane.js` does the rest:
 
@@ -31,16 +31,16 @@ Without the script it is a plain text input and the list stays hidden, so nothin
 
 ```html
 <div class="mp-field">
-  <label class="mp-field__label" for="combo-topic">Workshop topic</label>
+  <label class="mp-field__label" for="combo-topic">Collection topic</label>
   <div class="mp-combobox">
     <input class="mp-input mp-combobox__input" id="combo-topic" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="combo-topic-list" aria-describedby="combo-topic-hint" autocomplete="off">
     <ul class="mp-combobox__list" id="combo-topic-list" role="listbox" aria-label="Topics" hidden>
-      <li class="mp-combobox__option" id="combo-topic-1" role="option" aria-selected="false">AI literacy for educators</li>
-      <li class="mp-combobox__option" id="combo-topic-2" role="option" aria-selected="false">Assessment design</li>
-      <li class="mp-combobox__option" id="combo-topic-3" role="option" aria-selected="false">Educação e tecnologia</li>
-      <li class="mp-combobox__option" id="combo-topic-4" role="option" aria-selected="false">Learning analytics</li>
-      <li class="mp-combobox__option" id="combo-topic-5" role="option" aria-selected="false">Prompt craft</li>
-      <li class="mp-combobox__option" id="combo-topic-6" role="option" aria-selected="false">Transformação digital</li>
+      <li class="mp-combobox__option" id="combo-topic-1" role="option" aria-selected="false">Architecture</li>
+      <li class="mp-combobox__option" id="combo-topic-2" role="option" aria-selected="false">Bus stops</li>
+      <li class="mp-combobox__option" id="combo-topic-3" role="option" aria-selected="false">Calçadas e esquinas</li>
+      <li class="mp-combobox__option" id="combo-topic-4" role="option" aria-selected="false">Light and shadow</li>
+      <li class="mp-combobox__option" id="combo-topic-5" role="option" aria-selected="false">Shop windows</li>
+      <li class="mp-combobox__option" id="combo-topic-6" role="option" aria-selected="false">Vitrines à noite</li>
     </ul>
     <p class="mp-combobox__empty" hidden>No topics match. You can still use what you typed.</p>
     <p class="mp-combobox__status" role="status"></p>
@@ -53,16 +53,16 @@ Without the script it is a plain text input and the list stays hidden, so nothin
 
 ```html
 <div class="mp-field">
-  <label class="mp-field__label" for="combo-cohort">Cohort</label>
+  <label class="mp-field__label" for="combo-start">Starting point</label>
   <div class="mp-combobox">
-    <input class="mp-input mp-combobox__input" id="combo-cohort" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="combo-cohort-list" autocomplete="off" placeholder="Rio, São Paulo, online…">
-    <ul class="mp-combobox__list" id="combo-cohort-list" role="listbox" aria-label="Cohorts" hidden>
-      <li class="mp-combobox__option" id="combo-cohort-1" role="option" aria-selected="false">Rio de Janeiro <span class="mp-combobox__hint">March</span></li>
-      <li class="mp-combobox__option" id="combo-cohort-2" role="option" aria-selected="false">São Paulo <span class="mp-combobox__hint">April</span></li>
-      <li class="mp-combobox__option" id="combo-cohort-3" role="option" aria-selected="false" aria-disabled="true">Belo Horizonte <span class="mp-combobox__hint">Full</span></li>
-      <li class="mp-combobox__option" id="combo-cohort-4" role="option" aria-selected="false" data-mp-value="Online">Online, any time zone <span class="mp-combobox__hint">Rolling</span></li>
+    <input class="mp-input mp-combobox__input" id="combo-start" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="combo-start-list" autocomplete="off" placeholder="Praça XV, Arpoador, your street…">
+    <ul class="mp-combobox__list" id="combo-start-list" role="listbox" aria-label="Starting points" hidden>
+      <li class="mp-combobox__option" id="combo-start-1" role="option" aria-selected="false">Praça XV <span class="mp-combobox__hint">Morning</span></li>
+      <li class="mp-combobox__option" id="combo-start-2" role="option" aria-selected="false">Arpoador <span class="mp-combobox__hint">Sunset</span></li>
+      <li class="mp-combobox__option" id="combo-start-3" role="option" aria-selected="false" aria-disabled="true">Jardim Botânico <span class="mp-combobox__hint">Closed</span></li>
+      <li class="mp-combobox__option" id="combo-start-4" role="option" aria-selected="false" data-mp-value="Your own street">Start from your own street <span class="mp-combobox__hint">Any time</span></li>
     </ul>
-    <p class="mp-combobox__empty" hidden>No cohort matches.</p>
+    <p class="mp-combobox__empty" hidden>No starting point matches.</p>
     <p class="mp-combobox__status" role="status"></p>
   </div>
 </div>
@@ -76,7 +76,7 @@ Without the script it is a plain text input and the list stays hidden, so nothin
   - each option has `role="option"` and a unique `id`.
 - Focus never leaves the input. The active option is announced through `aria-activedescendant` and shown with a wash plus an inline-start bar, so color alone isn't the signal.
 - The `.mp-combobox__status` region must be in the markup from the start; live regions added later aren't announced.
-- `aria-disabled="true"` options stay visible, so the person learns they exist, but they can't be chosen. Put the reason in a `.mp-combobox__hint` ("Full").
+- `aria-disabled="true"` options stay visible, so the person learns they exist, but they can't be chosen. Put the reason in a `.mp-combobox__hint` ("Closed").
 - The chosen value is the option's text. To submit something else, put it in `data-mp-value` on the option.
 
 Manual screen-reader and usability checks have not been recorded for this inventory. See the [accessibility evidence](../../docs/accessibility/README.md) for automated coverage, remaining checks and the result-recording protocol.

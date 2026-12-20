@@ -25,7 +25,7 @@ Photos get the brand's `--photo-warmth` filter automatically. Without a photo, i
 ### Group
 
 ```html
-<div class="mp-avatar-group" role="group" aria-label="Facilitators">
+<div class="mp-avatar-group" role="group" aria-label="Contributors">
   <span class="mp-avatar" role="img" aria-label="Ana Lima">AL</span>
   <span class="mp-avatar" role="img" aria-label="Bruno Reis">BR</span>
   <span class="mp-avatar" data-tone="digital" role="img" aria-label="Writing assistant (AI)">AI</span>

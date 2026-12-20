@@ -68,14 +68,14 @@ Buttons commit an action: submit, save, open, delete. They are pills — rounded
 ```html
 <div class="mp-grid" data-min="sm" data-gap="4">
   <article class="mp-card">
-    <h3 class="mp-card__title">Prototype Lab</h3>
-    <p class="mp-card__body">Two days, twelve seats, one deployed tool.</p>
-    <div class="mp-card__footer"><button class="mp-button" type="button" data-full-width>Join the waitlist</button></div>
+    <h3 class="mp-card__title">Shop windows</h3>
+    <p class="mp-card__body">Twelve photographs, one caption each.</p>
+    <div class="mp-card__footer"><button class="mp-button" type="button" data-full-width>Open the collection</button></div>
   </article>
   <article class="mp-card">
-    <h3 class="mp-card__title">AI Literacy I</h3>
-    <p class="mp-card__body">Six weeks, online, starting from your classroom.</p>
-    <div class="mp-card__footer"><button class="mp-button" type="button" data-variant="secondary" data-full-width>Read the syllabus</button></div>
+    <h3 class="mp-card__title">Field notes</h3>
+    <p class="mp-card__body">One walk, drawn first by hand and then on a grid.</p>
+    <div class="mp-card__footer"><button class="mp-button" type="button" data-variant="secondary" data-full-width>Read the notes</button></div>
   </article>
 </div>
 ```
@@ -100,7 +100,7 @@ Buttons commit an action: submit, save, open, delete. They are pills — rounded
 
 ## Do / Don't
 
-- **Do** name the action with a short verb phrase: "Save draft", "Start workshop".
+- **Do** name the action with a short verb phrase: "Save draft", "Open the collection".
 - **Don't** put two primary buttons side by side — demote one to `secondary`.
 - **Don't** set `min-height` or colors by hand; change a `--mp-button-*` knob if you must.
 

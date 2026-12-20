@@ -31,6 +31,8 @@ const cases = [
   ["Isaac's name beside a Portuguese course", "examples/social-kit.html", `<p>com Isaac D'Césares · 6 semanas</p>`, /Isaac's name sits beside/],
   ["a Portuguese audience count with a dot separator", "components/dialog/README.md", `<p>Visível para 3.214 educadores.</p>`, /people trained or reached/],
   ["a count without a separator", "components/chart/README.md", `<p>Shares of 3214 learners.</p>`, /people trained or reached/],
+  ["a course offering in a component sample", "components/button/README.md", `<h3 class="mp-card__title">AI Literacy I</h3>`, /component sample describes a course offering/],
+  ["a Portuguese course offering in a component sample", "components/steps/README.md", `<p class="mp-steps__label">Ementa da turma</p>`, /component sample describes a course offering/],
 ];
 
 for (const [name, file, snippet, diagnostic] of cases) {

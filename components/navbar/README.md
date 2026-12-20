@@ -21,7 +21,7 @@ The site header. Sticky, 64px tall (`--size-nav`), translucent with a `--blur-ba
       <ul class="mp-navbar__links">
         <li><a class="mp-navbar__link" href="#components" aria-current="page">Work</a></li>
         <li><a class="mp-navbar__link" href="#components">Writing</a></li>
-        <li><a class="mp-navbar__link" href="#components">Workshops</a></li>
+        <li><a class="mp-navbar__link" href="#components">Photographs</a></li>
         <li><a class="mp-navbar__link" href="#components">About</a></li>
       </ul>
     </nav>

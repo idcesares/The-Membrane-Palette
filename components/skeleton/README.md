@@ -15,7 +15,7 @@ Use skeletons when you know the **shape** of what's coming (a card, a list, a pr
 
 ```html
 <div class="mp-card" aria-busy="true" aria-describedby="skeleton-status">
-  <span class="mp-visually-hidden" id="skeleton-status" role="status">Loading workshop…</span>
+  <span class="mp-visually-hidden" id="skeleton-status" role="status">Loading collection…</span>
   <div class="mp-skeleton" data-variant="block" aria-hidden="true"></div>
   <div aria-hidden="true">
     <div class="mp-skeleton" data-variant="text" style="--mp-skeleton-width: 40%"></div>

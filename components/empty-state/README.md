@@ -30,8 +30,8 @@ An empty list is a teaching moment, not an error. The pattern is fixed: **what t
 
 ```html
 <div class="mp-empty" data-variant="bordered">
-  <h3 class="mp-empty__title">No workshops match "robotics"</h3>
-  <p class="mp-empty__body">Try a broader word, or clear the filters to see everything that's open this term.</p>
+  <h3 class="mp-empty__title">No photographs match "tram"</h3>
+  <p class="mp-empty__body">Try a broader word, or clear the filters to see the whole collection.</p>
   <div class="mp-empty__actions">
     <button class="mp-button" type="button" data-variant="secondary">Clear filters</button>
     <button class="mp-button" type="button" data-variant="ghost">Suggest a topic</button>

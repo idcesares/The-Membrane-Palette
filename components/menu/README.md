@@ -19,17 +19,17 @@ For secondary actions that don't deserve permanent space: "Duplicate", "Export",
 ### Actions menu
 
 ```html
-<button class="mp-button" type="button" data-variant="secondary" popovertarget="menu-workshop" aria-haspopup="menu" aria-expanded="false">Workshop actions</button>
-<div class="mp-menu" id="menu-workshop" popover role="menu" aria-label="Workshop actions">
+<button class="mp-button" type="button" data-variant="secondary" popovertarget="menu-collection" aria-haspopup="menu" aria-expanded="false">Collection actions</button>
+<div class="mp-menu" id="menu-collection" popover role="menu" aria-label="Collection actions">
   <p class="mp-menu__label" role="presentation">Edit</p>
   <button class="mp-menu__item" type="button" role="menuitem">
     <svg class="mp-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
     Duplicate
   </button>
-  <button class="mp-menu__item" type="button" role="menuitem">Export syllabus</button>
-  <button class="mp-menu__item" type="button" role="menuitem" aria-disabled="true">Move to cohort (none open)</button>
+  <button class="mp-menu__item" type="button" role="menuitem">Export captions</button>
+  <button class="mp-menu__item" type="button" role="menuitem" aria-disabled="true">Move to another collection (none yet)</button>
   <hr class="mp-menu__separator">
-  <button class="mp-menu__item" type="button" role="menuitem" data-tone="danger">Archive workshop</button>
+  <button class="mp-menu__item" type="button" role="menuitem" data-tone="danger">Archive collection</button>
 </div>
 ```
 
