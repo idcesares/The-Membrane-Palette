@@ -13,7 +13,7 @@ Use the [component-choice guide](choosing-components.md) and [working references
 
 ## Distribution and compatibility
 
-The currently supported consumer channel is the versioned jsDelivr CDN link documented in the [repository README](https://github.com/idcesares/The-Membrane-Palette/blob/master/README.md) and [specification](../../DESIGN-SYSTEM.md#61-using-the-library). Load `components/membrane.js` only where its documented behaviors are needed. npm publishing is not set up; package metadata and exports do not constitute an npm availability promise.
+The currently supported consumer channel is the versioned jsDelivr CDN link documented in the [repository README](https://github.com/idcesares/The-Membrane/blob/master/README.md) and [specification](../../DESIGN-SYSTEM.md#61-using-the-library). Load `components/membrane.js` only where its documented behaviors are needed. npm publishing is not set up; package metadata and exports do not constitute an npm availability promise.
 
 Start with a bounded page and inspect the effect of the bundled zero-specificity base styles on existing markup. The documented split stylesheets can help a deliberate integration, but load order and product overrides still require review. Pin a version, review release notes before upgrades and follow the existing deprecation policy for removed or renamed tokens, classes and attributes. Do not fork token values in a theme override to work around an integration issue.
 

@@ -1,6 +1,6 @@
 # The Membrane · Art direction for social and print
 
-[Compare the studies](../../examples/art-direction.html) · [Prepare a request in Portuguese](../../examples/art-direction.html#pedido) · [Inspect the source](https://github.com/idcesares/The-Membrane-Palette/blob/master/examples/art-direction.html)
+[Compare the studies](../../examples/art-direction.html) · [Prepare a request in Portuguese](../../examples/art-direction.html#pedido) · [Inspect the source](https://github.com/idcesares/The-Membrane/blob/master/examples/art-direction.html)
 
 Use this with a natural-language request. The agent fills in the brief. Isaac can supply a sentence, an image, an exact specification or any combination. A request for research ends with a recommendation. A request for artwork ends with the artwork and the checks appropriate to its destination.
 
@@ -16,7 +16,7 @@ Use [Living Membrane](living.md) when choosing a static, animated or reader-cont
 
 ## Where to look
 
-Start with [agent guidance](https://github.com/idcesares/The-Membrane-Palette/blob/master/AGENTS.md), the opening of [Voice](../../VOICE.md) and [creative latitude](./creative-latitude.md). Consult the relevant authority as needed.
+Start with [agent guidance](https://github.com/idcesares/The-Membrane/blob/master/AGENTS.md), the opening of [Voice](../../VOICE.md) and [creative latitude](./creative-latitude.md). Consult the relevant authority as needed.
 
 - [Profile](../../PROFILE.md) and verified project sources determine factual claims. Examples do not establish biography, attendance, endorsements or results.
 - [Brand voice](../../BRAND-VOICE.md) guides public wording. Preserve authored language and accents. Use Brazilian Portuguese for a Brazilian audience. Avoid manufacturing first-person experience.
@@ -82,11 +82,11 @@ In the [two square posters](../../examples/art-direction.html#pausa), the words 
 4. Provide concise alternative text where supported, or an equivalent caption or transcript. Include qualifications beside claims. Verify every name, date, destination and call to action.
 5. Deliver the requested exports, editable source when useful, and publication copy as appropriate. State the design choice in a sentence, the checks actually performed and what remains unverified. Separate a screenshot proof from a finished asset. Never claim a live preview or physical proof on the basis of a simulated one.
 
-Use the [visual rubric](./rubric.md) for review. The [social renderer](https://github.com/idcesares/The-Membrane-Palette/blob/master/scripts/render-social-kit.mjs) captures defined examples. The [generated HTML checker](./generative.md) applies to its own HTML contract. Neither validates a commercial print file.
+Use the [visual rubric](./rubric.md) for review. The [social renderer](https://github.com/idcesares/The-Membrane/blob/master/scripts/render-social-kit.mjs) captures defined examples. The [generated HTML checker](./generative.md) applies to its own HTML contract. Neither validates a commercial print file.
 
 ## Reproduce or extend the studies
 
-Run `npm ci`, install Chromium with `npx playwright install chromium` and run `npm run render:art-direction`. Inspect [the exports](https://github.com/idcesares/The-Membrane-Palette/tree/master/brand/art-direction) against the source artboards before committing them. The two [portfolio photographs](https://github.com/idcesares/Portfolio/blob/main/src/pages/about.astro) by Isaac D’Césares are 575 × 1024 web copies. Their larger JPGs are framing studies. Use full-resolution originals for publication.
+Run `npm ci`, install Chromium with `npx playwright install chromium` and run `npm run render:art-direction`. Inspect [the exports](https://github.com/idcesares/The-Membrane/tree/master/brand/art-direction) against the source artboards before committing them. The two [portfolio photographs](https://github.com/idcesares/Portfolio/blob/main/src/pages/about.astro) by Isaac D’Césares are 575 × 1024 web copies. Their larger JPGs are framing studies. Use full-resolution originals for publication.
 
 To add a study, describe its brief and trade-off beside the artwork. Compose a new artboard in the source example with an accessible description. Add its dimensions to the renderer, regenerate the exports and check the download in the browser suite. The listed dimensions are production settings for these examples. They do not constrain other briefs. Keep an example specific to a single request out of the permanent collection unless it teaches a new decision.
 

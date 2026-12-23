@@ -14,7 +14,8 @@ const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
 const tracked = new Set(execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean));
 const read = (file) => readFileSync(path.join(root, file), "utf8");
 
-const CDN = /cdn\.jsdelivr\.net\/gh\/idcesares\/The-Membrane-Palette@([^/"'\s)]+)\/([^"'\s)<>`\\]*)/g;
+const CDN = /cdn\.jsdelivr\.net\/gh\/idcesares\/The-Membrane(?:-Palette)?@([^/"'\s)]+)\/([^"'\s)<>`\\]*)/g;
+const OLD_CDN = /cdn\.jsdelivr\.net\/gh\/idcesares\/The-Membrane-Palette@/;
 // Files that tell consumers how to install: docs, generated indexes, examples.
 const sources = [...tracked].filter((f) =>
   /\.(md|html|txt|json|d\.ts)$/.test(f) && !f.startsWith("tests/") && !f.startsWith("docs/superpowers/") && f !== "package-lock.json"
@@ -32,6 +33,13 @@ test("every CDN link is pinned to the package version and names a tracked file",
   }
   assert.ok(count > 0, "expected CDN install snippets in the docs");
   assert.deepEqual(problems, []);
+});
+
+test("install snippets use the repository's current name", () => {
+  // The repository was renamed to The-Membrane. Old links still resolve, but
+  // docs should teach the current address. Past changelog entries keep theirs.
+  const stale = sources.filter((file) => file !== "CHANGELOG.md" && OLD_CDN.test(read(file)));
+  assert.deepEqual(stale, []);
 });
 
 test("the pinned version has a release tag, or a changelog entry while it awaits one", (t) => {

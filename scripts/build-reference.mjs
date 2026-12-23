@@ -23,7 +23,7 @@ import { escapeHtml, inline, markdown } from "./lib/markdown.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rel = (...p) => path.join(root, ...p);
 const OUT = rel("reference");
-const REPO = "https://github.com/idcesares/The-Membrane-Palette";
+const REPO = "https://github.com/idcesares/The-Membrane";
 const DOCS_BASE = `${REPO}/blob/master/`;
 
 const manifest = JSON.parse(await readFile(rel("components", "manifest.json"), "utf8"));

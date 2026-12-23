@@ -35,9 +35,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rel = (...p) => path.join(root, ...p);
 const pkg = JSON.parse(await readFile(rel("package.json"), "utf8"));
 
-const REPO = "https://github.com/idcesares/The-Membrane-Palette";
+const REPO = "https://github.com/idcesares/The-Membrane";
 const DOCS_BASE = `${REPO}/blob/master/`;
-const CDN = `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@${pkg.version}/`;
+const CDN = `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@${pkg.version}/`;
 const SITE = "https://membrane-palette.dcesares.dev/";
 
 /** Display order. A component folder missing from this list fails the build. */

@@ -172,7 +172,7 @@
 <ul><li><strong>Invoker attributes</strong> (no script): <code>&lt;button commandfor=&quot;my-dialog&quot; command=&quot;show-modal&quot;&gt;</code> and <code>command=&quot;close&quot;</code> inside. <code>components/membrane.js</code> polyfills these where the browser lacks them.</li><li><strong>Script</strong>: <code>document.getElementById(&#39;my-dialog&#39;).showModal()</code>.</li><li><strong>Form</strong>: a <code>&lt;form method=&quot;dialog&quot;&gt;</code> inside closes it on submit.</li><li><code>closedby=&quot;any&quot;</code> also closes on a backdrop click (polyfilled by <code>membrane.js</code>).</li></ul>
 <h3 id="guide-accessibility">Accessibility</h3>
 <ul><li>Always open with <code>showModal()</code> (or <code>command=&quot;show-modal&quot;</code>), never by toggling the <code>open</code> attribute — only the modal path traps focus and makes the page inert.</li><li>Label it with <code>aria-labelledby</code> pointing at the title.</li><li>Put focus somewhere sensible: by default the first focusable element; add <code>autofocus</code> to the least destructive button for confirmations.</li><li>The page behind an open modal stops scrolling.</li></ul>
-<p>Manual screen-reader and usability checks have not been recorded for this inventory. See the <a href="https://github.com/idcesares/The-Membrane-Palette/blob/master/docs/accessibility/README.md">accessibility evidence</a> for automated coverage, remaining checks and the result-recording protocol.</p>
+<p>Manual screen-reader and usability checks have not been recorded for this inventory. See the <a href="https://github.com/idcesares/The-Membrane/blob/master/docs/accessibility/README.md">accessibility evidence</a> for automated coverage, remaining checks and the result-recording protocol.</p>
   </div>
 </section>
 <section class="mp-stack" data-gap="6" aria-labelledby="api">
@@ -231,8 +231,8 @@
 <section class="mp-stack" data-gap="4" aria-labelledby="source">
   <h2 class="type-h2" id="source">Source</h2>
   <div class="mp-cluster" data-gap="4">
-    <a class="mp-link" data-variant="standalone" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/components/dialog/README.md">README on GitHub</a>
-    <a class="mp-link" data-variant="standalone" href="https://github.com/idcesares/The-Membrane-Palette/blob/master/components/dialog/dialog.css">CSS on GitHub</a>
+    <a class="mp-link" data-variant="standalone" href="https://github.com/idcesares/The-Membrane/blob/master/components/dialog/README.md">README on GitHub</a>
+    <a class="mp-link" data-variant="standalone" href="https://github.com/idcesares/The-Membrane/blob/master/components/dialog/dialog.css">CSS on GitHub</a>
     <a class="mp-link" data-variant="standalone" href="../components/manifest.json">Manifest (JSON)</a>
   </div>
 </section>
