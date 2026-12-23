@@ -7,12 +7,17 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 
 ## [Unreleased]
 
+## [3.2.0] — 2026-12-23
+
+The system is now called The Membrane, and it lives at `idcesares/The-Membrane`. It grew from a color palette into a system for writing, images and software, so the name drops "Palette". Classes, tokens, hooks and the JavaScript API are unchanged, and the old repository and CDN addresses keep working, so existing 3.x integrations need no markup changes.
+
 ### Changed
 
-- **The system is now called The Membrane.** It grew from a color palette into a system for writing, images and software, so the name drops "Palette". Titles, docs, generated file headers, `llms.txt`, the manifest and token file names (`name` fields), the showcase and the reference pages now say The Membrane. The JSON-LD keeps "The Membrane Palette" as an alternate name.
-- **Nothing a consumer depends on moved.** The repository (`idcesares/The-Membrane-Palette`), the package name (`@idcesares/the-membrane-palette`), the jsDelivr paths, `membrane-palette.dcesares.dev`, the `mp-*` classes, the `--mp-*` knobs, `data-mp-*` hooks and `window.MembranePalette.toast()` are unchanged, so existing pages, pinned CDN links and git dependencies keep working. Renaming the repository, the package or the domain is a separate, later step.
-- The social card source now reads "The Membrane"; `showcase/assets/` still holds the old render until `npm run render:social` runs.
-- **The repository is now `idcesares/The-Membrane`, and the package is `@idcesares/the-membrane`.** README, docs, examples, `llms.txt`, the manifest, the reference pages and the CDN snippets point to `cdn.jsdelivr.net/gh/idcesares/The-Membrane@…`. GitHub redirects the old repository address and jsDelivr serves identical files under both names, so pages and git dependencies that use `The-Membrane-Palette` keep working. The generated-piece checker accepts both CDN prefixes, and `npm run test:build` fails if a doc teaches the old one. The package was never published to npm; a git dependency installed under the old key keeps working until its consumer moves to a release that carries the new name.
+- **The name is The Membrane.** Titles, docs, generated file headers, `llms.txt`, the manifest and token `name` fields, the showcase and the reference pages say The Membrane. The showcase JSON-LD keeps "The Membrane Palette" as an alternate name.
+- **The repository is `idcesares/The-Membrane`, and the package is `@idcesares/the-membrane`.** Every CDN snippet in the README, docs, examples, `llms.txt`, the manifest and the reference pages loads from `cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.2.0/membrane.css` and its sibling files. GitHub redirects the old repository address, and jsDelivr serves identical files under both names, so pages pinned to `The-Membrane-Palette@3.x` keep working. The package was never published to npm. A git dependency can keep its old key until it moves to this release; from `v3.2.0` on, `package.json` names the package `@idcesares/the-membrane`.
+- **The generated-piece checker accepts both CDN prefixes**, so pieces written before the rename still pass, and `npm run test:build` fails if a doc teaches the old address.
+- **Unchanged on purpose:** `membrane-palette.dcesares.dev`, the `mp-*` classes, the `--mp-*` knobs, `data-mp-*` hooks and `window.MembranePalette.toast()`.
+- The social card source reads "The Membrane"; `showcase/assets/idcesares-social-design-system-og.png` still shows the old name until `npm run render:social` is run and the PNG committed.
 
 ## [3.1.2] — 2026-12-20
 

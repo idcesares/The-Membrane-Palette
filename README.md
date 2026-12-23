@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-3.1.2-B35530?style=flat-square" alt="Version 3.1.2"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-3.2.0-B35530?style=flat-square" alt="Version 3.2.0"></a>
   <a href="#components"><img src="https://img.shields.io/badge/components-35-1B756D?style=flat-square" alt="35 components"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7A3345?style=flat-square" alt="MIT License"></a>
 </p>
@@ -75,7 +75,7 @@ Save this as an HTML file and open it in a browser to see a styled button.
 ```html
 <!-- Everything: tokens + base + components -->
 <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.1.2/membrane.css">
+  href="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.2.0/membrane.css">
 <button class="mp-button" type="button">Save draft</button>
 ```
 
@@ -83,14 +83,14 @@ Add the script if you use Tabs, Menu, Combobox or Toast.
 
 ```html
 <!-- Adds component behaviors and tooltip Escape and dialog fallbacks -->
-<script src="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.1.2/components/membrane.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.2.0/components/membrane.js" defer></script>
 ```
 
 The fonts come with it: `membrane.css` declares self-hosted Fraunces, Instrument Sans and JetBrains Mono (variable, latin + latin-ext, `font-display: swap`) with size-matched fallbacks, so there is no Google Fonts link to add and almost no layout shift while they load. To start downloading the body font sooner, preload it: `<link rel="preload" href="…/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`.
 
 Only want the tokens? Link `tokens/design-tokens.css` (and optionally `tokens/base.css`) instead — the component bundle is a separate file, `components/membrane-components.css`, and the fonts are `fonts/fonts.css`.
 
-> **Note:** Do not use `raw.githubusercontent.com` — GitHub serves raw files as `text/plain` and browsers reject them as stylesheets. The snippets above are pinned to release `3.1.2` (git tag `v3.1.2`). To follow later compatible 3.x releases, replace `@3.1.2` with `@3`. An unpinned jsDelivr URL tracks the default branch and is not an install target.
+> **Note:** Do not use `raw.githubusercontent.com` — GitHub serves raw files as `text/plain` and browsers reject them as stylesheets. The snippets above are pinned to release `3.2.0` (git tag `v3.2.0`). To follow later compatible 3.x releases, replace `@3.2.0` with `@3`. An unpinned jsDelivr URL tracks the default branch and is not an install target.
 
 ### Option B — Tailwind CSS v4
 
@@ -127,7 +127,7 @@ Boolean options (`data-icon-only`, `data-full-width`…) are presence attributes
 Where you need literal values rather than CSS — a canvas, a charting library, a native bridge — import the token module. Only public tokens type-check, and the chart palette comes in assignment order:
 
 ```js
-import { tokenValue, chartColors } from "https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.1.2/tokens/tokens.mjs";
+import { tokenValue, chartColors } from "https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.2.0/tokens/tokens.mjs";
 
 const scheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 tokenValue("--color-text-primary", scheme); // "#2A2622" in light

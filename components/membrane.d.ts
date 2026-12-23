@@ -1,6 +1,6 @@
 /* ============================================================
    The Membrane — TypeScript types
-   Version 3.1.2
+   Version 3.2.0
 
    GENERATED FILE — do not edit by hand.
    Source:          components/manifest.json (from the component CSS)
