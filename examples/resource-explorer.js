@@ -1,7 +1,7 @@
 // Deterministic local reference. No network, persistence, HTML interpolation or personal data.
 const copy = {
   en: {
-    title: "Resource explorer · The Membrane Palette", heading: "Find a resource. Keep the context.",
+    title: "Resource explorer · The Membrane", heading: "Find a resource. Keep the context.",
     static: {
       "skip-link": "Skip to content", eyebrow: "A working pattern / Learning resources",
       intro: "Explore six Membrane references, narrow the collection and inspect a resource without losing your place.",
@@ -27,7 +27,7 @@ const copy = {
     listLabel: "Available resources",
   },
   "pt-BR": {
-    title: "Explorador de recursos · The Membrane Palette", heading: "Encontre um recurso. Preserve o contexto.",
+    title: "Explorador de recursos · The Membrane", heading: "Encontre um recurso. Preserve o contexto.",
     static: {
       "skip-link": "Ir para o conteúdo", eyebrow: "Um padrão em funcionamento / Recursos de aprendizagem",
       intro: "Explore seis referências do Membrane, filtre a coleção e examine um recurso sem perder seu lugar.",

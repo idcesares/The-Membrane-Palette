@@ -38,7 +38,7 @@ const html = `<!DOCTYPE html>
 <body>
   <div>
     <p class="kicker">Design system · v${pkg.version}</p>
-    <h1>The Membrane <span>Palette</span></h1>
+    <h1>The <span>Membrane</span></h1>
     <p class="lede">Isaac D’Césares’ design system for writing, images and software.</p>
   </div>
   <div class="foot">

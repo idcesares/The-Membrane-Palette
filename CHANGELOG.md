@@ -1,11 +1,17 @@
 # Changelog
 
-All notable changes to The Membrane Palette follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
+All notable changes to The Membrane (formerly The Membrane Palette) follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
 Versioning follows semantic conventions: breaking token renames or removals increment the major version.
 
 ---
 
 ## [Unreleased]
+
+### Changed
+
+- **The system is now called The Membrane.** It grew from a color palette into a system for writing, images and software, so the name drops "Palette". Titles, docs, generated file headers, `llms.txt`, the manifest and token file names (`name` fields), the showcase and the reference pages now say The Membrane. The JSON-LD keeps "The Membrane Palette" as an alternate name.
+- **Nothing a consumer depends on moved.** The repository (`idcesares/The-Membrane-Palette`), the package name (`@idcesares/the-membrane-palette`), the jsDelivr paths, `membrane-palette.dcesares.dev`, the `mp-*` classes, the `--mp-*` knobs, `data-mp-*` hooks and `window.MembranePalette.toast()` are unchanged, so existing pages, pinned CDN links and git dependencies keep working. Renaming the repository, the package or the domain is a separate, later step.
+- The social card source now reads "The Membrane"; `showcase/assets/` still holds the old render until `npm run render:social` runs.
 
 ## [3.1.2] — 2026-12-20
 

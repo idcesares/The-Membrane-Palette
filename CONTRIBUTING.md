@@ -1,4 +1,4 @@
-# Contributing to The Membrane Palette
+# Contributing to The Membrane
 
 The system has two kinds of files: **sources** you edit, and **generated** files the build writes. Almost every mistake comes from editing the wrong one, so start here.
 

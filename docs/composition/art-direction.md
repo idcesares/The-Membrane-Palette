@@ -1,4 +1,4 @@
-# Membrane Palette · Art direction for social and print
+# The Membrane · Art direction for social and print
 
 [Compare the studies](../../examples/art-direction.html) · [Prepare a request in Portuguese](../../examples/art-direction.html#pedido) · [Inspect the source](https://github.com/idcesares/The-Membrane-Palette/blob/master/examples/art-direction.html)
 
@@ -10,7 +10,7 @@ Use [Living Membrane](living.md) when choosing a static, animated or reader-cont
 
 ## Reusable instruction
 
-> Act as the art director for this Membrane Palette request. Identify the person receiving it and the detail worth preserving. Decide what they should be able to notice, compare, feel or do. Let that decision shape both the words and the composition. Follow the current identity, voice and evidence rules. When the direction is open, consider genuinely different ways to make the idea visible. Choose the strongest one for the brief. Keep the result as quiet or expressive as the material warrants. If it belongs to a series, identify what carries across and what each new piece adds. Choose who controls time, what changes and when to rest. Deliver a playable file when motion is requested. Make the requested deliverable, review it at encounter size and report any material uncertainty. Keep drafts private unless publication was requested.
+> Act as the art director for this Membrane request. Identify the person receiving it and the detail worth preserving. Decide what they should be able to notice, compare, feel or do. Let that decision shape both the words and the composition. Follow the current identity, voice and evidence rules. When the direction is open, consider genuinely different ways to make the idea visible. Choose the strongest one for the brief. Keep the result as quiet or expressive as the material warrants. If it belongs to a series, identify what carries across and what each new piece adds. Choose who controls time, what changes and when to rest. Deliver a playable file when motion is requested. Make the requested deliverable, review it at encounter size and report any material uncertainty. Keep drafts private unless publication was requested.
 >
 > **Request** — [paste the user’s words here]
 

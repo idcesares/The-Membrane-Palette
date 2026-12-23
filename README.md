@@ -2,9 +2,11 @@
   <img src="brand/idcesares-logo-monogram-primary.svg" width="64" alt="dc monogram">
 </p>
 
-<h1 align="center">The Membrane Palette</h1>
+<h1 align="center">The Membrane</h1>
 
 <p align="center">Isaac D’Césares’ design system for writing, images and software.</p>
+
+<p align="center"><em>Formerly The Membrane Palette. The repository, the package name, the CDN paths and membrane-palette.dcesares.dev keep the old name for now, so every existing link and install keeps working.</em></p>
 
 <p align="center">
   <a href="https://membrane-palette.dcesares.dev/"><strong>Live showcase</strong></a> ·

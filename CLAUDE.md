@@ -79,7 +79,7 @@ Distribution: consumers link `membrane.css` (or the split files) from jsDelivr. 
 
 ## Design System Core Concepts
 
-**The Membrane Palette** — the membrane is the passage between what Isaac notices and what someone else can experience for themselves ([`docs/VISION.md`](docs/VISION.md)). It organizes all design decisions:
+**The Membrane** — the membrane is the passage between what Isaac notices and what someone else can experience for themselves ([`docs/VISION.md`](docs/VISION.md)). It organizes all design decisions:
 
 | Register | Role | Colors |
 |---|---|---|

@@ -1,5 +1,5 @@
 /* ============================================================
-   The Membrane Palette — component behaviors
+   The Membrane — component behaviors
 
    Hand-written, dependency-free, ~5 KB gzipped. Tabs, Menu, Combobox
    and Toast need this file (switching panels, menu keys, filtering,

@@ -30,7 +30,7 @@ Portuguese:
 
 These are practices, not a hierarchy of titles. `Developer` is intentionally concrete: it refers to the practice of designing and developing software, systems and technical experiments rather than to an aspirational archetype.
 
-The Membrane Palette can still use language such as *making* or *technical craft* when it describes a visual/technical register. Those terms should not be turned into new personal titles.
+The Membrane can still use language such as *making* or *technical craft* when it describes a visual/technical register. Those terms should not be turned into new personal titles.
 
 ---
 
