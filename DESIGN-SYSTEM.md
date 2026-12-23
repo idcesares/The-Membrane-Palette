@@ -47,7 +47,7 @@ The design carries the warmth, light, and materiality of Rio de Janeiro without 
 
 ## 2. Color System
 
-### 2.1 The Membrane Palette — Concept
+### 2.1 The Membrane — Concept
 
 **The membrane is the passage between what Isaac notices and what someone else can experience for themselves.** The color system gives that passage a canvas, two registers to work with and a way to mark the crossing itself:
 

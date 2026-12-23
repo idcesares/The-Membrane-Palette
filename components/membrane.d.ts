@@ -1,5 +1,5 @@
 /* ============================================================
-   The Membrane Palette — TypeScript types
+   The Membrane — TypeScript types
    Version 3.1.2
 
    GENERATED FILE — do not edit by hand.

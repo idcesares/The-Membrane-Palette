@@ -27,7 +27,7 @@ function updateBrief() {
     idea,
     preserve && "Preserve o seguinte detalhe. " + preserve,
     formats.join("\n") || "Escolha o formato que melhor atende a essa intenção.",
-    "Use The Membrane Palette. Consulte https://membrane-palette.dcesares.dev/docs/composition/art-direction.md e as fontes da marca. Respeite as palavras fornecidas e confirme os fatos.",
+    "Use The Membrane. Consulte https://membrane-palette.dcesares.dev/docs/composition/art-direction.md e as fontes da marca. Respeite as palavras fornecidas e confirme os fatos.",
     time[builder.querySelector("#tempo").value],
     "Consulte https://membrane-palette.dcesares.dev/docs/composition/living.md. O que permanece reconhecível? O que pode mudar, por quê e quando a peça repousa? Para impressão e capas fixas, componha o instante em que a ideia fica mais clara.",
     "Se a direção estiver aberta, considere alternativas de composição e escolha a que melhor serve ao público. Crie uma solução própria quando os exemplos não servirem.",

@@ -5,7 +5,7 @@
   const byId = (id) => document.getElementById(id);
   const copy = {
     en: {
-      title: "Plan a learning resource · The Membrane Palette",
+      title: "Plan a learning resource · The Membrane",
       errorPrefix: "Error: ",
       progress: "Form progress",
       labels: {
@@ -62,7 +62,7 @@
       },
     },
     "pt-BR": {
-      title: "Planeje um recurso de aprendizagem · The Membrane Palette",
+      title: "Planeje um recurso de aprendizagem · The Membrane",
       errorPrefix: "Erro: ",
       progress: "Etapas do formulário",
       labels: {

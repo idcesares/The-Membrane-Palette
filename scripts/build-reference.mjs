@@ -235,7 +235,7 @@ ${guidance(c, md)}
   ];
 
   return page({
-    title: `${c.name} · Component reference · The Membrane Palette`,
+    title: `${c.name} · Component reference · The Membrane`,
     description: c.summary,
     breadcrumb: [["Components", "index.html"], [c.name, `${c.slug}.html`]],
     body: `<header class="mp-stack" data-gap="3">
@@ -274,8 +274,8 @@ ${items
     })
     .join("\n");
   return page({
-    title: "Component reference · The Membrane Palette",
-    description: `All ${components.length} Membrane Palette components: live examples, guidance, API, component tokens and verified contrast.`,
+    title: "Component reference · The Membrane",
+    description: `All ${components.length} Membrane components: live examples, guidance, API, component tokens and verified contrast.`,
     breadcrumb: [["Components", "index.html"]],
     body: `<header class="mp-stack" data-gap="3">
   <h1 class="type-h1">Component reference</h1>

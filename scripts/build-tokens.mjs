@@ -1,5 +1,5 @@
 /**
- * Membrane Palette token build.
+ * The Membrane token build.
  *
  * Reads tokens/membrane.tokens.json (the single source of truth) and generates:
  *   - tokens/design-tokens.css  (pure custom properties, 3-tier, light-dark(), @layer tokens)
@@ -403,7 +403,7 @@ for (const [title, groups] of SECTIONS) {
 }
 
 const header = `/* ============================================================
-   Isaac D'Césares — Brand Design Tokens · The Membrane Palette
+   Isaac D'Césares — Brand Design Tokens · The Membrane
    Version ${pkg.version}
 
    GENERATED FILE — do not edit by hand.
@@ -491,7 +491,7 @@ ${lines.join("\n").replace(/^\n/, "")}
 `;
 
 const baseCss = `/* ============================================================
-   The Membrane Palette — base layer (optional)
+   The Membrane — base layer (optional)
    Version ${pkg.version}
 
    GENERATED FILE — do not edit by hand.
@@ -830,7 +830,7 @@ ${Object.entries(fam.fallback.overrides).map(([k, v]) => `  ${k}: ${v};`).join("
 }`,
 ]);
 const fontsCss = `/* ============================================================
-   The Membrane Palette — self-hosted fonts
+   The Membrane — self-hosted fonts
    Version ${pkg.version}
 
    GENERATED FILE — do not edit by hand.
@@ -912,7 +912,7 @@ const twLines = [
   "  --font-weight-bold: var(--weight-bold);",
 ];
 const tailwindCss = `/* ============================================================
-   The Membrane Palette — Tailwind CSS v4 theme
+   The Membrane — Tailwind CSS v4 theme
    Version ${pkg.version}
 
    GENERATED FILE — do not edit by hand.
@@ -939,7 +939,7 @@ ${twLines.join("\n")}
 
 // Resolved values for tools that can't evaluate CSS (charting libraries,
 // native apps, Figma plugins, agents reasoning about contrast).
-const resolved = { name: "The Membrane Palette", version: pkg.version, generated: "Do not edit — produced by scripts/build-tokens.mjs", modes: { light: {}, dark: {} }, tokens: {} };
+const resolved = { name: "The Membrane", version: pkg.version, generated: "Do not edit — produced by scripts/build-tokens.mjs", modes: { light: {}, dark: {} }, tokens: {} };
 for (const [key, entry] of registry) {
   if (entry.comment) continue;
   const t = entry.token;

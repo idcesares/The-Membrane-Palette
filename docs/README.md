@@ -1,6 +1,6 @@
 # Membrane at a glance
 
-The Membrane Palette is Isaac D’Césares’ design system for writing, images and software. It connects the choices behind a piece to what someone can notice, question or change.
+The Membrane is Isaac D’Césares’ design system for writing, images and software. It connects the choices behind a piece to what someone can notice, question or change.
 
 **Try the walk.** In the [drawing](../showcase/index.html#drawings), keep the puddle and leave out the bench. Look at the map, then at the [print](../showcase/index.html#living). Change one detail. The map records what you chose. The print gives that choice a shape.
 
