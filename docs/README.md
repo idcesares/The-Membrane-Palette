@@ -36,4 +36,4 @@ Describe who will receive the piece, what they should be able to do and what mus
 
 ## Maintain the system
 
-Read [contributing](../CONTRIBUTING.md) before editing a source or generated file. [Release notes](https://github.com/idcesares/The-Membrane-Palette/blob/master/CHANGELOG.md) record additions and migration instructions.
+Read [contributing](../CONTRIBUTING.md) before editing a source or generated file. [Release notes](https://github.com/idcesares/The-Membrane/blob/master/CHANGELOG.md) record additions and migration instructions.

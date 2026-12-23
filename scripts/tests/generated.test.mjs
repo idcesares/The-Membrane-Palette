@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const rules = await loadRules(root);
 
 const { version } = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
-const CDN = `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@${version}/`;
+const CDN = `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@${version}/`;
 const CSS = `${CDN}membrane.css`;
 const piece = ({ lang = ' lang="en"', idea = '<meta name="membrane-idea" content="A route drawn twice keeps different details.">', head = "", body = "" } = {}) => `<!DOCTYPE html>
 <html${lang}>
@@ -117,7 +117,9 @@ test("SVG paint attributes follow the full token contract", () => {
 
 test("the CDN pin must be the version these rules describe", async () => {
   const other = version === "1.0.0" ? "1.0.1" : "1.0.0";
-  fails(piece({ head: `<script src="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@${other}/components/membrane.js" defer></script>` }), /network/);
+  fails(piece({ head: `<script src="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@${other}/components/membrane.js" defer></script>` }), /network/);
+  assert.deepEqual(check(piece({ head: `<script src="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@${version}/components/membrane.js" defer></script>` })), []);
+  // Pieces written before the repository rename keep passing.
   assert.deepEqual(check(piece({ head: `<script src="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@${version}/components/membrane.js" defer></script>` })), []);
 });
 

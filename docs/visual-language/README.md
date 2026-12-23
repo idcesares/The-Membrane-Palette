@@ -31,7 +31,7 @@ Choose from the task: a search control needs an icon; a question may benefit fro
 
 ## Original asset family
 
-The [catalog](../../brand/visuals/catalog.json) records descriptions, purpose, limits, dimensions and variant paths. Each SVG is transparent, self-contained and editable in a vector editor. It contains no fonts, scripts, linked images or external stylesheets. MIT terms follow the repository [license](https://github.com/idcesares/The-Membrane-Palette/blob/master/LICENSE).
+The [catalog](../../brand/visuals/catalog.json) records descriptions, purpose, limits, dimensions and variant paths. Each SVG is transparent, self-contained and editable in a vector editor. It contains no fonts, scripts, linked images or external stylesheets. MIT terms follow the repository [license](https://github.com/idcesares/The-Membrane/blob/master/LICENSE).
 
 | Construction | Job | Light | Dark |
 |---|---|---|---|

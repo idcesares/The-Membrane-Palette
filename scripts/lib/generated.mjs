@@ -37,7 +37,12 @@ export async function loadRules(root) {
   }));
   const { version } = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
   // Pieces are checked against this manifest, so they must load this version.
-  const cdn = `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@${version}/`;
+  // The repository was renamed from The-Membrane-Palette; jsDelivr serves the
+  // same files under both names, so pieces written before the rename still pass.
+  const cdn = [
+    `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@${version}/`,
+    `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@${version}/`,
+  ];
   return { tokens, registry: markupRegistry(components), cdn };
 }
 
@@ -45,7 +50,7 @@ export async function loadRules(root) {
 const loadable = (url, cdn) => {
   const u = url.trim();
   if (u === "" || u.startsWith("#") || /^data:/i.test(u)) return true;
-  if (u.startsWith(cdn)) return true;
+  if ([].concat(cdn).some((prefix) => u.startsWith(prefix))) return true;
   return !/^[a-z][a-z0-9+.-]*:/i.test(u) && !u.startsWith("//");
 };
 const srcsetUrls = (value) => value.split(",").map((candidate) => candidate.trim().split(/\s+/)[0]).filter(Boolean);

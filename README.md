@@ -6,7 +6,7 @@
 
 <p align="center">Isaac D’Césares’ design system for writing, images and software.</p>
 
-<p align="center"><em>Formerly The Membrane Palette. The repository, the package name, the CDN paths and membrane-palette.dcesares.dev keep the old name for now, so every existing link and install keeps working.</em></p>
+<p align="center"><em>Formerly The Membrane Palette. The repository is now <code>idcesares/The-Membrane</code>; GitHub redirects the old address, and jsDelivr serves the same files under both names, so existing links and installs keep working. The showcase stays at membrane-palette.dcesares.dev.</em></p>
 
 <p align="center">
   <a href="https://membrane-palette.dcesares.dev/"><strong>Live showcase</strong></a> ·
@@ -75,7 +75,7 @@ Save this as an HTML file and open it in a browser to see a styled button.
 ```html
 <!-- Everything: tokens + base + components -->
 <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3.1.2/membrane.css">
+  href="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.1.2/membrane.css">
 <button class="mp-button" type="button">Save draft</button>
 ```
 
@@ -83,7 +83,7 @@ Add the script if you use Tabs, Menu, Combobox or Toast.
 
 ```html
 <!-- Adds component behaviors and tooltip Escape and dialog fallbacks -->
-<script src="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3.1.2/components/membrane.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.1.2/components/membrane.js" defer></script>
 ```
 
 The fonts come with it: `membrane.css` declares self-hosted Fraunces, Instrument Sans and JetBrains Mono (variable, latin + latin-ext, `font-display: swap`) with size-matched fallbacks, so there is no Google Fonts link to add and almost no layout shift while they load. To start downloading the body font sooner, preload it: `<link rel="preload" href="…/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`.
@@ -127,7 +127,7 @@ Boolean options (`data-icon-only`, `data-full-width`…) are presence attributes
 Where you need literal values rather than CSS — a canvas, a charting library, a native bridge — import the token module. Only public tokens type-check, and the chart palette comes in assignment order:
 
 ```js
-import { tokenValue, chartColors } from "https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3.1.2/tokens/tokens.mjs";
+import { tokenValue, chartColors } from "https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.1.2/tokens/tokens.mjs";
 
 const scheme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 tokenValue("--color-text-primary", scheme); // "#2A2622" in light
@@ -248,8 +248,8 @@ The component API and agent index are **generated from source**, and documented 
 The site build renders Voice, Brand voice and the composition guides as HTML under `dist/guides/`. Edit the Markdown sources. The same files remain available at their original URLs. Links in the source checkout open the Markdown directly.
 
 ```bash
-git clone https://github.com/idcesares/The-Membrane-Palette.git
-cd The-Membrane-Palette
+git clone https://github.com/idcesares/The-Membrane.git
+cd The-Membrane
 npm install
 npm run dev          # builds everything, then serves the showcase at localhost:3456
 ```
@@ -449,7 +449,7 @@ Because each token resolves `light-dark()` where it's used, `data-theme` works o
 ## File Structure
 
 ```
-The-Membrane-Palette/
+The-Membrane/
 ├── membrane.css               ← Generated — the one stylesheet (fonts + tokens + base + components)
 ├── llms.txt                   ← Generated — agent index
 ├── tokens/

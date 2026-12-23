@@ -38,9 +38,9 @@ jsDelivr resolves tags as semver, so after the first tag these URLs work:
 
 | URL | Serves | Use for |
 |---|---|---|
-| `…/gh/idcesares/The-Membrane-Palette@3.1.2/membrane.css` | exactly that release | **Public install snippets**, and apps that upgrade deliberately |
-| `…/gh/idcesares/The-Membrane-Palette@3/membrane.css` | latest `3.x.y` | Optional. Fixes and additions arrive; breaking changes never do |
-| `…/gh/idcesares/The-Membrane-Palette/membrane.css` | latest commit on the default branch | Not an install target |
+| `…/gh/idcesares/The-Membrane@3.1.2/membrane.css` | exactly that release | **Public install snippets**, and apps that upgrade deliberately |
+| `…/gh/idcesares/The-Membrane@3/membrane.css` | latest `3.x.y` | Optional. Fixes and additions arrive; breaking changes never do |
+| `…/gh/idcesares/The-Membrane/membrane.css` | latest commit on the default branch | Not an install target |
 
 `v2.2.0` was the first identifiable release tag; `v3.1.2` is the current one. jsDelivr accepts `@3.1.2` (and `@3`, which resolves to the latest `3.x.y` tag). Public snippets use the exact release so they do not follow the default branch.
 
@@ -49,7 +49,7 @@ Append `.min.css` / `.min.js` to any file for jsDelivr's minified copy: `membran
 The pins name the tag the release commit is about to receive, so they resolve as soon as the tag is pushed. Between that commit and the push they 404; push the tag right after merging.
 
 - [ ] jsDelivr caches version ranges for up to 7 days. To make `@3` pick up the new tag right away, purge it:
-  `curl https://purge.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3/membrane.css` (repeat for each file you changed).
+  `curl https://purge.jsdelivr.net/gh/idcesares/The-Membrane@3/membrane.css` (repeat for each file you changed).
 
 ## 4. Site
 

@@ -59,7 +59,7 @@ Use the existing link or control for keyboard and touch interaction. Keep taps f
 
 A generated piece is one self-contained HTML document:
 
-- It loads Membrane from the CDN and nothing else: `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane-Palette@3.1.2/membrane.css` (the current release; the checker accepts only the version its rules describe), plus `components/membrane.js` when it uses tabs, menu, combobox or toast. No font links, no other scripts, no module imports or workers from other hosts, no images or `srcset` candidates from other hosts. Draw images inline as SVG or embed them as `data:` URIs. No `<base>`, no `<meta http-equiv="refresh">`, no `javascript:` URLs.
+- It loads Membrane from the CDN and nothing else: `https://cdn.jsdelivr.net/gh/idcesares/The-Membrane@3.1.2/membrane.css` (the current release; the checker accepts only the version its rules describe), plus `components/membrane.js` when it uses tabs, menu, combobox or toast. No font links, no other scripts, no module imports or workers from other hosts, no images or `srcset` candidates from other hosts. Draw images inline as SVG or embed them as `data:` URIs. No `<base>`, no `<meta http-equiv="refresh">`, no `javascript:` URLs.
 - It transmits nothing: no `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, `postMessage`, `window.open`, dynamic `import()`, `ping` or form that submits elsewhere. Interaction stays in the page.
 - It declares `lang` on `<html>` and on every phrase in another language.
 - Colors come from semantic tokens everywhere, including SVG: `fill="var(--color-digital-text)"` or `currentColor`, never a hex value or a color name. Local custom properties are named `--piece-*`.

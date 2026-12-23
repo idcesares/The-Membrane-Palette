@@ -28,7 +28,7 @@ This is where making matters. A working comparison, a photograph framed twice or
 
 ## Where this came from
 
-Seven studies, made in December 2026, tested the principle before it became guidance. They are closed, not maintained, and stay inspectable in the repository history at commit [`113db3b`](https://github.com/idcesares/The-Membrane-Palette/tree/113db3b/experiments/membrane-3) (branch `archive/membrane-3-studies`). Nothing below depends on opening them.
+Seven studies, made in December 2026, tested the principle before it became guidance. They are closed, not maintained, and stay inspectable in the repository history at commit [`113db3b`](https://github.com/idcesares/The-Membrane/tree/113db3b/experiments/membrane-3) (branch `archive/membrane-3-studies`). Nothing below depends on opening them.
 
 - **Time, Thought and Presence** each gave a reader one choice with a consequence they could inspect: a shutter speed against the feeling of a photograph, a regrouping of the same 200 fictional observations that reverses a comparison, two crops of one image that reveal a point of view.
 - **Reading and Register** tried the same voice in a classroom reading and in a task list. The bilingual lines they produced remain illustrative unless Isaac approves them.

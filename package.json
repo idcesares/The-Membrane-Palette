@@ -1,5 +1,5 @@
 {
-  "name": "@idcesares/the-membrane-palette",
+  "name": "@idcesares/the-membrane",
   "version": "3.1.2",
   "private": true,
   "description": "The Membrane — Isaac D’Césares’ design system for writing, images and software, including a framework-free CSS library.",
@@ -8,10 +8,10 @@
   "homepage": "https://membrane-palette.dcesares.dev/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/idcesares/The-Membrane-Palette.git"
+    "url": "git+https://github.com/idcesares/The-Membrane.git"
   },
   "bugs": {
-    "url": "https://github.com/idcesares/The-Membrane-Palette/issues"
+    "url": "https://github.com/idcesares/The-Membrane/issues"
   },
   "keywords": [
     "design-system",
@@ -20,6 +20,7 @@
     "component-library",
     "css-components",
     "css-custom-properties",
+    "the-membrane",
     "membrane-palette",
     "dark-mode",
     "accessibility",
