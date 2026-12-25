@@ -903,7 +903,7 @@ function renderComponentContrast() {
 
 // Reuse the authored studies in the showcase so both entry points stay in sync.
 const visualSpecimen = (await readFile(rel("examples", "visual-language.html"), "utf8")).replace(/\r\n/g, "\n");
-const visualStudies = ["PASSAGE", "MOTION"].map((name) => {
+const visualStudies = ["PASSAGE"].map((name) => {
   const start = `<!-- SHOWCASE:${name} -->`;
   const end = `<!-- /SHOWCASE:${name} -->`;
   const section = visualSpecimen.split(start)[1]?.split(end);

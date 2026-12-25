@@ -270,6 +270,34 @@
       }
     },
     {
+      "id": "showcase-roots",
+      "reference": "showcase/index.html",
+      "automated": {
+        "status": "covered",
+        "tests": [
+          "tests/roots.spec.mjs",
+          "tests/a11y.spec.mjs"
+        ],
+        "scope": "The button that grows, the word that changes its sentence and the puddle: complete first frames without JavaScript, keyboard operation, status text, focus after choosing a version, 44px targets and 200% text at 360px, results with reduced motion, a gesture interrupted by a second press, and initial axe scans in both themes.",
+        "lastVerified": null,
+        "result": null,
+        "runEvidence": [],
+        "limitations": "Covered by test code; no dated run record yet. The drawings are hidden from assistive technology and the status text stands in for them. Whether that text is enough has not been checked with a screen reader."
+      },
+      "manual": {
+        "screenReader": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        },
+        "usability": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        }
+      }
+    },
+    {
       "id": "passage",
       "reference": "components/tag/README.md",
       "automated": {
