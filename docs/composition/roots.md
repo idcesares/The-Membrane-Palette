@@ -39,7 +39,7 @@ Link, Navbar, Breadcrumb and Pagination.
 
 ## Read
 
-Text, Prose, Quote, Code, Table, Stat, Chart, Icon, Avatar, Tag and Badge.
+Text, Prose, Quote, Code, Table, Stat, Chart, Figure, Icon, Avatar, Tag and Badge.
 
 - What if another sentence lived inside the text? Touch a few words and they rise out of the paragraph to make it. The paragraph keeps their places.
 - What if two readings were stitched together, word by word, with the leftover threads showing?
