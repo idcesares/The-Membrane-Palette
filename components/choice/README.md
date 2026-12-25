@@ -2,7 +2,7 @@
 name: Choice
 category: Forms
 status: stable
-summary: Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description.
+summary: Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description. Short radios can share one row as pills.
 ---
 
 # Choice
@@ -15,6 +15,7 @@ Checked controls use the teal **digital** register (`--color-action-secondary`),
 
 - Checkbox: independent on/off options, or multi-select from a list.
 - Radio: exactly one option from a short list (2–5). Longer lists → a `<select>`.
+- Radio **pills** (`.mp-choice-group`): two to five short options that change what is already on screen, such as a drawing or the order of a list.
 - A setting that applies immediately → [Switch](../switch/README.md).
 
 ## Examples
@@ -44,9 +45,34 @@ Checked controls use the teal **digital** register (`--color-action-secondary`),
 </fieldset>
 ```
 
+### Pills
+
+```html
+<fieldset class="mp-fieldset">
+  <legend class="mp-fieldset__legend">Show the walk as</legend>
+  <div class="mp-choice-group">
+    <label class="mp-choice"><input class="mp-radio" type="radio" name="choice-walk" checked> A drawing</label>
+    <label class="mp-choice"><input class="mp-radio" type="radio" name="choice-walk"> A map</label>
+    <label class="mp-choice"><input class="mp-radio" type="radio" name="choice-walk"> Both</label>
+  </div>
+</fieldset>
+```
+
+## Pills, tabs or tags?
+
+| What changes | Use |
+|---|---|
+| The same thing, seen another way. The question and the drawing stay. | Radio pills |
+| A different panel takes the place of the last one | [Tabs](../tabs/README.md) |
+| Several filters can be on together | [Tags](../tag/README.md) with `aria-pressed` |
+| An answer the person sends later, or options that need a sentence each | Radios in a column |
+
+Pills wrap to a second row when they run out of room. If that happens on a phone, shorten the words or use the column.
+
 ## Accessibility
 
 - Group related controls in a `<fieldset>` with a `<legend>` — the legend is announced with each option.
+- Pills are the same native radios: Tab reaches the group, arrow keys move and choose, and each pill grows to 44px on touch screens. When a choice changes something nearby, say what changed in text too, in a `role="status"` or `aria-live="polite"` line.
 - Indeterminate ("some selected") is set from script: `checkbox.indeterminate = true`.
 - Under Windows High Contrast the controls revert to native rendering so the checked state stays visible.
 
@@ -62,6 +88,7 @@ _Generated from `choice.css` by `npm run build:components` — do not edit this 
 | `.mp-choice` | root |
 | `.mp-checkbox` | root |
 | `.mp-radio` | root |
+| `.mp-choice-group` | root |
 | `.mp-choice__description` | part of `.mp-choice` |
 
 **States styled** — `:checked` `:disabled` `:focus-visible` `:hover` `:indeterminate` `[aria-invalid="true"]`
@@ -76,6 +103,11 @@ _Generated from `choice.css` by `npm run build:components` — do not edit this 
 | `--mp-choice-border-hover` | `var(--color-text-secondary)` |
 | `--mp-choice-checked` | `var(--color-action-secondary)` |
 | `--mp-choice-mark` | `var(--color-text-on-accent)` |
+| `--mp-choice-group-track` | `var(--color-bg-tertiary)` |
+| `--mp-choice-group-fg` | `var(--color-text-secondary)` |
+| `--mp-choice-group-fg-hover` | `var(--color-text-primary)` |
+| `--mp-choice-group-bg-selected` | `var(--color-action-secondary)` |
+| `--mp-choice-group-fg-selected` | `var(--color-text-on-accent)` |
 
-**Design tokens consumed** — `--border-width-medium` `--color-action-secondary` `--color-bg-primary` `--color-border-input` `--color-error` `--color-text-on-accent` `--color-text-primary` `--color-text-secondary` `--focus-ring` `--focus-ring-offset` `--font-sans` `--leading-body-lg` `--leading-small` `--radius-full` `--radius-sm` `--space-2` `--space-3` `--state-disabled-opacity` `--text-body` `--text-small` `--transition-fast` `--transition-state`
+**Design tokens consumed** — `--border-width-medium` `--border-width-thin` `--color-action-secondary` `--color-bg-primary` `--color-bg-tertiary` `--color-border-input` `--color-error` `--color-text-on-accent` `--color-text-primary` `--color-text-secondary` `--focus-ring` `--focus-ring-offset` `--font-sans` `--leading-body-lg` `--leading-label` `--leading-small` `--radius-full` `--radius-sm` `--size-control-sm` `--size-touch-target` `--space-1` `--space-2` `--space-3` `--space-4` `--state-disabled-opacity` `--text-body` `--text-small` `--transition-fast` `--transition-state` `--weight-medium`
 <!-- /GENERATED:API -->

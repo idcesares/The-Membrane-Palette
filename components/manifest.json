@@ -724,14 +724,15 @@
       "name": "Choice",
       "category": "Forms",
       "status": "stable",
-      "summary": "Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description.",
+      "summary": "Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description. Short radios can share one row as pills.",
       "docs": "components/choice/README.md",
       "css": "components/choice/choice.css",
       "classes": {
         "roots": [
           "mp-choice",
           "mp-checkbox",
-          "mp-radio"
+          "mp-radio",
+          "mp-choice-group"
         ],
         "parts": [
           "mp-choice__description"
@@ -752,12 +753,19 @@
         "--mp-choice-border": "var(--color-border-input)",
         "--mp-choice-border-hover": "var(--color-text-secondary)",
         "--mp-choice-checked": "var(--color-action-secondary)",
-        "--mp-choice-mark": "var(--color-text-on-accent)"
+        "--mp-choice-mark": "var(--color-text-on-accent)",
+        "--mp-choice-group-track": "var(--color-bg-tertiary)",
+        "--mp-choice-group-fg": "var(--color-text-secondary)",
+        "--mp-choice-group-fg-hover": "var(--color-text-primary)",
+        "--mp-choice-group-bg-selected": "var(--color-action-secondary)",
+        "--mp-choice-group-fg-selected": "var(--color-text-on-accent)"
       },
       "tokensUsed": [
         "--border-width-medium",
+        "--border-width-thin",
         "--color-action-secondary",
         "--color-bg-primary",
+        "--color-bg-tertiary",
         "--color-border-input",
         "--color-error",
         "--color-text-on-accent",
@@ -767,16 +775,22 @@
         "--focus-ring-offset",
         "--font-sans",
         "--leading-body-lg",
+        "--leading-label",
         "--leading-small",
         "--radius-full",
         "--radius-sm",
+        "--size-control-sm",
+        "--size-touch-target",
+        "--space-1",
         "--space-2",
         "--space-3",
+        "--space-4",
         "--state-disabled-opacity",
         "--text-body",
         "--text-small",
         "--transition-fast",
-        "--transition-state"
+        "--transition-state",
+        "--weight-medium"
       ],
       "contrast": [
         {
@@ -858,6 +872,70 @@
             "context": "default",
             "over": "--color-bg-primary"
           }
+        },
+        {
+          "foreground": "--mp-choice-group-fg",
+          "background": "--mp-choice-group-track",
+          "minimum": 4.5,
+          "use": "pill label",
+          "light": {
+            "ratio": 5.32,
+            "context": "default",
+            "over": "--color-bg-secondary"
+          },
+          "dark": {
+            "ratio": 5.01,
+            "context": "default",
+            "over": "--color-bg-primary"
+          }
+        },
+        {
+          "foreground": "--mp-choice-group-fg-hover",
+          "background": "--mp-choice-group-track",
+          "minimum": 4.5,
+          "use": "pill label, hover",
+          "light": {
+            "ratio": 11.01,
+            "context": "default",
+            "over": "--color-bg-primary"
+          },
+          "dark": {
+            "ratio": 11.36,
+            "context": "default",
+            "over": "--color-bg-secondary"
+          }
+        },
+        {
+          "foreground": "--mp-choice-group-fg-selected",
+          "background": "--mp-choice-group-bg-selected",
+          "minimum": 4.5,
+          "use": "chosen pill label",
+          "light": {
+            "ratio": 5.51,
+            "context": "default",
+            "over": "--color-bg-secondary"
+          },
+          "dark": {
+            "ratio": 6.45,
+            "context": "default",
+            "over": "--color-bg-primary"
+          }
+        },
+        {
+          "foreground": "--mp-choice-group-bg-selected",
+          "background": "--mp-choice-group-track",
+          "minimum": 3,
+          "use": "chosen pill on its track",
+          "light": {
+            "ratio": 4.04,
+            "context": "default",
+            "over": "--color-bg-primary"
+          },
+          "dark": {
+            "ratio": 5.06,
+            "context": "default",
+            "over": "--color-bg-primary"
+          }
         }
       ],
       "examples": [
@@ -868,6 +946,10 @@
         {
           "title": "Radios",
           "html": "<fieldset class=\"mp-fieldset\">\n  <legend class=\"mp-fieldset__legend\">Audience</legend>\n  <label class=\"mp-choice\"><input class=\"mp-radio\" type=\"radio\" name=\"choice-audience\" checked> Readers</label>\n  <label class=\"mp-choice\"><input class=\"mp-radio\" type=\"radio\" name=\"choice-audience\"> Developers</label>\n  <label class=\"mp-choice\"><input class=\"mp-radio\" type=\"radio\" name=\"choice-audience\"> Researchers</label>\n</fieldset>"
+        },
+        {
+          "title": "Pills",
+          "html": "<fieldset class=\"mp-fieldset\">\n  <legend class=\"mp-fieldset__legend\">Show the walk as</legend>\n  <div class=\"mp-choice-group\">\n    <label class=\"mp-choice\"><input class=\"mp-radio\" type=\"radio\" name=\"choice-walk\" checked> A drawing</label>\n    <label class=\"mp-choice\"><input class=\"mp-radio\" type=\"radio\" name=\"choice-walk\"> A map</label>\n    <label class=\"mp-choice\"><input class=\"mp-radio\" type=\"radio\" name=\"choice-walk\"> Both</label>\n  </div>\n</fieldset>"
         }
       ]
     },

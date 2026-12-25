@@ -8,6 +8,7 @@ Start with semantic HTML and the [existing catalog](../../DESIGN-SYSTEM.md#63-ca
 | Perform one visible action | [Button](../../components/button/README.md) | Keep the main action visible; use one primary terracotta action per view. |
 | Ask for the reader’s own judgment | Two [secondary buttons](../../components/button/README.md) of equal weight | Accept or reject, this reading or that one. Color would answer for them. |
 | Choose one of a few answers | [Choice radios](../../components/choice/README.md) | Radios expose alternatives for comparison; group them with a legend. |
+| See one thing another way | [Radio pills](../../components/choice/README.md) | Two to five short options. What they change stays in view. |
 | Choose one value from a longer closed list | [Native select](../../components/input/README.md) | Use when answers must belong to the list; do not substitute an action menu. |
 | Type with suggestions | [Combobox](../../components/combobox/README.md) | Existing behavior permits free text. Do not assume it enforces membership in the suggestions. |
 | Search a content collection | Search input + results list | The explorer uses content search, not a value-selection combobox. |

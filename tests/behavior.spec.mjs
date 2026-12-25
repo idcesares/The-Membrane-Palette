@@ -335,3 +335,29 @@ for (const { pageLang, triggerLang, expected, override } of [
     await expect(toast.locator(".mp-toast__close")).toHaveAccessibleName(expected);
   });
 }
+
+test("radio pills: one native radio group, chosen by label or arrow keys", async ({ page }) => {
+  const group = page.locator("#component-choice .mp-choice-group");
+  const map = group.getByRole("radio", { name: "A map" });
+  await group.getByText("A map", { exact: true }).click();
+  await expect(map).toBeChecked();
+  await expect(group.locator(":checked")).toHaveCount(1);
+  await page.keyboard.press("ArrowRight");
+  const both = group.getByRole("radio", { name: "Both" });
+  await expect(both).toBeChecked();
+  await expect(both).toBeFocused();
+  // The radio fills its pill, so its own focus ring traces the whole choice.
+  const [radio, pill] = await both.evaluate((input) => [input, input.closest(".mp-choice")].map((el) => el.getBoundingClientRect().width));
+  expect(Math.abs(radio - pill)).toBeLessThan(1);
+});
+
+test("radio pills wrap inside a narrow page and keep the choice visible in forced colors", async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  const group = page.locator("#component-choice .mp-choice-group");
+  expect(await group.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+  if (browserName !== "chromium") return; // only Chromium emulates forced colors
+  await page.emulateMedia({ forcedColors: "active" });
+  const [chosen, other] = await group.getByRole("radio").evaluateAll((radios) => radios.slice(0, 2).map((el) => getComputedStyle(el).backgroundColor));
+  expect(chosen).not.toBe(other);
+});

@@ -300,6 +300,10 @@ const COMPONENT_GATE = {
     ["--mp-choice-checked", PAGE, 3.0, "checked fill on page", [PAGE]],
     ["--mp-choice-checked", CARD, 3.0, "checked fill on a card", [CARD]],
     ["--mp-choice-mark", "--mp-choice-checked", 3.0, "check / dot mark"],
+    ["--mp-choice-group-fg", "--mp-choice-group-track", 4.5, "pill label"],
+    ["--mp-choice-group-fg-hover", "--mp-choice-group-track", 4.5, "pill label, hover"],
+    ["--mp-choice-group-fg-selected", "--mp-choice-group-bg-selected", 4.5, "chosen pill label"],
+    ["--mp-choice-group-bg-selected", "--mp-choice-group-track", 3.0, "chosen pill on its track"],
   ],
   tabs: [
     ["--mp-tabs-fg", PAGE, 4.5, "tab label", [PAGE, CARD]],

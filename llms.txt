@@ -53,7 +53,7 @@ Rules for generating UI with this system:
 - [Field](components/field/README.md): Wraps one form control with its label, hint and error message; Fieldset groups related controls under a legend.
 - [Input](components/input/README.md): One class for text inputs, textareas and selects, with a ≥3:1 control boundary, visible focus ring, and invalid/disabled/read-only states.
 - [Combobox](components/combobox/README.md): A text input that suggests options as you type — accent-insensitive filtering, arrow-key navigation and a result count for screen readers, via membrane.js.
-- [Choice](components/choice/README.md): Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description.
+- [Choice](components/choice/README.md): Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description. Short radios can share one row as pills.
 - [Switch](components/switch/README.md): An on/off toggle for settings that take effect immediately — a native checkbox with role="switch".
 - [Card](components/card/README.md): A contained unit — overline, serif title, body, footer, optional media — with standard, featured and flat variants and an accessible whole-card link.
 - [Tag](components/tag/README.md): A pill that names a topic or category by register — human (terracotta), digital (teal), passage (a terracotta-to-teal boundary) or neutral. Can be a link, a toggle, or removable.
