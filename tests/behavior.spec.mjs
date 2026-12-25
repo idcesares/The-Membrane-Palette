@@ -368,7 +368,8 @@ test("figure: each choice shows its own drawing and sentence, and nothing moves"
   const height = async () => (await figure.boundingBox()).height;
   const before = await height();
   expect(await visible()).toEqual(["2"]);
-  await figure.getByRole("radio", { name: "Rain" }).check();
+  await figure.getByText("Rain", { exact: true }).click();
+  await expect(figure.getByRole("radio", { name: "Rain" })).toBeChecked();
   expect(await visible()).toEqual(["3"]);
   await expect(figure.getByText("the same arc is an umbrella")).toBeVisible();
   await expect(figure.getByText("a sun going down")).toBeHidden();
