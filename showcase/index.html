@@ -1064,6 +1064,7 @@
       <li><a class="gallery-index__link" href="#component-badge">Badge</a></li>
       <li><a class="gallery-index__link" href="#component-avatar">Avatar</a></li>
       <li><a class="gallery-index__link" href="#component-quote">Quote</a></li>
+      <li><a class="gallery-index__link" href="#component-figure">Figure</a></li>
       <li><a class="gallery-index__link" href="#component-code">Code</a></li>
       <li><a class="gallery-index__link" href="#component-divider">Divider</a></li>
       <li><a class="gallery-index__link" href="#component-table">Table</a></li>
@@ -2265,6 +2266,172 @@
       <figcaption class="mp-code-block__header"><span>Quote · Pull quote</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
       <pre tabindex="0"><code>&lt;figure class=&quot;mp-quote&quot; data-variant=&quot;pull&quot;&gt;
   &lt;blockquote class=&quot;mp-quote__text&quot;&gt;&lt;p&gt;Human intelligence, amplified with technological intentionality.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;/figure&gt;</code></pre>
+    </figure>
+  </details>
+</div>
+</article>
+<article class="gallery-item" id="component-figure" aria-labelledby="component-figure-title">
+  <header class="gallery-item__header">
+    <div>
+      <p class="label">Content · beta</p>
+      <h3 class="gallery-item__title" id="component-figure-title">Figure</h3>
+    </div>
+    <a class="mp-link" data-variant="standalone" href="../reference/figure.html">Reference<span class="mp-visually-hidden"> for Figure</span></a>
+  </header>
+  <p class="gallery-item__summary">A drawing with its caption, and room for one question that changes the drawing and the sentence under it. Works without JavaScript.</p>
+  <dl class="gallery-item__api"><div><dt>Classes</dt><dd><code>.mp-figure</code> <code>.mp-choice</code></dd></div><div><dt><code>data-view</code></dt><dd>1 · 2 · 3 · 4 · 5</dd></div><div><dt><code>data-layout</code></dt><dd>side</dd></div></dl>
+<div class="gallery-example">
+  <p class="gallery-example__title">One arc, three readings</p>
+  <div class="gallery-example__stage">
+<figure class="mp-figure">
+  <fieldset class="mp-fieldset">
+    <legend class="mp-fieldset__legend">What comes with the arc</legend>
+    <div class="mp-choice-group">
+      <label class="mp-choice"><input class="mp-radio" type="radio" name="figure-arc"> Nothing</label>
+      <label class="mp-choice"><input class="mp-radio" type="radio" name="figure-arc" checked> Waves</label>
+      <label class="mp-choice"><input class="mp-radio" type="radio" name="figure-arc"> Rain</label>
+    </div>
+  </fieldset>
+  <div class="mp-figure__art">
+    <svg viewBox="0 0 320 170" fill="none" stroke-width="5" stroke-linecap="round" aria-hidden="true">
+      <g data-view="2">
+        <path fill="var(--color-human-text)" d="M110 100a50 50 0 0 1 100 0Z"/>
+        <path stroke="var(--color-digital-text)" d="M78 108q14-11 28 0t28 0 28 0 28 0 28 0 28 0M78 124q14-11 28 0t28 0 28 0 28 0 28 0 28 0M78 140q14-11 28 0t28 0 28 0 28 0 28 0 28 0"/>
+      </g>
+      <g data-view="3">
+        <path stroke="var(--color-text-primary)" d="M160 52v84a13 13 0 0 1-26 0"/>
+        <path stroke="var(--color-digital-text)" d="M58 22l-8 19M98 14l-8 19M226 14l-8 19M268 24l-8 19M70 78l-8 19M256 82l-8 19M88 126l-8 19M244 130l-8 19"/>
+      </g>
+      <path stroke="var(--color-human-text)" d="M110 100a50 50 0 0 1 100 0"/>
+    </svg>
+  </div>
+  <div class="mp-figure__reading" aria-live="polite">
+    <p data-view="1">An arc on its own is still open.</p>
+    <p data-view="2">With waves below, the arc is a sun going down.</p>
+    <p data-view="3">With rain around it, the same arc is an umbrella.</p>
+  </div>
+  <figcaption class="mp-figure__caption">The arc never changes. Only its company does.</figcaption>
+</figure>
+  </div>
+  <details class="gallery-example__code">
+    <summary>View HTML</summary>
+    <figure class="mp-code-block" data-theme="dark">
+      <figcaption class="mp-code-block__header"><span>Figure · One arc, three readings</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
+      <pre tabindex="0"><code>&lt;figure class=&quot;mp-figure&quot;&gt;
+  &lt;fieldset class=&quot;mp-fieldset&quot;&gt;
+    &lt;legend class=&quot;mp-fieldset__legend&quot;&gt;What comes with the arc&lt;/legend&gt;
+    &lt;div class=&quot;mp-choice-group&quot;&gt;
+      &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;figure-arc&quot;&gt; Nothing&lt;/label&gt;
+      &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;figure-arc&quot; checked&gt; Waves&lt;/label&gt;
+      &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;figure-arc&quot;&gt; Rain&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/fieldset&gt;
+  &lt;div class=&quot;mp-figure__art&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 320 170&quot; fill=&quot;none&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;g data-view=&quot;2&quot;&gt;
+        &lt;path fill=&quot;var(--color-human-text)&quot; d=&quot;M110 100a50 50 0 0 1 100 0Z&quot;/&gt;
+        &lt;path stroke=&quot;var(--color-digital-text)&quot; d=&quot;M78 108q14-11 28 0t28 0 28 0 28 0 28 0 28 0M78 124q14-11 28 0t28 0 28 0 28 0 28 0 28 0M78 140q14-11 28 0t28 0 28 0 28 0 28 0 28 0&quot;/&gt;
+      &lt;/g&gt;
+      &lt;g data-view=&quot;3&quot;&gt;
+        &lt;path stroke=&quot;var(--color-text-primary)&quot; d=&quot;M160 52v84a13 13 0 0 1-26 0&quot;/&gt;
+        &lt;path stroke=&quot;var(--color-digital-text)&quot; d=&quot;M58 22l-8 19M98 14l-8 19M226 14l-8 19M268 24l-8 19M70 78l-8 19M256 82l-8 19M88 126l-8 19M244 130l-8 19&quot;/&gt;
+      &lt;/g&gt;
+      &lt;path stroke=&quot;var(--color-human-text)&quot; d=&quot;M110 100a50 50 0 0 1 100 0&quot;/&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;mp-figure__reading&quot; aria-live=&quot;polite&quot;&gt;
+    &lt;p data-view=&quot;1&quot;&gt;An arc on its own is still open.&lt;/p&gt;
+    &lt;p data-view=&quot;2&quot;&gt;With waves below, the arc is a sun going down.&lt;/p&gt;
+    &lt;p data-view=&quot;3&quot;&gt;With rain around it, the same arc is an umbrella.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;figcaption class=&quot;mp-figure__caption&quot;&gt;The arc never changes. Only its company does.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+    </figure>
+  </details>
+</div>
+<div class="gallery-example">
+  <p class="gallery-example__title">Words beside the drawing</p>
+  <div class="gallery-example__stage">
+<figure class="mp-figure" data-layout="side">
+  <fieldset class="mp-fieldset">
+    <legend class="mp-fieldset__legend">Turn right after each line</legend>
+    <div class="mp-choice-group">
+      <label class="mp-choice"><input class="mp-radio" type="radio" name="figure-turn" checked> 72°</label>
+      <label class="mp-choice"><input class="mp-radio" type="radio" name="figure-turn"> 144°</label>
+    </div>
+  </fieldset>
+  <div class="mp-figure__art">
+    <svg viewBox="0 0 320 190" fill="none" stroke="var(--color-text-primary)" stroke-width="4" stroke-linejoin="round" aria-hidden="true">
+      <path data-view="1" d="M116 24L204 24L231.2 107.7L160 159.4L88.8 107.7Z"/>
+      <path data-view="2" d="M90 84L230 84L116.7 166.3L160 33.1L203.3 166.3Z"/>
+      <circle data-view="1" cx="116" cy="24" r="7" fill="var(--color-human-text)" stroke="none"/>
+      <circle data-view="2" cx="90" cy="84" r="7" fill="var(--color-human-text)" stroke="none"/>
+    </svg>
+  </div>
+  <div class="mp-figure__reading" aria-live="polite">
+    <p data-view="1">A pentagon</p>
+    <p data-view="2">A five-pointed star</p>
+  </div>
+  <figcaption class="mp-figure__caption">Five straight lines, all the same length. The turn between them is the only thing that changes.</figcaption>
+</figure>
+  </div>
+  <details class="gallery-example__code">
+    <summary>View HTML</summary>
+    <figure class="mp-code-block" data-theme="dark">
+      <figcaption class="mp-code-block__header"><span>Figure · Words beside the drawing</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
+      <pre tabindex="0"><code>&lt;figure class=&quot;mp-figure&quot; data-layout=&quot;side&quot;&gt;
+  &lt;fieldset class=&quot;mp-fieldset&quot;&gt;
+    &lt;legend class=&quot;mp-fieldset__legend&quot;&gt;Turn right after each line&lt;/legend&gt;
+    &lt;div class=&quot;mp-choice-group&quot;&gt;
+      &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;figure-turn&quot; checked&gt; 72°&lt;/label&gt;
+      &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;figure-turn&quot;&gt; 144°&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/fieldset&gt;
+  &lt;div class=&quot;mp-figure__art&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 320 190&quot; fill=&quot;none&quot; stroke=&quot;var(--color-text-primary)&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;path data-view=&quot;1&quot; d=&quot;M116 24L204 24L231.2 107.7L160 159.4L88.8 107.7Z&quot;/&gt;
+      &lt;path data-view=&quot;2&quot; d=&quot;M90 84L230 84L116.7 166.3L160 33.1L203.3 166.3Z&quot;/&gt;
+      &lt;circle data-view=&quot;1&quot; cx=&quot;116&quot; cy=&quot;24&quot; r=&quot;7&quot; fill=&quot;var(--color-human-text)&quot; stroke=&quot;none&quot;/&gt;
+      &lt;circle data-view=&quot;2&quot; cx=&quot;90&quot; cy=&quot;84&quot; r=&quot;7&quot; fill=&quot;var(--color-human-text)&quot; stroke=&quot;none&quot;/&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;mp-figure__reading&quot; aria-live=&quot;polite&quot;&gt;
+    &lt;p data-view=&quot;1&quot;&gt;A pentagon&lt;/p&gt;
+    &lt;p data-view=&quot;2&quot;&gt;A five-pointed star&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;figcaption class=&quot;mp-figure__caption&quot;&gt;Five straight lines, all the same length. The turn between them is the only thing that changes.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+    </figure>
+  </details>
+</div>
+<div class="gallery-example">
+  <p class="gallery-example__title">A caption and nothing to choose</p>
+  <div class="gallery-example__stage">
+<figure class="mp-figure">
+  <div class="mp-figure__art">
+    <svg viewBox="0 0 320 110" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A loose line turns into a line with square corners halfway across.">
+      <path stroke="var(--color-human-text)" d="M16 74c22-44 44-50 54-22s-22 40-24 10S96 22 160 56"/>
+      <path stroke="var(--color-digital-text)" d="M160 56h44V26h52v58h48"/>
+      <circle cx="160" cy="56" r="6" fill="var(--color-bg-primary)" stroke="var(--color-text-primary)"/>
+    </svg>
+  </div>
+  <figcaption class="mp-figure__caption">The path a hand remembers, and the same path on a map.</figcaption>
+</figure>
+  </div>
+  <details class="gallery-example__code">
+    <summary>View HTML</summary>
+    <figure class="mp-code-block" data-theme="dark">
+      <figcaption class="mp-code-block__header"><span>Figure · A caption and nothing to choose</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
+      <pre tabindex="0"><code>&lt;figure class=&quot;mp-figure&quot;&gt;
+  &lt;div class=&quot;mp-figure__art&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 320 110&quot; fill=&quot;none&quot; stroke-width=&quot;4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; role=&quot;img&quot; aria-label=&quot;A loose line turns into a line with square corners halfway across.&quot;&gt;
+      &lt;path stroke=&quot;var(--color-human-text)&quot; d=&quot;M16 74c22-44 44-50 54-22s-22 40-24 10S96 22 160 56&quot;/&gt;
+      &lt;path stroke=&quot;var(--color-digital-text)&quot; d=&quot;M160 56h44V26h52v58h48&quot;/&gt;
+      &lt;circle cx=&quot;160&quot; cy=&quot;56&quot; r=&quot;6&quot; fill=&quot;var(--color-bg-primary)&quot; stroke=&quot;var(--color-text-primary)&quot;/&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;figcaption class=&quot;mp-figure__caption&quot;&gt;The path a hand remembers, and the same path on a map.&lt;/figcaption&gt;
 &lt;/figure&gt;</code></pre>
     </figure>
   </details>
@@ -6555,6 +6722,26 @@
                   <td><code>--mp-badge-bg</code></td>
                   <td data-align="end">4.65:1</td>
                   <td data-align="end">4.95:1</td>
+                  <td data-align="end">4.5:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><a class="mp-link" href="../reference/figure.html#contrast">Figure</a></th>
+                  <td>reading</td>
+                  <td><code>--color-text-primary</code></td>
+                  <td><code>--mp-figure-bg</code></td>
+                  <td data-align="end">13.93:1</td>
+                  <td data-align="end">14.48:1</td>
+                  <td data-align="end">7.0:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><a class="mp-link" href="../reference/figure.html#contrast">Figure</a></th>
+                  <td>caption</td>
+                  <td><code>--color-text-secondary</code></td>
+                  <td><code>--mp-figure-bg</code></td>
+                  <td data-align="end">6.73:1</td>
+                  <td data-align="end">6.39:1</td>
                   <td data-align="end">4.5:1</td>
                   <td><span class="mp-badge" data-tone="success">Pass</span></td>
                 </tr>

@@ -9,6 +9,7 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 
 ### Added
 
+- **Figure** (beta, the 36th component). Seven places on Isaac’s sites ask a question, change a drawing and say what changed, and each one rebuilt the frame, the spacing and the link between the choice and the sentence. `.mp-figure` keeps those parts together and leaves the drawing to you. It works with [radio pills](components/choice/README.md#pills-tabs-or-tags) and no JavaScript, and a choice never moves the page.
 - **Radio pills.** Picking one short option to change what is already on screen was rebuilt by hand in seven groups across Isaac’s sites, each with its own colors. Wrap `.mp-choice` radios in `.mp-choice-group` and they share one row. They stay native radios, so the keyboard, forms and validation keep working, and the chosen pill uses the teal that already marks a checked control. The [Choice guide](components/choice/README.md#pills-tabs-or-tags) says when to reach for pills, tabs or tags.
 
 ## [3.2.0] — 2026-12-23

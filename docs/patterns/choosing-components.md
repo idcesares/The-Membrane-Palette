@@ -21,6 +21,7 @@ Start with semantic HTML and the [existing catalog](../../DESIGN-SYSTEM.md#63-ca
 | Ask for a consequential decision | [Dialog](../../components/dialog/README.md) | Interrupt only when the decision must happen now; prefer inline task flow for substantial work. |
 | Explain a term or icon briefly | [Tooltip](../../components/tooltip/README.md) | Essential instructions need visible text; tooltip content cannot be the only label. |
 | Show a wait or no content | [Progress](../../components/progress/README.md), Skeleton, Empty state | Choose the correct [state and recovery](states-and-recovery.md), including no matches versus empty collection. |
+| Compare two readings of one drawing | [Figure](../../components/figure/README.md) | One question, two to five answers, and a sentence that says what changed. Quantities belong in a chart. |
 | Compare exact quantities | [Table](../../components/table/README.md) or [Chart](../../components/chart/README.md) | A chart needs a comparison question; a headline number can use Stat. See [data explanations](data-explanations.md). |
 
 ## Check cost before adding a component

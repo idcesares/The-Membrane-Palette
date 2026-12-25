@@ -45,7 +45,7 @@ const ORDER = [
   "layout", "text", "prose",
   "button", "link",
   "field", "input", "combobox", "choice", "switch",
-  "card", "tag", "badge", "avatar", "quote", "code", "divider", "table", "stat", "chart",
+  "card", "tag", "badge", "avatar", "quote", "figure", "code", "divider", "table", "stat", "chart",
   "icon",
   "alert", "progress", "skeleton", "empty-state", "toast", "tooltip", "dialog",
   "navbar", "breadcrumb", "tabs", "accordion", "pagination", "steps", "menu",
@@ -291,6 +291,10 @@ const COMPONENT_GATE = {
   ],
   toast: [
     ["--mp-toast-title", ELEVATED, 4.5, "toast title", [ELEVATED]],
+  ],
+  figure: [
+    ["--color-text-primary", "--mp-figure-bg", 7.0, "reading"],
+    ["--color-text-secondary", "--mp-figure-bg", 4.5, "caption"],
   ],
   progress: [["--mp-progress-value", "--mp-progress-track", 3.0, "progress value vs track"]],
   steps: [["--mp-steps-ring", PAGE, 3.0, "step marker ring", [PAGE]]],

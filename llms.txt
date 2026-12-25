@@ -59,6 +59,7 @@ Rules for generating UI with this system:
 - [Badge](components/badge/README.md): A compact, uppercase, non-interactive label for status and metadata — info, success, warning, error, or a register tone.
 - [Avatar](components/avatar/README.md): A person as a warm-filtered photo or Fraunces initials; digital tone uses monospace for bots and systems. Groups overlap.
 - [Quote](components/quote/README.md): Blockquote with attribution in Fraunces italic; the pull variant renders the brand's signature phrases large and centered.
+- [Figure](components/figure/README.md): A drawing with its caption, and room for one question that changes the drawing and the sentence under it. Works without JavaScript.
 - [Code](components/code/README.md): Inline code, keyboard keys, and always-dark code blocks with gate-checked syntax colors that also style Prism and highlight.js output.
 - [Divider](components/divider/README.md): A fading hairline between sections — or a full-width solid rule inside panels. Prefer whitespace first.
 - [Table](components/table/README.md): Data tables with a quiet uppercase header, tabular numerals, end-aligned numbers, compact/striped/interactive variants and a scrolling frame.
