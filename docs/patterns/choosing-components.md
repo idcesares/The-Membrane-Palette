@@ -6,6 +6,7 @@ Start with semantic HTML and the [existing catalog](../../DESIGN-SYSTEM.md#63-ca
 |---|---|---|
 | Go somewhere | [Link](../../components/link/README.md), Navbar or Breadcrumb | A link has a destination. A button performs an action. |
 | Perform one visible action | [Button](../../components/button/README.md) | Keep the main action visible; use one primary terracotta action per view. |
+| Ask for the reader’s own judgment | Two [secondary buttons](../../components/button/README.md) of equal weight | Accept or reject, this reading or that one. Color would answer for them. |
 | Choose one of a few answers | [Choice radios](../../components/choice/README.md) | Radios expose alternatives for comparison; group them with a legend. |
 | See one thing another way | [Radio pills](../../components/choice/README.md) | Two to five short options. What they change stays in view. |
 | Choose one value from a longer closed list | [Native select](../../components/input/README.md) | Use when answers must belong to the list; do not substitute an action menu. |
@@ -26,6 +27,8 @@ Start with semantic HTML and the [existing catalog](../../DESIGN-SYSTEM.md#63-ca
 ## Check cost before adding a component
 
 Try a plain list, visible text, native control or composition of existing components first. A new abstraction is useful when the same unmet need recurs and its interaction contract can be explained. Record that need and its evidence in the [contribution proposal](../../CONTRIBUTING.md#proposing-a-pattern-or-component). An unfamiliar case may call for local page composition rather than a new library API.
+
+That cost is about adding to the library. A piece made for one moment can [grow its own version](../composition/generative.md#let-a-component-grow) of a component and leave the library as it is.
 
 Follow [accessibility evidence](../accessibility/README.md) alongside API status: `stable` describes the library contract, while user research establishes whether this choice helps people in a particular context. Neither stable nor beta is a usability finding.
 
