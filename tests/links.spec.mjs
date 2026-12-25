@@ -122,7 +122,8 @@ test("shipped task guides and accessibility evidence remain inspectable", async 
   }
   const evidence = JSON.parse(readFileSync(path.join(root, "docs/accessibility/evidence.json"), "utf8"));
   for (const area of evidence.areas) {
-    targets.add(`/${area.reference}`);
+    // Deployment lifts the showcase to the root of the site.
+    targets.add(`/${area.reference.replace(/^showcase\//, "")}`);
     for (const file of area.automated.tests) targets.add(`/${file}`);
   }
   const broken = [];

@@ -335,3 +335,58 @@ for (const { pageLang, triggerLang, expected, override } of [
     await expect(toast.locator(".mp-toast__close")).toHaveAccessibleName(expected);
   });
 }
+
+test("radio pills: one native radio group, chosen by label or arrow keys", async ({ page }) => {
+  const group = page.locator("#component-choice .mp-choice-group");
+  const map = group.getByRole("radio", { name: "A map" });
+  await group.getByText("A map", { exact: true }).click();
+  await expect(map).toBeChecked();
+  await expect(group.locator(":checked")).toHaveCount(1);
+  await page.keyboard.press("ArrowRight");
+  const both = group.getByRole("radio", { name: "Both" });
+  await expect(both).toBeChecked();
+  await expect(both).toBeFocused();
+  // The radio fills its pill, so its own focus ring traces the whole choice.
+  const [radio, pill] = await both.evaluate((input) => [input, input.closest(".mp-choice")].map((el) => el.getBoundingClientRect().width));
+  expect(Math.abs(radio - pill)).toBeLessThan(1);
+});
+
+test("radio pills wrap inside a narrow page and keep the choice visible in forced colors", async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  const group = page.locator("#component-choice .mp-choice-group");
+  expect(await group.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+  if (browserName !== "chromium") return; // only Chromium emulates forced colors
+  await page.emulateMedia({ forcedColors: "active" });
+  const [chosen, other] = await group.getByRole("radio").evaluateAll((radios) => radios.slice(0, 2).map((el) => getComputedStyle(el).backgroundColor));
+  expect(chosen).not.toBe(other);
+});
+
+test("figure: each choice shows its own drawing and sentence, and nothing moves", async ({ page }) => {
+  const figure = page.locator("#component-figure .mp-figure").first();
+  const visible = () => figure.locator("[data-view]:visible").evaluateAll((nodes) => [...new Set(nodes.map((n) => n.dataset.view))]);
+  const height = async () => (await figure.boundingBox()).height;
+  const before = await height();
+  expect(await visible()).toEqual(["2"]);
+  await figure.getByText("Rain", { exact: true }).click();
+  await expect(figure.getByRole("radio", { name: "Rain" })).toBeChecked();
+  expect(await visible()).toEqual(["3"]);
+  await expect(figure.getByText("the same arc is an umbrella")).toBeVisible();
+  await expect(figure.getByText("a sun going down")).toBeHidden();
+  // Safari stops at the last radio instead of wrapping, so step back through them.
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await expect(figure.getByRole("radio", { name: "Nothing" })).toBeChecked();
+  expect(await visible()).toEqual(["1"]);
+  expect(await height()).toBeCloseTo(before, 1);
+});
+
+test("figure: the choice works without JavaScript", async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto("/reference/figure.html");
+  const figure = page.locator(".mp-figure").first();
+  await figure.getByText("Rain", { exact: true }).click();
+  await expect(figure.getByText("the same arc is an umbrella")).toBeVisible();
+  await expect(figure.getByText("a sun going down")).toBeHidden();
+  await page.close();
+});

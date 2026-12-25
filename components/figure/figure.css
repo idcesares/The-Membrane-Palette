@@ -1,0 +1,84 @@
+/* Figure — a drawing with its caption, and room for one question that
+   changes it. The first radio shows every data-view="1", the second every
+   data-view="2", up to five. Anything without data-view always stays. */
+
+.mp-figure {
+  --mp-figure-bg: var(--color-bg-primary);
+  --mp-figure-border: var(--color-border-default);
+  --mp-figure-padding: var(--space-5);
+  --mp-figure-art-height: 22rem;
+
+  box-sizing: border-box;
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+  margin: 0;
+  padding: var(--mp-figure-padding);
+  border: var(--border-width-thin) solid var(--mp-figure-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--mp-figure-bg);
+  color: var(--color-text-primary);
+}
+
+.mp-figure__art {
+  min-width: 0;
+}
+
+.mp-figure__art > :where(svg, img, picture, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The question, the drawing and the sentence fit one screen together. */
+  max-height: var(--mp-figure-art-height);
+  object-fit: contain;
+}
+
+/* Every reading shares one cell, so the longest one sets the height and
+   choosing another never moves the page. */
+.mp-figure__reading {
+  display: grid;
+  font-family: var(--font-serif);
+  font-size: var(--text-h3);
+  line-height: var(--leading-heading);
+  text-wrap: balance;
+}
+
+.mp-figure__reading > * {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+
+.mp-figure__caption {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+
+.mp-figure:has(label:nth-of-type(1) > :checked) [data-view]:not([data-view="1"]),
+.mp-figure:has(label:nth-of-type(2) > :checked) [data-view]:not([data-view="2"]),
+.mp-figure:has(label:nth-of-type(3) > :checked) [data-view]:not([data-view="3"]),
+.mp-figure:has(label:nth-of-type(4) > :checked) [data-view]:not([data-view="4"]),
+.mp-figure:has(label:nth-of-type(5) > :checked) [data-view]:not([data-view="5"]) {
+  visibility: hidden;
+}
+
+/* The words on one side and the drawing on the other, when there is room. */
+@media (width >= 48rem) {
+  .mp-figure[data-layout="side"] {
+    --mp-figure-padding: var(--space-8);
+
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-10);
+  }
+
+  .mp-figure[data-layout="side"] > * { grid-column: 1; }
+  .mp-figure[data-layout="side"] > .mp-figure__art { grid-area: 1 / 2 / -1; align-self: center; }
+}
+
+@media print {
+  .mp-figure { break-inside: avoid; }
+}

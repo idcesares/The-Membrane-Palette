@@ -8,6 +8,7 @@ Start with semantic HTML and the [existing catalog](../../DESIGN-SYSTEM.md#63-ca
 | Perform one visible action | [Button](../../components/button/README.md) | Keep the main action visible; use one primary terracotta action per view. |
 | Ask for the reader’s own judgment | Two [secondary buttons](../../components/button/README.md) of equal weight | Accept or reject, this reading or that one. Color would answer for them. |
 | Choose one of a few answers | [Choice radios](../../components/choice/README.md) | Radios expose alternatives for comparison; group them with a legend. |
+| See one thing another way | [Radio pills](../../components/choice/README.md) | Two to five short options. What they change stays in view. |
 | Choose one value from a longer closed list | [Native select](../../components/input/README.md) | Use when answers must belong to the list; do not substitute an action menu. |
 | Type with suggestions | [Combobox](../../components/combobox/README.md) | Existing behavior permits free text. Do not assume it enforces membership in the suggestions. |
 | Search a content collection | Search input + results list | The explorer uses content search, not a value-selection combobox. |
@@ -21,6 +22,7 @@ Start with semantic HTML and the [existing catalog](../../DESIGN-SYSTEM.md#63-ca
 | Ask for a consequential decision | [Dialog](../../components/dialog/README.md) | Interrupt only when the decision must happen now; prefer inline task flow for substantial work. |
 | Explain a term or icon briefly | [Tooltip](../../components/tooltip/README.md) | Essential instructions need visible text; tooltip content cannot be the only label. |
 | Show a wait or no content | [Progress](../../components/progress/README.md), Skeleton, Empty state | Choose the correct [state and recovery](states-and-recovery.md), including no matches versus empty collection. |
+| Compare two readings of one drawing | [Figure](../../components/figure/README.md) | One question, two to five answers, and a sentence that says what changed. Quantities belong in a chart. |
 | Compare exact quantities | [Table](../../components/table/README.md) or [Chart](../../components/chart/README.md) | A chart needs a comparison question; a headline number can use Stat. See [data explanations](data-explanations.md). |
 
 ## Check cost before adding a component

@@ -33,39 +33,40 @@ export type MpClass =
   | "mp-chart__header" | "mp-chart__key" | "mp-chart__label"
   | "mp-chart__legend" | "mp-chart__row" | "mp-chart__title"
   | "mp-chart__track" | "mp-chart__value" | "mp-checkbox"
-  | "mp-choice" | "mp-choice__description" | "mp-cluster"
-  | "mp-code" | "mp-code-block" | "mp-code-block__header"
-  | "mp-combobox" | "mp-combobox__empty" | "mp-combobox__hint"
-  | "mp-combobox__input" | "mp-combobox__list" | "mp-combobox__option"
-  | "mp-combobox__status" | "mp-container" | "mp-dialog"
-  | "mp-dialog__body" | "mp-dialog__footer" | "mp-dialog__header"
-  | "mp-dialog__title" | "mp-divider" | "mp-empty"
-  | "mp-empty__actions" | "mp-empty__body" | "mp-empty__media"
-  | "mp-empty__title" | "mp-field" | "mp-field__error"
-  | "mp-field__hint" | "mp-field__label" | "mp-field__optional"
-  | "mp-field__required" | "mp-fieldset" | "mp-fieldset__legend"
-  | "mp-grid" | "mp-icon" | "mp-input"
-  | "mp-kbd" | "mp-link" | "mp-menu"
-  | "mp-menu__item" | "mp-menu__label" | "mp-menu__separator"
-  | "mp-navbar" | "mp-navbar__actions" | "mp-navbar__brand"
-  | "mp-navbar__inner" | "mp-navbar__link" | "mp-navbar__links"
-  | "mp-navbar__nav" | "mp-pagination" | "mp-pagination__gap"
-  | "mp-pagination__item" | "mp-pagination__link" | "mp-pagination__list"
-  | "mp-progress" | "mp-prose" | "mp-quote"
-  | "mp-quote__source" | "mp-quote__text" | "mp-radio"
-  | "mp-section" | "mp-skeleton" | "mp-skip-link"
-  | "mp-spinner" | "mp-stack" | "mp-stat"
-  | "mp-stat__delta" | "mp-stat__label" | "mp-stat__value"
-  | "mp-steps" | "mp-steps__description" | "mp-steps__item"
-  | "mp-steps__label" | "mp-surface" | "mp-switch"
-  | "mp-syntax-comment" | "mp-syntax-function" | "mp-syntax-keyword"
-  | "mp-syntax-number" | "mp-syntax-string" | "mp-table"
-  | "mp-table-wrap" | "mp-tabs" | "mp-tabs__list"
-  | "mp-tabs__panel" | "mp-tabs__tab" | "mp-tag"
-  | "mp-tag__remove" | "mp-text" | "mp-toast"
-  | "mp-toast-region" | "mp-toast__close" | "mp-toast__content"
-  | "mp-toast__title" | "mp-tooltip" | "mp-tooltip__content"
-  | "mp-visually-hidden";
+  | "mp-choice" | "mp-choice-group" | "mp-choice__description"
+  | "mp-cluster" | "mp-code" | "mp-code-block"
+  | "mp-code-block__header" | "mp-combobox" | "mp-combobox__empty"
+  | "mp-combobox__hint" | "mp-combobox__input" | "mp-combobox__list"
+  | "mp-combobox__option" | "mp-combobox__status" | "mp-container"
+  | "mp-dialog" | "mp-dialog__body" | "mp-dialog__footer"
+  | "mp-dialog__header" | "mp-dialog__title" | "mp-divider"
+  | "mp-empty" | "mp-empty__actions" | "mp-empty__body"
+  | "mp-empty__media" | "mp-empty__title" | "mp-field"
+  | "mp-field__error" | "mp-field__hint" | "mp-field__label"
+  | "mp-field__optional" | "mp-field__required" | "mp-fieldset"
+  | "mp-fieldset__legend" | "mp-figure" | "mp-figure__art"
+  | "mp-figure__caption" | "mp-figure__reading" | "mp-grid"
+  | "mp-icon" | "mp-input" | "mp-kbd"
+  | "mp-link" | "mp-menu" | "mp-menu__item"
+  | "mp-menu__label" | "mp-menu__separator" | "mp-navbar"
+  | "mp-navbar__actions" | "mp-navbar__brand" | "mp-navbar__inner"
+  | "mp-navbar__link" | "mp-navbar__links" | "mp-navbar__nav"
+  | "mp-pagination" | "mp-pagination__gap" | "mp-pagination__item"
+  | "mp-pagination__link" | "mp-pagination__list" | "mp-progress"
+  | "mp-prose" | "mp-quote" | "mp-quote__source"
+  | "mp-quote__text" | "mp-radio" | "mp-section"
+  | "mp-skeleton" | "mp-skip-link" | "mp-spinner"
+  | "mp-stack" | "mp-stat" | "mp-stat__delta"
+  | "mp-stat__label" | "mp-stat__value" | "mp-steps"
+  | "mp-steps__description" | "mp-steps__item" | "mp-steps__label"
+  | "mp-surface" | "mp-switch" | "mp-syntax-comment"
+  | "mp-syntax-function" | "mp-syntax-keyword" | "mp-syntax-number"
+  | "mp-syntax-string" | "mp-table" | "mp-table-wrap"
+  | "mp-tabs" | "mp-tabs__list" | "mp-tabs__panel"
+  | "mp-tabs__tab" | "mp-tag" | "mp-tag__remove"
+  | "mp-text" | "mp-toast" | "mp-toast-region"
+  | "mp-toast__close" | "mp-toast__content" | "mp-toast__title"
+  | "mp-tooltip" | "mp-tooltip__content" | "mp-visually-hidden";
 
 /** Layout — Container, Stack, Cluster, Grid, Section and Surface primitives that compose any page without custom layout CSS.
  *  Docs: components/layout/README.md */
@@ -124,7 +125,7 @@ export interface MpComboboxAttributes {
   // No options: this component is styled by class and native state only.
 }
 
-/** Choice — Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description.
+/** Choice — Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description. Short radios can share one row as pills.
  *  Docs: components/choice/README.md */
 export interface MpChoiceAttributes {
   // No options: this component is styled by class and native state only.
@@ -168,6 +169,13 @@ export interface MpAvatarAttributes {
 export interface MpQuoteAttributes {
   "data-tone"?: "passage";
   "data-variant"?: "pull";
+}
+
+/** Figure — A drawing with its caption, and room for one question that changes the drawing and the sentence under it. Works without JavaScript.
+ *  Docs: components/figure/README.md */
+export interface MpFigureAttributes {
+  "data-view"?: "1" | "2" | "3" | "4" | "5";
+  "data-layout"?: "side";
 }
 
 /** Code — Inline code, keyboard keys, and always-dark code blocks with gate-checked syntax colors that also style Prism and highlight.js output.
@@ -317,6 +325,7 @@ export interface MpComponentAttributes {
   "badge": MpBadgeAttributes;
   "avatar": MpAvatarAttributes;
   "quote": MpQuoteAttributes;
+  "figure": MpFigureAttributes;
   "code": MpCodeAttributes;
   "divider": MpDividerAttributes;
   "table": MpTableAttributes;
@@ -420,10 +429,13 @@ export type MpKnob =
   | "--mp-card-overline" | "--mp-card-padding" | "--mp-card-shadow"
   | "--mp-chart-bar" | "--mp-chart-color" | "--mp-chart-value"
   | "--mp-choice-bg" | "--mp-choice-border" | "--mp-choice-border-hover"
-  | "--mp-choice-checked" | "--mp-choice-mark" | "--mp-choice-size"
-  | "--mp-combobox-max-height" | "--mp-container-max" | "--mp-dialog-bg"
-  | "--mp-dialog-body" | "--mp-dialog-fg" | "--mp-dialog-width"
-  | "--mp-divider-space" | "--mp-gap" | "--mp-grid-min"
+  | "--mp-choice-checked" | "--mp-choice-group-bg-selected" | "--mp-choice-group-fg"
+  | "--mp-choice-group-fg-hover" | "--mp-choice-group-fg-selected" | "--mp-choice-group-track"
+  | "--mp-choice-mark" | "--mp-choice-size" | "--mp-combobox-max-height"
+  | "--mp-container-max" | "--mp-dialog-bg" | "--mp-dialog-body"
+  | "--mp-dialog-fg" | "--mp-dialog-width" | "--mp-divider-space"
+  | "--mp-figure-art-height" | "--mp-figure-bg" | "--mp-figure-border"
+  | "--mp-figure-padding" | "--mp-gap" | "--mp-grid-min"
   | "--mp-icon-size" | "--mp-input-border" | "--mp-input-height"
   | "--mp-input-padding" | "--mp-menu-bg" | "--mp-menu-danger"
   | "--mp-menu-fg" | "--mp-menu-item-bg-hover" | "--mp-menu-label"

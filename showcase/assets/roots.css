@@ -1,0 +1,174 @@
+/* One root, many versions: the button, the word and the puddle (showcase/assets/roots.mjs). */
+.one-root [hidden], .street [hidden] { display: none; }
+
+/* The button: a scene, the questions that change it and the tree they grow. */
+.one-root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+  margin-block-end: var(--space-12);
+}
+.one-root > * { min-width: 0; }
+.root-stage { position: relative; width: 100%; max-width: 26rem; margin-inline: auto; }
+.root-stage > svg { display: block; width: 100%; height: auto; border-radius: var(--radius-xl); }
+.mp-button.root-press {
+  --mp-button-bg: transparent;
+  --mp-button-bg-hover: transparent;
+  --mp-button-glow: none;
+  --mp-button-padding: 0;
+  position: absolute;
+  min-width: 0;
+  min-height: var(--size-touch-target);
+  transform: translate(-50%, -50%);
+  transition: none;
+}
+.mp-button.root-press:active { transform: translate(-50%, -50%) translateY(1px); }
+/* Labels wrap when text grows. */
+.one-root .mp-button, .street .mp-button { white-space: normal; }
+.root-questions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.root-question {
+  appearance: none;
+  min-height: var(--size-touch-target);
+  padding: var(--space-2) min(var(--space-4), 5vw);
+  border: var(--border-width-medium) solid var(--color-human-text);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-human-text);
+  font: var(--weight-medium) var(--text-body)/var(--leading-label) var(--font-sans);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+.root-question[aria-pressed="true"] { background: var(--color-action-primary); border-color: var(--color-action-primary); color: var(--color-text-on-accent); }
+.root-question:focus-visible, .root-version:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+.root-status { min-height: 3lh; }
+.root-scroll { overflow-x: auto; padding-block: var(--space-2); }
+.root-tree { position: relative; }
+.root-tree > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.root-tree ul { margin: 0; padding: 0; list-style: none; }
+.root-tree li { position: absolute; transform: translate(-50%, -50%); }
+.root-branch { fill: none; stroke: var(--color-border-emphasis); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.root-branch[data-lineage] { stroke: var(--color-human-text); stroke-width: 4; }
+.root-version {
+  appearance: none;
+  display: block;
+  box-sizing: border-box;
+  width: 3.75rem;
+  height: 3.75rem;
+  padding: 0;
+  overflow: hidden;
+  border: var(--border-width-medium) solid var(--color-border-emphasis);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-primary);
+  cursor: pointer;
+}
+.root-version[aria-current] { border: 4px solid var(--color-human-text); }
+.root-version svg { display: block; width: 100%; height: 100%; }
+
+/* Paint. Day and night are the light and dark values of the same tokens. */
+.root-sky, .root-paper { fill: var(--color-bg-primary); }
+.root-ground { fill: var(--color-bg-secondary); }
+.root-line { fill: none; stroke: var(--color-text-primary); stroke-width: 2.5; stroke-linejoin: round; }
+.root-house { fill: var(--color-bg-primary); }
+.root-window, .root-sun, .root-star { fill: var(--color-warning); }
+.root-star-day { fill: var(--color-text-secondary); }
+.root-moon, .root-text { fill: var(--color-text-primary); }
+.root-body { fill: var(--color-action-primary); }
+.root-word { fill: var(--color-human-bg); stroke: var(--color-human-text); stroke-width: 2.5; }
+.root-shade { fill: var(--color-human-text); }
+.root-ring { fill: none; stroke: var(--color-human-text); stroke-width: 2; }
+.root-ink-on { fill: var(--color-text-on-accent); }
+.root-ink-human { fill: var(--color-human-text); }
+.root-ink-on-line, .root-ink-on-rays { fill: none; stroke: var(--color-text-on-accent); stroke-width: 2; stroke-linecap: round; }
+.root-ink-human-line, .root-ink-human-rays { fill: none; stroke: var(--color-human-text); stroke-width: 2; stroke-linecap: round; }
+.root-ink-on-rays, .root-ink-human-rays { stroke-width: 3; stroke-linecap: butt; stroke-dasharray: 2 6.25; }
+.root-label { font-family: var(--font-sans); font-size: 18px; font-weight: 500; text-anchor: middle; }
+.root-phrase { font-family: var(--font-serif); font-size: 23px; font-weight: 400; text-anchor: middle; }
+
+/* The word: the rest of the sentence does what it says. */
+.voice { overflow-x: clip; }
+.turns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-6) var(--space-10); }
+.turn { margin: 0; font-family: var(--font-serif); font-size: var(--text-h2); line-height: 1.7; }
+.turn__hold { white-space: nowrap; }
+.mp-button.turn__word {
+  --mp-button-bg: var(--color-human-bg);
+  --mp-button-bg-hover: var(--color-human-bg);
+  --mp-button-fg: var(--color-human-text);
+  --mp-button-border: var(--color-human-text);
+  --mp-button-glow: none;
+  --mp-button-padding: var(--space-3);
+  --mp-button-font-size: 1em;
+  vertical-align: middle;
+  padding-block: 0;
+  border-radius: var(--radius-lg);
+  font-family: inherit;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+}
+.mp-button.turn__word > svg { width: 0.6em; height: 0.6em; }
+.turn__rest { position: relative; display: block; width: max-content; max-width: 100%; margin-block-start: var(--space-2); line-height: 1.4; }
+.turn__rest > [aria-hidden] { position: absolute; inset: 0; color: var(--color-human-text); pointer-events: none; }
+/* The copies are drawing, not text: nothing reads, selects or translates them twice. */
+.turn__rest > [aria-hidden]::before { content: attr(data-text); content: attr(data-text) / ""; }
+/* Low sun, long shadow. */
+.turn[data-does="shadow"] { padding-block-end: 3.2rem; }
+.turn[data-does="shadow"] .turn__rest > [aria-hidden] { transform-origin: 0 1.06em; transform: skewX(40deg) scaleY(-1.75); opacity: 0.34; }
+.turn[data-does="shadow"][data-turned] .turn__rest > [aria-hidden] { transform: skewX(6deg) scaleY(-0.3); }
+/* Several voices settle into one. */
+.turn[data-does="voices"] { padding-block-end: 2.4rem; }
+.turn[data-does="voices"] .turn__rest { margin-block-start: 1.6rem; }
+.turn[data-does="voices"] .turn__rest > [aria-hidden] { opacity: 0.42; }
+.turn[data-does="voices"] .turn__rest > [aria-hidden]:nth-child(2) { transform: translate(14px, -15px) rotate(-2deg); }
+.turn[data-does="voices"] .turn__rest > [aria-hidden]:nth-child(3) { transform: translate(-7px, 13px) rotate(1.5deg); }
+.turn[data-does="voices"] .turn__rest > [aria-hidden]:nth-child(4) { transform: translate(24px, 21px) rotate(-1deg); }
+.turn[data-does="voices"][data-turned] .turn__rest > [aria-hidden]:nth-child(n) { transform: none; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .turn__rest > [aria-hidden] { transition: transform 900ms var(--ease-out), opacity 900ms var(--ease-out); }
+}
+
+/* The puddle: what leaves the water is what shows on the ground. */
+.street { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-items: center; padding-block-end: var(--space-20); }
+.street > * { min-width: 0; }
+.street__status { min-height: 2lh; }
+.street__scene { position: relative; width: 100%; max-width: 30rem; margin-inline: auto; }
+.street__scene > svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.mp-button.street__step {
+  --mp-button-bg: transparent;
+  --mp-button-bg-hover: transparent;
+  --mp-button-glow: none;
+  --mp-button-padding: 0;
+  position: absolute;
+  left: 35%;
+  top: 72%;
+  width: 62%;
+  height: 35%;
+  min-height: var(--size-touch-target);
+  transform: translate(-50%, -50%);
+  transition: none;
+  border-radius: var(--radius-xl);
+}
+.mp-button.street__step:active { transform: translate(-50%, -50%) scale(0.97); }
+.street-line { fill: none; stroke: var(--color-text-primary); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.street-ground { fill: none; stroke: var(--color-text-secondary); stroke-width: 1.5; stroke-linecap: round; opacity: 0.6; }
+.street-light { fill: var(--color-human-text); stroke: var(--color-text-primary); stroke-width: 2; }
+.street-window { fill: var(--color-bg-tertiary); stroke: var(--color-text-primary); stroke-width: 2; }
+.street-foot { fill: var(--color-human-text); }
+.street-pool { fill: var(--color-action-primary); }
+.street-glint { fill: none; stroke: var(--color-text-on-accent); stroke-width: 2; stroke-linecap: round; opacity: 0.55; }
+.street-rain { fill: none; stroke: var(--color-human-text); stroke-width: 2; stroke-linecap: round; }
+
+@media (forced-colors: active) {
+  .root-question[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  .root-version[aria-current] { border-color: Highlight; }
+}
+@media (width >= 48rem) {
+  .one-root { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); }
+  .one-root > :first-child { grid-column: 1 / -1; }
+  .street { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); grid-template-rows: 1fr auto auto 1fr; gap: var(--space-4) var(--space-8); }
+  .street > :first-child { grid-row: 2; }
+  .street > :last-child { grid-row: 3; }
+  .street__scene { grid-area: 1 / 2 / -1; }
+}
+@media (width >= 64rem) {
+  .one-root { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr) minmax(0, 19rem); }
+}

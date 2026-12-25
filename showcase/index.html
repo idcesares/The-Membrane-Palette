@@ -69,18 +69,19 @@
   <link rel="stylesheet" href="../tokens/base.css">
   <link rel="stylesheet" href="../components/membrane-components.css">
   <link rel="stylesheet" href="../examples/passage-preview.css">
-  <link rel="stylesheet" href="../examples/motion-study.css">
   <link rel="stylesheet" href="../examples/living.css">
   <script src="../components/membrane.js" defer></script>
   <script src="assets/theme-toggle.js" defer></script>
   <script src="../examples/visual-language.js" defer></script>
   <script type="module" src="assets/artwork-motion.mjs"></script>
   <script type="module" src="assets/living.mjs"></script>
+  <script type="module" src="assets/roots.mjs"></script>
   <script src="../examples/films.js" defer></script>
 
   <!-- Showcase-only layout. Everything a product would need lives in the
        component library; this stylesheet only arranges the reference page. -->
   <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="assets/roots.css">
 </head>
 <body>
   <!-- Explicit zero keeps the primary routes in document order on WebKit
@@ -120,7 +121,8 @@
           <div>
             <p class="label">Visual language</p>
             <a tabindex="0" class="mp-navbar__link" href="#living">Living Membrane</a>
-            <a tabindex="0" class="mp-navbar__link" href="#artwork">Artwork and motion</a>
+            <a tabindex="0" class="mp-navbar__link" href="#artwork">Artwork</a>
+            <a tabindex="0" class="mp-navbar__link" href="#one-root">One button, many answers</a>
             <a tabindex="0" class="mp-navbar__link" href="#films">Films</a>
             <a tabindex="0" class="mp-navbar__link" href="#palette">Palette</a>
             <a tabindex="0" class="mp-navbar__link" href="#type">Typography</a>
@@ -158,7 +160,7 @@
           <div class="mp-cluster">
             <a tabindex="0" class="mp-button" href="#drawings">Try the walk</a>
             <a tabindex="0" class="mp-link" href="../docs/README.md">Read the overview</a>
-            <a tabindex="0" class="mp-link" href="#artwork">Explore artwork and motion</a>
+            <a tabindex="0" class="mp-link" href="#artwork">Explore the artwork</a>
           </div>
         </div>
         <div class="opening__art trace-canvas">
@@ -255,6 +257,22 @@
       </div>
     </section>
 
+    <section class="mp-container street" id="puddle" aria-labelledby="puddle-title">
+      <div class="mp-stack" data-gap="4">
+        <h2 class="type-h2" id="puddle-title">Step in the puddle</h2>
+        <p class="mp-text type-body-lg" data-measure>The map may have left it out. The street still has it, and each step carries a little of the water away.</p>
+        <noscript><p class="mp-text type-small" data-tone="muted">The street needs JavaScript to answer your steps.</p></noscript>
+      </div>
+      <div class="street__scene">
+        <svg data-part="scene" viewBox="0 0 320 260" aria-hidden="true"><path class="street-ground" d="M15 116.2L25 116.3L35 116.1L45 115.5L55 114.8L65 113.9L75 113.2L85 112.8L95 112.8L105 113.2L115 114L125 114.9L135 115.7L145 116.4L155 116.7L165 116.7L175 116.6L185 116.4L195 116.4L205 116.7L215 117.2L225 117.9L235 118.6L245 119L255 119.1L265 118.8L275 118L285 117.1L295 116.1L305 115.2M8 137.9L18 138.9L28 139.8L38 140.3L48 140.4L58 140.2L68 139.8L78 139.3L88 139.1L98 139.1L108 139.4L118 139.7L128 140L138 140L148 139.7L158 139L168 138L178 136.9L188 136L198 135.4L208 135.1L218 135.3L228 135.8L238 136.4L248 136.9L258 137.1L268 137.2L278 137L288 136.7M29 166.3L39 165.8L49 165.3L59 165L69 164.9L79 165.1L89 165.4L99 165.6L109 165.5L119 165.1L129 164.3L139 163.4L149 162.3L159 161.5L169 161L179 160.9L189 161.3L199 161.9L209 162.5L219 163.1L229 163.4L239 163.5L249 163.4L259 163.2L269 163.1L279 163.4L289 163.9L299 164.7M9 191.8L19 192.7L29 193.7L39 194.8L49 195.6L59 196L69 196.1L79 195.9L89 195.5L99 195.2L109 195.1L119 195.2L129 195.5L139 195.9L149 196.2L159 196.2L169 195.9L179 195.1L189 194.1L199 193L209 192.1L219 191.5L229 191.3L239 191.5L249 192L259 192.5L269 192.9L279 193L289 192.9L299 192.7M17 228.7L27 228.5L37 228.6L47 228.8L57 228.9L67 228.8L77 228.5L87 227.8L97 226.9L107 226L117 225.2L127 224.8L137 224.8L147 225.2L157 226L167 226.8L177 227.5L187 227.9L197 228.1L207 228L217 227.9L227 227.8L237 228L247 228.4L257 229.1L267 230L277 230.7L287 231.2L297 231.3"/><g transform="translate(0 0)"><path class="street-line" d="M42 98V26C42 16 62 14 64 26M34 98H50"/><circle class="street-light" cx="64" cy="34" r="7"/></g><g transform="translate(0 0)"><path class="street-line" d="M220 98V48L258 20 296 48V98M208 98H308M262 98V62H282V98"/><path class="street-window" d="M231 58h18v18h-18Z"/></g><path class="street-pool" d="M211 187C211 191.5 210 196.8 208.2 200.6C206.5 204.4 203.7 207 200.5 209.7C197.3 212.4 193.3 214.6 189.1 216.6C184.8 218.6 180.1 220.3 175 221.8C170 223.2 164.6 224.5 158.7 225.5C152.7 226.6 147.1 227.4 139.3 228C131.5 228.6 121.1 228.9 112 229C102.9 229 92.3 228.8 84.5 228.2C76.7 227.7 70.9 226.8 65.1 225.7C59.3 224.5 54.3 223 49.7 221.3C45.1 219.7 41.2 217.7 37.7 215.5C34.1 213.4 31.1 211 28.5 208.4C25.9 205.8 23.7 203.3 21.9 199.7C20.1 196.1 18.7 191.3 17.9 187C17.1 182.7 16.8 177.5 17.3 173.6C17.9 169.8 19.1 166.7 21.3 163.8C23.5 160.8 26.6 158 30.6 155.7C34.5 153.5 39.5 151.5 44.9 150C50.4 148.5 56.7 147.5 63.3 146.8C69.9 146.1 76.5 145.9 84.6 145.9C92.7 145.9 103.1 146.2 112 146.7C120.9 147.1 130.4 147.7 137.8 148.4C145.1 149 150.3 149.8 156 150.7C161.8 151.6 167.2 152.5 172.4 153.7C177.6 155 182.7 156.3 187.2 158.1C191.8 159.9 196.2 162 199.6 164.5C203.1 167.1 206.1 169.7 208 173.5C209.9 177.2 210.9 182.5 211 187Z"/><path class="street-glint" d="M38 171L38 176L38 181L38 186L38 191L38 196L38 201q4 9 13 5"/></svg>
+        <button type="button" class="mp-button street__step" data-part="step" hidden>Step in<span class="mp-visually-hidden"> the puddle</span></button>
+      </div>
+      <div class="mp-stack" data-gap="3">
+        <p class="mp-text street__status" data-part="status" role="status"></p>
+        <div><button type="button" class="mp-button" data-variant="secondary" data-part="rain" hidden>Let it rain</button></div>
+      </div>
+    </section>
+
     <section class="band" id="living" aria-labelledby="living-heading">
       <div class="mp-container mp-stack" data-gap="6">
         <div class="section-heading">
@@ -318,6 +336,14 @@
           <p>The street went on inside the glass.</p>
         </div>
         <p class="mp-text" data-measure>In Portuguese, you’re already inside the glass when the street appears. In English, you follow the street in. Both leave you looking at the reflection.</p>
+        <div class="mp-stack" data-gap="4">
+          <h3 class="type-h2">Change one word</h3>
+          <p class="mp-text type-body-lg" data-measure>The rest of the sentence does what the word says.</p>
+          <div class="turns">
+            <p class="turn" data-does="shadow" data-word="rises" data-rest="the shadow shrinks." data-hint="change the word">When the sun <span class="turn__hold"><span class="turn__word">sets</span>,</span> <span class="turn__rest"><span>the shadow grows.</span><span aria-hidden="true" data-text="the shadow grows."></span></span></p>
+            <p class="turn" data-does="voices" data-word="listens" data-rest="one voice comes through." data-hint="change the word">When the room <span class="turn__hold"><span class="turn__word">talks</span>,</span> <span class="turn__rest"><span>the voices tangle.</span><span aria-hidden="true" data-text="the voices tangle."></span><span aria-hidden="true" data-text="the voices tangle."></span><span aria-hidden="true" data-text="the voices tangle."></span></span></p>
+          </div>
+        </div>
         <div class="mp-cluster">
           <a class="mp-link" href="../VOICE.md">Read the voice guide</a>
           <a class="mp-link" href="../BRAND-VOICE.md">Write for a public audience</a>
@@ -406,43 +432,6 @@
               <a class="mp-link" href="../brand/visuals/passage-website-left-light.svg" download>Download light SVG</a>
               <a class="mp-link" href="../brand/visuals/passage-website-left-dark.svg" download>Download dark SVG</a>
             </div>
-          </section>
-          <section class="showcase-visual-study" id="motion-study" aria-labelledby="motion-heading">
-            <div class="mp-stack" data-gap="4">
-              <h3 class="type-h2" id="motion-heading">One line, two readings</h3>
-              <p class="mp-text" data-measure>Follow the same four points as a drawn gesture or a stepped route. Watch what changes between the points.</p>
-            </div>
-            <fieldset class="composition-motion-study">
-              <legend class="type-label">Line treatment</legend>
-              <div class="mp-cluster">
-                <label class="mp-choice"><input class="mp-radio" type="radio" name="line-treatment" value="gesture" checked> Gesture</label>
-                <label class="mp-choice"><input class="mp-radio" type="radio" name="line-treatment" value="route"> Route</label>
-              </div>
-              <svg class="composition-study-art" viewBox="0 0 640 216" role="img" aria-labelledby="line-title line-description">
-                <title id="line-title">Four points across a drawing</title>
-                <desc id="line-description">The gesture curves freely through four fixed points. The route connects the same points with right-angle turns.</desc>
-                <g class="composition-study-guides" fill="none" stroke-dasharray="2 7">
-                  <path d="M48 30v156m184-156v156m160-156v156m200-156v156"/>
-                </g>
-                <g fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-                  <path class="composition-gesture-path" d="M48 134C112 172 142 24 232 68S316 195 392 136S528 28 592 80"/>
-                  <path class="composition-route-path" d="M48 134H140V68H232H312V136H392H492V80H592"/>
-                </g>
-                <g class="composition-study-points" stroke-width="3">
-                  <circle cx="48" cy="134" r="6"/><circle cx="232" cy="68" r="6"/>
-                  <circle cx="392" cy="136" r="6"/><circle cx="592" cy="80" r="6"/>
-                </g>
-              </svg>
-            </fieldset>
-            <details class="composition-breath-preview">
-              <summary>Preview the breathing skeleton</summary>
-              <p class="type-small">A loading card holds its shape while its lines fade in and out. Close the preview to stop the animation.</p>
-              <div class="mp-card" aria-hidden="true">
-                <div class="mp-skeleton" data-variant="circle"></div>
-                <div class="mp-skeleton" data-variant="text"></div>
-                <div class="mp-skeleton" data-variant="text"></div>
-              </div>
-            </details>
           </section>
           <!-- /GENERATED:VISUAL-STUDIES -->
           <div class="mp-cluster">
@@ -949,11 +938,46 @@
             <p class="label">Components</p>
             <h2>Component gallery</h2>
           </div>
-          <p><a class="mp-link" href="#gallery">Find a component</a> or try the form below to see how several work together. Each <a class="mp-link" href="../reference/index.html">reference page</a> includes copyable HTML, options, states, tokens and verified contrast.</p>
+          <p><a class="mp-link" href="#gallery">Find a component</a> or see how far one of them can go. Each <a class="mp-link" href="../reference/index.html">reference page</a> includes copyable HTML, options, states, tokens and verified contrast.</p>
         </div>
 
+        <section class="one-root" id="one-root" aria-labelledby="one-root-title">
+          <div class="mp-stack" data-gap="3">
+            <h3 class="type-h2" id="one-root-title">What if a button remembered?</h3>
+            <p class="mp-text type-body-lg" data-measure>Press it and the day ends. Then change your mind about what a button is. Each answer grows another one from the same root.</p>
+            <noscript><p class="mp-text type-small" data-tone="muted">The button needs JavaScript to answer. This is its first moment.</p></noscript>
+          </div>
+          <div class="root-stage">
+            <svg data-part="scene" viewBox="0 0 360 420" aria-hidden="true"><g data-theme="light"><path class="root-sky" d="M0 0H360V420H0Z"/><circle class="root-sun" cx="272" cy="84" r="24" opacity="1"/><path class="root-moon" d="M.3-.95A1 1 0 1 0 .95.3 .78.78 0 0 1 .3-.95Z" transform="translate(88 340) scale(22)" opacity="1"/><path class="root-ground" d="M0 300H360V420H0Z"/><path class="root-line" d="M0 300C60 298 120 302 180 300S300 298 360 300"/><path class="root-line root-house" d="M312 300V272L331 256 350 272V300"/><path class="root-window" d="M325 276h12v12h-12Z" opacity="0"/><path class="root-line" d="M325 276h12v12h-12Z"/><path class="root-paper" d="M299 312C299.1 314.6 298.5 317.5 297.6 319.7C296.7 321.9 295.3 323.4 293.5 325.1C291.7 326.8 289.5 328.2 287.1 329.6C284.6 331 281.8 332.2 278.8 333.4C275.9 334.5 272.6 335.5 269.2 336.5C265.8 337.4 262.2 338.3 258.4 339.1C254.6 339.8 250.7 340.5 246.6 341.2C242.5 341.8 238.2 342.4 233.7 342.9C229.1 343.4 224.5 343.9 219.3 344.2C214.2 344.6 209.4 344.9 202.8 345.1C196.3 345.4 187.6 345.5 180 345.5C172.4 345.6 163.6 345.5 157 345.4C150.4 345.2 145.5 344.9 140.3 344.6C135.1 344.2 130.4 343.7 125.9 343.2C121.4 342.6 117.3 341.9 113.4 341.2C109.6 340.4 106 339.6 102.8 338.7C99.5 337.7 96.5 336.7 93.7 335.7C90.9 334.6 88.4 333.5 86.1 332.3C83.8 331.1 81.7 329.8 79.7 328.5C77.8 327.1 76.1 325.7 74.5 324.2C72.9 322.6 71.5 321.2 70.4 319.1C69.2 317.1 68.2 314.4 67.6 312C66.9 309.6 66.4 306.8 66.4 304.6C66.3 302.4 66.5 300.7 67.2 299C67.8 297.2 68.9 295.5 70.4 294C71.9 292.4 73.8 290.9 76.2 289.6C78.6 288.2 81.4 287 84.7 285.9C88 284.7 91.7 283.8 95.8 282.9C99.8 282.1 104.3 281.4 109 280.9C113.7 280.3 118.7 279.9 123.8 279.7C129 279.4 134.4 279.2 140 279.2C145.6 279.2 150.9 279.2 157.5 279.4C164.2 279.5 172.7 279.7 180 280C187.3 280.2 195.3 280.5 201.5 280.8C207.6 281.1 211.9 281.5 216.8 281.9C221.6 282.2 225.9 282.6 230.3 283C234.7 283.5 238.8 283.9 243 284.4C247.1 284.9 251.2 285.4 255.1 286.1C259.1 286.7 263 287.4 266.7 288.2C270.4 289 274 289.9 277.2 291C280.5 292 283.6 293.2 286.3 294.5C288.9 295.9 291.3 297.3 293.2 298.9C295.1 300.6 296.6 302.2 297.6 304.3C298.5 306.5 299 309.4 299 312Z"/><path class="root-body" d="M299 312C299.1 314.6 298.5 317.5 297.6 319.7C296.7 321.9 295.3 323.4 293.5 325.1C291.7 326.8 289.5 328.2 287.1 329.6C284.6 331 281.8 332.2 278.8 333.4C275.9 334.5 272.6 335.5 269.2 336.5C265.8 337.4 262.2 338.3 258.4 339.1C254.6 339.8 250.7 340.5 246.6 341.2C242.5 341.8 238.2 342.4 233.7 342.9C229.1 343.4 224.5 343.9 219.3 344.2C214.2 344.6 209.4 344.9 202.8 345.1C196.3 345.4 187.6 345.5 180 345.5C172.4 345.6 163.6 345.5 157 345.4C150.4 345.2 145.5 344.9 140.3 344.6C135.1 344.2 130.4 343.7 125.9 343.2C121.4 342.6 117.3 341.9 113.4 341.2C109.6 340.4 106 339.6 102.8 338.7C99.5 337.7 96.5 336.7 93.7 335.7C90.9 334.6 88.4 333.5 86.1 332.3C83.8 331.1 81.7 329.8 79.7 328.5C77.8 327.1 76.1 325.7 74.5 324.2C72.9 322.6 71.5 321.2 70.4 319.1C69.2 317.1 68.2 314.4 67.6 312C66.9 309.6 66.4 306.8 66.4 304.6C66.3 302.4 66.5 300.7 67.2 299C67.8 297.2 68.9 295.5 70.4 294C71.9 292.4 73.8 290.9 76.2 289.6C78.6 288.2 81.4 287 84.7 285.9C88 284.7 91.7 283.8 95.8 282.9C99.8 282.1 104.3 281.4 109 280.9C113.7 280.3 118.7 279.9 123.8 279.7C129 279.4 134.4 279.2 140 279.2C145.6 279.2 150.9 279.2 157.5 279.4C164.2 279.5 172.7 279.7 180 280C187.3 280.2 195.3 280.5 201.5 280.8C207.6 281.1 211.9 281.5 216.8 281.9C221.6 282.2 225.9 282.6 230.3 283C234.7 283.5 238.8 283.9 243 284.4C247.1 284.9 251.2 285.4 255.1 286.1C259.1 286.7 263 287.4 266.7 288.2C270.4 289 274 289.9 277.2 291C280.5 292 283.6 293.2 286.3 294.5C288.9 295.9 291.3 297.3 293.2 298.9C295.1 300.6 296.6 302.2 297.6 304.3C298.5 306.5 299 309.4 299 312Z" opacity="1"/><path class="root-ink-on-line" d="M222 329h28M228.5 335h15" opacity="0.6"/><text class="root-label root-ink-on" x="167" y="318" opacity="1">Bring night</text></g><g data-theme="dark" opacity="1" transform="translate(258 312) scale(1)"><circle class="root-sky" r="13"/><path class="root-moon" d="M.3-.95A1 1 0 1 0 .95.3 .78.78 0 0 1 .3-.95Z" transform="scale(6.5)"/></g></svg>
+            <button type="button" class="mp-button root-press" data-part="press" hidden><span class="mp-visually-hidden" data-part="name">Bring night</span></button>
+          </div>
+          <div class="mp-stack" data-gap="4" hidden>
+            <p class="type-h3" id="one-root-ask">What if this button…</p>
+            <div class="root-questions" data-part="questions" role="group" aria-labelledby="one-root-ask">
+              <button type="button" class="root-question">cast a shadow?</button>
+              <button type="button" class="root-question">were water?</button>
+              <button type="button" class="root-question">echoed?</button>
+              <button type="button" class="root-question">were a word?</button>
+              <button type="button" class="root-question">held what comes next?</button>
+              <button type="button" class="root-question">had the other side inside?</button>
+              <button type="button" class="root-question">remembered?</button>
+            </div>
+            <p class="mp-text type-body-lg root-status" data-part="status" role="status"></p>
+            <div class="mp-cluster">
+              <button type="button" class="mp-button" data-variant="secondary" data-part="surprise">Open one I didn’t expect</button>
+              <a class="mp-link" href="../components/button/README.md">Start from the Button component</a>
+            </div>
+          </div>
+          <div class="mp-stack" data-gap="3" hidden>
+            <p class="type-h3" id="one-root-tree">They all grow from the same root</p>
+            <p class="mp-text" data-part="count"></p>
+            <div class="root-scroll"><div class="root-tree" data-part="tree" role="group" aria-labelledby="one-root-tree"></div></div>
+            <p class="mp-text type-small" data-tone="muted">Choose one to continue from there. Keep the odd ones. The next idea may come from them.</p>
+          </div>
+        </section>
+
         <div class="specimen-grid">
-          <article class="specimen specimen--wide">
+          <article class="specimen specimen--full">
             <p class="label">Composed Specimen</p>
             <h2 id="specimen-title">One form, nine components, zero custom CSS.</h2>
             <p id="specimen-description">Try this sample sign-up with an email such as demo@example.test. The event is illustrative.</p>
@@ -993,39 +1017,6 @@
               <div role="status" id="specimen-status"></div>
             </form>
           </article>
-
-          <article class="specimen specimen--narrow">
-            <p class="label">Composed Specimen</p>
-            <h2>Progress, at a glance.</h2>
-            <div class="mp-stack" data-gap="5">
-              <div class="mp-stat">
-                <p class="mp-stat__label">Places marked in a sample walk</p>
-                <p class="mp-stat__value">12</p>
-                <p class="mp-stat__delta" data-trend="up" data-sentiment="positive">3 since the first draft</p>
-              </div>
-              <div class="mp-field">
-                <label class="mp-field__label" for="specimen-progress">Route drawn, 64%</label>
-                <progress class="mp-progress" id="specimen-progress" value="64" max="100" data-tone="human">64%</progress>
-              </div>
-              <div class="mp-alert" data-tone="human">
-                <div class="mp-alert__content">
-                  <p class="mp-alert__title">Bring one familiar route</p>
-                  <p>Start from a walk you could take with your eyes closed, not from the map.</p>
-                </div>
-              </div>
-              <div class="mp-cluster" data-justify="between">
-                <div class="mp-avatar-group" role="group" aria-label="Sample participants">
-                  <span class="mp-avatar" data-size="sm" role="img" aria-label="Sample host">SH</span>
-                  <span class="mp-avatar" data-size="sm" role="img" aria-label="Ana Lima">AL</span>
-                  <span class="mp-avatar" data-size="sm" data-tone="digital" role="img" aria-label="Map assistant (AI)">AI</span>
-                </div>
-                <div class="mp-cluster" data-gap="2">
-                  <span class="mp-tag" data-tone="human">Drawing</span>
-                  <span class="mp-tag" data-tone="passage">Drawing to map</span>
-                </div>
-              </div>
-            </div>
-          </article>
         </div>
 
 <!-- GENERATED:COMPONENT-GALLERY -->
@@ -1064,6 +1055,7 @@
       <li><a class="gallery-index__link" href="#component-badge">Badge</a></li>
       <li><a class="gallery-index__link" href="#component-avatar">Avatar</a></li>
       <li><a class="gallery-index__link" href="#component-quote">Quote</a></li>
+      <li><a class="gallery-index__link" href="#component-figure">Figure</a></li>
       <li><a class="gallery-index__link" href="#component-code">Code</a></li>
       <li><a class="gallery-index__link" href="#component-divider">Divider</a></li>
       <li><a class="gallery-index__link" href="#component-table">Table</a></li>
@@ -1748,8 +1740,8 @@
     </div>
     <a class="mp-link" data-variant="standalone" href="../reference/choice.html">Reference<span class="mp-visually-hidden"> for Choice</span></a>
   </header>
-  <p class="gallery-item__summary">Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description.</p>
-  <dl class="gallery-item__api"><div><dt>Classes</dt><dd><code>.mp-choice</code> <code>.mp-checkbox</code> <code>.mp-radio</code></dd></div></dl>
+  <p class="gallery-item__summary">Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description. Short radios can share one row as pills.</p>
+  <dl class="gallery-item__api"><div><dt>Classes</dt><dd><code>.mp-choice</code> <code>.mp-checkbox</code> <code>.mp-radio</code> <code>.mp-choice-group</code></dd></div></dl>
 <div class="gallery-example">
   <p class="gallery-example__title">Checkboxes</p>
   <div class="gallery-example__stage">
@@ -1798,6 +1790,33 @@
   &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;choice-audience&quot; checked&gt; Readers&lt;/label&gt;
   &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;choice-audience&quot;&gt; Developers&lt;/label&gt;
   &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;choice-audience&quot;&gt; Researchers&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+    </figure>
+  </details>
+</div>
+<div class="gallery-example">
+  <p class="gallery-example__title">Pills</p>
+  <div class="gallery-example__stage">
+<fieldset class="mp-fieldset">
+  <legend class="mp-fieldset__legend">Show the walk as</legend>
+  <div class="mp-choice-group">
+    <label class="mp-choice"><input class="mp-radio" type="radio" name="choice-walk" checked> A drawing</label>
+    <label class="mp-choice"><input class="mp-radio" type="radio" name="choice-walk"> A map</label>
+    <label class="mp-choice"><input class="mp-radio" type="radio" name="choice-walk"> Both</label>
+  </div>
+</fieldset>
+  </div>
+  <details class="gallery-example__code">
+    <summary>View HTML</summary>
+    <figure class="mp-code-block" data-theme="dark">
+      <figcaption class="mp-code-block__header"><span>Choice · Pills</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
+      <pre tabindex="0"><code>&lt;fieldset class=&quot;mp-fieldset&quot;&gt;
+  &lt;legend class=&quot;mp-fieldset__legend&quot;&gt;Show the walk as&lt;/legend&gt;
+  &lt;div class=&quot;mp-choice-group&quot;&gt;
+    &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;choice-walk&quot; checked&gt; A drawing&lt;/label&gt;
+    &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;choice-walk&quot;&gt; A map&lt;/label&gt;
+    &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;choice-walk&quot;&gt; Both&lt;/label&gt;
+  &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
     </figure>
   </details>
@@ -2238,6 +2257,172 @@
       <figcaption class="mp-code-block__header"><span>Quote · Pull quote</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
       <pre tabindex="0"><code>&lt;figure class=&quot;mp-quote&quot; data-variant=&quot;pull&quot;&gt;
   &lt;blockquote class=&quot;mp-quote__text&quot;&gt;&lt;p&gt;Human intelligence, amplified with technological intentionality.&lt;/p&gt;&lt;/blockquote&gt;
+&lt;/figure&gt;</code></pre>
+    </figure>
+  </details>
+</div>
+</article>
+<article class="gallery-item" id="component-figure" aria-labelledby="component-figure-title">
+  <header class="gallery-item__header">
+    <div>
+      <p class="label">Content · beta</p>
+      <h3 class="gallery-item__title" id="component-figure-title">Figure</h3>
+    </div>
+    <a class="mp-link" data-variant="standalone" href="../reference/figure.html">Reference<span class="mp-visually-hidden"> for Figure</span></a>
+  </header>
+  <p class="gallery-item__summary">A drawing with its caption, and room for one question that changes the drawing and the sentence under it. Works without JavaScript.</p>
+  <dl class="gallery-item__api"><div><dt>Classes</dt><dd><code>.mp-figure</code></dd></div><div><dt><code>data-view</code></dt><dd>1 · 2 · 3 · 4 · 5</dd></div><div><dt><code>data-layout</code></dt><dd>side</dd></div></dl>
+<div class="gallery-example">
+  <p class="gallery-example__title">One arc, three readings</p>
+  <div class="gallery-example__stage">
+<figure class="mp-figure">
+  <fieldset class="mp-fieldset">
+    <legend class="mp-fieldset__legend">What comes with the arc</legend>
+    <div class="mp-choice-group">
+      <label class="mp-choice"><input class="mp-radio" type="radio" name="figure-arc"> Nothing</label>
+      <label class="mp-choice"><input class="mp-radio" type="radio" name="figure-arc" checked> Waves</label>
+      <label class="mp-choice"><input class="mp-radio" type="radio" name="figure-arc"> Rain</label>
+    </div>
+  </fieldset>
+  <div class="mp-figure__art">
+    <svg viewBox="0 0 320 170" fill="none" stroke-width="5" stroke-linecap="round" aria-hidden="true">
+      <g data-view="2">
+        <path fill="var(--color-human-text)" d="M110 100a50 50 0 0 1 100 0Z"/>
+        <path stroke="var(--color-digital-text)" d="M78 108q14-11 28 0t28 0 28 0 28 0 28 0 28 0M78 124q14-11 28 0t28 0 28 0 28 0 28 0 28 0M78 140q14-11 28 0t28 0 28 0 28 0 28 0 28 0"/>
+      </g>
+      <g data-view="3">
+        <path stroke="var(--color-text-primary)" d="M160 52v84a13 13 0 0 1-26 0"/>
+        <path stroke="var(--color-digital-text)" d="M58 22l-8 19M98 14l-8 19M226 14l-8 19M268 24l-8 19M70 78l-8 19M256 82l-8 19M88 126l-8 19M244 130l-8 19"/>
+      </g>
+      <path stroke="var(--color-human-text)" d="M110 100a50 50 0 0 1 100 0"/>
+    </svg>
+  </div>
+  <div class="mp-figure__reading" aria-live="polite">
+    <p data-view="1">An arc on its own is still open.</p>
+    <p data-view="2">With waves below, the arc is a sun going down.</p>
+    <p data-view="3">With rain around it, the same arc is an umbrella.</p>
+  </div>
+  <figcaption class="mp-figure__caption">The arc never changes. Only its company does.</figcaption>
+</figure>
+  </div>
+  <details class="gallery-example__code">
+    <summary>View HTML</summary>
+    <figure class="mp-code-block" data-theme="dark">
+      <figcaption class="mp-code-block__header"><span>Figure · One arc, three readings</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
+      <pre tabindex="0"><code>&lt;figure class=&quot;mp-figure&quot;&gt;
+  &lt;fieldset class=&quot;mp-fieldset&quot;&gt;
+    &lt;legend class=&quot;mp-fieldset__legend&quot;&gt;What comes with the arc&lt;/legend&gt;
+    &lt;div class=&quot;mp-choice-group&quot;&gt;
+      &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;figure-arc&quot;&gt; Nothing&lt;/label&gt;
+      &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;figure-arc&quot; checked&gt; Waves&lt;/label&gt;
+      &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;figure-arc&quot;&gt; Rain&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/fieldset&gt;
+  &lt;div class=&quot;mp-figure__art&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 320 170&quot; fill=&quot;none&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;g data-view=&quot;2&quot;&gt;
+        &lt;path fill=&quot;var(--color-human-text)&quot; d=&quot;M110 100a50 50 0 0 1 100 0Z&quot;/&gt;
+        &lt;path stroke=&quot;var(--color-digital-text)&quot; d=&quot;M78 108q14-11 28 0t28 0 28 0 28 0 28 0 28 0M78 124q14-11 28 0t28 0 28 0 28 0 28 0 28 0M78 140q14-11 28 0t28 0 28 0 28 0 28 0 28 0&quot;/&gt;
+      &lt;/g&gt;
+      &lt;g data-view=&quot;3&quot;&gt;
+        &lt;path stroke=&quot;var(--color-text-primary)&quot; d=&quot;M160 52v84a13 13 0 0 1-26 0&quot;/&gt;
+        &lt;path stroke=&quot;var(--color-digital-text)&quot; d=&quot;M58 22l-8 19M98 14l-8 19M226 14l-8 19M268 24l-8 19M70 78l-8 19M256 82l-8 19M88 126l-8 19M244 130l-8 19&quot;/&gt;
+      &lt;/g&gt;
+      &lt;path stroke=&quot;var(--color-human-text)&quot; d=&quot;M110 100a50 50 0 0 1 100 0&quot;/&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;mp-figure__reading&quot; aria-live=&quot;polite&quot;&gt;
+    &lt;p data-view=&quot;1&quot;&gt;An arc on its own is still open.&lt;/p&gt;
+    &lt;p data-view=&quot;2&quot;&gt;With waves below, the arc is a sun going down.&lt;/p&gt;
+    &lt;p data-view=&quot;3&quot;&gt;With rain around it, the same arc is an umbrella.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;figcaption class=&quot;mp-figure__caption&quot;&gt;The arc never changes. Only its company does.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+    </figure>
+  </details>
+</div>
+<div class="gallery-example">
+  <p class="gallery-example__title">Words beside the drawing</p>
+  <div class="gallery-example__stage">
+<figure class="mp-figure" data-layout="side">
+  <fieldset class="mp-fieldset">
+    <legend class="mp-fieldset__legend">Turn right after each line</legend>
+    <div class="mp-choice-group">
+      <label class="mp-choice"><input class="mp-radio" type="radio" name="figure-turn" checked> 72°</label>
+      <label class="mp-choice"><input class="mp-radio" type="radio" name="figure-turn"> 144°</label>
+    </div>
+  </fieldset>
+  <div class="mp-figure__art">
+    <svg viewBox="0 0 320 190" fill="none" stroke="var(--color-text-primary)" stroke-width="4" stroke-linejoin="round" aria-hidden="true">
+      <path data-view="1" d="M116 24L204 24L231.2 107.7L160 159.4L88.8 107.7Z"/>
+      <path data-view="2" d="M90 84L230 84L116.7 166.3L160 33.1L203.3 166.3Z"/>
+      <circle data-view="1" cx="116" cy="24" r="7" fill="var(--color-human-text)" stroke="none"/>
+      <circle data-view="2" cx="90" cy="84" r="7" fill="var(--color-human-text)" stroke="none"/>
+    </svg>
+  </div>
+  <div class="mp-figure__reading" aria-live="polite">
+    <p data-view="1">A pentagon</p>
+    <p data-view="2">A five-pointed star</p>
+  </div>
+  <figcaption class="mp-figure__caption">Five straight lines, all the same length. The turn between them is the only thing that changes.</figcaption>
+</figure>
+  </div>
+  <details class="gallery-example__code">
+    <summary>View HTML</summary>
+    <figure class="mp-code-block" data-theme="dark">
+      <figcaption class="mp-code-block__header"><span>Figure · Words beside the drawing</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
+      <pre tabindex="0"><code>&lt;figure class=&quot;mp-figure&quot; data-layout=&quot;side&quot;&gt;
+  &lt;fieldset class=&quot;mp-fieldset&quot;&gt;
+    &lt;legend class=&quot;mp-fieldset__legend&quot;&gt;Turn right after each line&lt;/legend&gt;
+    &lt;div class=&quot;mp-choice-group&quot;&gt;
+      &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;figure-turn&quot; checked&gt; 72°&lt;/label&gt;
+      &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;figure-turn&quot;&gt; 144°&lt;/label&gt;
+    &lt;/div&gt;
+  &lt;/fieldset&gt;
+  &lt;div class=&quot;mp-figure__art&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 320 190&quot; fill=&quot;none&quot; stroke=&quot;var(--color-text-primary)&quot; stroke-width=&quot;4&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;path data-view=&quot;1&quot; d=&quot;M116 24L204 24L231.2 107.7L160 159.4L88.8 107.7Z&quot;/&gt;
+      &lt;path data-view=&quot;2&quot; d=&quot;M90 84L230 84L116.7 166.3L160 33.1L203.3 166.3Z&quot;/&gt;
+      &lt;circle data-view=&quot;1&quot; cx=&quot;116&quot; cy=&quot;24&quot; r=&quot;7&quot; fill=&quot;var(--color-human-text)&quot; stroke=&quot;none&quot;/&gt;
+      &lt;circle data-view=&quot;2&quot; cx=&quot;90&quot; cy=&quot;84&quot; r=&quot;7&quot; fill=&quot;var(--color-human-text)&quot; stroke=&quot;none&quot;/&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;mp-figure__reading&quot; aria-live=&quot;polite&quot;&gt;
+    &lt;p data-view=&quot;1&quot;&gt;A pentagon&lt;/p&gt;
+    &lt;p data-view=&quot;2&quot;&gt;A five-pointed star&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;figcaption class=&quot;mp-figure__caption&quot;&gt;Five straight lines, all the same length. The turn between them is the only thing that changes.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+    </figure>
+  </details>
+</div>
+<div class="gallery-example">
+  <p class="gallery-example__title">A caption and nothing to choose</p>
+  <div class="gallery-example__stage">
+<figure class="mp-figure">
+  <div class="mp-figure__art">
+    <svg viewBox="0 0 320 110" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A loose line turns into a line with square corners halfway across.">
+      <path stroke="var(--color-human-text)" d="M16 74c22-44 44-50 54-22s-22 40-24 10S96 22 160 56"/>
+      <path stroke="var(--color-digital-text)" d="M160 56h44V26h52v58h48"/>
+      <circle cx="160" cy="56" r="6" fill="var(--color-bg-primary)" stroke="var(--color-text-primary)"/>
+    </svg>
+  </div>
+  <figcaption class="mp-figure__caption">The path a hand remembers, and the same path on a map.</figcaption>
+</figure>
+  </div>
+  <details class="gallery-example__code">
+    <summary>View HTML</summary>
+    <figure class="mp-code-block" data-theme="dark">
+      <figcaption class="mp-code-block__header"><span>Figure · A caption and nothing to choose</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
+      <pre tabindex="0"><code>&lt;figure class=&quot;mp-figure&quot;&gt;
+  &lt;div class=&quot;mp-figure__art&quot;&gt;
+    &lt;svg viewBox=&quot;0 0 320 110&quot; fill=&quot;none&quot; stroke-width=&quot;4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; role=&quot;img&quot; aria-label=&quot;A loose line turns into a line with square corners halfway across.&quot;&gt;
+      &lt;path stroke=&quot;var(--color-human-text)&quot; d=&quot;M16 74c22-44 44-50 54-22s-22 40-24 10S96 22 160 56&quot;/&gt;
+      &lt;path stroke=&quot;var(--color-digital-text)&quot; d=&quot;M160 56h44V26h52v58h48&quot;/&gt;
+      &lt;circle cx=&quot;160&quot; cy=&quot;56&quot; r=&quot;6&quot; fill=&quot;var(--color-bg-primary)&quot; stroke=&quot;var(--color-text-primary)&quot;/&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;figcaption class=&quot;mp-figure__caption&quot;&gt;The path a hand remembers, and the same path on a map.&lt;/figcaption&gt;
 &lt;/figure&gt;</code></pre>
     </figure>
   </details>
@@ -6452,6 +6637,46 @@
                   <td><span class="mp-badge" data-tone="success">Pass</span></td>
                 </tr>
                 <tr>
+                  <th scope="row"><a class="mp-link" href="../reference/choice.html#contrast">Choice</a></th>
+                  <td>pill label</td>
+                  <td><code>--mp-choice-group-fg</code></td>
+                  <td><code>--mp-choice-group-track</code></td>
+                  <td data-align="end">5.32:1</td>
+                  <td data-align="end">5.01:1</td>
+                  <td data-align="end">4.5:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><a class="mp-link" href="../reference/choice.html#contrast">Choice</a></th>
+                  <td>pill label, hover</td>
+                  <td><code>--mp-choice-group-fg-hover</code></td>
+                  <td><code>--mp-choice-group-track</code></td>
+                  <td data-align="end">11.01:1</td>
+                  <td data-align="end">11.36:1</td>
+                  <td data-align="end">4.5:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><a class="mp-link" href="../reference/choice.html#contrast">Choice</a></th>
+                  <td>chosen pill label</td>
+                  <td><code>--mp-choice-group-fg-selected</code></td>
+                  <td><code>--mp-choice-group-bg-selected</code></td>
+                  <td data-align="end">5.51:1</td>
+                  <td data-align="end">6.45:1</td>
+                  <td data-align="end">4.5:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><a class="mp-link" href="../reference/choice.html#contrast">Choice</a></th>
+                  <td>chosen pill on its track</td>
+                  <td><code>--mp-choice-group-bg-selected</code></td>
+                  <td><code>--mp-choice-group-track</code></td>
+                  <td data-align="end">4.04:1</td>
+                  <td data-align="end">5.06:1</td>
+                  <td data-align="end">3.0:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
                   <th scope="row"><a class="mp-link" href="../reference/card.html#contrast">Card</a></th>
                   <td>card body</td>
                   <td><code>--color-text-primary</code></td>
@@ -6488,6 +6713,26 @@
                   <td><code>--mp-badge-bg</code></td>
                   <td data-align="end">4.65:1</td>
                   <td data-align="end">4.95:1</td>
+                  <td data-align="end">4.5:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><a class="mp-link" href="../reference/figure.html#contrast">Figure</a></th>
+                  <td>reading</td>
+                  <td><code>--color-text-primary</code></td>
+                  <td><code>--mp-figure-bg</code></td>
+                  <td data-align="end">13.93:1</td>
+                  <td data-align="end">14.48:1</td>
+                  <td data-align="end">7.0:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><a class="mp-link" href="../reference/figure.html#contrast">Figure</a></th>
+                  <td>caption</td>
+                  <td><code>--color-text-secondary</code></td>
+                  <td><code>--mp-figure-bg</code></td>
+                  <td data-align="end">6.73:1</td>
+                  <td data-align="end">6.39:1</td>
                   <td data-align="end">4.5:1</td>
                   <td><span class="mp-badge" data-tone="success">Pass</span></td>
                 </tr>

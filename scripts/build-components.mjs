@@ -45,7 +45,7 @@ const ORDER = [
   "layout", "text", "prose",
   "button", "link",
   "field", "input", "combobox", "choice", "switch",
-  "card", "tag", "badge", "avatar", "quote", "code", "divider", "table", "stat", "chart",
+  "card", "tag", "badge", "avatar", "quote", "figure", "code", "divider", "table", "stat", "chart",
   "icon",
   "alert", "progress", "skeleton", "empty-state", "toast", "tooltip", "dialog",
   "navbar", "breadcrumb", "tabs", "accordion", "pagination", "steps", "menu",
@@ -292,6 +292,10 @@ const COMPONENT_GATE = {
   toast: [
     ["--mp-toast-title", ELEVATED, 4.5, "toast title", [ELEVATED]],
   ],
+  figure: [
+    ["--color-text-primary", "--mp-figure-bg", 7.0, "reading"],
+    ["--color-text-secondary", "--mp-figure-bg", 4.5, "caption"],
+  ],
   progress: [["--mp-progress-value", "--mp-progress-track", 3.0, "progress value vs track"]],
   steps: [["--mp-steps-ring", PAGE, 3.0, "step marker ring", [PAGE]]],
   choice: [
@@ -300,6 +304,10 @@ const COMPONENT_GATE = {
     ["--mp-choice-checked", PAGE, 3.0, "checked fill on page", [PAGE]],
     ["--mp-choice-checked", CARD, 3.0, "checked fill on a card", [CARD]],
     ["--mp-choice-mark", "--mp-choice-checked", 3.0, "check / dot mark"],
+    ["--mp-choice-group-fg", "--mp-choice-group-track", 4.5, "pill label"],
+    ["--mp-choice-group-fg-hover", "--mp-choice-group-track", 4.5, "pill label, hover"],
+    ["--mp-choice-group-fg-selected", "--mp-choice-group-bg-selected", 4.5, "chosen pill label"],
+    ["--mp-choice-group-bg-selected", "--mp-choice-group-track", 3.0, "chosen pill on its track"],
   ],
   tabs: [
     ["--mp-tabs-fg", PAGE, 4.5, "tab label", [PAGE, CARD]],
@@ -896,7 +904,7 @@ function renderComponentContrast() {
 
 // Reuse the authored studies in the showcase so both entry points stay in sync.
 const visualSpecimen = (await readFile(rel("examples", "visual-language.html"), "utf8")).replace(/\r\n/g, "\n");
-const visualStudies = ["PASSAGE", "MOTION"].map((name) => {
+const visualStudies = ["PASSAGE"].map((name) => {
   const start = `<!-- SHOWCASE:${name} -->`;
   const end = `<!-- /SHOWCASE:${name} -->`;
   const section = visualSpecimen.split(start)[1]?.split(end);

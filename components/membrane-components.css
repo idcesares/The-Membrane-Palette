@@ -6,7 +6,7 @@
    Sources:         components/<name>/<name>.css
    Regenerate with: npm run build:components
 
-   35 components, all in @layer components: any unlayered
+   36 components, all in @layer components: any unlayered
    CSS you write wins without !important. Requires the tokens
    (tokens/design-tokens.css) to be loaded first.
    ============================================================ */
@@ -1020,6 +1020,71 @@
     cursor: not-allowed;
   }
 
+  /* Pills: the same radios in one row, for a choice that changes what is
+     already on screen. The radio fills its pill, so the checked fill and the
+     focus ring are the control's own and the label stays the click target. */
+  .mp-choice-group {
+    --mp-choice-group-track: var(--color-bg-tertiary);
+    --mp-choice-group-fg: var(--color-text-secondary);
+    --mp-choice-group-fg-hover: var(--color-text-primary);
+    --mp-choice-group-bg-selected: var(--color-action-secondary);
+    --mp-choice-group-fg-selected: var(--color-text-on-accent);
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    box-sizing: border-box;
+    width: fit-content;
+    max-width: 100%;
+    padding: var(--space-1);
+    /* Half a row high: a pill on one row, and still soft corners on two. */
+    border-radius: calc(var(--size-touch-target) / 2);
+    background-color: var(--mp-choice-group-track);
+  }
+
+  .mp-choice-group .mp-choice {
+    position: relative;
+    isolation: isolate;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--size-control-sm);
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-full);
+    color: var(--mp-choice-group-fg);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-label);
+    transition: color var(--transition-fast);
+  }
+
+  .mp-choice-group .mp-choice:has(:checked) {
+    color: var(--mp-choice-group-fg-selected);
+  }
+
+  .mp-choice-group .mp-radio {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  .mp-choice-group .mp-radio::before { display: none; }
+  .mp-choice-group .mp-radio:checked { background-color: var(--mp-choice-group-bg-selected); }
+  .mp-choice-group .mp-radio[aria-invalid="true"] { border-color: var(--color-error); }
+
+  @media (hover: hover) {
+    .mp-choice-group .mp-choice:hover:not(:has(:checked, :disabled)) { color: var(--mp-choice-group-fg-hover); }
+    .mp-choice-group .mp-radio:hover:not(:disabled, :checked) { border-color: transparent; }
+  }
+
+  @media (pointer: coarse) {
+    .mp-choice-group .mp-choice { min-height: var(--size-touch-target); }
+  }
+
   /* Custom-drawn checks vanish when the OS forces colors; hand the control
      back to the platform there. */
   @media (forced-colors: active) {
@@ -1032,6 +1097,12 @@
     .mp-radio::before {
       display: none;
     }
+
+    /* A native dot stretched over a pill would hide the label. */
+    .mp-choice-group { border: var(--border-width-thin) solid CanvasText; }
+    .mp-choice-group .mp-radio { appearance: none; }
+    .mp-choice-group .mp-choice:has(:checked) { color: HighlightText; }
+    .mp-choice-group .mp-radio:checked { forced-color-adjust: none; background-color: Highlight; }
   }
 
   /* ---- Switch (switch) -------------------------------------- */
@@ -1550,6 +1621,93 @@
     font-weight: var(--weight-semibold);
     line-height: var(--leading-heading);
     letter-spacing: var(--tracking-heading);
+  }
+
+  /* ---- Figure (figure) -------------------------------------- */
+
+  /* Figure — a drawing with its caption, and room for one question that
+     changes it. The first radio shows every data-view="1", the second every
+     data-view="2", up to five. Anything without data-view always stays. */
+
+  .mp-figure {
+    --mp-figure-bg: var(--color-bg-primary);
+    --mp-figure-border: var(--color-border-default);
+    --mp-figure-padding: var(--space-5);
+    --mp-figure-art-height: 22rem;
+
+    box-sizing: border-box;
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+    min-width: 0;
+    margin: 0;
+    padding: var(--mp-figure-padding);
+    border: var(--border-width-thin) solid var(--mp-figure-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--mp-figure-bg);
+    color: var(--color-text-primary);
+  }
+
+  .mp-figure__art {
+    min-width: 0;
+  }
+
+  .mp-figure__art > :where(svg, img, picture, video) {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* The question, the drawing and the sentence fit one screen together. */
+    max-height: var(--mp-figure-art-height);
+    object-fit: contain;
+  }
+
+  /* Every reading shares one cell, so the longest one sets the height and
+     choosing another never moves the page. */
+  .mp-figure__reading {
+    display: grid;
+    font-family: var(--font-serif);
+    font-size: var(--text-h3);
+    line-height: var(--leading-heading);
+    text-wrap: balance;
+  }
+
+  .mp-figure__reading > * {
+    grid-area: 1 / 1;
+    margin: 0;
+  }
+
+  .mp-figure__caption {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
+  }
+
+  .mp-figure:has(label:nth-of-type(1) > :checked) [data-view]:not([data-view="1"]),
+  .mp-figure:has(label:nth-of-type(2) > :checked) [data-view]:not([data-view="2"]),
+  .mp-figure:has(label:nth-of-type(3) > :checked) [data-view]:not([data-view="3"]),
+  .mp-figure:has(label:nth-of-type(4) > :checked) [data-view]:not([data-view="4"]),
+  .mp-figure:has(label:nth-of-type(5) > :checked) [data-view]:not([data-view="5"]) {
+    visibility: hidden;
+  }
+
+  /* The words on one side and the drawing on the other, when there is room. */
+  @media (width >= 48rem) {
+    .mp-figure[data-layout="side"] {
+      --mp-figure-padding: var(--space-8);
+
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: var(--space-10);
+    }
+
+    .mp-figure[data-layout="side"] > * { grid-column: 1; }
+    .mp-figure[data-layout="side"] > .mp-figure__art { grid-area: 1 / 2 / -1; align-self: center; }
+  }
+
+  @media print {
+    .mp-figure { break-inside: avoid; }
   }
 
   /* ---- Code (code) ------------------------------------------ */
