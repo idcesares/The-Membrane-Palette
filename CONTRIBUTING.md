@@ -68,6 +68,7 @@ Start with a real task and try the [existing components](DESIGN-SYSTEM.md#63-cat
 ```text
 Problem: Who needs to do what, and where do they get stuck?
 Existing alternatives: Which native elements, components or patterns were tried?
+Grew from: The component it started from and the question that opened it, if there was one.
 User evidence: Observations, research or issue links; write "unknown" if unavailable.
 Contexts: Devices/layouts, languages, input methods, themes and relevant constraints.
 Usability/accessibility evidence: What was checked, with which method and outcome?

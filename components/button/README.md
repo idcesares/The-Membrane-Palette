@@ -26,6 +26,26 @@ Buttons commit an action: submit, save, open, delete. They are pills — rounded
 - Navigation inside running text → use [Link](../link/README.md).
 - A filter that toggles on/off → a [Tag](../tag/README.md) with `aria-pressed`, or a [Switch](../switch/README.md).
 
+## When the choice is theirs
+
+Some questions ask what a person thinks. Is this drawing finished? Which of these two crops says more? Give each answer the same weight, usually two `secondary` buttons, and leave the terracotta out. A colored button would answer first.
+
+```html
+<fieldset class="mp-fieldset">
+  <legend class="mp-fieldset__legend">Which crop says more?</legend>
+  <div class="mp-cluster">
+    <button class="mp-button" type="button" data-variant="secondary">The wide street</button>
+    <button class="mp-button" type="button" data-variant="secondary">The open window</button>
+  </div>
+</fieldset>
+```
+
+## The root, and what grows from it
+
+A button is for acting. Someone can tell that it acts, use it and trust it, and they see one thing turn into another. The variants above are one answer to that, the one to reach for when someone knows what they came to do.
+
+Other answers start with a question. What if it were water? What if it held what comes next? What if it remembered? [Let a component grow](../../docs/composition/generative.md#let-a-component-grow) follows one button through seven of them.
+
 ## Examples
 
 ### Variants

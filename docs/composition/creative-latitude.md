@@ -19,6 +19,7 @@ These requirements come from the [visual specification](../../DESIGN-SYSTEM.md) 
 | Editorial | Calm reading path, generous space, one strong heading | Asymmetric columns, pull quotes, changes of scale and rhythm |
 | Expressive opening | A single memorable idea or relationship | Oversized type, overlap, meaningful illustration, a restrained system gradient |
 | Research or technical explanation | Question, relationship, method, qualification | Dense diagrams, code, tables and supporting annotations when they clarify the argument |
+| A single component | The library’s answer, and the [root](generative.md#let-a-component-grow) it grew from | A version made for this moment, when the action itself carries the idea |
 | Interactive tool | Understandable state, immediate feedback, a clear next step | Explorers, calculators and alternative representations using the same component and accessibility contracts |
 
 Choose the composition from the content. A sequence needs a path; a comparison needs shared alignment; a system needs named relationships. A diagram made for the question can carry more meaning than three equal cards. Hand-built diagrams are allowed: the icon rules govern interface glyphs, not original explanatory graphics.
