@@ -7,6 +7,11 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 
 ## [Unreleased]
 
+### Added
+
+- **Components can grow.** The guides invited original drawings and pages but told agents never to redraw a button, so a piece whose whole idea was one action still got the standard answer. [Why Membrane exists](docs/VISION.md#one-root-many-universes) now says that each component grows from a root, something a person does, and that everything past the root is a question. [Let a component grow](docs/composition/generative.md#let-a-component-grow) follows one button through seven *what ifs*, and `AGENTS.md`, `CLAUDE.md` and `llms.txt` tell an agent how to start. The library and its classes are unchanged.
+- **Buttons for a choice that belongs to the reader.** The rule asked for at most one terracotta button and never said when to use none, so one side of an open question tended to get the color. The Button README, the component guide and the specification now ask for two answers of equal weight, with an example.
+
 ## [3.2.0] — 2026-12-23
 
 The system is now called The Membrane, and it lives at `idcesares/The-Membrane`. It grew from a color palette into a system for writing, images and software, so the name drops "Palette". Classes, tokens, hooks and the JavaScript API are unchanged, and the old repository and CDN addresses keep working, so existing 3.x integrations need no markup changes.

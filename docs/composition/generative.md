@@ -29,12 +29,38 @@ What does the person want to do with the answer? When the format is open, a sent
 | A relationship or sequence | A diagram or a short sequence of states | The [visual language](../visual-language/README.md): organic gesture over precise structure, routes, frames |
 | Something to try | An explorer: one control, immediate feedback, a visible result | Choice, switch, tabs and field components; [interaction patterns](../patterns/README.md) |
 | Two readings of one thing | A comparison with the changing detail marked | The Passage register: `data-tone="passage"` on tag, card, text and quote |
-| A task someone completes | An interface built from the existing components | The component library; never redraw a button, field or dialog |
+| A task someone completes | An interface built from the existing components | The component library. When one action carries the idea, [let that component grow](#let-a-component-grow) |
 | A mood or an opening | A scene: type at scale, a restrained gradient, an original drawing | Fraunces, the semantic colors and the system gradients |
 
 Draw the scene freely. Use existing controls for the reader’s choices so keyboard access, focus, contrast and reduced motion carry through.
 
 If parts arrive at different times, make the first useful part stand on its own. In the courtyard, the selected time and its description can work while the drawing loads. When it appears, show the reader’s current choice and leave focus in place. [Mark partial results](../patterns/states-and-recovery.md) when missing information could change the answer.
+
+## Let a component grow
+
+A library component is one answer to something a person does. Sometimes the action is the idea of the piece, and another answer would carry it better. Go back to the root and ask.
+
+**The root** is what every version keeps. Someone can tell that it acts, use it and trust it. One thing turns into another and the person sees it happen. Shape, color, type, size, material and place are all open.
+
+**Ask three *what ifs*** that come from this material, this place and this person. Build the one that surprises you and still answers the request. Show it working. Leave behind the question it opened. If you were given an earlier version, grow from that one if you like. Keep the odd ones.
+
+Take a button that turns day into night. Here are seven questions it has already been asked, and what each one opened.
+
+| What if it… | What opened |
+|---|---|
+| had a shadow? | The shadow stretches as the day ends. |
+| were water? | The edge becomes a puddle, and a press leaves ripples. |
+| had an echo? | The day makes noise around it. The night goes quiet. |
+| were a word? | It joins a sentence, and the sentence follows it. |
+| held what comes next? | The moon waits inside until someone calls it. |
+| had the other side inside? | Night comes out through an opening in the button. |
+| remembered? | Every night leaves a star. |
+
+The answers combine. A puddle can remember. Seven questions already make 128 buttons, and the eighth is yours. An answer can also be an amount, so a button can be a little like water.
+
+**What if the person is in a hurry?** Paying, deleting and asking for help usually go better with the button they already know. A screen where everything has grown is hard to read. Let one thing be alive and give it quiet neighbors.
+
+**When a version goes out to other people,** give it what any control needs: a real `<button>`, a name a screen reader can say, the keyboard, both themes, a phone width, and the same result with reduced motion. None of that judges the idea. It lets everyone into it. Use your own class names and `--piece-*` properties, since `mp-` belongs to the library, and write down where the version came from: `grew from: button, water`.
 
 ## Liveness through interaction
 
@@ -82,4 +108,4 @@ The checker applies the repository's own lint rules (the token contract, compone
 - Invent a personal experience, a result or a credential.
 - Imitate another brand, product or person's work.
 - Ask for personal data, or suggest that something was saved or sent.
-- Replace an existing component with a lookalike.
+- Redraw a component to do what it already does. Use the component, or grow a version that opens something new.

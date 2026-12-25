@@ -26,6 +26,14 @@ Consider a teacher choosing between two methods. A 78% pass rate can end the dis
 
 This is where making matters. A working comparison, a photograph framed twice or a small experiment can say more about the person behind Membrane than another paragraph of positioning. Let the work carry some of the introduction.
 
+## One root, many universes
+
+The library is where a piece starts. What it becomes is open.
+
+Every component grows from a **root**, which is something a person does. Pressing a button is one way of acting. The root is short: someone can tell that the thing acts, use it and trust it. It also carries Isaac’s way of seeing, the passage from one thing into another.
+
+Past the root there are questions. *What if the button remembered?* Answer with a working piece and let that piece ask the next question. Two agents given the same request can arrive at different places, and someone who knows the work should feel at home in both. [Let a component grow](composition/generative.md#let-a-component-grow) shows one root opening.
+
 ## Where this came from
 
 Seven studies, made in December 2026, tested the principle before it became guidance. They are closed, not maintained, and stay inspectable in the repository history at commit [`113db3b`](https://github.com/idcesares/The-Membrane/tree/113db3b/experiments/membrane-3) (branch `archive/membrane-3-studies`). Nothing below depends on opening them.

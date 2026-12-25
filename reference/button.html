@@ -205,6 +205,18 @@
 <ul><li>An action happens on this page (submit, toggle, open a dialog) → <code>&lt;button class=&quot;mp-button&quot;&gt;</code>.</li><li>A call-to-action that navigates elsewhere but must <em>look</em> like a button → <code>&lt;a class=&quot;mp-button&quot; href=&quot;…&quot;&gt;</code>.</li></ul>
 <h3 id="guide-when-not-to-use">When not to use</h3>
 <ul><li>Navigation inside running text → use <a href="link.html">Link</a>.</li><li>A filter that toggles on/off → a <a href="tag.html">Tag</a> with <code>aria-pressed</code>, or a <a href="switch.html">Switch</a>.</li></ul>
+<h3 id="guide-when-the-choice-is-theirs">When the choice is theirs</h3>
+<p>Some questions ask what a person thinks. Is this drawing finished? Which of these two crops says more? Give each answer the same weight, usually two <code>secondary</code> buttons, and leave the terracotta out. A colored button would answer first.</p>
+<figure class="mp-code-block" data-theme="dark"><pre tabindex="0"><code>&lt;fieldset class=&quot;mp-fieldset&quot;&gt;
+  &lt;legend class=&quot;mp-fieldset__legend&quot;&gt;Which crop says more?&lt;/legend&gt;
+  &lt;div class=&quot;mp-cluster&quot;&gt;
+    &lt;button class=&quot;mp-button&quot; type=&quot;button&quot; data-variant=&quot;secondary&quot;&gt;The wide street&lt;/button&gt;
+    &lt;button class=&quot;mp-button&quot; type=&quot;button&quot; data-variant=&quot;secondary&quot;&gt;The open window&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre></figure>
+<h3 id="guide-the-root-and-what-grows-from-it">The root, and what grows from it</h3>
+<p>A button is for acting. Someone can tell that it acts, use it and trust it, and they see one thing turn into another. The variants above are one answer to that, the one to reach for when someone knows what they came to do.</p>
+<p>Other answers start with a question. What if it were water? What if it held what comes next? What if it remembered? <a href="https://github.com/idcesares/The-Membrane/blob/master/docs/composition/generative.md#let-a-component-grow">Let a component grow</a> follows one button through seven of them.</p>
 <h3 id="guide-accessibility">Accessibility</h3>
 <ul><li>Use <code>&lt;button type=&quot;button&quot;&gt;</code> for actions and <code>&lt;a href&gt;</code> for navigation; never a <code>&lt;div&gt;</code> with a click handler.</li><li>Icon-only buttons (<code>data-icon-only</code>) <strong>must</strong> have an <code>aria-label</code>. Icons inside buttons get <code>aria-hidden=&quot;true&quot;</code>.</li><li>Loading: set <code>aria-busy=&quot;true&quot;</code> — the label is hidden visually and a spinner appears, but the accessible name stays. Pair with a live region announcing the result.</li><li>Prefer <code>aria-disabled=&quot;true&quot;</code> over <code>disabled</code> when the button should stay focusable so users can discover <em>why</em> it is unavailable.</li><li>Label text on primary, secondary-hover and danger fills is gate-checked at ≥4.5:1 in both modes, including hover.</li></ul>
 <h3 id="guide-do-dont">Do / Don&#39;t</h3>
