@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { answers, drawButton, drawStreet } from "../showcase/assets/roots.mjs";
 
 const button = page => page.locator("#one-root");
-const night = page => button(page).locator('[data-part="scene"] > g[data-theme="dark"]');
+const night = page => button(page).locator('[data-part="scene"] > g[data-theme="dark"]:has(> .root-ground)');
 
 test("without JavaScript the drawings are complete and nothing pretends to work", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
@@ -52,10 +52,10 @@ test.describe("with reduced motion every result arrives at once", () => {
 
   test("the rest of a sentence follows its word", async ({ page }) => {
     const sun = page.locator('.turn[data-does="shadow"]');
-    await sun.getByRole("button", { name: "sets, change the word" }).press("Enter");
+    await sun.getByRole("button", { name: /^sets ?, change the word$/ }).press("Enter");
     await expect(sun.locator("[aria-live]")).toHaveText("the shadow shrinks.");
     await expect(sun.getByRole("button")).toBeFocused();
-    await sun.getByRole("button", { name: "rises, change the word" }).press("Enter");
+    await sun.getByRole("button", { name: /^rises ?, change the word$/ }).press("Enter");
     await expect(sun.locator("[aria-live]")).toHaveText("the shadow grows.");
   });
 
@@ -81,6 +81,9 @@ test.describe("with reduced motion every result arrives at once", () => {
     await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
     await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    const cut = await page.locator("#one-root button:visible, #puddle button:visible").evaluateAll(nodes => nodes
+      .filter(node => node.scrollWidth > node.clientWidth + 1).map(node => node.textContent.trim()));
+    expect(cut).toEqual([]);
   });
 });
 
