@@ -147,6 +147,19 @@ for (const reducedMotion of ["no-preference", "reduce"]) {
   });
 }
 
+test("the breathing skeleton rests until the reader asks for it", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/examples/visual-language.html");
+  const study = page.locator("#motion-study");
+  const toggle = study.getByText("Preview the breathing skeleton", { exact: true });
+  const skeleton = study.locator(".mp-skeleton").first();
+  await expect(skeleton).toHaveCSS("animation-name", "none");
+  await toggle.click();
+  await expect(skeleton).toHaveCSS("animation-name", "mp-skeleton-pulse");
+  await toggle.click();
+  await expect(skeleton).toHaveCSS("animation-name", "none");
+});
+
 for (const colorScheme of ["light", "dark"]) {
   test(`visual specimen retains its content at 360px and 200% text (${colorScheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme });
@@ -161,11 +174,11 @@ for (const colorScheme of ["light", "dark"]) {
   });
 }
 
-test("the showcase hosts the artwork controls, motion study, and breathing preview", async ({ page }) => {
+test("the showcase hosts the artwork controls", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto("/");
-  await page.getByRole("link", { name: "Explore artwork and motion", exact: true }).click();
+  await page.getByRole("link", { name: "Explore the artwork", exact: true }).click();
   await expect(page).toHaveURL(/#artwork$/);
 
   const studio = page.locator("#artwork");
@@ -182,19 +195,6 @@ test("the showcase hosts the artwork controls, motion study, and breathing previ
   const download = passage.getByRole("link", { name: "Download dark SVG" });
   await expect(download).toHaveAttribute("download", "");
   await expect(download).toHaveAttribute("href", /passage-portrait-right-dark\.svg$/);
-
-  const study = studio.locator("#motion-study");
-  await study.getByRole("radio", { name: "Route" }).check();
-  const route = study.locator(".composition-route-path");
-  await expect(route).toHaveCSS("transition-duration", "0s");
-  await expect(route).toHaveCSS("opacity", "1");
-  const toggle = study.getByText("Preview the breathing skeleton", { exact: true });
-  const skeleton = study.locator(".mp-skeleton").first();
-  await expect(skeleton).toHaveCSS("animation-name", "none");
-  await toggle.click();
-  await expect(skeleton).toHaveCSS("animation-name", "mp-skeleton-pulse");
-  await toggle.click();
-  await expect(skeleton).toHaveCSS("animation-name", "none");
 
   await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
   expect(await studio.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);

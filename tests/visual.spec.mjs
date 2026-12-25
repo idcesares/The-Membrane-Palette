@@ -25,6 +25,12 @@ for (const { slug } of manifest.components) {
       const count = await stages.count();
       expect(count).toBeGreaterThan(0);
       for (let i = 0; i < count; i += 1) {
+        // Start each stage on a whole pixel. Otherwise a taller paragraph
+        // anywhere above it shifts the text by a fraction and fails the shot.
+        await stages.nth(i).evaluate((stage) => {
+          const top = stage.getBoundingClientRect().top + scrollY;
+          Object.assign(stage.style, { position: "relative", top: `${Math.ceil(top) - top}px` });
+        });
         await expect(stages.nth(i)).toHaveScreenshot(`${slug}-${i + 1}-${colorScheme}.png`, {
           animations: "disabled",
           caret: "hide",
