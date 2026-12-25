@@ -1452,8 +1452,7 @@
       "css": "components/figure/figure.css",
       "classes": {
         "roots": [
-          "mp-figure",
-          "mp-choice"
+          "mp-figure"
         ],
         "parts": [
           "mp-figure__art",
@@ -1479,7 +1478,8 @@
       "componentTokens": {
         "--mp-figure-bg": "var(--color-bg-primary)",
         "--mp-figure-border": "var(--color-border-default)",
-        "--mp-figure-padding": "var(--space-5)"
+        "--mp-figure-padding": "var(--space-5)",
+        "--mp-figure-art-height": "22rem"
       },
       "tokensUsed": [
         "--border-width-thin",

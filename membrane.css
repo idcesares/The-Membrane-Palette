@@ -2383,6 +2383,7 @@
     --mp-figure-bg: var(--color-bg-primary);
     --mp-figure-border: var(--color-border-default);
     --mp-figure-padding: var(--space-5);
+    --mp-figure-art-height: 22rem;
 
     box-sizing: border-box;
     display: grid;
@@ -2405,6 +2406,9 @@
     display: block;
     width: 100%;
     height: auto;
+    /* The question, the drawing and the sentence fit one screen together. */
+    max-height: var(--mp-figure-art-height);
+    object-fit: contain;
   }
 
   /* Every reading shares one cell, so the longest one sets the height and
@@ -2430,11 +2434,11 @@
     line-height: var(--leading-small);
   }
 
-  .mp-figure:has(.mp-choice:nth-child(1) > :checked) [data-view]:not([data-view="1"]),
-  .mp-figure:has(.mp-choice:nth-child(2) > :checked) [data-view]:not([data-view="2"]),
-  .mp-figure:has(.mp-choice:nth-child(3) > :checked) [data-view]:not([data-view="3"]),
-  .mp-figure:has(.mp-choice:nth-child(4) > :checked) [data-view]:not([data-view="4"]),
-  .mp-figure:has(.mp-choice:nth-child(5) > :checked) [data-view]:not([data-view="5"]) {
+  .mp-figure:has(label:nth-of-type(1) > :checked) [data-view]:not([data-view="1"]),
+  .mp-figure:has(label:nth-of-type(2) > :checked) [data-view]:not([data-view="2"]),
+  .mp-figure:has(label:nth-of-type(3) > :checked) [data-view]:not([data-view="3"]),
+  .mp-figure:has(label:nth-of-type(4) > :checked) [data-view]:not([data-view="4"]),
+  .mp-figure:has(label:nth-of-type(5) > :checked) [data-view]:not([data-view="5"]) {
     visibility: hidden;
   }
 

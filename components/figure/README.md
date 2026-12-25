@@ -130,7 +130,6 @@ _Generated from `figure.css` by `npm run build:components` — do not edit this 
 | Class | Kind |
 |---|---|
 | `.mp-figure` | root |
-| `.mp-choice` | root |
 | `.mp-figure__art` | part of `.mp-figure` |
 | `.mp-figure__reading` | part of `.mp-figure` |
 | `.mp-figure__caption` | part of `.mp-figure` |
@@ -151,6 +150,7 @@ _Generated from `figure.css` by `npm run build:components` — do not edit this 
 | `--mp-figure-bg` | `var(--color-bg-primary)` |
 | `--mp-figure-border` | `var(--color-border-default)` |
 | `--mp-figure-padding` | `var(--space-5)` |
+| `--mp-figure-art-height` | `22rem` |
 
 **Design tokens consumed** — `--border-width-thin` `--color-bg-primary` `--color-border-default` `--color-text-primary` `--color-text-secondary` `--font-sans` `--font-serif` `--leading-heading` `--leading-small` `--radius-lg` `--space-10` `--space-4` `--space-5` `--space-8` `--text-h3` `--text-small`
 <!-- /GENERATED:API -->
