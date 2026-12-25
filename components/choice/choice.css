@@ -112,6 +112,71 @@
   cursor: not-allowed;
 }
 
+/* Pills: the same radios in one row, for a choice that changes what is
+   already on screen. The radio fills its pill, so the checked fill and the
+   focus ring are the control's own and the label stays the click target. */
+.mp-choice-group {
+  --mp-choice-group-track: var(--color-bg-tertiary);
+  --mp-choice-group-fg: var(--color-text-secondary);
+  --mp-choice-group-fg-hover: var(--color-text-primary);
+  --mp-choice-group-bg-selected: var(--color-action-secondary);
+  --mp-choice-group-fg-selected: var(--color-text-on-accent);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--space-1);
+  /* Half a row high: a pill on one row, and still soft corners on two. */
+  border-radius: calc(var(--size-touch-target) / 2);
+  background-color: var(--mp-choice-group-track);
+}
+
+.mp-choice-group .mp-choice {
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-control-sm);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-full);
+  color: var(--mp-choice-group-fg);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-label);
+  transition: color var(--transition-fast);
+}
+
+.mp-choice-group .mp-choice:has(:checked) {
+  color: var(--mp-choice-group-fg-selected);
+}
+
+.mp-choice-group .mp-radio {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-color: transparent;
+  background-color: transparent;
+}
+
+.mp-choice-group .mp-radio::before { display: none; }
+.mp-choice-group .mp-radio:checked { background-color: var(--mp-choice-group-bg-selected); }
+.mp-choice-group .mp-radio[aria-invalid="true"] { border-color: var(--color-error); }
+
+@media (hover: hover) {
+  .mp-choice-group .mp-choice:hover:not(:has(:checked, :disabled)) { color: var(--mp-choice-group-fg-hover); }
+  .mp-choice-group .mp-radio:hover:not(:disabled, :checked) { border-color: transparent; }
+}
+
+@media (pointer: coarse) {
+  .mp-choice-group .mp-choice { min-height: var(--size-touch-target); }
+}
+
 /* Custom-drawn checks vanish when the OS forces colors; hand the control
    back to the platform there. */
 @media (forced-colors: active) {
@@ -124,4 +189,10 @@
   .mp-radio::before {
     display: none;
   }
+
+  /* A native dot stretched over a pill would hide the label. */
+  .mp-choice-group { border: var(--border-width-thin) solid CanvasText; }
+  .mp-choice-group .mp-radio { appearance: none; }
+  .mp-choice-group .mp-choice:has(:checked) { color: HighlightText; }
+  .mp-choice-group .mp-radio:checked { forced-color-adjust: none; background-color: Highlight; }
 }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Choice · Component reference · The Membrane</title>
-  <meta name="description" content="Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description.">
+  <meta name="description" content="Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description. Short radios can share one row as pills.">
   <meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1A1B1F" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../brand/idcesares-icon-monogram-light.svg" type="image/svg+xml">
@@ -61,7 +61,7 @@
 <header class="mp-stack" data-gap="3">
   <div class="mp-cluster" data-gap="2"><span class="mp-badge">Forms</span><span class="mp-badge" data-tone="success">stable</span></div>
   <h1 class="type-h1">Choice</h1>
-  <p class="mp-text type-body-lg" data-tone="muted" data-measure>Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description.</p>
+  <p class="mp-text type-body-lg" data-tone="muted" data-measure>Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description. Short radios can share one row as pills.</p>
   <nav class="mp-cluster" data-gap="4" aria-label="On this page">
     <a class="mp-link" href="#examples">Examples</a>
     <a class="mp-link" href="#guidance">Guidance</a>
@@ -121,6 +121,32 @@
     </figure>
   </details>
 </div>
+<div class="mp-stack" data-gap="3">
+  <h3 class="type-h4" id="example-3">Pills</h3>
+  <div class="mp-card" data-variant="flat">
+<fieldset class="mp-fieldset">
+  <legend class="mp-fieldset__legend">Show the walk as</legend>
+  <div class="mp-choice-group">
+    <label class="mp-choice"><input class="mp-radio" type="radio" name="choice-walk" checked> A drawing</label>
+    <label class="mp-choice"><input class="mp-radio" type="radio" name="choice-walk"> A map</label>
+    <label class="mp-choice"><input class="mp-radio" type="radio" name="choice-walk"> Both</label>
+  </div>
+</fieldset>
+  </div>
+  <details>
+    <summary class="mp-text" data-tone="muted">HTML for “Pills”</summary>
+    <figure class="mp-code-block" data-theme="dark">
+<pre tabindex="0"><code>&lt;fieldset class=&quot;mp-fieldset&quot;&gt;
+  &lt;legend class=&quot;mp-fieldset__legend&quot;&gt;Show the walk as&lt;/legend&gt;
+  &lt;div class=&quot;mp-choice-group&quot;&gt;
+    &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;choice-walk&quot; checked&gt; A drawing&lt;/label&gt;
+    &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;choice-walk&quot;&gt; A map&lt;/label&gt;
+    &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;choice-walk&quot;&gt; Both&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+    </figure>
+  </details>
+</div>
 </section>
 <section class="mp-stack" data-gap="4" aria-labelledby="guidance">
   <h2 class="type-h2" id="guidance">Guidance</h2>
@@ -128,9 +154,12 @@
 <p><code>.mp-checkbox</code> and <code>.mp-radio</code> restyle the native inputs — they stay real form controls, so keyboard support, form submission and validation all work for free. Wrap each one, together with its text, in <code>&lt;label class=&quot;mp-choice&quot;&gt;</code> so the whole row is clickable.</p>
 <p>Checked controls use the teal <strong>digital</strong> register (<code>--color-action-secondary</code>), keeping terracotta reserved for the one primary action on the page.</p>
 <h3 id="guide-when-to-use">When to use</h3>
-<ul><li>Checkbox: independent on/off options, or multi-select from a list.</li><li>Radio: exactly one option from a short list (2–5). Longer lists → a <code>&lt;select&gt;</code>.</li><li>A setting that applies immediately → <a href="switch.html">Switch</a>.</li></ul>
+<ul><li>Checkbox: independent on/off options, or multi-select from a list.</li><li>Radio: exactly one option from a short list (2–5). Longer lists → a <code>&lt;select&gt;</code>.</li><li>Radio <strong>pills</strong> (<code>.mp-choice-group</code>): two to five short options that change what is already on screen, such as a drawing or the order of a list.</li><li>A setting that applies immediately → <a href="switch.html">Switch</a>.</li></ul>
+<h3 id="guide-pills-tabs-or-tags">Pills, tabs or tags?</h3>
+<div class="mp-table-wrap" tabindex="0" role="region" aria-label="What changes, Use"><table class="mp-table"><thead><tr><th scope="col">What changes</th><th scope="col">Use</th></tr></thead><tbody><tr><td>The same thing, seen another way. The question and the drawing stay.</td><td>Radio pills</td></tr><tr><td>A different panel takes the place of the last one</td><td><a href="tabs.html">Tabs</a></td></tr><tr><td>Several filters can be on together</td><td><a href="tag.html">Tags</a> with <code>aria-pressed</code></td></tr><tr><td>An answer the person sends later, or options that need a sentence each</td><td>Radios in a column</td></tr></tbody></table></div>
+<p>Pills wrap to a second row when they run out of room. If that happens on a phone, shorten the words or use the column.</p>
 <h3 id="guide-accessibility">Accessibility</h3>
-<ul><li>Group related controls in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> — the legend is announced with each option.</li><li>Indeterminate (&quot;some selected&quot;) is set from script: <code>checkbox.indeterminate = true</code>.</li><li>Under Windows High Contrast the controls revert to native rendering so the checked state stays visible.</li></ul>
+<ul><li>Group related controls in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> — the legend is announced with each option.</li><li>Pills are the same native radios: Tab reaches the group, arrow keys move and choose, and each pill grows to 44px on touch screens. When a choice changes something nearby, say what changed in text too, in a <code>role=&quot;status&quot;</code> or <code>aria-live=&quot;polite&quot;</code> line.</li><li>Indeterminate (&quot;some selected&quot;) is set from script: <code>checkbox.indeterminate = true</code>.</li><li>Under Windows High Contrast the controls revert to native rendering so the checked state stays visible.</li></ul>
   </div>
 </section>
 <section class="mp-stack" data-gap="6" aria-labelledby="api">
@@ -143,6 +172,7 @@
       <tr><th scope="row"><code>.mp-choice</code></th><td>root</td></tr>
       <tr><th scope="row"><code>.mp-checkbox</code></th><td>root</td></tr>
       <tr><th scope="row"><code>.mp-radio</code></th><td>root</td></tr>
+      <tr><th scope="row"><code>.mp-choice-group</code></th><td>root</td></tr>
       <tr><th scope="row"><code>.mp-choice__description</code></th><td>part of <code>.mp-choice</code></td></tr>
     </tbody>
   </table>
@@ -160,10 +190,15 @@
       <tr><th scope="row"><code>--mp-choice-border-hover</code></th><td><code>var(--color-text-secondary)</code></td><td><code>#5C564E</code> · <code>#A39D93</code></td></tr>
       <tr><th scope="row"><code>--mp-choice-checked</code></th><td><code>var(--color-action-secondary)</code></td><td><code>#1B756D</code> · <code>#3AAFA8</code></td></tr>
       <tr><th scope="row"><code>--mp-choice-mark</code></th><td><code>var(--color-text-on-accent)</code></td><td><code>#FFFFFF</code> · <code>#1A1B1F</code></td></tr>
+      <tr><th scope="row"><code>--mp-choice-group-track</code></th><td><code>var(--color-bg-tertiary)</code></td><td><code>#E2DCD2</code> · <code>#2E2E34</code></td></tr>
+      <tr><th scope="row"><code>--mp-choice-group-fg</code></th><td><code>var(--color-text-secondary)</code></td><td><code>#5C564E</code> · <code>#A39D93</code></td></tr>
+      <tr><th scope="row"><code>--mp-choice-group-fg-hover</code></th><td><code>var(--color-text-primary)</code></td><td><code>#2A2622</code> · <code>#F0EBE1</code></td></tr>
+      <tr><th scope="row"><code>--mp-choice-group-bg-selected</code></th><td><code>var(--color-action-secondary)</code></td><td><code>#1B756D</code> · <code>#3AAFA8</code></td></tr>
+      <tr><th scope="row"><code>--mp-choice-group-fg-selected</code></th><td><code>var(--color-text-on-accent)</code></td><td><code>#FFFFFF</code> · <code>#1A1B1F</code></td></tr>
     </tbody>
   </table>
 </div>
-  <p class="mp-text"><strong>Design tokens consumed:</strong> <code>--border-width-medium</code> <code>--color-action-secondary</code> <code>--color-bg-primary</code> <code>--color-border-input</code> <code>--color-error</code> <code>--color-text-on-accent</code> <code>--color-text-primary</code> <code>--color-text-secondary</code> <code>--focus-ring</code> <code>--focus-ring-offset</code> <code>--font-sans</code> <code>--leading-body-lg</code> <code>--leading-small</code> <code>--radius-full</code> <code>--radius-sm</code> <code>--space-2</code> <code>--space-3</code> <code>--state-disabled-opacity</code> <code>--text-body</code> <code>--text-small</code> <code>--transition-fast</code> <code>--transition-state</code></p>
+  <p class="mp-text"><strong>Design tokens consumed:</strong> <code>--border-width-medium</code> <code>--border-width-thin</code> <code>--color-action-secondary</code> <code>--color-bg-primary</code> <code>--color-bg-tertiary</code> <code>--color-border-input</code> <code>--color-error</code> <code>--color-text-on-accent</code> <code>--color-text-primary</code> <code>--color-text-secondary</code> <code>--focus-ring</code> <code>--focus-ring-offset</code> <code>--font-sans</code> <code>--leading-body-lg</code> <code>--leading-label</code> <code>--leading-small</code> <code>--radius-full</code> <code>--radius-sm</code> <code>--size-control-sm</code> <code>--size-touch-target</code> <code>--space-1</code> <code>--space-2</code> <code>--space-3</code> <code>--space-4</code> <code>--state-disabled-opacity</code> <code>--text-body</code> <code>--text-small</code> <code>--transition-fast</code> <code>--transition-state</code> <code>--weight-medium</code></p>
 </section>
 <section class="mp-stack" data-gap="4" aria-labelledby="contrast">
   <h2 class="type-h2" id="contrast">Verified contrast</h2>
@@ -178,6 +213,10 @@
       <tr><th scope="row">checked fill on page</th><td><code>--mp-choice-checked</code> on <code>--color-bg-primary</code></td><td>5.11</td><td>6.45</td><td>3.0</td></tr>
       <tr><th scope="row">checked fill on a card</th><td><code>--mp-choice-checked</code> on <code>--color-bg-secondary</code></td><td>4.64</td><td>5.79</td><td>3.0</td></tr>
       <tr><th scope="row">check / dot mark</th><td><code>--mp-choice-mark</code> on <code>--mp-choice-checked</code></td><td>5.51</td><td>6.45</td><td>3.0</td></tr>
+      <tr><th scope="row">pill label</th><td><code>--mp-choice-group-fg</code> on <code>--mp-choice-group-track</code></td><td>5.32</td><td>5.01</td><td>4.5</td></tr>
+      <tr><th scope="row">pill label, hover</th><td><code>--mp-choice-group-fg-hover</code> on <code>--mp-choice-group-track</code></td><td>11.01</td><td>11.36</td><td>4.5</td></tr>
+      <tr><th scope="row">chosen pill label</th><td><code>--mp-choice-group-fg-selected</code> on <code>--mp-choice-group-bg-selected</code></td><td>5.51</td><td>6.45</td><td>4.5</td></tr>
+      <tr><th scope="row">chosen pill on its track</th><td><code>--mp-choice-group-bg-selected</code> on <code>--mp-choice-group-track</code></td><td>4.04</td><td>5.06</td><td>3.0</td></tr>
     </tbody>
   </table>
 </div>

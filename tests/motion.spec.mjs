@@ -113,9 +113,9 @@ test.describe("touch screens", () => {
     expect(await style(button, "background-color")).toBe(rest);
   });
 
-  test("compact inputs and pill tabs grow to the 44px touch target", async ({ page }) => {
+  test("compact inputs, pill tabs and radio pills grow to the 44px touch target", async ({ page }) => {
     await page.goto("/");
-    for (const selector of ['.mp-input[data-size="sm"]', '.mp-tabs[data-variant="pill"] .mp-tabs__tab']) {
+    for (const selector of ['.mp-input[data-size="sm"]', '.mp-tabs[data-variant="pill"] .mp-tabs__tab', '.mp-choice-group .mp-choice']) {
       const control = page.locator(`#components ${selector}`).first();
       await control.scrollIntoViewIfNeeded();
       expect((await control.boundingBox()).height, selector).toBeGreaterThanOrEqual(44);

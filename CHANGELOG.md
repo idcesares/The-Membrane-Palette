@@ -7,6 +7,10 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 
 ## [Unreleased]
 
+### Added
+
+- **Radio pills.** Picking one short option to change what is already on screen was rebuilt by hand in seven groups across Isaac’s sites, each with its own colors. Wrap `.mp-choice` radios in `.mp-choice-group` and they share one row. They stay native radios, so the keyboard, forms and validation keep working, and the chosen pill uses the teal that already marks a checked control. The [Choice guide](components/choice/README.md#pills-tabs-or-tags) says when to reach for pills, tabs or tags.
+
 ## [3.2.0] — 2026-12-23
 
 The system is now called The Membrane, and it lives at `idcesares/The-Membrane`. It grew from a color palette into a system for writing, images and software, so the name drops "Palette". Classes, tokens, hooks and the JavaScript API are unchanged, and the old repository and CDN addresses keep working, so existing 3.x integrations need no markup changes.

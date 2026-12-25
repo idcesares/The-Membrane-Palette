@@ -1748,8 +1748,8 @@
     </div>
     <a class="mp-link" data-variant="standalone" href="../reference/choice.html">Reference<span class="mp-visually-hidden"> for Choice</span></a>
   </header>
-  <p class="gallery-item__summary">Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description.</p>
-  <dl class="gallery-item__api"><div><dt>Classes</dt><dd><code>.mp-choice</code> <code>.mp-checkbox</code> <code>.mp-radio</code></dd></div></dl>
+  <p class="gallery-item__summary">Checkbox and radio controls drawn in the brand style, inside a clickable .mp-choice label row with optional description. Short radios can share one row as pills.</p>
+  <dl class="gallery-item__api"><div><dt>Classes</dt><dd><code>.mp-choice</code> <code>.mp-checkbox</code> <code>.mp-radio</code> <code>.mp-choice-group</code></dd></div></dl>
 <div class="gallery-example">
   <p class="gallery-example__title">Checkboxes</p>
   <div class="gallery-example__stage">
@@ -1798,6 +1798,33 @@
   &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;choice-audience&quot; checked&gt; Readers&lt;/label&gt;
   &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;choice-audience&quot;&gt; Developers&lt;/label&gt;
   &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;choice-audience&quot;&gt; Researchers&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+    </figure>
+  </details>
+</div>
+<div class="gallery-example">
+  <p class="gallery-example__title">Pills</p>
+  <div class="gallery-example__stage">
+<fieldset class="mp-fieldset">
+  <legend class="mp-fieldset__legend">Show the walk as</legend>
+  <div class="mp-choice-group">
+    <label class="mp-choice"><input class="mp-radio" type="radio" name="choice-walk" checked> A drawing</label>
+    <label class="mp-choice"><input class="mp-radio" type="radio" name="choice-walk"> A map</label>
+    <label class="mp-choice"><input class="mp-radio" type="radio" name="choice-walk"> Both</label>
+  </div>
+</fieldset>
+  </div>
+  <details class="gallery-example__code">
+    <summary>View HTML</summary>
+    <figure class="mp-code-block" data-theme="dark">
+      <figcaption class="mp-code-block__header"><span>Choice · Pills</span><button class="mp-button gallery-copy" type="button" data-variant="ghost" data-size="sm">Copy</button></figcaption>
+      <pre tabindex="0"><code>&lt;fieldset class=&quot;mp-fieldset&quot;&gt;
+  &lt;legend class=&quot;mp-fieldset__legend&quot;&gt;Show the walk as&lt;/legend&gt;
+  &lt;div class=&quot;mp-choice-group&quot;&gt;
+    &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;choice-walk&quot; checked&gt; A drawing&lt;/label&gt;
+    &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;choice-walk&quot;&gt; A map&lt;/label&gt;
+    &lt;label class=&quot;mp-choice&quot;&gt;&lt;input class=&quot;mp-radio&quot; type=&quot;radio&quot; name=&quot;choice-walk&quot;&gt; Both&lt;/label&gt;
+  &lt;/div&gt;
 &lt;/fieldset&gt;</code></pre>
     </figure>
   </details>
@@ -6448,6 +6475,46 @@
                   <td><code>--mp-choice-checked</code></td>
                   <td data-align="end">5.51:1</td>
                   <td data-align="end">6.45:1</td>
+                  <td data-align="end">3.0:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><a class="mp-link" href="../reference/choice.html#contrast">Choice</a></th>
+                  <td>pill label</td>
+                  <td><code>--mp-choice-group-fg</code></td>
+                  <td><code>--mp-choice-group-track</code></td>
+                  <td data-align="end">5.32:1</td>
+                  <td data-align="end">5.01:1</td>
+                  <td data-align="end">4.5:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><a class="mp-link" href="../reference/choice.html#contrast">Choice</a></th>
+                  <td>pill label, hover</td>
+                  <td><code>--mp-choice-group-fg-hover</code></td>
+                  <td><code>--mp-choice-group-track</code></td>
+                  <td data-align="end">11.01:1</td>
+                  <td data-align="end">11.36:1</td>
+                  <td data-align="end">4.5:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><a class="mp-link" href="../reference/choice.html#contrast">Choice</a></th>
+                  <td>chosen pill label</td>
+                  <td><code>--mp-choice-group-fg-selected</code></td>
+                  <td><code>--mp-choice-group-bg-selected</code></td>
+                  <td data-align="end">5.51:1</td>
+                  <td data-align="end">6.45:1</td>
+                  <td data-align="end">4.5:1</td>
+                  <td><span class="mp-badge" data-tone="success">Pass</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><a class="mp-link" href="../reference/choice.html#contrast">Choice</a></th>
+                  <td>chosen pill on its track</td>
+                  <td><code>--mp-choice-group-bg-selected</code></td>
+                  <td><code>--mp-choice-group-track</code></td>
+                  <td data-align="end">4.04:1</td>
+                  <td data-align="end">5.06:1</td>
                   <td data-align="end">3.0:1</td>
                   <td><span class="mp-badge" data-tone="success">Pass</span></td>
                 </tr>
