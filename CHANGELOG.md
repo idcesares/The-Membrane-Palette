@@ -10,6 +10,11 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 ### Added
 
 - **Radio pills.** Picking one short option to change what is already on screen was rebuilt by hand in seven groups across Isaac’s sites, each with its own colors. Wrap `.mp-choice` radios in `.mp-choice-group` and they share one row. They stay native radios, so the keyboard, forms and validation keep working, and the chosen pill uses the teal that already marks a checked control. The [Choice guide](components/choice/README.md#pills-tabs-or-tags) says when to reach for pills, tabs or tags.
+- **Three things in the showcase answer the reader.** The page explained the system and showed it, but most of what it showed held still. Now a [button](showcase/index.html#one-root) brings night, and seven questions grow 128 versions of it from the same root. [Change one word](showcase/index.html#voice) and the rest of the sentence follows it. [Step in the puddle](showcase/index.html#puddle) the map left out and the street carries the water home. All three work with a keyboard, give the same result with reduced motion and show a complete drawing without JavaScript. The code lives in `showcase/assets/roots.mjs` and `roots.css`, outside the library.
+
+### Changed
+
+- **The showcase gave up two specimens to make room.** The motion study and its breathing preview stay in the [visual language page](examples/visual-language.html#motion-study), where they started. The progress specimen went, since the gallery already shows each of its parts.
 
 ## [3.2.0] — 2026-12-23
 
