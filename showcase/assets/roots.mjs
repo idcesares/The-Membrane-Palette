@@ -32,6 +32,10 @@ export const button = {
   count: n => `Seven questions lead to 128 buttons. ${n === 128 ? "You’ve opened all of them." : `${n} have grown here.`}`,
 };
 
+// In the tree a version is the size of a thumbnail, so its words become lines.
+const small = drawing => drawing.replace(/<text class="([^"]*)" x="([^"]*)" y="([^"]*)" opacity="([^"]*)">([^<]*)<\/text>/g,
+  (_, c, x, y, opacity, text) => `<rect class="${c}" x="${r(x - text.length * 4.2)}" y="${r(y - 10)}" width="${r(text.length * 8.4)}" height="7" rx="3.5" opacity="${opacity}"/>`);
+
 // Seven answers between 0 and 1. Any version can become any other without a cut.
 export const answers = mask => Array.from({ length: 7 }, (_, i) => (mask >> i) & 1);
 const box = ([, water, , sentence, next, other]) => ({
@@ -173,7 +177,7 @@ export function growButton(root, words = button) {
       const [px, below] = place.get(parent.get(mask)), from = top(below), to = top(level), half = (from + to) / 2;
       return `<path class="root-branch"${line.has(mask) ? " data-lineage" : ""} d="M${left(px)} ${from}C${left(px)} ${half} ${left(x)} ${half} ${left(x)} ${to}"/>`;
     });
-    const versions = [...place].sort((a, b) => a[1][1] - b[1][1] || a[1][0] - b[1][0]).map(([mask, [x, level]]) => `<li style="left:${left(x)}%;top:${top(level)}px"><button type="button" class="root-version" value="${mask}"${mask === here ? ' aria-current="true"' : ""} aria-label="${mask ? describe(mask) : words.rootName}"><svg viewBox="30 110 300 300" aria-hidden="true">${drawButton(`${root.id}-${mask}`, answers(mask), dark ? 1 : 0, Math.max(stars, 7), words)}</svg></button></li>`);
+    const versions = [...place].sort((a, b) => a[1][1] - b[1][1] || a[1][0] - b[1][0]).map(([mask, [x, level]]) => `<li style="left:${left(x)}%;top:${top(level)}px"><button type="button" class="root-version" value="${mask}"${mask === here ? ' aria-current="true"' : ""} aria-label="${mask ? describe(mask) : words.rootName}"><svg viewBox="30 110 300 300" aria-hidden="true">${small(drawButton(`${root.id}-${mask}`, answers(mask), dark ? 1 : 0, Math.max(stars, 7), words))}</svg></button></li>`);
     tree.innerHTML = `<svg viewBox="0 0 100 ${height}" preserveAspectRatio="none" aria-hidden="true">${branches.join("")}</svg><ul>${versions.join("")}</ul>`;
     count.textContent = words.count(parent.size);
   }
@@ -251,7 +255,9 @@ export function turnWord(sentence) {
   let turned = 0;
   function say() {
     press.firstElementChild.textContent = states[turned][0];
-    for (const copy of rest.children) copy.textContent = states[turned][1];
+    const [said, ...copies] = rest.children;
+    said.textContent = states[turned][1];
+    for (const copy of copies) copy.dataset.text = states[turned][1];
     sentence.toggleAttribute("data-turned", !!turned);
   }
   press.addEventListener("click", () => { turned = 1 - turned; say(); });

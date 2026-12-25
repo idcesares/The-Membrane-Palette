@@ -24,11 +24,13 @@
   transition: none;
 }
 .mp-button.root-press:active { transform: translate(-50%, -50%) translateY(1px); }
+/* Labels wrap when text grows. */
+.one-root .mp-button, .street .mp-button { white-space: normal; }
 .root-questions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .root-question {
   appearance: none;
   min-height: var(--size-touch-target);
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) min(var(--space-4), 5vw);
   border: var(--border-width-medium) solid var(--color-human-text);
   border-radius: var(--radius-full);
   background: transparent;
@@ -106,6 +108,8 @@
 .mp-button.turn__word > svg { width: 0.6em; height: 0.6em; }
 .turn__rest { position: relative; display: block; width: max-content; max-width: 100%; margin-block-start: var(--space-2); line-height: 1.4; }
 .turn__rest > [aria-hidden] { position: absolute; inset: 0; color: var(--color-human-text); pointer-events: none; }
+/* The copies are drawing, not text: nothing reads, selects or translates them twice. */
+.turn__rest > [aria-hidden]::before { content: attr(data-text); content: attr(data-text) / ""; }
 /* Low sun, long shadow. */
 .turn[data-does="shadow"] { padding-block-end: 3.2rem; }
 .turn[data-does="shadow"] .turn__rest > [aria-hidden] { transform-origin: 0 1.06em; transform: skewX(40deg) scaleY(-1.75); opacity: 0.34; }
