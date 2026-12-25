@@ -6,6 +6,8 @@ Across websites, illustrations, series, film and print, use [Living Membrane](do
 
 For photography, social posts, Stories, carousels, profile covers and print, use [art direction](docs/composition/art-direction.md). Infer the brief from the request. Preserve source material, facts and identity. Choose the composition for the intended experience, adapt each surface and inspect the exported file. The [studies](examples/art-direction.html) are examples, never a menu of required layouts.
 
+Every component grows from a root, something a person does. When the action itself carries the idea of a piece, start from that root and ask three *what ifs* that come from this material, this place and this person. Build the one that surprises you and still answers the request, show it working and leave behind the question it opened. You can grow from an earlier version too. Keep the odd ones. [Let a component grow](docs/composition/generative.md#let-a-component-grow) shows one button opening into many.
+
 ## Verbal System
 
 Membrane translates Isaac’s point of view across media. Begin with the purpose of this piece, the person receiving it and the particular detail or decision worth preserving. Read the opening of `VOICE.md` before choosing a register. Curiosity → Connection → Possibility guides the work without imposing a page sequence. Keep direct actions direct. Treat professional titles, classroom examples and archived studies as context only. Build in the actual requested surface. Preserve authored wording and never invent a personal experience.
