@@ -7,6 +7,14 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 
 ## [Unreleased]
 
+### Added
+
+- **Three things in the showcase answer the reader.** The page explained the system and showed it, but most of what it showed held still. Now a [button](showcase/index.html#one-root) brings night, and seven questions grow 128 versions of it from the same root. [Change one word](showcase/index.html#voice) and the rest of the sentence follows it. [Step in the puddle](showcase/index.html#puddle) the map left out and the street carries the water home. All three work with a keyboard, give the same result with reduced motion and show a complete drawing without JavaScript. The code lives in `showcase/assets/roots.mjs` and `roots.css`, outside the library.
+
+### Changed
+
+- **The showcase gave up two specimens to make room.** The motion study and its breathing preview stay in the [visual language page](examples/visual-language.html#motion-study), where they started. The progress specimen went, since the gallery already shows each of its parts.
+
 ## [3.2.0] — 2026-12-23
 
 The system is now called The Membrane, and it lives at `idcesares/The-Membrane`. It grew from a color palette into a system for writing, images and software, so the name drops "Palette". Classes, tokens, hooks and the JavaScript API are unchanged, and the old repository and CDN addresses keep working, so existing 3.x integrations need no markup changes.
