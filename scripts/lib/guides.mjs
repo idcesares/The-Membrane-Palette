@@ -18,6 +18,7 @@ const guides = new Map([
   ["docs/composition/art-direction.md", "art-direction"],
   ["docs/composition/rubric.md", "rubric"],
   ["docs/composition/generative.md", "generative"],
+  ["docs/composition/roots.md", "roots"],
   ["docs/visual-language/README.md", "visual-language"],
   ["docs/patterns/README.md", "patterns"],
   ["docs/patterns/forms.md", "patterns-forms"],

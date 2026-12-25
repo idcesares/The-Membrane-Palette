@@ -352,6 +352,8 @@ All spacing derives from a **4px base unit** (`0.25rem`). This creates a consist
 | `--space-24` | `6rem` | 96px | Hero spacing, large breathing room |
 | `--space-32` | `8rem` | 128px | Maximum section gap (desktop) |
 
+**Space states a relationship.** Keep the gap inside a group visibly smaller than the gap around it. Equal gaps say that things are equals. A larger gap starts a new thought or gives one thing more weight, so spend it where it counts. Try space first, then a line, then a container. Break this on purpose when the piece asks for it, and be able to say why.
+
 ### 4.3 Layout Grid
 
 **Container widths:**

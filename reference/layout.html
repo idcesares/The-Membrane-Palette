@@ -206,7 +206,7 @@
 <p><code>.mp-visually-hidden</code> hides content visually while keeping it available to screen readers.</p>
 <p><code>data-gap</code>, <code>data-min</code> (grid column minimum: <code>sm</code> 12rem, default 16rem, <code>lg</code> 22rem) and <code>data-size</code> (container <code>sm</code>/<code>md</code>/<code>lg</code> → <code>--container-*</code>; section <code>sm</code>/<code>lg</code> → <code>--space-12</code>/<code>--space-32</code>) are scales that map 1:1 onto tokens, so they aren&#39;t each demonstrated below.</p>
 <h3 id="guide-when-to-use">When to use</h3>
-<ul><li>Any page or panel layout. Reach for these before writing <code>display: flex</code> by hand.</li><li><code>.mp-grid</code> for card collections: columns appear and collapse based on available width, so it works in sidebars and full-width bands alike.</li></ul>
+<ul><li>Any page or panel layout. Reach for these before writing <code>display: flex</code> by hand.</li><li>Step the gap down when you nest. One <code>.mp-stack</code> around a whole page flattens every group, so give each group its own stack with a smaller <code>data-gap</code>.</li><li><code>.mp-grid</code> for card collections: columns appear and collapse based on available width, so it works in sidebars and full-width bands alike.</li></ul>
 <h3 id="guide-when-not-to-use">When not to use</h3>
 <ul><li>Complex, named-area layouts (dashboards with a fixed sidebar) — write a CSS Grid with <code>grid-template-areas</code>, still using <code>--space-*</code> for gaps.</li></ul>
 <h3 id="guide-accessibility">Accessibility</h3>

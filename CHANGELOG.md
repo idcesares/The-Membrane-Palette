@@ -9,6 +9,7 @@ Versioning follows semantic conventions: breaking token renames or removals incr
 
 ### Added
 
+- **Seven roots.** The premise had one worked example, the button, so an agent asked for a field or a menu had nowhere to start. [Seven roots](docs/composition/roots.md) sorts the components by what a person does and gives each one what it keeps and a couple of questions. The guides now also say what space means: the gap inside a group is smaller than the gap around it.
 - **Components can grow.** The guides invited original drawings and pages but told agents never to redraw a button, so a piece whose whole idea was one action still got the standard answer. [Why Membrane exists](docs/VISION.md#one-root-many-universes) now says that each component grows from a root, something a person does, and that everything past the root is a question. [Let a component grow](docs/composition/generative.md#let-a-component-grow) follows one button through seven *what ifs*, and `AGENTS.md`, `CLAUDE.md` and `llms.txt` tell an agent how to start. The library and its classes are unchanged.
 - **Buttons for a choice that belongs to the reader.** The rule asked for at most one terracotta button and never said when to use none, so one side of an open question tended to get the color. The Button README, the component guide and the specification now ask for two answers of equal weight, with an example.
 
