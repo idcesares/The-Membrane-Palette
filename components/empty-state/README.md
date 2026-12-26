@@ -9,6 +9,14 @@ summary: What a view shows before it has content — icon on a warm wash, Fraunc
 
 An empty list is a teaching moment, not an error. The pattern is fixed: **what this place is for → why it's empty → the one thing to do next.** Write it in the brand voice — warm and concrete, never cute or apologetic.
 
+## The root, and what grows from it
+
+An empty state is for a beginning. It says what this place is for and offers one thing to do.
+
+What if the first mark were already possible? The paper is blank, and wherever you touch it the photograph starts there. What if the emptiness asked what you hope to find?
+
+[One photograph, 128 waits](../../examples/root-follow.html) shows how far this root can go.
+
 ## Examples
 
 ### First use

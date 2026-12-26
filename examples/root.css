@@ -117,3 +117,45 @@
 .read-initial { fill: var(--color-text-primary); font-family: var(--font-sans); font-size: 11px; font-weight: 600; text-anchor: middle; }
 .read-halo { fill: none; stroke: var(--color-warning); stroke-width: 18; }
 .read-glow { fill: var(--color-warning); fill-opacity: 0.1; }
+
+/* Follow. What is ready in the photograph can be pressed. The buttons lie over the drawing. */
+.follow-touch button { appearance: none; position: absolute; width: 48px; height: 48px; padding: 0; border: 0; border-radius: var(--radius-full); background: transparent; cursor: pointer; transform: translate(-50%, -50%); -webkit-tap-highlight-color: transparent; }
+.follow-touch button[hidden] { display: none; }
+.follow-touch button:focus-visible { outline: var(--focus-ring); }
+.follow-table { fill: var(--color-bg-secondary); }
+.follow-line { fill: none; stroke: var(--color-text-primary); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.follow-line.follow-tray { fill: var(--color-bg-elevated); }
+.follow-line.follow-body { fill: var(--color-bg-primary); }
+.follow-line.follow-shut { fill: var(--color-human-bg); }
+.follow-line.follow-shirt-0 { fill: var(--color-action-primary); }
+.follow-line.follow-shirt-1 { fill: var(--color-digital-text); }
+.follow-line.follow-shirt-2 { fill: var(--color-warning); }
+.follow-bath { fill: var(--color-digital-bg); }
+.follow-paper { fill: var(--color-bg-primary); }
+.follow-tone-0 { fill: var(--color-human-bg); }
+.follow-tone-1 { fill: var(--color-bg-tertiary); }
+.follow-tone-2 { fill: var(--color-border-emphasis); }
+.follow-tone-3 { fill: var(--color-digital-bg); }
+.follow-wet { fill: var(--color-human-text); fill-opacity: 0.07; }
+.follow-edge { fill: none; stroke: var(--color-human-text); stroke-width: 2.4; stroke-opacity: 0.55; }
+.follow-dot { fill: var(--color-action-primary); }
+.follow-ripple { fill: none; stroke: var(--color-digital-text); stroke-width: 1.6; stroke-linecap: round; }
+.follow-puddle { fill: var(--color-digital-bg); }
+.follow-pane { fill: var(--color-bg-tertiary); }
+.follow-lit { fill: var(--color-warning); }
+.follow-warm { fill: var(--color-action-primary); }
+.follow-ink { fill: var(--color-text-primary); }
+.follow-cat { fill: var(--color-text-primary); }
+.follow-tail { fill: none; stroke: var(--color-text-primary); stroke-width: 3; stroke-linecap: round; }
+.follow-eyes { fill: none; stroke: var(--color-warning); stroke-width: 3.4; stroke-linecap: round; }
+.follow-star { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.4; stroke-linecap: round; }
+.follow-ghost { fill: none; stroke: var(--color-border-emphasis); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 3 6; }
+.follow-cue { fill: var(--color-bg-primary); stroke: var(--color-human-text); stroke-width: 2; }
+.follow-finger { fill: none; stroke: var(--color-human-text); stroke-width: 1.8; stroke-linecap: round; }
+.follow-bubble { fill: var(--color-digital-bg); fill-opacity: 0.85; stroke: var(--color-digital-text); stroke-width: 2.4; }
+.follow-shine { fill: none; stroke: var(--color-bg-primary); stroke-width: 3; stroke-linecap: round; }
+.follow-sign { fill: var(--color-text-primary); font-family: var(--font-sans); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.follow-hi { fill: var(--color-human-text); font-family: var(--font-serif); font-size: 19px; font-style: italic; text-anchor: middle; }
+.follow-track { fill: none; stroke: var(--color-border-emphasis); stroke-width: 8; stroke-linecap: round; }
+.follow-bar { fill: none; stroke: var(--color-digital-text); stroke-width: 8; stroke-linecap: round; }
+.follow-caption { fill: var(--color-text-primary); font-family: var(--font-serif); font-size: 23px; font-weight: 400; text-anchor: middle; }

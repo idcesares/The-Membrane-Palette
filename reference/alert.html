@@ -158,6 +158,10 @@
 <ul><li>Form-level errors, save confirmations, deprecation notices, editorial callouts (<code>data-tone=&quot;human&quot;</code>).</li></ul>
 <h3 id="guide-when-not-to-use">When not to use</h3>
 <ul><li>A single field is wrong → use the field&#39;s <code>.mp-field__error</code>.</li><li>Transient confirmation that needs no action → a status line or toast, not a persistent alert.</li></ul>
+<h3 id="guide-the-root-and-what-grows-from-it">The root, and what grows from it</h3>
+<p>An alert is for saying what happened and what can be done about it, close to where it matters.</p>
+<p>What if it pointed at the place it speaks of? A bubble sits on the paper, right over the sign that can&#39;t come up. Burst it and the photograph goes on. The rest was never lost.</p>
+<p><a href="https://github.com/idcesares/The-Membrane/blob/master/examples/root-follow.html">One photograph, 128 waits</a> shows how far this root can go.</p>
 <h3 id="guide-accessibility">Accessibility</h3>
 <ul><li>Static alerts need no role. Alerts injected after an action need <code>role=&quot;status&quot;</code> (polite) — or <code>role=&quot;alert&quot;</code> only for errors that block progress.</li><li>Start with a clear title so the tone isn&#39;t carried by color alone.</li><li>Icons are decorative (<code>aria-hidden=&quot;true&quot;</code>); the title says what the icon shows.</li></ul>
   </div>

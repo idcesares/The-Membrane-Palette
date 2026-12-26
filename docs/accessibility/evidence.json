@@ -382,6 +382,34 @@
       }
     },
     {
+      "id": "root-follow",
+      "reference": "examples/root-follow.html",
+      "automated": {
+        "status": "covered",
+        "tests": [
+          "tests/root-follow.spec.mjs",
+          "tests/a11y.spec.mjs"
+        ],
+        "scope": "A photograph coming up in a tray: a stopped photograph without JavaScript, continuing and stopping with one button by keyboard, status text that only names what is ready, controls that appear as each part is ready, the place it is stuck and how to free it, focus after that and after choosing a version, 44px targets and 200% text at 360px, results with reduced motion, and initial axe scans in both themes.",
+        "lastVerified": null,
+        "result": null,
+        "runEvidence": [],
+        "limitations": "Covered by test code; no dated run record yet. The drawing is hidden from assistive technology. The buttons and the status text stand in for it. How announcements read while the photograph is coming up has not been checked with a screen reader."
+      },
+      "manual": {
+        "screenReader": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        },
+        "usability": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        }
+      }
+    },
+    {
       "id": "passage",
       "reference": "components/tag/README.md",
       "automated": {

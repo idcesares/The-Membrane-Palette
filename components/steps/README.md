@@ -9,6 +9,14 @@ summary: Progress through an ordered sequence — a route, onboarding, a multi-p
 
 A sequence made visible. Completed steps turn teal with a check, the current step gets a terracotta ring (where the person is — the human register), upcoming steps stay neutral. Vertical by default, which fits step lists with descriptions; `data-orientation="horizontal"` for short checkout-style flows.
 
+## The root, and what grows from it
+
+Steps are for knowing where you are in something with an order. What is behind stays visible, and what is ahead has a name.
+
+What if the path changed with your answers? Each new sheet comes up in an order of its own: once the cat first, once the street. What if you could stop at any step and keep what you had made?
+
+[One photograph, 128 waits](../../examples/root-follow.html) shows how far this root can go.
+
 ## Examples
 
 ### Drawing a walk

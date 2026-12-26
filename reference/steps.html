@@ -136,6 +136,10 @@
   <h2 class="type-h2" id="guidance">Guidance</h2>
   <div class="mp-prose">
 <p>A sequence made visible. Completed steps turn teal with a check, the current step gets a terracotta ring (where the person is — the human register), upcoming steps stay neutral. Vertical by default, which fits step lists with descriptions; <code>data-orientation=&quot;horizontal&quot;</code> for short checkout-style flows.</p>
+<h3 id="guide-the-root-and-what-grows-from-it">The root, and what grows from it</h3>
+<p>Steps are for knowing where you are in something with an order. What is behind stays visible, and what is ahead has a name.</p>
+<p>What if the path changed with your answers? Each new sheet comes up in an order of its own: once the cat first, once the street. What if you could stop at any step and keep what you had made?</p>
+<p><a href="https://github.com/idcesares/The-Membrane/blob/master/examples/root-follow.html">One photograph, 128 waits</a> shows how far this root can go.</p>
 <h3 id="guide-accessibility">Accessibility</h3>
 <ul><li>An <code>&lt;ol&gt;</code> with an <code>aria-label</code> announces &quot;list, 3 items&quot; and each position.</li><li><code>aria-current=&quot;step&quot;</code> marks — and styles — the current step.</li><li>Completion isn&#39;t an ARIA state, so completed steps carry visually hidden text, &quot;(completed)&quot;, in addition to <code>data-status=&quot;complete&quot;</code>.</li><li>Steps are a progress indicator, not navigation; if steps are clickable, put a link inside <code>.mp-steps__label</code>.</li></ul>
   </div>

@@ -811,6 +811,7 @@ ${CATEGORIES.map((cat) => components.filter((c) => c.meta.category === cat).map(
 - [Respond, a root taken far](examples/root-respond.html): one request, seven *what ifs* that combine into 128 answers and the tree they grow; drag, press or keyboard; illustrative street and class
 - [Go, a root taken far](examples/root-go.html): places on a small map as links, a way back and seven *what ifs* that combine into 128 paths; press or keyboard; illustrative town
 - [Read, a root taken far](examples/root-read.html): one paragraph that stays whole and seven *what ifs* that combine into 128 readings; each word is a button; illustrative text and readers
+- [Follow, a root taken far](examples/root-follow.html): a photograph coming up in a tray, stop and continue at any point and seven *what ifs* that combine into 128 waits; press or keyboard; illustrative photograph and company
 - [Tailwind v4 theme](tokens/membrane-tailwind.css): mp- utilities mapped onto the semantic tokens
 - [Resolved tokens (JSON)](tokens/tokens.resolved.json): every token's light and dark value as plain hex, for charting libraries and native apps
 - [Live showcase](${SITE}): writing, compositions, installation, the component gallery and token search

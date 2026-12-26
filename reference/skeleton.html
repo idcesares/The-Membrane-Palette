@@ -112,6 +112,10 @@
   <h2 class="type-h2" id="guidance">Guidance</h2>
   <div class="mp-prose">
 <p>Use skeletons when you know the <strong>shape</strong> of what&#39;s coming (a card, a list, a profile) and it takes longer than ~300ms. They prevent layout shift and feel calmer than a spinner. For an unknown or short wait, use a <a href="progress.html">spinner</a>.</p>
+<h3 id="guide-the-root-and-what-grows-from-it">The root, and what grows from it</h3>
+<p>A skeleton is for holding a place. It shows where things will land, so nothing jumps when they do.</p>
+<p>What if it said what you can already do? The photograph is half there, and its window already opens. What if each empty place looked a little like what is coming, and never pretended to be it?</p>
+<p><a href="https://github.com/idcesares/The-Membrane/blob/master/examples/root-follow.html">One photograph, 128 waits</a> shows how far this root can go.</p>
 <h3 id="guide-accessibility">Accessibility</h3>
 <ul><li>Skeleton shapes are <code>aria-hidden=&quot;true&quot;</code>; the loading region has <code>aria-busy=&quot;true&quot;</code> and a visually hidden <code>role=&quot;status&quot;</code> message.</li><li>Remove <code>aria-busy</code> (and the skeletons) in the same update that inserts the content.</li><li>Skeletons slowly fade in place as content loads. Under <code>prefers-reduced-motion</code> the opacity changes less over the same cycle.</li></ul>
   </div>

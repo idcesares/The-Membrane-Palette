@@ -26,6 +26,14 @@ The dismiss button is named "Fechar" when the language is Portuguese (any `pt` t
 
 It creates the `.mp-toast-region` live region on first use. Toasts stay 6 seconds (longer while hovered or focused); **errors stay until dismissed**, so nobody misses them. They enter with `--transition-enter` and leave with the faster `--transition-exit` — `membrane.js` sets the runtime-only `data-leaving` attribute during the exit; never author it.
 
+## The root, and what grows from it
+
+A toast is for a small confirmation that asks for nothing. It says what just changed and leaves.
+
+What if the change left a trace where it happened? The words go away, and the paper boat is still in the puddle. Whoever looked too late can still see what they missed.
+
+[One photograph, 128 waits](../../examples/root-follow.html) shows how far this root can go.
+
 ## Examples
 
 ### Tones
