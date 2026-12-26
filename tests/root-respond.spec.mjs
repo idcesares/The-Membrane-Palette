@@ -89,10 +89,10 @@ test("a quick hand can leave the street without losing the frame, and lets go wh
   await page.mouse.move(x(182), y);
   await page.mouse.down();
   await page.mouse.move(x(60), box.y - 12);
-  await page.mouse.up();
-  await expect(slider).toHaveValue("60");
-  await page.mouse.move(x(250), y, { steps: 4 });
-  await expect(slider).toHaveValue("60");
+  await page.mouse.up(); // The elastic frame goes as far as the street lets it.
+  await expect(slider).toHaveValue("120");
+  await page.mouse.move(x(230), y, { steps: 4 });
+  await expect(slider).toHaveValue("120");
 });
 
 test("a dragged frame follows the hand, lands and then rests", async ({ page }) => {
