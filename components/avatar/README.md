@@ -9,6 +9,14 @@ summary: A person as a warm-filtered photo or Fraunces initials; digital tone us
 
 Photos get the brand's `--photo-warmth` filter automatically. Without a photo, initials sit on a human-register wash; agents, bots and services use `data-tone="digital"` (teal, monospace) so people and systems are visibly different.
 
+## The root, and what grows from it
+
+An avatar is for knowing who is there. A photo or two initials are enough when people already know each other.
+
+What if you saw what someone noticed, in place of their face? Three people read the same paragraph, and each one underlined something else. What if a photograph they took stood for them?
+
+[One paragraph, 128 readings](../../examples/root-read.html) shows how far this root can go.
+
 ## Examples
 
 ### Sizes and tones

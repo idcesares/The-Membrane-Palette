@@ -11,6 +11,14 @@ Tags classify. The tone names the register a topic belongs to: **human** for ges
 
 Tag vs. [Badge](../badge/README.md): a tag is a *topic* (sentence case, pill, can be interactive); a badge is a *status* (uppercase, compact, never interactive).
 
+## The root, and what grows from it
+
+A tag is for saying what something is about, in one or two words. It can lead to more of the same.
+
+What if two tags side by side made a third? *Rain* and *window* might find *waiting*. What if a tag said who had put it there?
+
+[One paragraph, 128 readings](../../examples/root-read.html) shows how far this root can go.
+
 ## Examples
 
 ### Tones

@@ -19,6 +19,14 @@ Every inner selector is wrapped in `:where()`, so the whole component has the sp
 
 - Application UI. Use the specific components (`.mp-card`, `.mp-alert`, …) instead — prose styles bare elements and would fight them.
 
+## The root, and what grows from it
+
+Prose is for staying with a longer thought. It gives headings, lists and quotes a rhythm, so nobody has to fight the page to keep reading.
+
+What if another sentence lived inside the text? Picture six words rising out of a paragraph about the rain: *the street stood in no hurry*. The paragraph is still whole, and it keeps their places.
+
+[One paragraph, 128 readings](../../examples/root-read.html) shows how far this root can go.
+
 ## Examples
 
 ### Article body

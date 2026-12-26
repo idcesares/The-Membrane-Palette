@@ -29,6 +29,14 @@ The six series colors are a **validated categorical palette**, not picks: each l
 - **Status meaning** (pass/fail, error rate) uses the status tokens (`--color-success`, `--color-error`…) with a label, never a chart slot.
 - **Text never wears the series color** — labels and values stay in text tokens.
 
+## The root, and what grows from it
+
+A chart is for seeing a difference before reading it. Every value is also printed, so nobody depends on color or on a guess.
+
+What if the chart were made of the things it counts? Letters fall from a paragraph and pile up, each on its own kind. What if you drew what you expected first, and then saw what was there?
+
+[One paragraph, 128 readings](../../examples/root-read.html) shows how far this root can go.
+
 ## Examples
 
 ### Single series

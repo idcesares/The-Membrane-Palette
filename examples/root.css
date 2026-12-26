@@ -83,3 +83,37 @@
 .go-now { fill: none; stroke: var(--color-action-primary); stroke-width: 4; }
 .go-then { fill: none; stroke: var(--color-border-emphasis); stroke-width: 1; }
 .go-number { fill: var(--color-human-text); font-family: var(--font-sans); font-size: 11px; font-weight: 600; text-anchor: middle; }
+
+/* Read. Each word is a button laid over the drawing, the size of the word it covers. */
+.read-text ul { margin: 0; padding: 0; list-style: none; }
+.read-text button { appearance: none; position: absolute; padding: 0; border: 0; border-radius: var(--radius-md); background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.read-text button:focus-visible { outline: var(--focus-ring); outline-offset: -4px; }
+.read-paper { fill: var(--color-bg-primary); }
+.read-table { fill: var(--color-bg-secondary); }
+.read-word-start { fill: var(--color-text-primary); font-family: var(--font-serif); font-size: 20px; font-weight: 400; }
+.read-kept { fill: var(--color-human-bg); }
+.read-risen-start { fill: var(--color-human-text); font-family: var(--font-serif); font-weight: 400; }
+.read-alone { fill: var(--color-human-text); font-family: var(--font-serif); font-weight: 400; text-anchor: middle; }
+.read-hint { fill: var(--color-text-secondary); font-family: var(--font-serif); font-size: 20px; font-style: italic; font-weight: 400; text-anchor: middle; }
+.read-pair { fill: var(--color-digital-text); font-family: var(--font-serif); font-size: 13px; font-style: italic; text-anchor: middle; }
+.read-sewn { fill: none; stroke: var(--color-digital-text); stroke-width: 1.4; stroke-linecap: round; }
+.read-old { fill: var(--color-text-secondary); font-family: var(--font-serif); font-size: 13px; font-style: italic; text-anchor: middle; }
+.read-cut { fill: none; stroke: var(--color-human-text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.read-letter { fill: var(--color-human-text); font-family: var(--font-serif); font-weight: 400; text-anchor: middle; }
+.read-line { fill: none; stroke: var(--color-text-primary); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.read-line.read-frame { stroke-width: 3; }
+.read-line.read-body, .read-body { fill: var(--color-bg-primary); }
+.read-warm { fill: var(--color-action-primary); }
+.read-far { fill: var(--color-digital-bg); }
+.read-lit, .read-sun { fill: var(--color-warning); }
+.read-moon { fill: var(--color-text-secondary); }
+.read-drop { fill: none; stroke: var(--color-digital-text); stroke-width: 1.8; stroke-linecap: round; }
+.read-mark-0 { fill: none; stroke: var(--color-action-primary); stroke-width: 2.5; stroke-linecap: round; }
+.read-mark-1 { fill: none; stroke: var(--color-digital-text); stroke-width: 2; stroke-linecap: round; }
+.read-mark-2 { fill: none; stroke: var(--color-text-primary); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0.5 5; }
+.read-face-0 { fill: var(--color-human-bg); stroke: var(--color-human-text); }
+.read-face-1 { fill: var(--color-digital-bg); stroke: var(--color-digital-text); }
+.read-face-2 { fill: var(--color-bg-tertiary); stroke: var(--color-text-primary); }
+.read-initial { fill: var(--color-text-primary); font-family: var(--font-sans); font-size: 11px; font-weight: 600; text-anchor: middle; }
+.read-halo { fill: none; stroke: var(--color-warning); stroke-width: 18; }
+.read-glow { fill: var(--color-warning); fill-opacity: 0.1; }

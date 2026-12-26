@@ -16,6 +16,14 @@ The system doesn't ship its own icon set; it standardizes how icons look. Use **
 | `lg` | `--size-icon-lg` (32px) | feature lists |
 | `xl` | `--size-icon-xl` (48px) | empty states, heroes |
 
+## The root, and what grows from it
+
+An icon is for recognizing something at a glance. It keeps the words company and seldom replaces them.
+
+What if the line showed how it was made, from the first point to the last? What if an icon rested when nobody needed it?
+
+[One paragraph, 128 readings](../../examples/root-read.html) shows how far this root can go.
+
 ## Examples
 
 ### Sizes and tones

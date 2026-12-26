@@ -354,6 +354,34 @@
       }
     },
     {
+      "id": "root-read",
+      "reference": "examples/root-read.html",
+      "automated": {
+        "status": "covered",
+        "tests": [
+          "tests/root-read.spec.mjs",
+          "tests/a11y.spec.mjs"
+        ],
+        "scope": "The paragraph, word by word: complete text without JavaScript, each word as a named toggle by keyboard, the sentence it makes in the status text, the paragraph unchanged by all seven questions, letting the words go, focus after choosing a version, the other controls at 44px and 200% text at 360px, results with reduced motion, and initial axe scans in both themes.",
+        "lastVerified": null,
+        "result": null,
+        "runEvidence": [],
+        "limitations": "Covered by test code; no dated run record yet. The drawing is hidden from assistive technology. The full text, the word buttons and the status text stand in for it. Word buttons are as wide as the words they cover, so the shortest ones are under 24px. How twenty-two toggles read one after another has not been checked with a screen reader."
+      },
+      "manual": {
+        "screenReader": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        },
+        "usability": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        }
+      }
+    },
+    {
       "id": "passage",
       "reference": "components/tag/README.md",
       "automated": {

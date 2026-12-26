@@ -48,6 +48,8 @@ Text, Prose, Quote, Code, Table, Stat, Chart, Figure, Icon, Avatar, Tag and Badg
 - What if another sentence lived inside the text? Touch a few words and they rise out of the paragraph to make it. The paragraph keeps their places.
 - What if two readings were stitched together, word by word, with the leftover threads showing?
 
+[That paragraph](../../examples/root-read.html) is open. Seven questions about what a text can be lead to 128 readings of it.
+
 ## Follow
 
 Alert, Toast, Progress, Skeleton, Empty state and Steps.

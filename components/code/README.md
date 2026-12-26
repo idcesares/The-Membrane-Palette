@@ -9,6 +9,14 @@ summary: Inline code, keyboard keys, and always-dark code blocks with gate-check
 
 The technical-craft register. Code blocks are **always dark**, even on light pages; every syntax color is checked at ≥4.5:1 on `--code-bg`. Syntax classes are provided in three spellings — `.mp-syntax-*`, Prism's `.token.*` and highlight.js's `.hljs-*` — so you can drop in highlighter output unchanged.
 
+## The root, and what grows from it
+
+Code is for reading what a machine will do, and for copying it without surprises. Every character counts, so the block shows all of them.
+
+What if each line showed what it changes on the screen? What if the lines someone crossed out were still there, faint, telling how the answer was reached?
+
+[One paragraph, 128 readings](../../examples/root-read.html) shows how far this root can go.
+
 ## Examples
 
 ### Inline code and keys

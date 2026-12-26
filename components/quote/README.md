@@ -9,6 +9,14 @@ summary: Blockquote with attribution in Fraunces italic; the pull variant render
 
 Quotes are the human register at its most literal: Fraunces italic, terracotta rule. Use the `figure` + `figcaption` structure so the attribution is programmatically tied to the quote.
 
+## The root, and what grows from it
+
+A quote is for hearing someone else. It keeps their words as they said them and tells you whose they are.
+
+What if two readings were stitched together? A thread runs from a word to its partner in another language. Some words have no partner, and the leftover thread stays in view.
+
+[One paragraph, 128 readings](../../examples/root-read.html) shows how far this root can go.
+
 ## Examples
 
 ### Blockquote
