@@ -18,6 +18,14 @@ Checked controls use the teal **digital** register (`--color-action-secondary`),
 - Radio **pills** (`.mp-choice-group`): two to five short options that change what is already on screen, such as a drawing or the order of a list.
 - A setting that applies immediately → [Switch](../switch/README.md).
 
+## The root, and what grows from it
+
+A choice is for answering. The answer belongs to the person, and they can change their mind. Checkboxes, radios and pills are the versions to reach for when the options are clear and someone knows what they came to say.
+
+What if an answer showed what it leaves out? Picture a frame sliding along a street. Every photograph you keep leaves somebody leaning at the edge. What if you saw the class’s answers only after giving yours?
+
+[One street, 128 answers](../../examples/root-respond.html) shows how far this root can go.
+
 ## Examples
 
 ### Checkboxes

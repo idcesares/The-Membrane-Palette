@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Respond, the second root · The Membrane</title>
+  <link rel="stylesheet" href="../membrane.css">
+  <link rel="stylesheet" href="composition.css">
+  <link rel="stylesheet" href="../showcase/assets/roots.css">
+  <link rel="stylesheet" href="root.css">
+  <script type="module" src="root-respond.mjs"></script>
+</head>
+<body class="composition-page root-page">
+  <a class="mp-skip-link" href="#main">Skip to content</a>
+  <header class="composition-header">
+    <div class="mp-container composition-header__inner">
+      <a class="composition-brand" href="../showcase/index.html"><img src="../brand/idcesares-logo-monogram-primary.svg" alt="dc" width="40" height="40"><span class="type-small">The Membrane</span></a>
+      <a class="mp-link type-small" href="../docs/composition/roots.md">Seven roots</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="mp-container mp-stack" data-gap="8" id="respond">
+      <div class="mp-stack" data-gap="3">
+        <h1 class="type-h1" id="respond-asks">What would you keep from this street?</h1>
+        <p class="mp-text type-body-lg" data-measure>Drag the frame, or press the street. Then change your mind about what an answer is.</p>
+        <noscript><p class="mp-text type-small" data-tone="muted">The frame needs JavaScript to move. This is the first picture it keeps.</p></noscript>
+      </div>
+      <div class="root-universe">
+        <div class="root-scene" data-mp-part="stage" data-mp-drag>
+          <svg data-mp-part="scene" viewBox="0 0 360 420" aria-hidden="true"><g data-theme="light"><g transform="translate(0 110)"><path class="respond-sky" d="M0-110H360V310H0Z"/><path class="respond-thread" opacity="1" d="M250-46c-12 0-14-16-2-18 0-16 24-18 28-5 10-7 22 0 19 10 12 2 10 13 0 13ZM58-72q7-8 12 0q5-8 12 0M98-56q5-6 9 0q4-6 9 0"/><path class="respond-far" d="M0 166H18V150L34 138 50 150V166H88V132H112V166H164L180 146 196 166V128H214V166H246V144H276V166H318L336 148 354 166H360"/><path class="respond-far" d="M26 145h8v9h-8Z"/><path class="respond-far" d="M91 135h8v9h-8Z"/><path class="respond-far" d="M171 149h8v9h-8Z"/><path class="respond-far" d="M197 131h8v9h-8Z"/><path class="respond-far" d="M251 146h8v9h-8Z"/><path class="respond-far" d="M327 151h8v9h-8Z"/><path class="respond-ground" d="M0 187C70 184 130 189 190 186S310 188 360 186V310H0Z"/><path class="respond-line" d="M0 187C70 184 130 189 190 186S310 188 360 186"/><path class="respond-thread" d="M156 134Q198 119.5 224 81"/><g transform="translate(224 50) rotate(0) translate(-224 -50)"><path class="respond-kite" d="M224 22l20 25-20 34-20-34Z"/><path class="respond-line" d="M224 22v59M204 47h40M224 81c8 6-6 11 3 17s-4 10 2 16"/></g><g transform="translate(5 187) skewX(-15) scale(1.000 1.000) translate(0 -187)"><path class="respond-line" d="M34 172c-7-2-9-9-6-15" transform="rotate(0 34 172)"/><path class="respond-line respond-body" d="M34 176c-2-14 6-20 18-20h16c4 0 6 3 6 8v12M44 176v-9M66 176v-9M70 157c0-9 4-13 11-13l7 5-3 7H76"/><circle class="respond-ink" cx="79" cy="150" r="1.8"/></g><g transform="translate(0 187) skewX(0) scale(1.000 1.000) translate(0 -187)"><path class="respond-line respond-body" d="M120 176l5-26c1-8 16-8 17 0l5 26Z"/><path class="respond-line" d="M127 176v10M140 176v10M142 150l14-16M124 151l-9 12"/><circle class="respond-line respond-body" cx="135" cy="128" r="12"/><circle class="respond-ink" cx="141" cy="123" r="1.8"/></g><g transform="translate(-5 187) skewX(15) scale(1.000 1.000) translate(0 -187)"><path class="respond-line" d="M303 138l-14 22 8 24M303 160l16 8 4 18M303 138l-20-10-14-14M306 140l16 10 10-8"/><path class="respond-line respond-body" d="M296 162c-2-14 2-26 10-28s13 8 11 28Z"/><circle class="respond-line respond-body" cx="305" cy="118" r="11"/><circle class="respond-ink" cx="299" cy="115" r="1.8"/></g></g><path class="respond-veil" fill-rule="evenodd" d="M0 0H360V420H0ZM84 112Q182 104 280 112Q317.4 209 280 306Q182 314 84 306Q46.6 209 84 112Z" opacity="0.72"/></g><g data-theme="light"><path class="respond-edge" d="M84 112Q182 104 280 112Q317.4 209 280 306Q182 314 84 306Q46.6 209 84 112Z"/><path class="respond-elastic" d="M84 112Q182 104 280 112Q317.4 209 280 306Q182 314 84 306Q46.6 209 84 112Z" opacity="1"/><text class="respond-caption" x="180" y="390">It might still get away.</text></g></svg>
+          <input type="range" data-mp-part="slider" min="80" max="280" step="2" value="182" aria-labelledby="respond-asks" aria-valuetext="It might still get away." hidden>
+        </div>
+        <section class="mp-stack" data-gap="4" aria-labelledby="respond-if" hidden>
+          <h2 class="type-h3" id="respond-if">What if an answer…</h2>
+          <div class="root-questions" data-mp-part="questions" role="group" aria-labelledby="respond-if">
+            <button type="button" class="root-question">showed who it leaves out?</button>
+            <button type="button" class="root-question">were elastic?</button>
+            <button type="button" class="root-question">lit what it touches?</button>
+            <button type="button" class="root-question">asked you something back?</button>
+            <button type="button" class="root-question">kept the ones before it?</button>
+            <button type="button" class="root-question">heard the class afterwards?</button>
+            <button type="button" class="root-question">changed language?</button>
+          </div>
+          <p class="mp-text type-body-lg root-status" data-mp-part="status" role="status"></p>
+          <div class="mp-cluster"><button type="button" class="mp-button" data-variant="secondary" data-mp-part="surprise">Open one I didn’t expect</button></div>
+        </section>
+        <section class="mp-stack" data-gap="3" aria-labelledby="respond-tree" hidden>
+          <h2 class="type-h3" id="respond-tree">They all grow from the same root</h2>
+          <p class="mp-text" data-mp-part="count"></p>
+          <div class="root-scroll"><div class="root-tree" data-mp-part="tree" role="group" aria-labelledby="respond-tree"></div></div>
+          <p class="mp-text type-small" data-tone="muted">Choose one to continue from there. The eighth question is yours. The street and the class are illustrative.</p>
+        </section>
+      </div>
+      <p class="mp-text">Five components share this root: <a class="mp-link" href="../components/choice/README.md">Choice</a>, <a class="mp-link" href="../components/field/README.md">Field</a>, <a class="mp-link" href="../components/input/README.md">Input</a>, <a class="mp-link" href="../components/combobox/README.md">Combobox</a> and <a class="mp-link" href="../components/switch/README.md">Switch</a>. Start from one of them, or from the question you brought.</p>
+    </div>
+  </main>
+  <footer class="composition-footer"><div class="mp-container composition-header__inner"><p class="type-small">The Membrane · One root, many answers</p><a class="mp-link type-small" href="../docs/composition/generative.md#let-a-component-grow">Let a component grow</a></div></footer>
+</body>
+</html>

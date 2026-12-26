@@ -147,6 +147,10 @@
   <div class="mp-prose">
 <p><code>.mp-input</code> styles <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code> and <code>&lt;select&gt;</code> identically, so a form reads as one surface. Always place it inside a <a href="field.html">Field</a> with a label.</p>
 <p>The border uses <code>--color-border-input</code>, which is gate-checked at ≥3:1 against page, card and dialog surfaces (WCAG 1.4.11) — <code>--color-border-default</code> is decorative and too faint to be a control&#39;s only boundary.</p>
+<h3 id="guide-the-root-and-what-grows-from-it">The root, and what grows from it</h3>
+<p>An input is for answering in your own words. What someone types stays theirs. They can correct it, erase it or leave it half done.</p>
+<p>What if it kept the answers that came before, for your eyes only, like prints on a line? What if what you wrote changed the size of the room you write in?</p>
+<p><a href="https://github.com/idcesares/The-Membrane/blob/master/examples/root-respond.html">One street, 128 answers</a> shows how far this root can go.</p>
 <h3 id="guide-accessibility">Accessibility</h3>
 <ul><li>Every input needs a visible <code>&lt;label&gt;</code> (or, only where a visible label truly can&#39;t exist, <code>aria-label</code>).</li><li>Set <code>autocomplete</code> on personal-data fields (WCAG 1.3.5) and the right <code>type</code> (<code>email</code>, <code>tel</code>, <code>url</code>) so mobile keyboards adapt.</li><li>Focus shows both a <code>--color-focus</code> border and the 2px <code>--focus-ring</code> — never remove it.</li><li><code>&lt;select&gt;</code> falls back to the native control under Windows High Contrast.</li></ul>
   </div>

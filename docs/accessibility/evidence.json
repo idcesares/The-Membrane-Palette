@@ -298,6 +298,34 @@
       }
     },
     {
+      "id": "root-respond",
+      "reference": "examples/root-respond.html",
+      "automated": {
+        "status": "covered",
+        "tests": [
+          "tests/root-respond.spec.mjs",
+          "tests/a11y.spec.mjs"
+        ],
+        "scope": "The frame on the street: a complete first picture without JavaScript, the slider by keyboard and its value text, status text after an answer, dragging, pressing the street and a print, focus after choosing a version, 44px targets and 200% text at 360px, results with reduced motion, and initial axe scans in both themes.",
+        "lastVerified": null,
+        "result": null,
+        "runEvidence": [],
+        "limitations": "Covered by test code; no dated run record yet. The drawing is hidden from assistive technology. The slider’s value text and the status text stand in for it. Whether that is enough, and whether an answer is announced once, has not been checked with a screen reader."
+      },
+      "manual": {
+        "screenReader": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        },
+        "usability": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        }
+      }
+    },
+    {
       "id": "passage",
       "reference": "components/tag/README.md",
       "automated": {

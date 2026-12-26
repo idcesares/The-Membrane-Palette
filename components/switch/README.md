@@ -17,6 +17,14 @@ A switch is a checkbox that announces itself as on/off and **applies immediately
 
 - Inside a form that is submitted later → use a [checkbox](../choice/README.md).
 
+## The root, and what grows from it
+
+A switch is for an answer that takes effect right away. Someone turns it, sees what changed and can turn it back.
+
+What if turning one thing on showed everything it lights? A lamp on a street reaches a window, a face and the dog’s eyes. What if it could rest in the middle, the way the end of the day does?
+
+[One street, 128 answers](../../examples/root-respond.html) shows how far this root can go.
+
 ## Examples
 
 ### Settings

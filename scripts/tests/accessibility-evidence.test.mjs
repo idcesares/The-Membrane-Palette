@@ -11,7 +11,7 @@ const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
 test("evidence links to actual coverage and does not promise browser versions", () => {
   assert.equal(evidence.automationBaseline.version, pkg.devDependencies["@playwright/test"]);
   assert.equal(evidence.automationBaseline.supportedBrowserVersionPromise, false);
-  assert.deepEqual(evidence.areas.map((area) => area.id).sort(), ["dialog", "combobox", "menu", "tabs", "toast", "resource-explorer", "form-journey", "showcase-opening", "showcase-roots", "passage", "language-ready", "living-print", "artwork-tracing", "art-direction"].sort());
+  assert.deepEqual(evidence.areas.map((area) => area.id).sort(), ["dialog", "combobox", "menu", "tabs", "toast", "resource-explorer", "form-journey", "showcase-opening", "showcase-roots", "root-respond", "passage", "language-ready", "living-print", "artwork-tracing", "art-direction"].sort());
   for (const area of evidence.areas) {
     assert.ok(existsSync(path.join(root, area.reference)), area.reference);
     assert.ok(area.automated.tests.length > 0);
