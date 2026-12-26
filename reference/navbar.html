@@ -118,6 +118,10 @@
   <h2 class="type-h2" id="guidance">Guidance</h2>
   <div class="mp-prose">
 <p>The site header. Sticky, 64px tall (<code>--size-nav</code>), translucent with a <code>--blur-backdrop</code> blur, warm hairline at the bottom. It uses a <strong>container query</strong>, so it reflows based on its own width — on narrow widths the links move to a horizontally scrolling row under the brand.</p>
+<h3 id="guide-the-root-and-what-grows-from-it">The root, and what grows from it</h3>
+<p>A navbar is for knowing where you are. It names the few places that matter and marks the one you are in. This version is the one to reach for when the places are few, stable and the same on every page.</p>
+<p>What if it showed where you had already been? Picture a town where the day moves only when you do. You leave home in the morning, and by the fourth walk the windows are lit. What if getting a little lost were allowed, as long as home stayed in sight?</p>
+<p><a href="https://github.com/idcesares/The-Membrane/blob/master/examples/root-go.html">One town, 128 paths</a> shows how far this root can go.</p>
 <h3 id="guide-accessibility">Accessibility</h3>
 <ul><li>Wrap links in <code>&lt;nav aria-label=&quot;Primary&quot;&gt;</code>; mark the current page with <code>aria-current=&quot;page&quot;</code> (that attribute drives the active style).</li><li>Put a <a href="link.html">skip link</a> before the navbar.</li><li>The brand link needs an accessible name (<code>aria-label</code>) when it holds a mark instead of text. On Isaac&#39;s own sites the brand is the inlined <code>dc</code> monogram, themed with the action tokens; see <code>DESIGN-SYSTEM.md</code> §10.6.</li><li>Links keep a 44px target height.</li></ul>
   </div>

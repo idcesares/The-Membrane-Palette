@@ -7,6 +7,14 @@ summary: The path from site root to the current page, as an ordered list with de
 
 # Breadcrumb
 
+## The root, and what grows from it
+
+A breadcrumb is for coming back. It keeps the way short enough to read and every step within reach. The ordered path is the version to reach for when pages live inside one another.
+
+What if the path remembered you? Picture a line that grows wider each time you pass, until it is a trail. What if the crumbs were really crumbs? A bird would eat the oldest ones, and only the last steps would remain.
+
+[One town, 128 paths](../../examples/root-go.html) shows how far this root can go.
+
 ## Examples
 
 ### Path

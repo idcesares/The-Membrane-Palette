@@ -14,6 +14,14 @@ For long lists split across pages (essays, photographs, search results). The cur
 - Fewer than ~3 pages → a single "Show more" button.
 - Feeds people scroll through casually → load more on demand.
 
+## The root, and what grows from it
+
+Pagination is for moving through a long sequence without losing your place. Numbers are the version to reach for when people come back to a known page, or need to tell someone else which one it was.
+
+What if the pages were a contact sheet? Picture a strip of film where every stop is a small frame, and pressing one takes you there. What if distant pages could fold together? The map closes, the far place comes near, and then it opens again.
+
+[One town, 128 paths](../../examples/root-go.html) shows how far this root can go.
+
 ## Examples
 
 ### Pages

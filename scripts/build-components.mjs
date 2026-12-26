@@ -809,6 +809,7 @@ ${CATEGORIES.map((cat) => components.filter((c) => c.meta.category === cat).map(
 - [Form journey](examples/form-journey.html): English/pt-BR validation, review/edit, simulated failure/retry and local confirmation; nothing transmitted
 - [Visual language specimen](examples/visual-language.html): original motifs, website opening, presentation cover, teaching card and editable light/dark SVGs
 - [Respond, a root taken far](examples/root-respond.html): one request, seven *what ifs* that combine into 128 answers and the tree they grow; drag, press or keyboard; illustrative street and class
+- [Go, a root taken far](examples/root-go.html): places on a small map as links, a way back and seven *what ifs* that combine into 128 paths; press or keyboard; illustrative town
 - [Tailwind v4 theme](tokens/membrane-tailwind.css): mp- utilities mapped onto the semantic tokens
 - [Resolved tokens (JSON)](tokens/tokens.resolved.json): every token's light and dark value as plain hex, for charting libraries and native apps
 - [Live showcase](${SITE}): writing, compositions, installation, the component gallery and token search
