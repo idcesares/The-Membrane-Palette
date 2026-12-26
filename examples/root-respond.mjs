@@ -239,11 +239,12 @@ export function keepStreet(root) {
     if (event.button) return;
     const [x, y] = point(event), [a, b] = sides(e.at, e.is[1]);
     touched = { x, y, offset: x > a && x < b ? x - e.at : 0, id: event.pointerId };
+    stage.setPointerCapture?.(event.pointerId); // From the first touch, so a quick hand that leaves the street keeps its frame.
   });
   stage.addEventListener("pointermove", event => {
     if (touched?.id !== event.pointerId) return;
     const [x] = point(event);
-    if (!held && Math.abs(x - touched.x) > 4) { held = touched; stage.setPointerCapture?.(event.pointerId); }
+    if (!held && Math.abs(x - touched.x) > 4) held = touched;
     if (held) aim(x - held.offset);
   });
   function release(event) {

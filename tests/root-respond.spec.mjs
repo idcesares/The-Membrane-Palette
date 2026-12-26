@@ -80,6 +80,21 @@ test.describe("with reduced motion every answer arrives at once", () => {
   });
 });
 
+test("a quick hand can leave the street without losing the frame, and lets go when it lifts", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(url);
+  const stage = part(page, "stage"), slider = stage.locator("input");
+  await stage.scrollIntoViewIfNeeded();
+  const box = await stage.boundingBox(), y = box.y + box.height / 2, x = at => box.x + at / 360 * box.width;
+  await page.mouse.move(x(182), y);
+  await page.mouse.down();
+  await page.mouse.move(x(60), box.y - 12);
+  await page.mouse.up();
+  await expect(slider).toHaveValue("60");
+  await page.mouse.move(x(250), y, { steps: 4 });
+  await expect(slider).toHaveValue("60");
+});
+
 test("a dragged frame follows the hand, lands and then rests", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto(url);
