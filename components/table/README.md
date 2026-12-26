@@ -9,6 +9,14 @@ summary: Data tables with a quiet uppercase header, tabular numerals, end-aligne
 
 For genuinely tabular data. Numbers use tabular figures so columns line up; numeric cells take `data-align="end"`.
 
+## The root, and what grows from it
+
+A table is for comparing. Rows and columns let the eye go straight to the pair it came for.
+
+What if the row you chose became a sentence? The numbers would step out of their cells and say what they mean together. What if the table asked which comparison you came to make?
+
+[One paragraph, 128 readings](../../examples/root-read.html) shows how far this root can go.
+
 ## Examples
 
 ### Table in a scrolling frame

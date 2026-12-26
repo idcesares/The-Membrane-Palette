@@ -9,6 +9,14 @@ summary: A headline metric — label, Fraunces numeral, and a delta whose arrow 
 
 For KPIs and impact numbers. The value is set in Fraunces with tabular lining figures; the delta's **arrow** comes from `data-trend` and its **color** from `data-sentiment`, because a falling number is good news for things like drop-out rate.
 
+## The root, and what grows from it
+
+A stat is for one number that matters. The label says what it counts, and the change says where it came from.
+
+What if the number showed what it is made of? Picture a total falling apart into the letters that were counted to reach it. What if it admitted how sure it is?
+
+[One paragraph, 128 readings](../../examples/root-read.html) shows how far this root can go.
+
 ## Examples
 
 ### Stat row

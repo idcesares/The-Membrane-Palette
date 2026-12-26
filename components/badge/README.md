@@ -9,6 +9,14 @@ summary: A compact, uppercase, non-interactive label for status and metadata —
 
 Badges report state: "Draft", "Live", "Deprecated", "Pass". They are small and quiet; tone carries the meaning, the word carries it too.
 
+## The root, and what grows from it
+
+A badge is for a small fact about the state of things: new, draft, paused. It speaks once and stays out of the way.
+
+What if it aged? A *new* could fade a little each day until it had nothing left to say. What if it told you when it was last true?
+
+[One paragraph, 128 readings](../../examples/root-read.html) shows how far this root can go.
+
 ## Examples
 
 ### Tones

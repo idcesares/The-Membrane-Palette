@@ -114,6 +114,10 @@
   <h2 class="type-h2" id="guidance">Guidance</h2>
   <div class="mp-prose">
 <p>The technical-craft register. Code blocks are <strong>always dark</strong>, even on light pages; every syntax color is checked at ≥4.5:1 on <code>--code-bg</code>. Syntax classes are provided in three spellings — <code>.mp-syntax-*</code>, Prism&#39;s <code>.token.*</code> and highlight.js&#39;s <code>.hljs-*</code> — so you can drop in highlighter output unchanged.</p>
+<h3 id="guide-the-root-and-what-grows-from-it">The root, and what grows from it</h3>
+<p>Code is for reading what a machine will do, and for copying it without surprises. Every character counts, so the block shows all of them.</p>
+<p>What if each line showed what it changes on the screen? What if the lines someone crossed out were still there, faint, telling how the answer was reached?</p>
+<p><a href="https://github.com/idcesares/The-Membrane/blob/master/examples/root-read.html">One paragraph, 128 readings</a> shows how far this root can go.</p>
 <h3 id="guide-accessibility">Accessibility</h3>
 <ul><li>Scrollable <code>&lt;pre&gt;</code> gets <code>tabindex=&quot;0&quot;</code> so keyboard users can scroll it; the focus ring is drawn on the block.</li><li>Use <code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code> for the file name so it&#39;s announced with the code.</li><li><code>&lt;kbd&gt;</code> for keys the user presses, <code>&lt;code&gt;</code> for literal code — screen readers can distinguish them.</li></ul>
   </div>

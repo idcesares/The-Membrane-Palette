@@ -20,6 +20,14 @@ Size comes from the typography composites in `tokens/base.css` (`.type-body-lg`,
 
 Use `passage` on a short inline span, once in a passage of text. The stroke draws the eye; the words must already carry the meaning.
 
+## The root, and what grows from it
+
+Text is for taking something in at a comfortable pace. Tone and measure are the versions to reach for when the words already say what they need to.
+
+What if every word could become something else? Touch *hurry* and a snail crosses the page. What if a word could be read alone for a moment, larger than the rest, and then go back to its line?
+
+[One paragraph, 128 readings](../../examples/root-read.html) shows how far this root can go.
+
 ## Examples
 
 ### Tones and measure

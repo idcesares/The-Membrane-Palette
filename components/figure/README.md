@@ -28,6 +28,14 @@ The figure knows nothing about what you draw. It gives the parts a place and con
 
 Put radio [pills](../choice/README.md#pills-tabs-or-tags) in the figure. The first one shows everything marked `data-view="1"`, the second `data-view="2"`, up to five. Whatever has no `data-view` stays in place through every choice, which is how a reader sees what didn’t change.
 
+## The root, and what grows from it
+
+A figure is for looking and reading at once. The drawing shows, the caption says, and one question can change them both.
+
+What if the drawing came out of the sentence? Touch *window* and a window is drawn, line by line. What if the caption belonged to whoever is looking?
+
+[One paragraph, 128 readings](../../examples/root-read.html) shows how far this root can go.
+
 ## Examples
 
 ### One arc, three readings
