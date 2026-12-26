@@ -4,10 +4,11 @@ const url = "/examples/root-respond.html";
 const part = (page, name) => page.locator(`#respond [data-mp-part="${name}"]`);
 const caption = page => part(page, "scene").locator(".respond-caption").first();
 const question = (page, name) => part(page, "questions").getByRole("button", { name });
-// Press the street at a place on the drawing, which is 360 by 420.
+// Press the street at a place on the drawing, which is 360 by 420. Playwright brings the place into view first,
+// because opening a question further down can scroll the street away.
 async function press(page, x, y = 200) {
-  const box = await part(page, "stage").boundingBox();
-  await page.mouse.click(box.x + x / 360 * box.width, box.y + y / 420 * box.height);
+  const stage = part(page, "stage"), box = await stage.boundingBox();
+  await stage.click({ position: { x: x / 360 * box.width, y: y / 420 * box.height } });
 }
 
 test("without JavaScript the picture is complete and nothing pretends to work", async ({ browser }) => {
