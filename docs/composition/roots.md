@@ -57,6 +57,8 @@ Alert, Toast, Progress, Skeleton, Empty state and Steps.
 - What if waiting were the photograph itself, coming up in the tray? The window first, then the street, then someone on the pavement. Each part can be read as soon as it appears, and stopping early still leaves a photograph.
 - What if a wait said what you could already do?
 
+[That photograph](../../examples/root-follow.html) is open. Seven questions about what a wait can be lead to 128 of them.
+
 ## Open
 
 Dialog, Menu, Tabs, Accordion and Tooltip.

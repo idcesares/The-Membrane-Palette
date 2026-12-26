@@ -132,6 +132,10 @@
   <h2 class="type-h2" id="guidance">Guidance</h2>
   <div class="mp-prose">
 <p>Uses the native <code>&lt;progress&gt;</code> element, so value, max and the indeterminate state are announced by assistive tech without extra ARIA. Default value color is teal (digital: systems at work); <code>data-tone=&quot;human&quot;</code> for progress a person makes themselves.</p>
+<h3 id="guide-the-root-and-what-grows-from-it">The root, and what grows from it</h3>
+<p>Progress is for knowing how far something has come, and for deciding whether to stay. It never runs ahead of what is ready.</p>
+<p>What if the wait were the thing itself, appearing? A window comes up in the tray, then a wet street, then someone on the pavement. Stop there and you still have a photograph.</p>
+<p><a href="https://github.com/idcesares/The-Membrane/blob/master/examples/root-follow.html">One photograph, 128 waits</a> shows how far this root can go.</p>
 <h3 id="guide-accessibility">Accessibility</h3>
 <ul><li>Label every progress bar (<code>&lt;label for&gt;</code> or <code>aria-label</code>); include the number in the label when it matters.</li><li>A spinner is decorative — announce the wait with visible text in a <code>role=&quot;status&quot;</code> element.</li><li>Under reduced motion the indeterminate bar holds in the middle and the spinner becomes a full ring; both pulse in place (<code>--duration-loop</code>), so the wait never looks frozen.</li></ul>
   </div>

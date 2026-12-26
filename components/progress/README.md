@@ -9,6 +9,14 @@ summary: Native <progress> bars (determinate or indeterminate, three sizes, regi
 
 Uses the native `<progress>` element, so value, max and the indeterminate state are announced by assistive tech without extra ARIA. Default value color is teal (digital: systems at work); `data-tone="human"` for progress a person makes themselves.
 
+## The root, and what grows from it
+
+Progress is for knowing how far something has come, and for deciding whether to stay. It never runs ahead of what is ready.
+
+What if the wait were the thing itself, appearing? A window comes up in the tray, then a wet street, then someone on the pavement. Stop there and you still have a photograph.
+
+[One photograph, 128 waits](../../examples/root-follow.html) shows how far this root can go.
+
 ## Examples
 
 ### Determinate and indeterminate

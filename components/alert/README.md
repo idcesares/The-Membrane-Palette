@@ -18,6 +18,14 @@ Alerts explain what happened and what to do next. Every tone uses a gate-checked
 - A single field is wrong → use the field's `.mp-field__error`.
 - Transient confirmation that needs no action → a status line or toast, not a persistent alert.
 
+## The root, and what grows from it
+
+An alert is for saying what happened and what can be done about it, close to where it matters.
+
+What if it pointed at the place it speaks of? A bubble sits on the paper, right over the sign that can't come up. Burst it and the photograph goes on. The rest was never lost.
+
+[One photograph, 128 waits](../../examples/root-follow.html) shows how far this root can go.
+
 ## Examples
 
 ### Tones

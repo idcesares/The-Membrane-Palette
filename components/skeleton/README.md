@@ -9,6 +9,14 @@ summary: Placeholder text lines, circles and blocks that hold a layout's shape w
 
 Use skeletons when you know the **shape** of what's coming (a card, a list, a profile) and it takes longer than ~300ms. They prevent layout shift and feel calmer than a spinner. For an unknown or short wait, use a [spinner](../progress/README.md).
 
+## The root, and what grows from it
+
+A skeleton is for holding a place. It shows where things will land, so nothing jumps when they do.
+
+What if it said what you can already do? The photograph is half there, and its window already opens. What if each empty place looked a little like what is coming, and never pretended to be it?
+
+[One photograph, 128 waits](../../examples/root-follow.html) shows how far this root can go.
+
 ## Examples
 
 ### Loading card
