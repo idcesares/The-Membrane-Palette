@@ -361,3 +361,32 @@ test("radio pills wrap inside a narrow page and keep the choice visible in force
   const [chosen, other] = await group.getByRole("radio").evaluateAll((radios) => radios.slice(0, 2).map((el) => getComputedStyle(el).backgroundColor));
   expect(chosen).not.toBe(other);
 });
+
+test("figure: each choice shows its own drawing and sentence, and nothing moves", async ({ page }) => {
+  const figure = page.locator("#component-figure .mp-figure").first();
+  const visible = () => figure.locator("[data-view]:visible").evaluateAll((nodes) => [...new Set(nodes.map((n) => n.dataset.view))]);
+  const height = async () => (await figure.boundingBox()).height;
+  const before = await height();
+  expect(await visible()).toEqual(["2"]);
+  await figure.getByText("Rain", { exact: true }).click();
+  await expect(figure.getByRole("radio", { name: "Rain" })).toBeChecked();
+  expect(await visible()).toEqual(["3"]);
+  await expect(figure.getByText("the same arc is an umbrella")).toBeVisible();
+  await expect(figure.getByText("a sun going down")).toBeHidden();
+  // Safari stops at the last radio instead of wrapping, so step back through them.
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await expect(figure.getByRole("radio", { name: "Nothing" })).toBeChecked();
+  expect(await visible()).toEqual(["1"]);
+  expect(await height()).toBeCloseTo(before, 1);
+});
+
+test("figure: the choice works without JavaScript", async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto("/reference/figure.html");
+  const figure = page.locator(".mp-figure").first();
+  await figure.getByText("Rain", { exact: true }).click();
+  await expect(figure.getByText("the same arc is an umbrella")).toBeVisible();
+  await expect(figure.getByText("a sun going down")).toBeHidden();
+  await page.close();
+});

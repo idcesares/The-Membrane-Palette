@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-3.2.0-B35530?style=flat-square" alt="Version 3.2.0"></a>
-  <a href="#components"><img src="https://img.shields.io/badge/components-35-1B756D?style=flat-square" alt="35 components"></a>
+  <a href="#components"><img src="https://img.shields.io/badge/components-36-1B756D?style=flat-square" alt="36 components"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7A3345?style=flat-square" alt="MIT License"></a>
 </p>
 
@@ -190,7 +190,7 @@ The toolkit includes a framework-free CSS library, self-hosted fonts, accessible
 | Layout | [Layout](components/layout/README.md) — container, stack, cluster, grid, section, surface · [Text](components/text/README.md) · [Prose](components/prose/README.md) |
 | Actions | [Button](components/button/README.md) · [Link](components/link/README.md) |
 | Forms | [Field](components/field/README.md) · [Input](components/input/README.md) · [Combobox](components/combobox/README.md)<sup>β</sup> · [Choice](components/choice/README.md) · [Switch](components/switch/README.md) |
-| Content | [Card](components/card/README.md) · [Tag](components/tag/README.md) · [Badge](components/badge/README.md) · [Avatar](components/avatar/README.md) · [Quote](components/quote/README.md) · [Code](components/code/README.md) · [Divider](components/divider/README.md) · [Table](components/table/README.md) · [Stat](components/stat/README.md) · [Chart](components/chart/README.md)<sup>β</sup> · [Icon](components/icon/README.md) |
+| Content | [Card](components/card/README.md) · [Tag](components/tag/README.md) · [Badge](components/badge/README.md) · [Avatar](components/avatar/README.md) · [Quote](components/quote/README.md) · [Figure](components/figure/README.md)<sup>β</sup> · [Code](components/code/README.md) · [Divider](components/divider/README.md) · [Table](components/table/README.md) · [Stat](components/stat/README.md) · [Chart](components/chart/README.md)<sup>β</sup> · [Icon](components/icon/README.md) |
 | Feedback | [Alert](components/alert/README.md) · [Progress](components/progress/README.md) · [Skeleton](components/skeleton/README.md) · [Empty state](components/empty-state/README.md) · [Toast](components/toast/README.md)<sup>β</sup> · [Tooltip](components/tooltip/README.md) · [Dialog](components/dialog/README.md) |
 | Navigation | [Navbar](components/navbar/README.md) · [Breadcrumb](components/breadcrumb/README.md) · [Tabs](components/tabs/README.md) · [Accordion](components/accordion/README.md) · [Pagination](components/pagination/README.md) · [Steps](components/steps/README.md) · [Menu](components/menu/README.md)<sup>β</sup> |
 

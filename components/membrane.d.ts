@@ -44,28 +44,29 @@ export type MpClass =
   | "mp-empty__media" | "mp-empty__title" | "mp-field"
   | "mp-field__error" | "mp-field__hint" | "mp-field__label"
   | "mp-field__optional" | "mp-field__required" | "mp-fieldset"
-  | "mp-fieldset__legend" | "mp-grid" | "mp-icon"
-  | "mp-input" | "mp-kbd" | "mp-link"
-  | "mp-menu" | "mp-menu__item" | "mp-menu__label"
-  | "mp-menu__separator" | "mp-navbar" | "mp-navbar__actions"
-  | "mp-navbar__brand" | "mp-navbar__inner" | "mp-navbar__link"
-  | "mp-navbar__links" | "mp-navbar__nav" | "mp-pagination"
-  | "mp-pagination__gap" | "mp-pagination__item" | "mp-pagination__link"
-  | "mp-pagination__list" | "mp-progress" | "mp-prose"
-  | "mp-quote" | "mp-quote__source" | "mp-quote__text"
-  | "mp-radio" | "mp-section" | "mp-skeleton"
-  | "mp-skip-link" | "mp-spinner" | "mp-stack"
-  | "mp-stat" | "mp-stat__delta" | "mp-stat__label"
-  | "mp-stat__value" | "mp-steps" | "mp-steps__description"
-  | "mp-steps__item" | "mp-steps__label" | "mp-surface"
-  | "mp-switch" | "mp-syntax-comment" | "mp-syntax-function"
-  | "mp-syntax-keyword" | "mp-syntax-number" | "mp-syntax-string"
-  | "mp-table" | "mp-table-wrap" | "mp-tabs"
-  | "mp-tabs__list" | "mp-tabs__panel" | "mp-tabs__tab"
-  | "mp-tag" | "mp-tag__remove" | "mp-text"
-  | "mp-toast" | "mp-toast-region" | "mp-toast__close"
-  | "mp-toast__content" | "mp-toast__title" | "mp-tooltip"
-  | "mp-tooltip__content" | "mp-visually-hidden";
+  | "mp-fieldset__legend" | "mp-figure" | "mp-figure__art"
+  | "mp-figure__caption" | "mp-figure__reading" | "mp-grid"
+  | "mp-icon" | "mp-input" | "mp-kbd"
+  | "mp-link" | "mp-menu" | "mp-menu__item"
+  | "mp-menu__label" | "mp-menu__separator" | "mp-navbar"
+  | "mp-navbar__actions" | "mp-navbar__brand" | "mp-navbar__inner"
+  | "mp-navbar__link" | "mp-navbar__links" | "mp-navbar__nav"
+  | "mp-pagination" | "mp-pagination__gap" | "mp-pagination__item"
+  | "mp-pagination__link" | "mp-pagination__list" | "mp-progress"
+  | "mp-prose" | "mp-quote" | "mp-quote__source"
+  | "mp-quote__text" | "mp-radio" | "mp-section"
+  | "mp-skeleton" | "mp-skip-link" | "mp-spinner"
+  | "mp-stack" | "mp-stat" | "mp-stat__delta"
+  | "mp-stat__label" | "mp-stat__value" | "mp-steps"
+  | "mp-steps__description" | "mp-steps__item" | "mp-steps__label"
+  | "mp-surface" | "mp-switch" | "mp-syntax-comment"
+  | "mp-syntax-function" | "mp-syntax-keyword" | "mp-syntax-number"
+  | "mp-syntax-string" | "mp-table" | "mp-table-wrap"
+  | "mp-tabs" | "mp-tabs__list" | "mp-tabs__panel"
+  | "mp-tabs__tab" | "mp-tag" | "mp-tag__remove"
+  | "mp-text" | "mp-toast" | "mp-toast-region"
+  | "mp-toast__close" | "mp-toast__content" | "mp-toast__title"
+  | "mp-tooltip" | "mp-tooltip__content" | "mp-visually-hidden";
 
 /** Layout — Container, Stack, Cluster, Grid, Section and Surface primitives that compose any page without custom layout CSS.
  *  Docs: components/layout/README.md */
@@ -168,6 +169,13 @@ export interface MpAvatarAttributes {
 export interface MpQuoteAttributes {
   "data-tone"?: "passage";
   "data-variant"?: "pull";
+}
+
+/** Figure — A drawing with its caption, and room for one question that changes the drawing and the sentence under it. Works without JavaScript.
+ *  Docs: components/figure/README.md */
+export interface MpFigureAttributes {
+  "data-view"?: "1" | "2" | "3" | "4" | "5";
+  "data-layout"?: "side";
 }
 
 /** Code — Inline code, keyboard keys, and always-dark code blocks with gate-checked syntax colors that also style Prism and highlight.js output.
@@ -317,6 +325,7 @@ export interface MpComponentAttributes {
   "badge": MpBadgeAttributes;
   "avatar": MpAvatarAttributes;
   "quote": MpQuoteAttributes;
+  "figure": MpFigureAttributes;
   "code": MpCodeAttributes;
   "divider": MpDividerAttributes;
   "table": MpTableAttributes;
@@ -425,22 +434,23 @@ export type MpKnob =
   | "--mp-choice-mark" | "--mp-choice-size" | "--mp-combobox-max-height"
   | "--mp-container-max" | "--mp-dialog-bg" | "--mp-dialog-body"
   | "--mp-dialog-fg" | "--mp-dialog-width" | "--mp-divider-space"
-  | "--mp-gap" | "--mp-grid-min" | "--mp-icon-size"
-  | "--mp-input-border" | "--mp-input-height" | "--mp-input-padding"
-  | "--mp-menu-bg" | "--mp-menu-danger" | "--mp-menu-fg"
-  | "--mp-menu-item-bg-hover" | "--mp-menu-label" | "--mp-navbar-bg"
-  | "--mp-navbar-fg" | "--mp-navbar-indicator" | "--mp-navbar-link"
-  | "--mp-navbar-link-bg-hover" | "--mp-navbar-link-current" | "--mp-navbar-link-hover"
-  | "--mp-progress-height" | "--mp-progress-track" | "--mp-progress-value"
-  | "--mp-section-space" | "--mp-skeleton-height" | "--mp-skeleton-width"
-  | "--mp-spinner-size" | "--mp-steps-line" | "--mp-steps-marker"
-  | "--mp-steps-ring" | "--mp-switch-height" | "--mp-switch-inset"
-  | "--mp-switch-thumb" | "--mp-switch-travel" | "--mp-switch-width"
-  | "--mp-table-cell-padding" | "--mp-table-max-height" | "--mp-tabs-bg-hover"
-  | "--mp-tabs-bg-selected" | "--mp-tabs-fg" | "--mp-tabs-fg-hover"
-  | "--mp-tabs-fg-selected" | "--mp-tabs-indicator" | "--mp-tabs-track"
-  | "--mp-tag-bg" | "--mp-tag-fg" | "--mp-toast-accent"
-  | "--mp-toast-title" | "--mp-tooltip-gap";
+  | "--mp-figure-art-height" | "--mp-figure-bg" | "--mp-figure-border"
+  | "--mp-figure-padding" | "--mp-gap" | "--mp-grid-min"
+  | "--mp-icon-size" | "--mp-input-border" | "--mp-input-height"
+  | "--mp-input-padding" | "--mp-menu-bg" | "--mp-menu-danger"
+  | "--mp-menu-fg" | "--mp-menu-item-bg-hover" | "--mp-menu-label"
+  | "--mp-navbar-bg" | "--mp-navbar-fg" | "--mp-navbar-indicator"
+  | "--mp-navbar-link" | "--mp-navbar-link-bg-hover" | "--mp-navbar-link-current"
+  | "--mp-navbar-link-hover" | "--mp-progress-height" | "--mp-progress-track"
+  | "--mp-progress-value" | "--mp-section-space" | "--mp-skeleton-height"
+  | "--mp-skeleton-width" | "--mp-spinner-size" | "--mp-steps-line"
+  | "--mp-steps-marker" | "--mp-steps-ring" | "--mp-switch-height"
+  | "--mp-switch-inset" | "--mp-switch-thumb" | "--mp-switch-travel"
+  | "--mp-switch-width" | "--mp-table-cell-padding" | "--mp-table-max-height"
+  | "--mp-tabs-bg-hover" | "--mp-tabs-bg-selected" | "--mp-tabs-fg"
+  | "--mp-tabs-fg-hover" | "--mp-tabs-fg-selected" | "--mp-tabs-indicator"
+  | "--mp-tabs-track" | "--mp-tag-bg" | "--mp-tag-fg"
+  | "--mp-toast-accent" | "--mp-toast-title" | "--mp-tooltip-gap";
 
 /** A style object that can set knobs and read tokens:
  *  const style: MpStyle = { "--mp-button-bg": "var(--color-action-secondary)" }; */
