@@ -26,6 +26,7 @@ Six small primitives cover almost every arrangement on a page. Gaps are always a
 ## When to use
 
 - Any page or panel layout. Reach for these before writing `display: flex` by hand.
+- Step the gap down when you nest. One `.mp-stack` around a whole page flattens every group, so give each group its own stack with a smaller `data-gap`.
 - `.mp-grid` for card collections: columns appear and collapse based on available width, so it works in sidebars and full-width bands alike.
 
 ## When not to use

@@ -64,7 +64,7 @@ const sections = [
   await readFile(path.join(root, "PROFILE.md"), "utf8"),
   await readFile(path.join(root, "VOICE.md"), "utf8"),
   await readFile(path.join(root, "BRAND-VOICE.md"), "utf8"),
-  ...(await Promise.all(["README.md", "creative-latitude.md", "art-direction.md", "living.md", "rubric.md", "generative.md"].map((file) => readFile(path.join(root, "docs", "composition", file), "utf8")))),
+  ...(await Promise.all(["README.md", "creative-latitude.md", "art-direction.md", "living.md", "rubric.md", "generative.md", "roots.md"].map((file) => readFile(path.join(root, "docs", "composition", file), "utf8")))),
   ...(await Promise.all((await readdir(path.join(root, "docs", "patterns"))).filter((file) => file.endsWith(".md")).sort().map((file) => readFile(path.join(root, "docs", "patterns", file), "utf8")))),
   await readFile(path.join(root, "docs", "accessibility", "README.md"), "utf8"),
   await readFile(path.join(root, "docs", "visual-language", "README.md"), "utf8"),

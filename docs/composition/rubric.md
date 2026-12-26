@@ -8,6 +8,7 @@ Review the rendered page, slide, image or PDF. Passing the build establishes use
 | Hierarchy | Is the first read obvious, followed by a clear supporting element? Do headings, labels and body copy have distinct roles? |
 | Register | Do the human/digital choices match the meaning? Would labels and structure still explain the relationship without color? |
 | Composition | Does the arrangement reveal what the reader came to see? Check alignment, spacing and rhythm with the defaults. What does each adjustment make clearer? |
+| Grouping | Cover the words and ignore the color. Can you still tell [what belongs together](roots.md#gather)? |
 | Density | At the intended viewing size, is every label and qualification readable? Was copy edited or content split before type was shrunk? |
 | Evidence | Are methods, sources, uncertainty and limitations near the claims they qualify? Are every sample figure and illustrative scenario visibly identified? |
 | Contrast | Do text and controls meet the specification in both themes, including on tinted surfaces, gradients and interaction states? |

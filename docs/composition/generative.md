@@ -40,7 +40,7 @@ If parts arrive at different times, make the first useful part stand on its own.
 
 A library component is one answer to something a person does. Sometimes the action is the idea of the piece, and another answer would carry it better. Go back to the root and ask.
 
-**The root** is what every version keeps. Someone can tell that it acts, use it and trust it. One thing turns into another and the person sees it happen. Shape, color, type, size, material and place are all open.
+**The root** is what every version keeps. There are [seven of them](roots.md), and this section follows the first. Someone can tell that it acts, use it and trust it. One thing turns into another and the person sees it happen. Shape, color, type, size, material and place are all open.
 
 **Ask three *what ifs*** that come from this material, this place and this person. Build the one that surprises you and still answers the request. Show it working. Leave behind the question it opened. If you were given an earlier version, grow from that one if you like. Keep the odd ones.
 
