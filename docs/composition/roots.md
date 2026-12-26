@@ -39,6 +39,8 @@ Link, Navbar, Breadcrumb and Pagination.
 - What if the path remembered you? Walk from home to the square and a line stays behind. Walk it four times and it becomes a trail. Go back, and the line comes with you.
 - What if two paths met in the same place?
 
+[That walk](../../examples/root-go.html) is open too. Seven questions about what a path can be lead to 128 of them.
+
 ## Read
 
 Text, Prose, Quote, Code, Table, Stat, Chart, Figure, Icon, Avatar, Tag and Badge.

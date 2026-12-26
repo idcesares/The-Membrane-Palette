@@ -326,6 +326,34 @@
       }
     },
     {
+      "id": "root-go",
+      "reference": "examples/root-go.html",
+      "automated": {
+        "status": "covered",
+        "tests": [
+          "tests/root-go.spec.mjs",
+          "tests/a11y.spec.mjs"
+        ],
+        "scope": "The walk on the map: a complete first map without JavaScript, places as links with names and the current one marked, going back by the same path, status text after a walk, changing direction halfway, opening the page already on its way to a place, focus after choosing a version, 44px targets and 200% text at 360px, results with reduced motion, and initial axe scans in both themes.",
+        "lastVerified": null,
+        "result": null,
+        "runEvidence": [],
+        "limitations": "Covered by test code; no dated run record yet. The drawing is hidden from assistive technology. The place links and the status text stand in for it. Whether that is enough, and whether each arrival is announced once, has not been checked with a screen reader."
+      },
+      "manual": {
+        "screenReader": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        },
+        "usability": {
+          "status": "not-tested",
+          "lastTested": null,
+          "results": []
+        }
+      }
+    },
+    {
       "id": "passage",
       "reference": "components/tag/README.md",
       "automated": {

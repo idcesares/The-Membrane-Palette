@@ -22,6 +22,14 @@ Links navigate. They are teal (the digital, navigational register) and always un
 - Inside `.mp-prose` you don't need the class — bare `<a>` is already styled.
 - If activating it changes something on this page, it's a [Button](../button/README.md).
 
+## The root, and what grows from it
+
+A link is for going. The person knows it leads somewhere, and that they can come back. Inline, quiet and standalone links are the versions to reach for when the place has a name and the words around it are enough.
+
+What if two paths met at the same place? Picture someone with a kite walking the same town. You are both on your way somewhere, and the paths cross. What if the way kept the mark of everyone who had passed, and the most walked one became a trail?
+
+[One town, 128 paths](../../examples/root-go.html) shows how far this root can go.
+
 ## Examples
 
 ### Inline, quiet, standalone

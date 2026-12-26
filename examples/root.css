@@ -46,3 +46,40 @@
 .respond-asks { fill: var(--color-text-primary); font-family: var(--font-sans); font-size: 15px; font-weight: 500; text-anchor: middle; }
 .respond-caption { fill: var(--color-text-primary); font-family: var(--font-serif); font-size: 23px; font-weight: 400; text-anchor: middle; }
 .respond-translation { fill: var(--color-human-text); font-size: 19px; font-style: italic; }
+
+/* Go. The places are links laid over the drawing. */
+.go-links ul { margin: 0; padding: 0; list-style: none; }
+.go-links a { position: absolute; width: 25%; height: 21%; min-width: var(--size-touch-target); min-height: var(--size-touch-target); transform: translate(-50%, -62%); border-radius: var(--radius-lg); -webkit-tap-highlight-color: transparent; }
+.go-links a:focus-visible { outline: var(--focus-ring); outline-offset: -2px; }
+.go-table { fill: var(--color-bg-secondary); }
+.go-sheet, .go-body { fill: var(--color-bg-primary); }
+.go-water { fill: var(--color-digital-bg); }
+.go-wave { fill: none; stroke: var(--color-digital-text); stroke-width: 1.8; stroke-linecap: round; }
+.go-street { fill: none; stroke: var(--color-border-default); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.go-fold { fill: var(--color-text-primary); fill-opacity: 0.4; }
+.go-crease { fill: none; stroke: var(--color-border-emphasis); stroke-width: 1; stroke-dasharray: 2 3; }
+.go-line { fill: none; stroke: var(--color-text-primary); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.go-line.go-body { fill: var(--color-bg-primary); }
+.go-line.go-warm, .go-warm { fill: var(--color-action-primary); }
+.go-line.go-leaf { fill: var(--color-digital-bg); }
+.go-line.go-you { fill: var(--color-action-primary); }
+.go-line.go-they { fill: var(--color-digital-text); }
+.go-ink { fill: var(--color-text-primary); }
+.go-glass { fill: var(--color-bg-tertiary); stroke: var(--color-text-primary); stroke-width: 1.4; }
+.go-lit { fill: var(--color-warning); stroke: var(--color-text-primary); stroke-width: 1.4; }
+.go-thread { fill: none; stroke: var(--color-text-secondary); stroke-width: 1.2; }
+.go-path { fill: none; stroke: var(--color-human-text); stroke-linecap: round; stroke-linejoin: round; }
+.go-theirs { fill: none; stroke: var(--color-digital-text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 7; }
+.go-knot { fill: var(--color-warning); stroke: var(--color-text-primary); stroke-width: 1.2; stroke-linejoin: round; }
+.go-crumb { fill: var(--color-action-primary); }
+.go-shade { fill: var(--color-human-text); }
+.go-sun { fill: var(--color-warning); }
+.go-moon { fill: var(--color-text-primary); }
+.go-name { fill: var(--color-text-secondary); stroke: var(--color-bg-primary); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; font-family: var(--font-sans); font-size: 13px; font-weight: 500; text-anchor: middle; }
+.go-caption { fill: var(--color-text-primary); font-family: var(--font-serif); font-size: 21px; font-weight: 400; text-anchor: middle; }
+.go-film { fill: var(--color-bg-primary); }
+.go-holes { fill: none; stroke: var(--color-text-primary); stroke-width: 4; stroke-dasharray: 6 6; opacity: 0.8; }
+.go-frame { fill: var(--color-bg-primary); }
+.go-now { fill: none; stroke: var(--color-action-primary); stroke-width: 4; }
+.go-then { fill: none; stroke: var(--color-border-emphasis); stroke-width: 1; }
+.go-number { fill: var(--color-human-text); font-family: var(--font-sans); font-size: 11px; font-weight: 600; text-anchor: middle; }

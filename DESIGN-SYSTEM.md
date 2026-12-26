@@ -1208,6 +1208,7 @@ Full pages composed from the library live in `examples/` and are linted on every
 | Language readiness | [`examples/language-ready.html`](examples/language-ready.html) | Text-bearing components in pt-BR: generated labels, `Intl` number and date formats, longer strings at phone width |
 | Visual language | [`examples/visual-language.html`](examples/visual-language.html) | Organic/structural artwork, website opening, presentation cover, teaching card and SVG downloads |
 | Respond | [`examples/root-respond.html`](examples/root-respond.html) | One root taken far: a frame on a street, seven *what ifs* that combine and the tree they grow; illustrative street and class |
+| Go | [`examples/root-go.html`](examples/root-go.html) | Another root taken far: a walk on a small map, places as links, a way back and seven *what ifs* about the path; illustrative town |
 
 Start new pages by copying the closest pattern.
 

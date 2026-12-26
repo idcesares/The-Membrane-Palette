@@ -9,6 +9,14 @@ summary: Sticky translucent site header with brand, uppercase links (aria-curren
 
 The site header. Sticky, 64px tall (`--size-nav`), translucent with a `--blur-backdrop` blur, warm hairline at the bottom. It uses a **container query**, so it reflows based on its own width — on narrow widths the links move to a horizontally scrolling row under the brand.
 
+## The root, and what grows from it
+
+A navbar is for knowing where you are. It names the few places that matter and marks the one you are in. This version is the one to reach for when the places are few, stable and the same on every page.
+
+What if it showed where you had already been? Picture a town where the day moves only when you do. You leave home in the morning, and by the fourth walk the windows are lit. What if getting a little lost were allowed, as long as home stayed in sight?
+
+[One town, 128 paths](../../examples/root-go.html) shows how far this root can go.
+
 ## Examples
 
 ### Site header
