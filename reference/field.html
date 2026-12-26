@@ -138,6 +138,10 @@
 <p>A field is the unit of a form: <strong>label → control → hint or error</strong>. The wrapper only handles spacing and type; the relationships come from HTML attributes, which is what screen readers actually read.</p>
 <h3 id="guide-when-to-use">When to use</h3>
 <ul><li>Every text input, select and textarea gets a <code>.mp-field</code>.</li><li>Radio groups and checkbox lists get a <code>&lt;fieldset class=&quot;mp-fieldset&quot;&gt;</code> with a <code>&lt;legend&gt;</code>.</li></ul>
+<h3 id="guide-the-root-and-what-grows-from-it">The root, and what grows from it</h3>
+<p>A field is for answering a question somebody asked. It says what it wants to know, leaves room for the answer and helps when something doesn’t fit.</p>
+<p>What if it also said what it doesn’t ask? A form about a walk could leave your name out and tell you so. What if the second question listened to the first answer?</p>
+<p><a href="https://github.com/idcesares/The-Membrane/blob/master/examples/root-respond.html">One street, 128 answers</a> shows how far this root can go.</p>
 <h3 id="guide-accessibility">Accessibility</h3>
 <ul><li><code>&lt;label for&gt;</code> must match the control&#39;s <code>id</code>. Placeholder text is <strong>not</strong> a label.</li><li>Connect hints and errors with <code>aria-describedby</code> (space-separate multiple ids).</li><li>Mark invalid controls with <code>aria-invalid=&quot;true&quot;</code> — that attribute is what turns the border red, so the visual and the semantics can&#39;t disagree.</li><li>The required asterisk is <code>aria-hidden</code>; the <code>required</code> attribute on the control is what assistive tech announces.</li><li>Write error messages that say how to fix it, in the brand voice: specific, warm, no blame.</li></ul>
   </div>

@@ -30,6 +30,8 @@ Field, Input, Combobox, Choice and Switch.
 - What if an answer showed what it leaves out? Picture a frame sliding along a street. A child looks up, and the kite she is holding is outside the picture. The people left out lean toward the edge, trying to get in.
 - What if a form said what it doesn’t ask?
 
+[That street](../../examples/root-respond.html) is open. Seven questions about what an answer can be lead to 128 of them.
+
 ## Go
 
 Link, Navbar, Breadcrumb and Pagination.

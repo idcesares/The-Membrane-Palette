@@ -1207,6 +1207,7 @@ Full pages composed from the library live in `examples/` and are linted on every
 | Form journey | [`examples/form-journey.html`](examples/form-journey.html) | Bilingual validation, retained answers, review/edit and local failure/retry/confirmation |
 | Language readiness | [`examples/language-ready.html`](examples/language-ready.html) | Text-bearing components in pt-BR: generated labels, `Intl` number and date formats, longer strings at phone width |
 | Visual language | [`examples/visual-language.html`](examples/visual-language.html) | Organic/structural artwork, website opening, presentation cover, teaching card and SVG downloads |
+| Respond | [`examples/root-respond.html`](examples/root-respond.html) | One root taken far: a frame on a street, seven *what ifs* that combine and the tree they grow; illustrative street and class |
 
 Start new pages by copying the closest pattern.
 

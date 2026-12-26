@@ -1,0 +1,48 @@
+/* The root pages: a living scene, the questions that change it and the tree they grow.
+   The questions and the tree come from showcase/assets/roots.css. */
+.root-page [hidden] { display: none; }
+.root-page main { padding-block: var(--space-8) var(--space-16); }
+.root-universe { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+.root-universe > * { min-width: 0; }
+.root-scene { position: relative; width: 100%; max-width: 27rem; margin-inline: auto; overflow: hidden; border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-xl); }
+.root-scene > svg { display: block; width: 100%; height: auto; }
+.root-page .root-status { min-height: 4lh; }
+.root-page .root-version { width: 4.25rem; height: 4.95rem; }
+.root-page .mp-button { white-space: normal; }
+
+/* The slider covers the scene for the keyboard and screen readers. The hand uses the scene itself. */
+.root-scene[data-mp-drag] { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.root-scene[data-mp-drag]:active { cursor: grabbing; }
+.root-scene > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.root-scene:has(input:focus-visible) { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+@media (width >= 48rem) {
+  .root-universe { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); }
+}
+@media (width >= 64rem) {
+  .root-universe { grid-template-columns: minmax(0, 24rem) minmax(0, 1fr) minmax(0, 18rem); }
+}
+
+/* Respond. Day and evening are the light and dark values of the same tokens. */
+.respond-sky, .respond-body, .respond-balloon { fill: var(--color-bg-primary); }
+.respond-ground, .respond-veil { fill: var(--color-bg-secondary); }
+.respond-line { fill: none; stroke: var(--color-text-primary); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.respond-body { fill: var(--color-bg-primary); }
+.respond-ink { fill: var(--color-text-primary); }
+.respond-eye, .respond-lit, .respond-warm { fill: var(--color-warning); }
+.respond-warm { opacity: 0.12; }
+.respond-kite { fill: var(--color-action-primary); stroke: var(--color-text-primary); stroke-width: 2; stroke-linejoin: round; }
+.respond-thread { fill: none; stroke: var(--color-text-secondary); stroke-width: 1.5; stroke-linecap: round; }
+.respond-far { fill: none; stroke: var(--color-border-emphasis); stroke-width: 1.5; stroke-linejoin: round; }
+.respond-moon { fill: var(--color-text-secondary); }
+.respond-halo { fill: none; stroke: var(--color-warning); stroke-width: 18; stroke-linejoin: round; }
+.respond-edge { fill: none; stroke: var(--color-human-text); stroke-width: 1.5; }
+.respond-corners { fill: none; stroke: var(--color-human-text); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.respond-elastic { fill: none; stroke: var(--color-action-primary); stroke-width: 6; stroke-linejoin: round; }
+.respond-print { fill: var(--color-bg-elevated); stroke: var(--color-text-secondary); stroke-width: 1; }
+.respond-peg { fill: var(--color-action-primary); }
+.respond-other { fill: none; stroke: var(--color-digital-text); stroke-width: 1.6; }
+.respond-name-start { fill: var(--color-digital-text); font-family: var(--font-sans); font-size: 13px; font-weight: 600; }
+.respond-balloon { stroke: var(--color-text-primary); stroke-width: 2; stroke-linejoin: round; }
+.respond-asks { fill: var(--color-text-primary); font-family: var(--font-sans); font-size: 15px; font-weight: 500; text-anchor: middle; }
+.respond-caption { fill: var(--color-text-primary); font-family: var(--font-serif); font-size: 23px; font-weight: 400; text-anchor: middle; }
+.respond-translation { fill: var(--color-human-text); font-size: 19px; font-style: italic; }

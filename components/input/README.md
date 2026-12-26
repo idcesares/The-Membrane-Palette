@@ -11,6 +11,14 @@ summary: One class for text inputs, textareas and selects, with a ≥3:1 control
 
 The border uses `--color-border-input`, which is gate-checked at ≥3:1 against page, card and dialog surfaces (WCAG 1.4.11) — `--color-border-default` is decorative and too faint to be a control's only boundary.
 
+## The root, and what grows from it
+
+An input is for answering in your own words. What someone types stays theirs. They can correct it, erase it or leave it half done.
+
+What if it kept the answers that came before, for your eyes only, like prints on a line? What if what you wrote changed the size of the room you write in?
+
+[One street, 128 answers](../../examples/root-respond.html) shows how far this root can go.
+
 ## Examples
 
 ### Text, select, textarea

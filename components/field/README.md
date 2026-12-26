@@ -14,6 +14,14 @@ A field is the unit of a form: **label → control → hint or error**. The wrap
 - Every text input, select and textarea gets a `.mp-field`.
 - Radio groups and checkbox lists get a `<fieldset class="mp-fieldset">` with a `<legend>`.
 
+## The root, and what grows from it
+
+A field is for answering a question somebody asked. It says what it wants to know, leaves room for the answer and helps when something doesn’t fit.
+
+What if it also said what it doesn’t ask? A form about a walk could leave your name out and tell you so. What if the second question listened to the first answer?
+
+[One street, 128 answers](../../examples/root-respond.html) shows how far this root can go.
+
 ## Examples
 
 ### Label, hint and required marker

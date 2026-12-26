@@ -25,6 +25,14 @@ Without the script it is a plain text input and the list stays hidden, so nothin
 - Searching content (pages, articles) rather than choosing a value → a search field and a results page.
 - No JavaScript at all on the page → `<input list>` with a `<datalist>`. It's native and unstyleable, but it works everywhere.
 
+## The root, and what grows from it
+
+A combobox is for answering when the list is long and the word is on the tip of your tongue. It suggests, and the person decides, even when the answer isn’t on the list.
+
+What if it showed what almost matched, and said why? What if you searched in one language and a word from another came forward? *Saudade* would find *longing* and *homesickness*, and the space between them.
+
+[One street, 128 answers](../../examples/root-respond.html) shows how far this root can go.
+
 ## Examples
 
 ### Topic
